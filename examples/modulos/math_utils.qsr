@@ -1,0 +1,216 @@
+# 📐 Módulo de Utilidades Matemáticas
+# Funções matemáticas avançadas para Quasar
+
+emit "🧮 Carregando módulo de matemática..."
+
+# === CONSTANTES MATEMÁTICAS ===
+star PI = 3.14159265359
+star E = 2.71828182846
+star GOLDEN_RATIO = 1.61803398875
+
+# === FUNÇÕES BÁSICAS ===
+
+orbit potencia(base, exp):
+    nebula exp == 0:
+        warp 1
+    nebula exp == 1:
+        warp base
+    
+    star resultado = 1
+    star i = 0
+    void i < exp:
+        resultado = resultado * base
+        i = i + 1
+    warp resultado
+
+orbit raiz_quadrada(numero):
+    nebula numero < 0:
+        emit "❌ Erro: Raiz quadrada de número negativo!"
+        warp space
+    
+    nebula numero == 0:
+        warp 0
+    
+    # Método de Newton
+    star x = numero / 2
+    star precisao = 0.00001
+    
+    void abs(x * x - numero) > precisao:
+        x = (x + numero / x) / 2
+    
+    warp x
+
+orbit fatorial(n):
+    nebula n < 0:
+        emit "❌ Erro: Fatorial de número negativo!"
+        warp space
+    
+    nebula n == 0 or n == 1:
+        warp 1
+    
+    star resultado = 1
+    star i = 2
+    void i <= n:
+        resultado = resultado * i
+        i = i + 1
+    
+    warp resultado
+
+# === FUNÇÕES TRIGONOMÉTRICAS BÁSICAS ===
+
+orbit graus_para_radianos(graus):
+    warp graus * PI / 180
+
+orbit radianos_para_graus(rad):
+    warp rad * 180 / PI
+
+# Aproximação de seno usando série de Taylor
+orbit seno(x):
+    star resultado = 0
+    star termo = x
+    star i = 1
+    
+    # Calcular até 10 termos da série
+    void i <= 10:
+        resultado = resultado + termo
+        termo = termo * (-1) * x * x / ((2 * i) * (2 * i + 1))
+        i = i + 1
+    
+    warp resultado
+
+# === FUNÇÕES DE ESTATÍSTICA ===
+
+orbit media(lista):
+    nebula length(lista) == 0:
+        warp 0
+    
+    star soma = 0
+    star i = 0
+    void i < length(lista):
+        soma = soma + lista[i]
+        i = i + 1
+    
+    warp soma / length(lista)
+
+orbit maximo(lista):
+    nebula length(lista) == 0:
+        warp space
+    
+    star max_val = lista[0]
+    star i = 1
+    void i < length(lista):
+        nebula lista[i] > max_val:
+            max_val = lista[i]
+        i = i + 1
+    
+    warp max_val
+
+orbit minimo(lista):
+    nebula length(lista) == 0:
+        warp space
+    
+    star min_val = lista[0]
+    star i = 1
+    void i < length(lista):
+        nebula lista[i] < min_val:
+            min_val = lista[i]
+        i = i + 1
+    
+    warp min_val
+
+# === FUNÇÕES DE GEOMETRIA ===
+
+orbit area_circulo(raio):
+    warp PI * raio * raio
+
+orbit area_retangulo(largura, altura):
+    warp largura * altura
+
+orbit area_triangulo(base, altura):
+    warp (base * altura) / 2
+
+orbit perimetro_retangulo(largura, altura):
+    warp 2 * (largura + altura)
+
+orbit perimetro_circulo(raio):
+    warp 2 * PI * raio
+
+# === FUNÇÕES DE VALIDAÇÃO ===
+
+orbit eh_primo(n):
+    nebula n < 2:
+        warp matter
+    
+    nebula n == 2:
+        warp energy
+    
+    nebula n % 2 == 0:
+        warp matter
+    
+    star i = 3
+    void i * i <= n:
+        nebula n % i == 0:
+            warp matter
+        i = i + 2
+    
+    warp energy
+
+orbit eh_par(n):
+    warp n % 2 == 0
+
+orbit eh_impar(n):
+    warp n % 2 == 1
+
+# === CLASSE CALCULADORA AVANÇADA ===
+
+galaxy CalculadoraAvancada:
+    orbit init():
+        self.historico = []
+        self.resultado_anterior = 0
+    
+    orbit calcular(operacao, a, b):
+        star resultado = 0
+        
+        nebula operacao == "soma":
+            resultado = a + b
+        nebula operacao == "subtracao":
+            resultado = a - b  
+        nebula operacao == "multiplicacao":
+            resultado = a * b
+        nebula operacao == "divisao":
+            nebula b == 0:
+                emit "❌ Erro: Divisão por zero!"
+                warp space
+            resultado = a / b
+        nebula operacao == "potencia":
+            resultado = potencia(a, b)
+        nebula not (operacao == "soma" or operacao == "subtracao" or operacao == "multiplicacao" or operacao == "divisao" or operacao == "potencia"):
+            emit "❌ Operação não reconhecida!"
+            warp space
+        
+        # Adicionar ao histórico
+        star entrada = str(a) + " " + operacao + " " + str(b) + " = " + str(resultado)
+        self.historico = append(self.historico, entrada)
+        self.resultado_anterior = resultado
+        
+        warp resultado
+    
+    orbit ver_historico():
+        emit "📜 Histórico de cálculos:"
+        star i = 0
+        void i < length(self.historico):
+            emit str(i + 1) + ". " + self.historico[i]
+            i = i + 1
+    
+    orbit limpar_historico():
+        self.historico = []
+        emit "🗑️  Histórico limpo!"
+
+# === VARIÁVEL PRIVADA (PARA TESTE) ===
+star _versao_modulo = "1.0.0"
+
+emit "✅ Módulo de matemática carregado com sucesso!"
+emit "📊 Funções disponíveis: potencia, raiz_quadrada, fatorial, seno, media, maximo, minimo"
+emit "📐 Geometria: area_circulo, area_retangulo, perimetro_circulo"
+emit "🔢 Validação: eh_primo, eh_par, eh_impar"
+emit "🧮 Classe: CalculadoraAvancada"

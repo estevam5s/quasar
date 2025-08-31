@@ -43,7 +43,9 @@ class Lexer {
             ['match', TokenType.MATCH],
             ['case', TokenType.CASE],
             ['default', TokenType.DEFAULT],
-            ['foreach', TokenType.FOREACH]
+            ['foreach', TokenType.FOREACH],
+            ['import', TokenType.QUANTUM],
+            ['from', TokenType.DIMENSION]
         ]);
     }
 

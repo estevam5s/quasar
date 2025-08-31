@@ -40,6 +40,7 @@ const {
     QuasarFunction,
     QuasarClass,
     QuasarInstance,
+    QuasarModule,
     QuasarList,
     QuasarDict,
     ReturnException,
@@ -352,7 +353,10 @@ class Interpreter {
             if (object instanceof QuasarInstance) {
                 return object.get(node.property);
             }
-            throw new QuasarRuntimeError("Only galaxy instances have properties", node.property);
+            if (object instanceof QuasarModule) {
+                return object.get(node.property);
+            }
+            throw new QuasarRuntimeError("Only galaxy instances and modules have properties", node.property);
         }
     }
 
@@ -590,20 +594,46 @@ class Interpreter {
                 
                 // Import specific names or all
                 if (node.names && node.names.length > 0) {
-                    for (const name of node.names) {
-                        const value = moduleEnvironment.get(name);
-                        if (node.alias) {
-                            previousEnvironment.define(node.alias, value);
+                    for (const nameItem of node.names) {
+                        if (nameItem === '*') {
+                            // Import all: from module import *
+                            const moduleVars = moduleEnvironment.values;
+                            for (const [varName, value] of moduleVars.entries()) {
+                                // Skip private names starting with _
+                                if (!varName.startsWith('_')) {
+                                    previousEnvironment.define(varName, value);
+                                }
+                            }
                         } else {
-                            previousEnvironment.define(name, value);
+                            // Import specific names: from module import name1, name2
+                            const name = typeof nameItem === 'string' ? nameItem : nameItem.name.lexeme;
+                            const alias = (typeof nameItem === 'object' && nameItem.alias) ? nameItem.alias.lexeme : null;
+                            
+                            try {
+                                const value = moduleEnvironment.get(name);
+                                const importName = alias || name;
+                                previousEnvironment.define(importName, value);
+                            } catch (error) {
+                                throw new QuasarRuntimeError(`Cannot import '${name}' from module '${moduleName}': ${error.message}`, node.module);
+                            }
                         }
                     }
                 } else {
-                    // Import all public names
+                    // import module [as alias]
+                    const moduleAlias = node.alias ? node.alias.lexeme : moduleName;
+                    
+                    // Create a QuasarModule object containing all public exports
+                    const moduleExports = {};
                     const moduleVars = moduleEnvironment.values;
-                    for (const [name, value] of moduleVars.entries()) {
-                        previousEnvironment.define(name, value);
+                    for (const [varName, value] of moduleVars.entries()) {
+                        // Skip private names starting with _
+                        if (!varName.startsWith('_')) {
+                            moduleExports[varName] = value;
+                        }
                     }
+                    
+                    const moduleObject = new QuasarModule(moduleName, moduleExports);
+                    previousEnvironment.define(moduleAlias, moduleObject);
                 }
                 
             } finally {

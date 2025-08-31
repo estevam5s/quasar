@@ -76,6 +76,7 @@ class Parser {
         if (this.match(TokenType.WARP)) return this.returnStatement();
         if (this.match(TokenType.EMIT)) return this.emitStatement();
         if (this.match(TokenType.QUANTUM)) return this.importStatement();
+        if (this.match(TokenType.DIMENSION)) return this.importStatement();
         if (this.match(TokenType.NOVA)) return this.tryStatement();
 
         return this.expressionStatement();
@@ -231,22 +232,49 @@ class Parser {
     }
 
     importStatement() {
-        const module = this.consume(TokenType.IDENTIFIER, "Expected module name");
+        // Two syntaxes:
+        // 1. import module_name
+        // 2. from module_name import name1, name2, ...
         
-        let names = [];
-        let alias = null;
-        
-        if (this.match(TokenType.DIMENSION)) { // from module import ...
-            if (this.match(TokenType.STAR_OP)) { // import *
+        if (this.previous().type === TokenType.DIMENSION) {
+            // "from module import ..." syntax
+            const module = this.consume(TokenType.IDENTIFIER, "Expected module name after 'from'");
+            this.consume(TokenType.QUANTUM, "Expected 'import' after module name");
+            
+            let names = [];
+            if (this.match(TokenType.STAR_OP)) {
+                // from module import *
                 names.push('*');
             } else {
+                // from module import name1, name2, ...
                 do {
-                    names.push(this.consume(TokenType.IDENTIFIER, "Expected import name"));
+                    const name = this.consume(TokenType.IDENTIFIER, "Expected import name");
+                    let alias = null;
+                    
+                    // Support "as" alias (using existing identifier for now)
+                    if (this.check(TokenType.IDENTIFIER) && this.peek().lexeme === 'as') {
+                        this.advance(); // consume 'as'
+                        alias = this.consume(TokenType.IDENTIFIER, "Expected alias name after 'as'");
+                    }
+                    
+                    names.push({ name: name, alias: alias });
                 } while (this.match(TokenType.COMMA));
             }
+            
+            return new ImportStatementNode(module, names, null);
+        } else {
+            // "import module" syntax
+            const module = this.consume(TokenType.IDENTIFIER, "Expected module name");
+            let alias = null;
+            
+            // Support "as" alias
+            if (this.check(TokenType.IDENTIFIER) && this.peek().lexeme === 'as') {
+                this.advance(); // consume 'as'
+                alias = this.consume(TokenType.IDENTIFIER, "Expected alias name after 'as'");
+            }
+            
+            return new ImportStatementNode(module, [], alias);
         }
-        
-        return new ImportStatementNode(module, names, alias);
     }
 
     tryStatement() {

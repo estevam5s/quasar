@@ -1,0 +1,188 @@
+# 🌟 Sistema de Módulos Quasar - Teste Completo
+# Demonstração de todas as funcionalidades de import/from
+
+emit ""
+emit "🚀══════════════════════════════════════════════════════🚀"
+emit "        🌌 SISTEMA DE MÓDULOS QUASAR v2.0 🌌            "
+emit "       Teste Completo de Import e From Statements       "
+emit "🚀══════════════════════════════════════════════════════🚀"
+emit ""
+
+# === TESTE 1: IMPORT COMPLETO DE MÓDULO ===
+emit "🧪 TESTE 1: Import completo de módulo"
+emit "====================================="
+
+import config
+emit "✅ Módulo 'config' importado com sucesso!"
+emit "📋 Informações do sistema:"
+config.mostrar_config()
+emit ""
+
+# === TESTE 2: IMPORT COM ALIAS ===
+emit "🧪 TESTE 2: Import com alias"
+emit "============================="
+
+import math_utils as math
+emit "✅ Módulo 'math_utils' importado como 'math'!"
+
+# Testar funções do módulo math
+emit "🧮 Testando funções matemáticas:"
+star resultado_pot = math.potencia(2, 8)
+emit "2^8 = " + str(resultado_pot)
+
+star resultado_fat = math.fatorial(5)
+emit "5! = " + str(resultado_fat)
+
+star numeros = [1, 5, 3, 9, 2, 7]
+star media_nums = math.media(numeros)
+emit "Média de [1,5,3,9,2,7] = " + str(media_nums)
+
+star eh_primo_17 = math.eh_primo(17)
+emit "17 é primo? " + str(eh_primo_17)
+
+emit ""
+
+# === TESTE 3: FROM MODULE IMPORT ESPECÍFICOS ===
+emit "🧪 TESTE 3: From module import específicos"
+emit "=========================================="
+
+from string_utils import capitalizar, inverter, contar_palavras
+emit "✅ Funções específicas importadas de 'string_utils'!"
+
+# Testar funções importadas
+star texto_teste = "olá mundo quasar"
+star texto_cap = capitalizar(texto_teste)
+emit "Capitalizar '" + texto_teste + "' = '" + texto_cap + "'"
+
+star texto_inv = inverter(texto_teste)
+emit "Inverter '" + texto_teste + "' = '" + texto_inv + "'"
+
+star num_palavras = contar_palavras(texto_teste)
+emit "Número de palavras em '" + texto_teste + "' = " + str(num_palavras)
+
+emit ""
+
+# === TESTE 4: FROM MODULE IMPORT COM ALIAS ===
+emit "🧪 TESTE 4: From module import com alias"
+emit "======================================="
+
+from math_utils import CalculadoraAvancada as Calc, area_circulo as area_circ
+emit "✅ CalculadoraAvancada importada como 'Calc' e area_circulo como 'area_circ'!"
+
+# Testar classe com alias
+star calc = Calc()
+star soma_resultado = calc.calcular("soma", 15, 25)
+emit "Calculadora: 15 + 25 = " + str(soma_resultado)
+
+star mult_resultado = calc.calcular("multiplicacao", 7, 8)
+emit "Calculadora: 7 * 8 = " + str(mult_resultado)
+
+emit "📜 Histórico da calculadora:"
+calc.ver_historico()
+
+# Testar função com alias
+star area_resultado = area_circ(5)
+emit "Área do círculo com raio 5 = " + str(area_resultado)
+
+emit ""
+
+# === TESTE 5: FROM MODULE IMPORT ALL (WILDCARD) ===
+emit "🧪 TESTE 5: From module import * (todas as funções)"
+emit "=================================================="
+
+from config import *
+emit "✅ Todas as funções públicas de 'config' importadas!"
+
+# Usar constantes importadas diretamente
+emit "Sistema: " + NOME_SISTEMA
+emit "Versão: " + VERSAO
+emit "Autor: " + AUTOR
+emit "Debug ativo? " + str(DEBUG_ATIVO)
+emit "Mensagem de boas-vindas: " + MSG_BEM_VINDO
+
+# Testar função importada diretamente
+star info_sistema = obter_info_sistema()
+emit "Info do sistema obtida: " + str(length(info_sistema)) + " propriedades"
+
+emit ""
+
+# === TESTE 6: USO COMBINADO DE DIFERENTES IMPORTS ===
+emit "🧪 TESTE 6: Uso combinado de diferentes tipos de import"
+emit "====================================================="
+
+emit "🔧 Criando sistema integrado..."
+
+# Usar FormatadorTexto do módulo string_utils
+from string_utils import FormatadorTexto
+star formatador = FormatadorTexto()
+formatador.configurar("=", 60)
+
+star titulo = formatador.criar_titulo("RELATÓRIO MATEMÁTICO")
+emit titulo
+
+# Calcular algumas operações usando math
+star lista_numeros = [10, 20, 30, 40, 50]
+star media_lista = math.media(lista_numeros)
+star max_lista = math.maximo(lista_numeros)
+star min_lista = math.minimo(lista_numeros)
+
+star conteudo_stats = "Média: " + str(media_lista) + "\\nMáximo: " + str(max_lista) + "\\nMínimo: " + str(min_lista)
+star secao_stats = formatador.criar_secao("ESTATÍSTICAS", conteudo_stats)
+emit secao_stats
+
+# Testar geometria
+star raio = 10
+star area_c = math.area_circulo(raio)
+star perimetro_c = math.perimetro_circulo(raio)
+
+star conteudo_geo = "Círculo com raio " + str(raio) + ":\\nÁrea: " + str(area_c) + "\\nPerímetro: " + str(perimetro_c)
+star secao_geo = formatador.criar_secao("GEOMETRIA", conteudo_geo)
+emit secao_geo
+
+emit ""
+
+# === TESTE 7: VALIDAÇÃO E DEMONSTRAÇÃO FINAL ===
+emit "🧪 TESTE 7: Demonstração final integrada"
+emit "======================================="
+
+emit "🎯 Criando aplicação completa usando módulos..."
+
+# Importar funções adicionais necessárias
+from string_utils import eh_email_valido, limpar, capitalizar
+
+# Sistema de validação usando string_utils
+star email_teste = "usuario@quasar.dev"
+star email_valido = eh_email_valido(email_teste)
+emit "📧 Email '" + email_teste + "' é válido? " + str(email_valido)
+
+# Processamento de texto
+star frase_original = "  sistema de módulos quasar funcionando perfeitamente  "
+star frase_limpa = limpar(frase_original)
+star frase_final = capitalizar(frase_limpa)
+emit "📝 Frase processada: '" + frase_final + "'"
+
+# Cálculos finais
+star numero_primo = 97
+star primo_check = math.eh_primo(numero_primo)
+emit "🔢 " + str(numero_primo) + " é primo? " + str(primo_check)
+
+star fatorial_6 = math.fatorial(6)
+emit "🧮 6! = " + str(fatorial_6)
+
+# Relatório final usando formatador
+star titulo = formatador.criar_titulo("TESTE CONCLUÍDO")
+emit titulo
+
+star modulos_testados = formatador.criar_secao("MÓDULOS TESTADOS", "config, math_utils, string_utils")
+emit modulos_testados
+
+star tipos_import = formatador.criar_secao("TIPOS DE IMPORT TESTADOS", "Todos os tipos funcionando!")
+emit tipos_import
+
+star resultado_final = formatador.criar_secao("RESULTADO", "Sistema de módulos 100% funcional!")
+emit resultado_final
+
+emit ""
+emit "🚀══════════════════════════════════════════════════════🚀"
+emit "   🎊 SISTEMA DE MÓDULOS QUASAR TESTADO E APROVADO! 🎊  "
+emit "🚀══════════════════════════════════════════════════════🚀"

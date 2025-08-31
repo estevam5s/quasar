@@ -153,6 +153,39 @@ class QuasarInstance {
     }
 }
 
+class QuasarModule {
+    constructor(name, exports) {
+        this.name = name;
+        this.exports = new Map();
+        
+        // Add all exports to the module
+        if (exports) {
+            for (const [key, value] of Object.entries(exports)) {
+                this.exports.set(key, value);
+            }
+        }
+    }
+
+    get(name) {
+        const propName = typeof name === 'string' ? name : name.lexeme;
+        
+        if (this.exports.has(propName)) {
+            return this.exports.get(propName);
+        }
+
+        throw new Error(`Module '${this.name}' has no export named '${propName}'.`);
+    }
+
+    set(name, value) {
+        const propName = typeof name === 'string' ? name : name.lexeme;
+        this.exports.set(propName, value);
+    }
+
+    toString() {
+        return `<module ${this.name}>`;
+    }
+}
+
 // Built-in list type
 class QuasarList {
     constructor(elements = []) {
@@ -249,6 +282,7 @@ module.exports = {
     QuasarFunction,
     QuasarClass,
     QuasarInstance,
+    QuasarModule,
     QuasarList,
     QuasarDict,
     ReturnException,
