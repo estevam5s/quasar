@@ -1,0 +1,539 @@
+/**
+ * Quasar Language Parser
+ * Recursive descent parser for Quasar language
+ */
+
+const { TokenType } = require('../lexer/tokens');
+const {
+    ProgramNode,
+    ExpressionStatementNode,
+    VariableDeclarationNode,
+    FunctionDeclarationNode,
+    ClassDeclarationNode,
+    IfStatementNode,
+    WhileStatementNode,
+    ForStatementNode,
+    ReturnStatementNode,
+    EmitStatementNode,
+    BlockStatementNode,
+    ImportStatementNode,
+    TryStatementNode,
+    BinaryExpressionNode,
+    UnaryExpressionNode,
+    CallExpressionNode,
+    MemberExpressionNode,
+    AssignmentExpressionNode,
+    LiteralNode,
+    IdentifierNode,
+    ListExpressionNode,
+    DictionaryExpressionNode,
+    LambdaExpressionNode,
+    ComprehensionExpressionNode
+} = require('./ast');
+
+class Parser {
+    constructor(tokens) {
+        this.tokens = tokens;
+        this.current = 0;
+    }
+
+    parse() {
+        const statements = [];
+        
+        // Skip initial newlines
+        this.skipNewlines();
+        
+        while (!this.isAtEnd()) {
+            try {
+                const stmt = this.statement();
+                if (stmt) statements.push(stmt);
+                this.skipNewlines();
+            } catch (error) {
+                this.synchronize();
+                throw error;
+            }
+        }
+        
+        return new ProgramNode(statements);
+    }
+
+    // Statements
+    statement() {
+        if (this.match(TokenType.STAR)) return this.variableDeclaration();
+        if (this.match(TokenType.ORBIT)) return this.functionDeclaration();
+        if (this.match(TokenType.GALAXY)) return this.classDeclaration();
+        if (this.match(TokenType.NEBULA)) return this.ifStatement();
+        if (this.match(TokenType.VOID)) return this.whileStatement();
+        if (this.match(TokenType.SPIN)) return this.forStatement();
+        if (this.match(TokenType.WARP)) return this.returnStatement();
+        if (this.match(TokenType.EMIT)) return this.emitStatement();
+        if (this.match(TokenType.QUANTUM)) return this.importStatement();
+        if (this.match(TokenType.NOVA)) return this.tryStatement();
+
+        return this.expressionStatement();
+    }
+
+    variableDeclaration() {
+        const name = this.consume(TokenType.IDENTIFIER, "Expected variable name");
+        
+        let initializer = null;
+        if (this.match(TokenType.ASSIGN)) {
+            initializer = this.expression();
+        }
+        
+        return new VariableDeclarationNode(name, initializer);
+    }
+
+    functionDeclaration() {
+        const name = this.consume(TokenType.IDENTIFIER, "Expected function name");
+        
+        this.consume(TokenType.LEFT_PAREN, "Expected '(' after function name");
+        
+        const params = [];
+        if (!this.check(TokenType.RIGHT_PAREN)) {
+            do {
+                params.push(this.consume(TokenType.IDENTIFIER, "Expected parameter name"));
+            } while (this.match(TokenType.COMMA));
+        }
+        
+        this.consume(TokenType.RIGHT_PAREN, "Expected ')' after parameters");
+        this.consume(TokenType.COLON, "Expected ':' after function signature");
+        
+        const body = this.block();
+        
+        return new FunctionDeclarationNode(name, params, body);
+    }
+
+    classDeclaration() {
+        const name = this.consume(TokenType.IDENTIFIER, "Expected class name");
+        
+        let superclass = null;
+        if (this.match(TokenType.LEFT_PAREN)) {
+            superclass = new IdentifierNode(this.consume(TokenType.IDENTIFIER, "Expected superclass name"));
+            this.consume(TokenType.RIGHT_PAREN, "Expected ')' after superclass");
+        }
+        
+        this.consume(TokenType.COLON, "Expected ':' after class name");
+        
+        this.consume(TokenType.INDENT, "Expected indented block after class declaration");
+        
+        const methods = [];
+        while (!this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+            if (this.match(TokenType.ORBIT)) {
+                methods.push(this.functionDeclaration());
+            } else {
+                throw new Error("Expected method declaration in class");
+            }
+            this.skipNewlines();
+        }
+        
+        this.consume(TokenType.DEDENT, "Expected dedent after class body");
+        
+        return new ClassDeclarationNode(name, superclass, methods);
+    }
+
+    ifStatement() {
+        const condition = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after if condition");
+        
+        const thenBranch = this.block();
+        
+        let elseBranch = null;
+        if (this.match(TokenType.COMET)) {
+            if (this.check(TokenType.NEBULA)) {
+                // elif -> else if
+                elseBranch = this.ifStatement();
+            } else {
+                this.consume(TokenType.COLON, "Expected ':' after else");
+                elseBranch = this.block();
+            }
+        }
+        
+        return new IfStatementNode(condition, thenBranch, elseBranch);
+    }
+
+    whileStatement() {
+        const condition = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after while condition");
+        const body = this.block();
+        
+        return new WhileStatementNode(condition, body);
+    }
+
+    forStatement() {
+        const variable = this.consume(TokenType.IDENTIFIER, "Expected variable name");
+        this.consume(TokenType.IN, "Expected 'in' in for loop"); // Assumindo que IN foi adicionado aos tokens
+        const iterable = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after for clause");
+        const body = this.block();
+        
+        // Converter for-in em while loop equivalente
+        // Isso é uma simplificação, implementação real seria mais complexa
+        return new ForStatementNode(null, null, null, body);
+    }
+
+    returnStatement() {
+        let value = null;
+        if (!this.checkNewlineOrEnd()) {
+            value = this.expression();
+        }
+        return new ReturnStatementNode(value);
+    }
+
+    emitStatement() {
+        const expression = this.expression();
+        return new EmitStatementNode(expression);
+    }
+
+    importStatement() {
+        const module = this.consume(TokenType.IDENTIFIER, "Expected module name");
+        
+        let names = [];
+        let alias = null;
+        
+        if (this.match(TokenType.DIMENSION)) { // from module import ...
+            if (this.match(TokenType.STAR_OP)) { // import *
+                names.push('*');
+            } else {
+                do {
+                    names.push(this.consume(TokenType.IDENTIFIER, "Expected import name"));
+                } while (this.match(TokenType.COMMA));
+            }
+        }
+        
+        return new ImportStatementNode(module, names, alias);
+    }
+
+    tryStatement() {
+        this.consume(TokenType.COLON, "Expected ':' after try");
+        const tryBlock = this.block();
+        
+        let catchBlock = null;
+        let catchVariable = null;
+        let finallyBlock = null;
+        
+        if (this.match(TokenType.ECLIPSE)) { // except
+            catchVariable = this.consume(TokenType.IDENTIFIER, "Expected exception variable");
+            this.consume(TokenType.COLON, "Expected ':' after except");
+            catchBlock = this.block();
+        }
+        
+        if (this.match(TokenType.COSMOS)) { // finally
+            this.consume(TokenType.COLON, "Expected ':' after finally");
+            finallyBlock = this.block();
+        }
+        
+        return new TryStatementNode(tryBlock, catchBlock, catchVariable, finallyBlock);
+    }
+
+    block() {
+        this.skipNewlines(); // Skip newlines before expecting indent
+        this.consume(TokenType.INDENT, "Expected indented block");
+        
+        const statements = [];
+        this.skipNewlines();
+        
+        while (!this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+            const stmt = this.statement();
+            if (stmt) statements.push(stmt);
+            this.skipNewlines();
+        }
+        
+        this.consume(TokenType.DEDENT, "Expected dedent");
+        
+        return new BlockStatementNode(statements);
+    }
+
+    expressionStatement() {
+        const expr = this.expression();
+        return new ExpressionStatementNode(expr);
+    }
+
+    // Expressions (precedence climbing)
+    expression() {
+        return this.assignment();
+    }
+
+    assignment() {
+        const expr = this.logicalOr();
+        
+        if (this.match(TokenType.ASSIGN, TokenType.PLUS_ASSIGN, TokenType.MINUS_ASSIGN)) {
+            const operator = this.previous();
+            const value = this.assignment();
+            
+            if (expr instanceof IdentifierNode || expr instanceof MemberExpressionNode) {
+                return new AssignmentExpressionNode(expr, operator, value);
+            }
+            
+            throw new Error("Invalid assignment target");
+        }
+        
+        return expr;
+    }
+
+    logicalOr() {
+        let expr = this.logicalAnd();
+        
+        while (this.match(TokenType.OR)) {
+            const operator = this.previous();
+            const right = this.logicalAnd();
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    logicalAnd() {
+        let expr = this.equality();
+        
+        while (this.match(TokenType.AND)) {
+            const operator = this.previous();
+            const right = this.equality();
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    equality() {
+        let expr = this.comparison();
+        
+        while (this.match(TokenType.NOT_EQUAL, TokenType.EQUAL)) {
+            const operator = this.previous();
+            const right = this.comparison();
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    comparison() {
+        let expr = this.term();
+        
+        while (this.match(TokenType.GREATER, TokenType.GREATER_EQUAL, TokenType.LESS, TokenType.LESS_EQUAL)) {
+            const operator = this.previous();
+            const right = this.term();
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    term() {
+        let expr = this.factor();
+        
+        while (this.match(TokenType.MINUS, TokenType.PLUS)) {
+            const operator = this.previous();
+            const right = this.factor();
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    factor() {
+        let expr = this.power();
+        
+        while (this.match(TokenType.SLASH, TokenType.STAR_OP, TokenType.MODULO)) {
+            const operator = this.previous();
+            const right = this.power();
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    power() {
+        let expr = this.unary();
+        
+        if (this.match(TokenType.POWER)) {
+            const operator = this.previous();
+            const right = this.power(); // Right associative
+            expr = new BinaryExpressionNode(expr, operator, right);
+        }
+        
+        return expr;
+    }
+
+    unary() {
+        if (this.match(TokenType.NOT, TokenType.MINUS, TokenType.PLUS)) {
+            const operator = this.previous();
+            const right = this.unary();
+            return new UnaryExpressionNode(operator, right);
+        }
+        
+        return this.call();
+    }
+
+    call() {
+        let expr = this.primary();
+        
+        while (true) {
+            if (this.match(TokenType.LEFT_PAREN)) {
+                expr = this.finishCall(expr);
+            } else if (this.match(TokenType.DOT)) {
+                const name = this.consume(TokenType.IDENTIFIER, "Expected property name after '.'");
+                expr = new MemberExpressionNode(expr, name, false);
+            } else if (this.match(TokenType.LEFT_BRACKET)) {
+                const index = this.expression();
+                this.consume(TokenType.RIGHT_BRACKET, "Expected ']' after index");
+                expr = new MemberExpressionNode(expr, index, true);
+            } else {
+                break;
+            }
+        }
+        
+        return expr;
+    }
+
+    finishCall(callee) {
+        const args = [];
+        
+        if (!this.check(TokenType.RIGHT_PAREN)) {
+            do {
+                args.push(this.expression());
+            } while (this.match(TokenType.COMMA));
+        }
+        
+        this.consume(TokenType.RIGHT_PAREN, "Expected ')' after arguments");
+        
+        return new CallExpressionNode(callee, args);
+    }
+
+    primary() {
+        if (this.match(TokenType.ENERGY)) return new LiteralNode(true);
+        if (this.match(TokenType.MATTER)) return new LiteralNode(false);
+        if (this.match(TokenType.SPACE)) return new LiteralNode(null);
+        
+        if (this.match(TokenType.NUMBER, TokenType.STRING)) {
+            return new LiteralNode(this.previous().literal);
+        }
+        
+        if (this.match(TokenType.SELF)) {
+            return new IdentifierNode(this.previous());
+        }
+        
+        if (this.match(TokenType.IDENTIFIER)) {
+            return new IdentifierNode(this.previous());
+        }
+        
+        if (this.match(TokenType.LEFT_PAREN)) {
+            const expr = this.expression();
+            this.consume(TokenType.RIGHT_PAREN, "Expected ')' after expression");
+            return expr;
+        }
+        
+        if (this.match(TokenType.LEFT_BRACKET)) {
+            return this.listExpression();
+        }
+        
+        if (this.match(TokenType.LEFT_BRACE)) {
+            return this.dictionaryExpression();
+        }
+        
+        throw new Error(`Unexpected token: ${this.peek().lexeme}`);
+    }
+
+    listExpression() {
+        const elements = [];
+        
+        if (!this.check(TokenType.RIGHT_BRACKET)) {
+            do {
+                elements.push(this.expression());
+            } while (this.match(TokenType.COMMA));
+        }
+        
+        this.consume(TokenType.RIGHT_BRACKET, "Expected ']' after list elements");
+        
+        return new ListExpressionNode(elements);
+    }
+
+    dictionaryExpression() {
+        const pairs = [];
+        
+        if (!this.check(TokenType.RIGHT_BRACE)) {
+            do {
+                const key = this.expression();
+                this.consume(TokenType.COLON, "Expected ':' after dictionary key");
+                const value = this.expression();
+                pairs.push({ key, value });
+            } while (this.match(TokenType.COMMA));
+        }
+        
+        this.consume(TokenType.RIGHT_BRACE, "Expected '}' after dictionary pairs");
+        
+        return new DictionaryExpressionNode(pairs);
+    }
+
+    // Utility methods
+    match(...types) {
+        for (const type of types) {
+            if (this.check(type)) {
+                this.advance();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    check(type) {
+        if (this.isAtEnd()) return false;
+        return this.peek().type === type;
+    }
+
+    advance() {
+        if (!this.isAtEnd()) this.current++;
+        return this.previous();
+    }
+
+    isAtEnd() {
+        return this.peek().type === TokenType.EOF;
+    }
+
+    peek() {
+        return this.tokens[this.current];
+    }
+
+    previous() {
+        return this.tokens[this.current - 1];
+    }
+
+    consume(type, message) {
+        if (this.check(type)) return this.advance();
+        throw new Error(`${message}. Got: ${this.peek().type} "${this.peek().lexeme}"`);
+    }
+
+    skipNewlines() {
+        while (this.match(TokenType.NEWLINE)) {
+            // Skip newlines
+        }
+    }
+
+    checkNewlineOrEnd() {
+        return this.check(TokenType.NEWLINE) || this.isAtEnd();
+    }
+
+    synchronize() {
+        this.advance();
+
+        while (!this.isAtEnd()) {
+            if (this.previous().type === TokenType.NEWLINE) return;
+
+            switch (this.peek().type) {
+                case TokenType.GALAXY:
+                case TokenType.ORBIT:
+                case TokenType.STAR:
+                case TokenType.SPIN:
+                case TokenType.NEBULA:
+                case TokenType.VOID:
+                case TokenType.EMIT:
+                case TokenType.WARP:
+                    return;
+            }
+
+            this.advance();
+        }
+    }
+}
+
+module.exports = Parser;

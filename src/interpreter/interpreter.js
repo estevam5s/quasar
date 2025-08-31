@@ -1,0 +1,424 @@
+/**
+ * Quasar Language Interpreter
+ * Main interpreter that executes the AST
+ */
+
+const { TokenType } = require('../lexer/tokens');
+const Environment = require('./environment');
+const {
+    QuasarFunction,
+    QuasarClass,
+    QuasarInstance,
+    QuasarList,
+    QuasarDict,
+    ReturnException,
+    QuasarRuntimeError
+} = require('../runtime/runtime');
+const stdlib = require('../stdlib/stdlib');
+
+class Interpreter {
+    constructor() {
+        this.globals = new Environment();
+        this.environment = this.globals;
+        this.locals = new Map();
+
+        // Define built-in functions
+        this.defineStandardLibrary();
+    }
+
+    defineStandardLibrary() {
+        for (const [name, func] of stdlib) {
+            this.globals.define(name, func);
+        }
+    }
+
+    interpret(statements) {
+        try {
+            // Use traditional for loop instead of for-of to avoid iteration issues
+            for (let i = 0; i < statements.length; i++) {
+                this.execute(statements[i]);
+            }
+        } catch (error) {
+            if (error instanceof QuasarRuntimeError) {
+                console.error(`Runtime Error: ${error.message}`);
+                if (error.token) {
+                    console.error(`  at line ${error.token.line}`);
+                }
+            } else {
+                console.error(`Error: ${error.message}`);
+            }
+            throw error;
+        }
+    }
+
+    execute(stmt) {
+        return stmt.accept(this);
+    }
+
+    evaluate(expr) {
+        return expr.accept(this);
+    }
+
+    // Statement visitors
+    visitProgramNode(node) {
+        for (let i = 0; i < node.statements.length; i++) {
+            this.execute(node.statements[i]);
+        }
+    }
+
+    visitVariableDeclarationNode(node) {
+        let value = null;
+        if (node.initializer !== null) {
+            value = this.evaluate(node.initializer);
+        }
+
+        this.environment.define(node.name.lexeme, value);
+        return null;
+    }
+
+    visitFunctionDeclarationNode(node) {
+        const func = new QuasarFunction(node, this.environment);
+        this.environment.define(node.name.lexeme, func);
+        return null;
+    }
+
+    visitClassDeclarationNode(node) {
+        let superclass = null;
+        if (node.superclass !== null) {
+            superclass = this.evaluate(node.superclass);
+            if (!(superclass instanceof QuasarClass)) {
+                throw new QuasarRuntimeError("Superclass must be a galaxy (class)");
+            }
+        }
+
+        this.environment.define(node.name.lexeme, null);
+
+        if (node.superclass !== null) {
+            this.environment = new Environment(this.environment);
+            this.environment.define('super', superclass);
+        }
+
+        const methods = new Map();
+        for (const method of node.methods) {
+            const func = new QuasarFunction(method, this.environment, method.name.lexeme === 'init');
+            methods.set(method.name.lexeme, func);
+        }
+
+        const klass = new QuasarClass(node.name.lexeme, superclass, methods);
+
+        if (superclass !== null) {
+            this.environment = this.environment.enclosing;
+        }
+
+        this.environment.assign(node.name, klass);
+        return null;
+    }
+
+    visitIfStatementNode(node) {
+        if (this.isTruthy(this.evaluate(node.condition))) {
+            this.execute(node.thenBranch);
+        } else if (node.elseBranch !== null) {
+            this.execute(node.elseBranch);
+        }
+        return null;
+    }
+
+    visitWhileStatementNode(node) {
+        while (this.isTruthy(this.evaluate(node.condition))) {
+            this.execute(node.body);
+        }
+        return null;
+    }
+
+    visitForStatementNode(node) {
+        // Simplified for loop implementation
+        if (node.initializer !== null) {
+            this.execute(node.initializer);
+        }
+
+        while (true) {
+            if (node.condition !== null) {
+                if (!this.isTruthy(this.evaluate(node.condition))) break;
+            }
+
+            this.execute(node.body);
+
+            if (node.increment !== null) {
+                this.evaluate(node.increment);
+            }
+        }
+        return null;
+    }
+
+    visitReturnStatementNode(node) {
+        let value = null;
+        if (node.value !== null) value = this.evaluate(node.value);
+
+        throw new ReturnException(value);
+    }
+
+    visitEmitStatementNode(node) {
+        const value = this.evaluate(node.expression);
+        console.log(this.stringify(value));
+        return null;
+    }
+
+    visitBlockStatementNode(node) {
+        this.executeBlock(node.statements, new Environment(this.environment));
+        return null;
+    }
+
+    visitExpressionStatementNode(node) {
+        this.evaluate(node.expression);
+        return null;
+    }
+
+    visitTryStatementNode(node) {
+        try {
+            this.execute(node.tryBlock);
+        } catch (error) {
+            if (node.catchBlock !== null) {
+                const previous = this.environment;
+                try {
+                    this.environment = new Environment(this.environment);
+                    if (node.catchVariable !== null) {
+                        this.environment.define(node.catchVariable.lexeme, error.message || error.toString());
+                    }
+                    this.execute(node.catchBlock);
+                } finally {
+                    this.environment = previous;
+                }
+            } else {
+                throw error;
+            }
+        } finally {
+            if (node.finallyBlock !== null) {
+                this.execute(node.finallyBlock);
+            }
+        }
+        return null;
+    }
+
+    // Expression visitors
+    visitBinaryExpressionNode(node) {
+        const left = this.evaluate(node.left);
+        const right = this.evaluate(node.right);
+
+        switch (node.operator.type) {
+            case TokenType.GREATER:
+                this.checkNumberOperands(node.operator, left, right);
+                return left > right;
+            case TokenType.GREATER_EQUAL:
+                this.checkNumberOperands(node.operator, left, right);
+                return left >= right;
+            case TokenType.LESS:
+                this.checkNumberOperands(node.operator, left, right);
+                return left < right;
+            case TokenType.LESS_EQUAL:
+                this.checkNumberOperands(node.operator, left, right);
+                return left <= right;
+            case TokenType.MINUS:
+                this.checkNumberOperands(node.operator, left, right);
+                return left - right;
+            case TokenType.PLUS:
+                if (typeof left === 'number' && typeof right === 'number') {
+                    return left + right;
+                }
+                if (typeof left === 'string' || typeof right === 'string') {
+                    return this.stringify(left) + this.stringify(right);
+                }
+                throw new QuasarRuntimeError("Operands must be two numbers or at least one string", node.operator);
+            case TokenType.SLASH:
+                this.checkNumberOperands(node.operator, left, right);
+                if (right === 0) throw new QuasarRuntimeError("Division by zero", node.operator);
+                return left / right;
+            case TokenType.STAR_OP:
+                this.checkNumberOperands(node.operator, left, right);
+                return left * right;
+            case TokenType.POWER:
+                this.checkNumberOperands(node.operator, left, right);
+                return Math.pow(left, right);
+            case TokenType.MODULO:
+                this.checkNumberOperands(node.operator, left, right);
+                return left % right;
+            case TokenType.NOT_EQUAL:
+                return !this.isEqual(left, right);
+            case TokenType.EQUAL:
+                return this.isEqual(left, right);
+            case TokenType.AND:
+                return this.isTruthy(left) && this.isTruthy(right);
+            case TokenType.OR:
+                return this.isTruthy(left) || this.isTruthy(right);
+        }
+
+        return null;
+    }
+
+    visitUnaryExpressionNode(node) {
+        const right = this.evaluate(node.right);
+
+        switch (node.operator.type) {
+            case TokenType.NOT:
+                return !this.isTruthy(right);
+            case TokenType.MINUS:
+                this.checkNumberOperand(node.operator, right);
+                return -right;
+            case TokenType.PLUS:
+                this.checkNumberOperand(node.operator, right);
+                return +right;
+        }
+
+        return null;
+    }
+
+    visitCallExpressionNode(node) {
+        const callee = this.evaluate(node.callee);
+
+        const args = [];
+        for (const argument of node.args) {
+            args.push(this.evaluate(argument));
+        }
+
+        if (!callee.call) {
+            throw new QuasarRuntimeError("Can only call orbits (functions) and galaxies (classes)", node.callee);
+        }
+
+        if (args.length !== callee.arity()) {
+            throw new QuasarRuntimeError(`Expected ${callee.arity()} arguments but got ${args.length}`, node.callee);
+        }
+
+        return callee.call(this, args);
+    }
+
+    visitMemberExpressionNode(node) {
+        const object = this.evaluate(node.object);
+
+        if (node.computed) {
+            // Index access: obj[key]
+            const key = this.evaluate(node.property);
+            if (object instanceof QuasarList) {
+                return object.get(key);
+            }
+            if (object instanceof QuasarDict) {
+                return object.get(key);
+            }
+            if (typeof object === 'string') {
+                return object.charAt(key);
+            }
+            throw new QuasarRuntimeError("Only lists, dictionaries, and strings can be indexed", node.property);
+        } else {
+            // Property access: obj.key
+            if (object instanceof QuasarInstance) {
+                return object.get(node.property);
+            }
+            throw new QuasarRuntimeError("Only galaxy instances have properties", node.property);
+        }
+    }
+
+    visitAssignmentExpressionNode(node) {
+        const value = this.evaluate(node.value);
+
+        if (node.name instanceof IdentifierNode) {
+            this.environment.assign(node.name.name, value);
+        } else if (node.name instanceof MemberExpressionNode) {
+            const object = this.evaluate(node.name.object);
+            
+            if (node.name.computed) {
+                // obj[key] = value
+                const key = this.evaluate(node.name.property);
+                if (object instanceof QuasarList) {
+                    object.set(key, value);
+                } else if (object instanceof QuasarDict) {
+                    object.set(key, value);
+                } else {
+                    throw new QuasarRuntimeError("Only lists and dictionaries support indexed assignment");
+                }
+            } else {
+                // obj.prop = value
+                if (object instanceof QuasarInstance) {
+                    object.set(node.name.property, value);
+                } else {
+                    throw new QuasarRuntimeError("Only galaxy instances have properties");
+                }
+            }
+        }
+
+        return value;
+    }
+
+    visitLiteralNode(node) {
+        return node.value;
+    }
+
+    visitIdentifierNode(node) {
+        return this.environment.get(node.name);
+    }
+
+    visitListExpressionNode(node) {
+        const elements = [];
+        for (const element of node.elements) {
+            elements.push(this.evaluate(element));
+        }
+        return new QuasarList(elements);
+    }
+
+    visitDictionaryExpressionNode(node) {
+        const pairs = [];
+        for (const pair of node.pairs) {
+            const key = this.evaluate(pair.key);
+            const value = this.evaluate(pair.value);
+            pairs.push({ key, value });
+        }
+        return new QuasarDict(pairs);
+    }
+
+    // Utility methods
+    executeBlock(statements, environment) {
+        const previous = this.environment;
+        try {
+            this.environment = environment;
+
+            for (let i = 0; i < statements.length; i++) {
+                this.execute(statements[i]);
+            }
+        } finally {
+            this.environment = previous;
+        }
+    }
+
+    checkNumberOperand(operator, operand) {
+        if (typeof operand === 'number') return;
+        throw new QuasarRuntimeError("Operand must be a number", operator);
+    }
+
+    checkNumberOperands(operator, left, right) {
+        if (typeof left === 'number' && typeof right === 'number') return;
+        throw new QuasarRuntimeError("Operands must be numbers", operator);
+    }
+
+    isTruthy(object) {
+        if (object === null) return false;
+        if (typeof object === 'boolean') return object;
+        return true;
+    }
+
+    isEqual(a, b) {
+        return a === b;
+    }
+
+    stringify(object) {
+        if (object === null) return "space";
+        if (object === true) return "energy";
+        if (object === false) return "matter";
+        if (typeof object === 'number') {
+            let text = object.toString();
+            if (text.endsWith('.0')) {
+                text = text.substring(0, text.length - 2);
+            }
+            return text;
+        }
+        return object.toString();
+    }
+}
+
+module.exports = Interpreter;

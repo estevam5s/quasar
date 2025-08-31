@@ -1,0 +1,115 @@
+# 🌌 Exemplo avançado da linguagem Quasar
+# Demonstra recursos mais complexos
+
+# Função matemática avançada
+orbit fibonacci(n):
+    nebula n <= 1:
+        warp n
+    comet:
+        warp fibonacci(n - 1) + fibonacci(n - 2)
+
+# Calculadora simples
+galaxy Calculator:
+    orbit init():
+        self.history = []
+    
+    orbit add(a, b):
+        star result = a + b
+        self.history = self.history + [result]
+        warp result
+    
+    orbit multiply(a, b):
+        star result = a * b
+        self.history = self.history + [result]
+        warp result
+    
+    orbit power(base, exponent):
+        star result = base ** exponent
+        self.history = self.history + [result]
+        warp result
+    
+    orbit get_history():
+        warp self.history
+    
+    orbit clear_history():
+        self.history = []
+
+# Processador de listas
+orbit process_numbers(numbers):
+    star total = 0
+    star positive_count = 0
+    
+    # Simular um for loop com while
+    star i = 0
+    void i < length(numbers):
+        star num = numbers[i]
+        star total = total + num
+        
+        nebula num > 0:
+            star positive_count = positive_count + 1
+        
+        star i = i + 1
+    
+    star avg = total / length(numbers)
+    
+    warp {"total": total, "average": avg, "positive_count": positive_count}
+
+# Gerenciador de dados
+galaxy DataManager:
+    orbit init():
+        self.data = {}
+        self.count = 0
+    
+    orbit store(key, value):
+        self.data[key] = value
+        self.count = self.count + 1
+        emit "Stored: " + str(key) + " -> " + str(value)
+    
+    orbit retrieve(key):
+        nebula key in self.data:  # Assumindo operador 'in' implementado
+            warp self.data[key]
+        comet:
+            emit "Key not found: " + str(key)
+            warp space
+    
+    orbit list_all():
+        emit "Total items: " + str(self.count)
+        # Iterar sobre chaves (simplificado)
+        emit "Data stored in manager"
+
+# Uso dos recursos avançados
+emit "=== Fibonacci Demo ==="
+star fib_result = fibonacci(10)
+emit "Fibonacci(10) = " + str(fib_result)
+
+emit "\n=== Calculator Demo ==="
+star calc = Calculator()
+star sum_result = calc.add(15, 27)
+star mult_result = calc.multiply(8, 7)
+star power_result = calc.power(2, 8)
+
+emit "15 + 27 = " + str(sum_result)
+emit "8 * 7 = " + str(mult_result)
+emit "2^8 = " + str(power_result)
+
+emit "\n=== Data Processing Demo ==="
+star numbers = [1, -2, 3, -4, 5, 6, -7, 8, 9, -10]
+star stats = process_numbers(numbers)
+
+emit "Numbers: " + str(numbers)
+emit "Total: " + str(stats["total"])
+emit "Average: " + str(stats["average"])
+emit "Positive count: " + str(stats["positive_count"])
+
+emit "\n=== Data Manager Demo ==="
+star dm = DataManager()
+dm.store("name", "Quasar")
+dm.store("version", "1.0")
+dm.store("type", "Programming Language")
+
+star lang_name = dm.retrieve("name")
+emit "Retrieved name: " + str(lang_name)
+
+dm.list_all()
+
+emit "\n🌟 Advanced demo completed!"

@@ -1,0 +1,239 @@
+/**
+ * Quasar Language AST Nodes
+ * Abstract Syntax Tree node definitions
+ */
+
+// Base class for all AST nodes
+class ASTNode {
+    accept(visitor) {
+        const methodName = `visit${this.constructor.name}`;
+        return visitor[methodName](this);
+    }
+}
+
+// Program root
+class ProgramNode extends ASTNode {
+    constructor(statements) {
+        super();
+        this.statements = statements;
+    }
+}
+
+// Statements
+class ExpressionStatementNode extends ASTNode {
+    constructor(expression) {
+        super();
+        this.expression = expression;
+    }
+}
+
+class VariableDeclarationNode extends ASTNode {
+    constructor(name, initializer) {
+        super();
+        this.name = name;
+        this.initializer = initializer;
+    }
+}
+
+class FunctionDeclarationNode extends ASTNode {
+    constructor(name, params, body) {
+        super();
+        this.name = name;
+        this.params = params;
+        this.body = body;
+    }
+}
+
+class ClassDeclarationNode extends ASTNode {
+    constructor(name, superclass, methods) {
+        super();
+        this.name = name;
+        this.superclass = superclass;
+        this.methods = methods;
+    }
+}
+
+class IfStatementNode extends ASTNode {
+    constructor(condition, thenBranch, elseBranch) {
+        super();
+        this.condition = condition;
+        this.thenBranch = thenBranch;
+        this.elseBranch = elseBranch;
+    }
+}
+
+class WhileStatementNode extends ASTNode {
+    constructor(condition, body) {
+        super();
+        this.condition = condition;
+        this.body = body;
+    }
+}
+
+class ForStatementNode extends ASTNode {
+    constructor(initializer, condition, increment, body) {
+        super();
+        this.initializer = initializer;
+        this.condition = condition;
+        this.increment = increment;
+        this.body = body;
+    }
+}
+
+class ReturnStatementNode extends ASTNode {
+    constructor(value) {
+        super();
+        this.value = value;
+    }
+}
+
+class EmitStatementNode extends ASTNode {
+    constructor(expression) {
+        super();
+        this.expression = expression;
+    }
+}
+
+class BlockStatementNode extends ASTNode {
+    constructor(statements) {
+        super();
+        this.statements = statements;
+    }
+}
+
+class ImportStatementNode extends ASTNode {
+    constructor(module, names, alias) {
+        super();
+        this.module = module;
+        this.names = names; // Array of imported names
+        this.alias = alias;
+    }
+}
+
+class TryStatementNode extends ASTNode {
+    constructor(tryBlock, catchBlock, catchVariable, finallyBlock) {
+        super();
+        this.tryBlock = tryBlock;
+        this.catchBlock = catchBlock;
+        this.catchVariable = catchVariable;
+        this.finallyBlock = finallyBlock;
+    }
+}
+
+// Expressions
+class BinaryExpressionNode extends ASTNode {
+    constructor(left, operator, right) {
+        super();
+        this.left = left;
+        this.operator = operator;
+        this.right = right;
+    }
+}
+
+class UnaryExpressionNode extends ASTNode {
+    constructor(operator, right) {
+        super();
+        this.operator = operator;
+        this.right = right;
+    }
+}
+
+class CallExpressionNode extends ASTNode {
+    constructor(callee, args) {
+        super();
+        this.callee = callee;
+        this.args = args;
+    }
+}
+
+class MemberExpressionNode extends ASTNode {
+    constructor(object, property, computed) {
+        super();
+        this.object = object;
+        this.property = property;
+        this.computed = computed; // true for obj[prop], false for obj.prop
+    }
+}
+
+class AssignmentExpressionNode extends ASTNode {
+    constructor(name, operator, value) {
+        super();
+        this.name = name;
+        this.operator = operator;
+        this.value = value;
+    }
+}
+
+class LiteralNode extends ASTNode {
+    constructor(value) {
+        super();
+        this.value = value;
+    }
+}
+
+class IdentifierNode extends ASTNode {
+    constructor(name) {
+        super();
+        this.name = name;
+    }
+}
+
+class ListExpressionNode extends ASTNode {
+    constructor(elements) {
+        super();
+        this.elements = elements;
+    }
+}
+
+class DictionaryExpressionNode extends ASTNode {
+    constructor(pairs) {
+        super();
+        this.pairs = pairs; // Array of {key, value}
+    }
+}
+
+class LambdaExpressionNode extends ASTNode {
+    constructor(params, body) {
+        super();
+        this.params = params;
+        this.body = body;
+    }
+}
+
+class ComprehensionExpressionNode extends ASTNode {
+    constructor(expression, variable, iterable, condition) {
+        super();
+        this.expression = expression;
+        this.variable = variable;
+        this.iterable = iterable;
+        this.condition = condition; // optional
+    }
+}
+
+module.exports = {
+    ASTNode,
+    ProgramNode,
+    ExpressionStatementNode,
+    VariableDeclarationNode,
+    FunctionDeclarationNode,
+    ClassDeclarationNode,
+    IfStatementNode,
+    WhileStatementNode,
+    ForStatementNode,
+    ReturnStatementNode,
+    EmitStatementNode,
+    BlockStatementNode,
+    ImportStatementNode,
+    TryStatementNode,
+    BinaryExpressionNode,
+    UnaryExpressionNode,
+    CallExpressionNode,
+    MemberExpressionNode,
+    AssignmentExpressionNode,
+    LiteralNode,
+    IdentifierNode,
+    ListExpressionNode,
+    DictionaryExpressionNode,
+    LambdaExpressionNode,
+    ComprehensionExpressionNode
+};

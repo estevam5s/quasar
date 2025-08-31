@@ -1,0 +1,238 @@
+/**
+ * Quasar Language Runtime Classes
+ * Callable objects and built-in types
+ */
+
+class QuasarCallable {
+    arity() {
+        throw new Error("Subclass must implement arity()");
+    }
+
+    call(interpreter, args) {
+        throw new Error("Subclass must implement call()");
+    }
+}
+
+class QuasarFunction extends QuasarCallable {
+    constructor(declaration, closure, isInitializer = false) {
+        super();
+        this.declaration = declaration;
+        this.closure = closure;
+        this.isInitializer = isInitializer;
+    }
+
+    arity() {
+        return this.declaration.params.length;
+    }
+
+    call(interpreter, args) {
+        const Environment = require('../interpreter/environment');
+        const environment = new Environment(this.closure);
+        
+        for (let i = 0; i < this.declaration.params.length; i++) {
+            const paramName = this.declaration.params[i].lexeme;
+            const argValue = args[i];
+            environment.define(paramName, argValue);
+        }
+
+        try {
+            interpreter.executeBlock(this.declaration.body, environment);
+        } catch (returnValue) {
+            if (returnValue instanceof ReturnException) {
+                if (this.isInitializer) {
+                    return this.closure.getAt(0, 'self');
+                }
+                return returnValue.value;
+            }
+            throw returnValue;
+        }
+
+        if (this.isInitializer) {
+            return this.closure.getAt(0, 'self');
+        }
+        
+        return null; // Quasar functions return null by default
+    }
+
+    bind(instance) {
+        const Environment = require('../interpreter/environment');
+        const environment = new Environment(this.closure);
+        environment.define('self', instance);
+        return new QuasarFunction(this.declaration, environment, this.isInitializer);
+    }
+
+    toString() {
+        return `<orbit ${this.declaration.name.lexeme}>`;
+    }
+}
+
+class QuasarClass extends QuasarCallable {
+    constructor(name, superclass, methods) {
+        super();
+        this.name = name;
+        this.superclass = superclass;
+        this.methods = methods;
+    }
+
+    arity() {
+        const initializer = this.findMethod('init');
+        if (initializer === null) return 0;
+        return initializer.arity();
+    }
+
+    call(interpreter, args) {
+        const instance = new QuasarInstance(this);
+        const initializer = this.findMethod('init');
+        if (initializer !== null) {
+            initializer.bind(instance).call(interpreter, args);
+        }
+        return instance;
+    }
+
+    findMethod(name) {
+        if (this.methods.has(name)) {
+            return this.methods.get(name);
+        }
+
+        if (this.superclass !== null) {
+            return this.superclass.findMethod(name);
+        }
+
+        return null;
+    }
+
+    toString() {
+        return `<galaxy ${this.name}>`;
+    }
+}
+
+class QuasarInstance {
+    constructor(klass) {
+        this.klass = klass;
+        this.fields = new Map();
+    }
+
+    get(name) {
+        const propName = typeof name === 'string' ? name : name.lexeme;
+        
+        if (this.fields.has(propName)) {
+            return this.fields.get(propName);
+        }
+
+        const method = this.klass.findMethod(propName);
+        if (method !== null) return method.bind(this);
+
+        throw new Error(`Undefined property '${propName}'.`);
+    }
+
+    set(name, value) {
+        const propName = typeof name === 'string' ? name : name.lexeme;
+        this.fields.set(propName, value);
+    }
+
+    toString() {
+        return `<${this.klass.name} instance>`;
+    }
+}
+
+// Built-in list type
+class QuasarList {
+    constructor(elements = []) {
+        this.elements = elements;
+    }
+
+    get(index) {
+        if (index < 0 || index >= this.elements.length) {
+            throw new Error(`List index ${index} out of range`);
+        }
+        return this.elements[index];
+    }
+
+    set(index, value) {
+        if (index < 0 || index >= this.elements.length) {
+            throw new Error(`List index ${index} out of range`);
+        }
+        this.elements[index] = value;
+    }
+
+    append(value) {
+        this.elements.push(value);
+    }
+
+    length() {
+        return this.elements.length;
+    }
+
+    toString() {
+        return `[${this.elements.map(e => e === null ? 'space' : e.toString()).join(', ')}]`;
+    }
+}
+
+// Built-in dictionary type
+class QuasarDict {
+    constructor(pairs = []) {
+        this.map = new Map();
+        for (const pair of pairs) {
+            this.map.set(pair.key, pair.value);
+        }
+    }
+
+    get(key) {
+        if (!this.map.has(key)) {
+            throw new Error(`Key '${key}' not found in dictionary`);
+        }
+        return this.map.get(key);
+    }
+
+    set(key, value) {
+        this.map.set(key, value);
+    }
+
+    has(key) {
+        return this.map.has(key);
+    }
+
+    keys() {
+        return new QuasarList(Array.from(this.map.keys()));
+    }
+
+    values() {
+        return new QuasarList(Array.from(this.map.values()));
+    }
+
+    size() {
+        return this.map.size;
+    }
+
+    toString() {
+        const pairs = Array.from(this.map.entries())
+            .map(([k, v]) => `${k}: ${v === null ? 'space' : v.toString()}`);
+        return `{${pairs.join(', ')}}`;
+    }
+}
+
+// Exception classes
+class ReturnException extends Error {
+    constructor(value) {
+        super();
+        this.value = value;
+    }
+}
+
+class QuasarRuntimeError extends Error {
+    constructor(message, token = null) {
+        super(message);
+        this.token = token;
+    }
+}
+
+module.exports = {
+    QuasarCallable,
+    QuasarFunction,
+    QuasarClass,
+    QuasarInstance,
+    QuasarList,
+    QuasarDict,
+    ReturnException,
+    QuasarRuntimeError
+};

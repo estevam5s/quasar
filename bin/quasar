@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+
+/**
+ * Quasar Language CLI
+ */
+
+require('../index.js');

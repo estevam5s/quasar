@@ -1,0 +1,63 @@
+# 🌌 Exemplo de POO na linguagem Quasar
+# Demonstra classes (galaxies) e herança
+
+# Classe base
+galaxy CelestialBody:
+    orbit init(name, mass):
+        self.name = name
+        self.mass = mass
+        self.temperature = 0
+    
+    orbit describe():
+        emit self.name + " has mass " + str(self.mass)
+    
+    orbit set_temperature(temp):
+        self.temperature = temp
+
+# Classe derivada
+galaxy Star(CelestialBody):
+    orbit init(name, mass, brightness):
+        super.init(name, mass)
+        self.brightness = brightness
+        self.is_burning = energy
+    
+    orbit describe():
+        super.describe()
+        emit "Brightness: " + str(self.brightness)
+        emit "Currently burning: " + str(self.is_burning)
+    
+    orbit shine():
+        nebula self.is_burning:
+            emit self.name + " is shining brightly!"
+        comet:
+            emit self.name + " has burned out."
+
+# Classe planeta
+galaxy Planet(CelestialBody):
+    orbit init(name, mass, has_atmosphere):
+        super.init(name, mass)
+        self.has_atmosphere = has_atmosphere
+        self.moons = []
+    
+    orbit add_moon(moon_name):
+        self.moons = self.moons + [moon_name]
+    
+    orbit describe():
+        super.describe()
+        emit "Has atmosphere: " + str(self.has_atmosphere)
+        emit "Number of moons: " + str(length(self.moons))
+
+# Criar objetos
+star sun = Star("Sol", 1989000000000000000000000000000000, 100)
+star earth = Planet("Terra", 5972000000000000000000000, energy)
+
+# Usar objetos
+sun.describe()
+sun.shine()
+
+earth.add_moon("Lua")
+earth.describe()
+
+# Sistema solar simples
+star solar_system = [sun, earth]
+emit "Solar system has " + str(length(solar_system)) + " bodies"
