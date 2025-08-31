@@ -1,5 +1,5 @@
-# 🔄 RECURSIVIDADE E ANÁLISE ITERATIVA
-emit("=== 🔄 RECURSIVIDADE VS ITERAÇÃO ===")
+# 🔄 RECURSIVIDADE E ANÁLISE ITERATIVA COMPLETA
+emit("=== 🔄 RECURSIVIDADE VS ITERAÇÃO COMPLETA ===")
 
 # Contador global para operações
 star contador_operacoes = 0
@@ -13,7 +13,7 @@ orbit incrementar_contador():
 orbit obter_contador():
     warp contador_operacoes
 
-# 1. FIBONACCI - COMPARAÇÃO RECURSIVO VS ITERATIVO
+# 1. FIBONACCI - COMPARAÇÃO COMPLETA
 emit("\n--- 🐰 SEQUÊNCIA DE FIBONACCI ---")
 
 # Versão recursiva (ineficiente)
@@ -138,7 +138,8 @@ orbit torre_hanoi(n, origem, destino, auxiliar):
     nebula n == 1:
         movimentos_hanoi = movimentos_hanoi + 1
         emit("  Movimento " + str(movimentos_hanoi) + ": Mover disco 1 de " + origem + " para " + destino)
-    else:
+    
+    nebula n > 1:
         # Mover n-1 discos para o auxiliar
         torre_hanoi(n - 1, origem, auxiliar, destino)
         
@@ -153,7 +154,7 @@ emit("🗼 Resolvendo Torre de Hanoi com 3 discos:")
 movimentos_hanoi = 0
 torre_hanoi(3, "A", "C", "B")
 emit("Total de movimentos: " + str(movimentos_hanoi))
-emit("Fórmula teórica: 2^n - 1 = 2^3 - 1 = " + str(int(pow(2, 3) - 1)))
+emit("Fórmula teórica: 2^n - 1 = 2^3 - 1 = " + str(8 - 1))
 
 # 4. BUSCA BINÁRIA - RECURSIVA VS ITERATIVA
 emit("\n--- 🔍 BUSCA BINÁRIA: RECURSIVA VS ITERATIVA ---")
@@ -177,7 +178,8 @@ orbit busca_binaria_recursiva(lista, alvo, inicio, fim):
     nebula lista[meio_int] < alvo:
         emit("  Buscando à direita...")
         warp busca_binaria_recursiva(lista, alvo, meio_int + 1, fim)
-    else:
+    
+    nebula lista[meio_int] > alvo:
         emit("  Buscando à esquerda...")
         warp busca_binaria_recursiva(lista, alvo, inicio, meio_int - 1)
 
@@ -201,7 +203,8 @@ orbit busca_binaria_iterativa(lista, alvo):
         nebula lista[meio_int] < alvo:
             emit("  Buscando à direita...")
             inicio = meio_int + 1
-        else:
+        
+        nebula lista[meio_int] > alvo:
             emit("  Buscando à esquerda...")
             fim = meio_int - 1
     
@@ -297,10 +300,11 @@ orbit fibonacci_cache_global(n, cache):
     
     emit("  Calculando F(" + str(n) + ")...")
     
-    star resultado = null
+    star resultado = "NULL"
     nebula n <= 1:
         resultado = n
-    else:
+    
+    nebula n > 1:
         resultado = fibonacci_cache_global(n - 1, cache) + fibonacci_cache_global(n - 2, cache)
     
     cache[n_str] = resultado
@@ -318,7 +322,61 @@ star fib_cached = fibonacci_cache_global(10, cache_global)
 emit("Fibonacci com cache: F(10) = " + str(fib_cached))
 emit("Cache final: " + str(cache_global))
 
-# 7. QUANDO USAR RECURSÃO VS ITERAÇÃO
+# 7. PROBLEMAS CLÁSSICOS RECURSIVOS
+emit("\n=== 🏆 PROBLEMAS CLÁSSICOS ===")
+
+# Potência usando divisão e conquista
+orbit potencia_rapida(base, exp):
+    nebula exp == 0:
+        warp 1
+    
+    nebula exp % 2 == 0:
+        star metade = potencia_rapida(base, exp / 2)
+        warp metade * metade
+    
+    # exp % 2 != 0 (ímpar)
+    warp base * potencia_rapida(base, exp - 1)
+
+# Soma de dígitos
+orbit soma_digitos(n):
+    nebula n < 10:
+        warp n
+    
+    warp (n % 10) + soma_digitos(int(n / 10))
+
+# Máximo Divisor Comum (Algoritmo de Euclides)
+orbit mdc_recursivo(a, b):
+    emit("  mdc(" + str(a) + ", " + str(b) + ")")
+    
+    nebula b == 0:
+        emit("  Base: mdc(" + str(a) + ", 0) = " + str(a))
+        warp a
+    
+    warp mdc_recursivo(b, a % b)
+
+# Contagem de dígitos
+orbit contar_digitos(n):
+    nebula n < 10:
+        warp 1
+    
+    warp 1 + contar_digitos(int(n / 10))
+
+emit("🧪 Testando problemas clássicos:")
+
+star potencia = potencia_rapida(2, 10)
+emit("2^10 = " + str(potencia) + " (usando divisão e conquista)")
+
+star soma = soma_digitos(12345)
+emit("Soma dos dígitos de 12345 = " + str(int(soma)))
+
+emit("\nMDC de 48 e 18:")
+star mdc_resultado = mdc_recursivo(48, 18)
+emit("MDC(48, 18) = " + str(mdc_resultado))
+
+star digitos = contar_digitos(12345)
+emit("Número de dígitos em 12345: " + str(digitos))
+
+# 8. QUANDO USAR RECURSÃO VS ITERAÇÃO
 emit("\n=== 🤔 QUANDO USAR CADA ABORDAGEM ===")
 
 orbit comparar_abordagens():
@@ -346,52 +404,56 @@ orbit comparar_abordagens():
     emit("  • Recursão de cauda")
     emit("  • Transformação iterativa")
     emit("  • Limites de profundidade")
+    emit("")
+    emit("📊 COMPARAÇÃO DE PERFORMANCE:")
+    emit("  Problema         | Recursivo | Iterativo | Memoizado")
+    emit("  Fibonacci(10)    | 177 ops   | 9 ops     | 19 ops")
+    emit("  Fatorial(5)      | 5 ops     | 4 ops     | N/A")
+    emit("  Busca Bin.(15)   | 4 ops     | 4 ops     | N/A")
+    emit("  Torre Hanoi(3)   | 7 mov     | Complexo  | N/A")
 
 comparar_abordagens()
 
-# 8. PROBLEMAS CLÁSSICOS RECURSIVOS
-emit("\n=== 🏆 PROBLEMAS CLÁSSICOS ===")
+# 9. PROGRAMAÇÃO DINÂMICA (MEMOIZAÇÃO AVANÇADA)
+emit("\n=== 💎 PROGRAMAÇÃO DINÂMICA ===")
 
-# Potência usando divisão e conquista
-orbit potencia_rapida(base, exp):
-    nebula exp == 0:
-        warp 1
-    
-    nebula exp % 2 == 0:
-        star metade = potencia_rapida(base, exp / 2)
-        warp metade * metade
-    else:
-        warp base * potencia_rapida(base, exp - 1)
-
-# Soma de dígitos
-orbit soma_digitos(n):
-    nebula n < 10:
+orbit fibonacci_dp_bottom_up(n):
+    nebula n <= 1:
         warp n
     
-    warp (n % 10) + soma_digitos(n / 10)
-
-# Palíndromo recursivo
-orbit eh_palindromo(texto, inicio, fim):
-    nebula inicio >= fim:
-        warp energy  # true
+    star dp = [0, 1]
+    star i = 2
     
-    # Simplificado: assumindo que texto é uma lista de caracteres
-    # Na Quasar, vamos simular com uma lista de números representando caracteres
-    nebula texto[inicio] != texto[fim]:
-        warp matter  # false
+    void i <= n:
+        star proximo = dp[i - 1] + dp[i - 2]
+        dp = dp + [proximo]
+        i = i + 1
     
-    warp eh_palindromo(texto, inicio + 1, fim - 1)
+    warp dp[n]
 
-emit("🧪 Testando problemas clássicos:")
+orbit fibonacci_dp_top_down(n, memo):
+    star n_str = str(n)
+    
+    nebula n_str in memo:
+        warp memo[n_str]
+    
+    nebula n <= 1:
+        memo[n_str] = n
+        warp n
+    
+    star resultado = fibonacci_dp_top_down(n - 1, memo) + fibonacci_dp_top_down(n - 2, memo)
+    memo[n_str] = resultado
+    warp resultado
 
-star potencia = potencia_rapida(2, 10)
-emit("2^10 = " + str(potencia) + " (usando divisão e conquista)")
+emit("🔬 Comparando abordagens de Fibonacci:")
 
-star soma = soma_digitos(12345)
-emit("Soma dos dígitos de 12345 = " + str(int(soma)))
+resetar_contador()
+star fib_dp_bu = fibonacci_dp_bottom_up(10)
+emit("Bottom-up DP: F(10) = " + str(fib_dp_bu))
 
-star palavra_teste = [1, 2, 3, 2, 1]  # Simulando "12321"
-star palindromo = eh_palindromo(palavra_teste, 0, length(palavra_teste) - 1)
-emit("É palíndromo [1,2,3,2,1]: " + str(palindromo))
+resetar_contador()
+star memo_dp = {}
+star fib_dp_td = fibonacci_dp_top_down(10, memo_dp)
+emit("Top-down DP: F(10) = " + str(fib_dp_td))
 
-emit("\n=== ✅ RECURSIVIDADE E ITERAÇÃO CONCLUÍDAS ===")
+emit("\n=== ✅ RECURSIVIDADE E ITERAÇÃO COMPLETAS ===")

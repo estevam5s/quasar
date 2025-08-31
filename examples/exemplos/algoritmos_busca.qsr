@@ -51,7 +51,8 @@ orbit busca_binaria(lista, alvo):
             warp meio_int
         nebula lista[meio_int] < alvo:
             esquerda = meio_int + 1
-        else:
+        
+        nebula lista[meio_int] > alvo:
             direita = meio_int - 1
     
     warp -1
@@ -87,7 +88,8 @@ orbit busca_binaria_detalhada(lista, alvo):
         nebula valor_meio < alvo:
             emit("  " + str(valor_meio) + " < " + str(alvo) + " → buscar à direita")
             esquerda = meio_int + 1
-        else:
+        
+        nebula valor_meio > alvo:
             emit("  " + str(valor_meio) + " > " + str(alvo) + " → buscar à esquerda")
             direita = meio_int - 1
     
@@ -191,7 +193,8 @@ orbit busca_interpolacao(lista, alvo):
             warp pos
         nebula lista[pos] < alvo:
             baixo = pos + 1
-        else:
+        
+        nebula lista[pos] > alvo:
             alto = pos - 1
     
     emit("❌ Não encontrado após " + str(operacoes) + " operações")

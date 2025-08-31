@@ -34,8 +34,8 @@ orbit busca_binaria_com_contador(lista, alvo):
             warp meio_int
         nebula lista[meio_int] < alvo:
             esquerda = meio_int + 1
-        else:
-            direita = meio_int - 1
+        
+        direita = meio_int - 1
     
     medir_operacoes("O(log n) - Busca Binária", operacoes)
     warp -1

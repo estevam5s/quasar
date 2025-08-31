@@ -1,0 +1,559 @@
+# 🌳 ESTRUTURAS DE DADOS COMPLETAS - ÁRVORES E GRAFOS
+emit("=== 🌳 ESTRUTURAS DE DADOS AVANÇADAS COMPLETAS ===")
+
+# 1. ÁRVORE BINÁRIA DE BUSCA SIMPLES
+emit("\n--- 🌲 ÁRVORE BINÁRIA DE BUSCA ---")
+
+orbit criar_no(valor):
+    warp {"valor": valor, "esquerda": "NULL", "direita": "NULL"}
+
+orbit inserir_bst(raiz, valor):
+    nebula raiz == "NULL":
+        emit("  Criando novo nó com valor " + str(valor))
+        warp criar_no(valor)
+    
+    nebula valor < raiz["valor"]:
+        emit("  " + str(valor) + " < " + str(raiz["valor"]) + " → inserindo à esquerda")
+        raiz["esquerda"] = inserir_bst(raiz["esquerda"], valor)
+    
+    nebula valor > raiz["valor"]:
+        emit("  " + str(valor) + " > " + str(raiz["valor"]) + " → inserindo à direita")
+        raiz["direita"] = inserir_bst(raiz["direita"], valor)
+    
+    # Se valor == raiz["valor"], não insere (evita duplicatas)
+    warp raiz
+
+orbit buscar_bst(raiz, valor):
+    nebula raiz == "NULL":
+        warp matter
+    
+    nebula raiz["valor"] == valor:
+        warp energy
+    
+    nebula valor < raiz["valor"]:
+        warp buscar_bst(raiz["esquerda"], valor)
+    
+    # valor > raiz["valor"]
+    warp buscar_bst(raiz["direita"], valor)
+
+# Percursos da árvore
+orbit percurso_inorder(raiz, resultado):
+    nebula raiz != "NULL":
+        resultado = percurso_inorder(raiz["esquerda"], resultado)
+        resultado = resultado + [raiz["valor"]]
+        resultado = percurso_inorder(raiz["direita"], resultado)
+    warp resultado
+
+orbit percurso_preorder(raiz, resultado):
+    nebula raiz != "NULL":
+        resultado = resultado + [raiz["valor"]]
+        resultado = percurso_preorder(raiz["esquerda"], resultado)
+        resultado = percurso_preorder(raiz["direita"], resultado)
+    warp resultado
+
+orbit percurso_postorder(raiz, resultado):
+    nebula raiz != "NULL":
+        resultado = percurso_postorder(raiz["esquerda"], resultado)
+        resultado = percurso_postorder(raiz["direita"], resultado)
+        resultado = resultado + [raiz["valor"]]
+    warp resultado
+
+# 2. ÁRVORE AVL (AUTO-BALANCEADA)
+emit("\n--- ⚖️ ÁRVORE AVL (BALANCEADA) ---")
+
+orbit criar_no_avl(valor):
+    warp {"valor": valor, "esquerda": "NULL", "direita": "NULL", "altura": 1}
+
+orbit obter_altura(no):
+    nebula no == "NULL":
+        warp 0
+    warp no["altura"]
+
+orbit calcular_fator_balanceamento(no):
+    nebula no == "NULL":
+        warp 0
+    warp obter_altura(no["esquerda"]) - obter_altura(no["direita"])
+
+orbit atualizar_altura(no):
+    nebula no != "NULL":
+        star altura_esq = obter_altura(no["esquerda"])
+        star altura_dir = obter_altura(no["direita"])
+        
+        nebula altura_esq > altura_dir:
+            no["altura"] = altura_esq + 1
+        
+        nebula altura_dir >= altura_esq:
+            no["altura"] = altura_dir + 1
+
+# Rotações AVL
+orbit rotacao_direita(y):
+    emit("    🔄 Rotação à direita em " + str(y["valor"]))
+    star x = y["esquerda"]
+    star T2 = x["direita"]
+    
+    # Executar rotação
+    x["direita"] = y
+    y["esquerda"] = T2
+    
+    # Atualizar alturas
+    atualizar_altura(y)
+    atualizar_altura(x)
+    
+    warp x  # Nova raiz
+
+orbit rotacao_esquerda(x):
+    emit("    🔄 Rotação à esquerda em " + str(x["valor"]))
+    star y = x["direita"]
+    star T2 = y["esquerda"]
+    
+    # Executar rotação
+    y["esquerda"] = x
+    x["direita"] = T2
+    
+    # Atualizar alturas
+    atualizar_altura(x)
+    atualizar_altura(y)
+    
+    warp y  # Nova raiz
+
+orbit inserir_avl(raiz, valor):
+    # 1. Inserção BST padrão
+    nebula raiz == "NULL":
+        emit("  Inserindo " + str(valor) + " como novo nó")
+        warp criar_no_avl(valor)
+    
+    nebula valor < raiz["valor"]:
+        raiz["esquerda"] = inserir_avl(raiz["esquerda"], valor)
+    
+    nebula valor > raiz["valor"]:
+        raiz["direita"] = inserir_avl(raiz["direita"], valor)
+    
+    nebula valor == raiz["valor"]:
+        # Não permite duplicatas
+        warp raiz
+    
+    # 2. Atualizar altura
+    atualizar_altura(raiz)
+    
+    # 3. Obter fator de balanceamento
+    star balance = calcular_fator_balanceamento(raiz)
+    emit("  Nó " + str(raiz["valor"]) + " - Fator de balanceamento: " + str(balance))
+    
+    # 4. Se desbalanceado, executar rotações
+    
+    # Caso Esquerda-Esquerda
+    nebula balance > 1 and valor < raiz["esquerda"]["valor"]:
+        emit("  ⚖️ Desbalanceamento Esquerda-Esquerda detectado")
+        warp rotacao_direita(raiz)
+    
+    # Caso Direita-Direita
+    nebula balance < -1 and valor > raiz["direita"]["valor"]:
+        emit("  ⚖️ Desbalanceamento Direita-Direita detectado")
+        warp rotacao_esquerda(raiz)
+    
+    # Caso Esquerda-Direita
+    nebula balance > 1 and valor > raiz["esquerda"]["valor"]:
+        emit("  ⚖️ Desbalanceamento Esquerda-Direita detectado")
+        raiz["esquerda"] = rotacao_esquerda(raiz["esquerda"])
+        warp rotacao_direita(raiz)
+    
+    # Caso Direita-Esquerda
+    nebula balance < -1 and valor < raiz["direita"]["valor"]:
+        emit("  ⚖️ Desbalanceamento Direita-Esquerda detectado")
+        raiz["direita"] = rotacao_direita(raiz["direita"])
+        warp rotacao_esquerda(raiz)
+    
+    # Árvore já está balanceada
+    warp raiz
+
+orbit exibir_info_avl(no, nivel):
+    nebula no != "NULL":
+        star espacos = ""
+        star i = 0
+        void i < nivel * 2:
+            espacos = espacos + "  "
+            i = i + 1
+        
+        star balance = calcular_fator_balanceamento(no)
+        emit(espacos + "📍 " + str(no["valor"]) + " (h:" + str(no["altura"]) + ", b:" + str(balance) + ")")
+        
+        nebula no["esquerda"] != "NULL" or no["direita"] != "NULL":
+            nebula no["esquerda"] != "NULL":
+                emit(espacos + "├── Esquerda:")
+                exibir_info_avl(no["esquerda"], nivel + 1)
+            
+            nebula no["direita"] != "NULL":
+                emit(espacos + "└── Direita:")
+                exibir_info_avl(no["direita"], nivel + 1)
+
+# 3. TESTES DAS ÁRVORES
+emit("\n🧪 Testando Árvore Binária de Busca:")
+star arvore_bst = "NULL"
+star valores_teste = [50, 30, 70, 20, 40, 60, 80]
+
+star i = 0
+void i < length(valores_teste):
+    arvore_bst = inserir_bst(arvore_bst, valores_teste[i])
+    i = i + 1
+
+emit("\n🔍 Testando buscas na BST:")
+emit("Buscar 40: " + str(buscar_bst(arvore_bst, 40)))
+emit("Buscar 90: " + str(buscar_bst(arvore_bst, 90)))
+
+emit("\n🚶 Percursos da BST:")
+star inorder_bst = percurso_inorder(arvore_bst, [])
+star preorder_bst = percurso_preorder(arvore_bst, [])
+star postorder_bst = percurso_postorder(arvore_bst, [])
+
+emit("In-order: " + str(inorder_bst))
+emit("Pre-order: " + str(preorder_bst))
+emit("Post-order: " + str(postorder_bst))
+
+emit("\n🧪 Testando Árvore AVL:")
+star arvore_avl = "NULL"
+
+# Inserções que causariam desbalanceamento em BST normal
+star valores_avl = [10, 20, 30, 40, 50, 25]
+
+star i = 0
+void i < length(valores_avl):
+    emit("\n🔄 Inserindo " + str(valores_avl[i]) + " na AVL:")
+    arvore_avl = inserir_avl(arvore_avl, valores_avl[i])
+    
+    emit("📊 Estado atual da árvore AVL:")
+    exibir_info_avl(arvore_avl, 0)
+    i = i + 1
+
+emit("\n🚶 Percurso in-order da AVL:")
+star inorder_avl = percurso_inorder(arvore_avl, [])
+emit("AVL ordenada: " + str(inorder_avl))
+
+# 4. GRAFOS
+emit("\n=== 🔗 ESTRUTURAS DE GRAFOS ===")
+
+orbit criar_grafo():
+    warp {}
+
+orbit adicionar_vertice(grafo, vertice):
+    star vertice_str = str(vertice)
+    nebula not (vertice_str in grafo):
+        grafo[vertice_str] = []
+
+orbit adicionar_aresta(grafo, origem, destino, peso):
+    star origem_str = str(origem)
+    star destino_str = str(destino)
+    
+    adicionar_vertice(grafo, origem)
+    adicionar_vertice(grafo, destino)
+    
+    star aresta = {"destino": destino_str, "peso": peso}
+    grafo[origem_str] = grafo[origem_str] + [aresta]
+
+orbit adicionar_aresta_bidirecional(grafo, v1, v2, peso):
+    adicionar_aresta(grafo, v1, v2, peso)
+    adicionar_aresta(grafo, v2, v1, peso)
+
+orbit exibir_grafo(grafo):
+    emit("📋 Estrutura do grafo:")
+    foreach vertice in grafo:
+        star arestas = grafo[vertice]
+        star destinos = []
+        star i = 0
+        void i < length(arestas):
+            star aresta = arestas[i]
+            destinos = destinos + [aresta["destino"] + "(" + str(aresta["peso"]) + ")"]
+            i = i + 1
+        
+        emit("  " + vertice + " → " + str(destinos))
+
+# 5. BUSCA EM PROFUNDIDADE (DFS) DETALHADA
+emit("\n--- 🔍 BUSCA EM PROFUNDIDADE (DFS) ---")
+
+orbit dfs_detalhado(grafo, inicio, visitados, caminho, nivel):
+    star inicio_str = str(inicio)
+    star espacos = ""
+    star i = 0
+    void i < nivel:
+        espacos = espacos + "  "
+        i = i + 1
+    
+    visitados[inicio_str] = energy
+    caminho = caminho + [inicio]
+    
+    emit(espacos + "🔍 Visitando: " + str(inicio) + " (nível " + str(nivel) + ")")
+    
+    star vizinhos = grafo[inicio_str]
+    star i = 0
+    void i < length(vizinhos):
+        star vizinho = vizinhos[i]
+        star destino = vizinho["destino"]
+        
+        nebula not (destino in visitados):
+            emit(espacos + "  → Explorando vizinho " + destino)
+            caminho = dfs_detalhado(grafo, destino, visitados, caminho, nivel + 1)
+        
+        nebula destino in visitados:
+            emit(espacos + "  ✓ " + destino + " já visitado")
+        
+        i = i + 1
+    
+    warp caminho
+
+# 6. BUSCA EM LARGURA (BFS) DETALHADA
+emit("\n--- 🔍 BUSCA EM LARGURA (BFS) ---")
+
+orbit bfs_detalhado(grafo, inicio):
+    star visitados = {}
+    star fila = [{"no": inicio, "nivel": 0}]
+    star caminho = []
+    star inicio_str = str(inicio)
+    
+    visitados[inicio_str] = energy
+    
+    emit("🌊 Iniciando BFS a partir de " + str(inicio))
+    
+    void length(fila) > 0:
+        # Desenfileirar
+        star atual_obj = fila[0]
+        star atual = atual_obj["no"]
+        star nivel = atual_obj["nivel"]
+        
+        star nova_fila = []
+        star i = 1
+        void i < length(fila):
+            nova_fila = nova_fila + [fila[i]]
+            i = i + 1
+        fila = nova_fila
+        
+        caminho = caminho + [atual]
+        star espacos = ""
+        star j = 0
+        void j < nivel:
+            espacos = espacos + "  "
+            j = j + 1
+        
+        emit(espacos + "📍 Visitando: " + str(atual) + " (nível " + str(nivel) + ")")
+        
+        # Enfileirar vizinhos não visitados
+        star atual_str = str(atual)
+        star vizinhos = grafo[atual_str]
+        star k = 0
+        void k < length(vizinhos):
+            star vizinho = vizinhos[k]
+            star destino = vizinho["destino"]
+            
+            nebula not (destino in visitados):
+                visitados[destino] = energy
+                star vizinho_obj = {"no": destino, "nivel": nivel + 1}
+                fila = fila + [vizinho_obj]
+                emit(espacos + "  + Enfileirando " + destino + " (nível " + str(nivel + 1) + ")")
+            
+            k = k + 1
+    
+    warp caminho
+
+# 7. TESTANDO GRAFOS
+emit("\n🧪 Construindo grafo de exemplo...")
+star meu_grafo = criar_grafo()
+
+adicionar_aresta_bidirecional(meu_grafo, "A", "B", 1)
+adicionar_aresta_bidirecional(meu_grafo, "A", "C", 2)
+adicionar_aresta_bidirecional(meu_grafo, "B", "D", 3)
+adicionar_aresta_bidirecional(meu_grafo, "C", "E", 4)
+adicionar_aresta_bidirecional(meu_grafo, "D", "F", 5)
+adicionar_aresta_bidirecional(meu_grafo, "E", "F", 6)
+
+exibir_grafo(meu_grafo)
+
+emit("\n🔍 Testando DFS a partir de A:")
+star visitados_dfs = {}
+star caminho_dfs = dfs_detalhado(meu_grafo, "A", visitados_dfs, [], 0)
+emit("Caminho DFS: " + str(caminho_dfs))
+
+emit("\n🌊 Testando BFS a partir de A:")
+star caminho_bfs = bfs_detalhado(meu_grafo, "A")
+emit("Caminho BFS: " + str(caminho_bfs))
+
+# 8. HEAP (PRIORITY QUEUE) COMPLETA
+emit("\n--- 🗻 HEAP COMPLETA (MAX-HEAP) ---")
+
+orbit criar_heap():
+    warp []
+
+orbit pai(i):
+    warp (i - 1) / 2
+
+orbit filho_esquerdo(i):
+    warp 2 * i + 1
+
+orbit filho_direito(i):
+    warp 2 * i + 2
+
+orbit trocar(heap, i, j):
+    star temp = heap[i]
+    heap[i] = heap[j]
+    heap[j] = temp
+
+orbit heapify_up(heap, i):
+    star i_int = int(i)
+    nebula i_int > 0:
+        star pai_idx = int(pai(i_int))
+        nebula heap[i_int] > heap[pai_idx]:
+            emit("  ⬆️ Heapify up: trocando " + str(heap[i_int]) + " com pai " + str(heap[pai_idx]))
+            trocar(heap, i_int, pai_idx)
+            heapify_up(heap, pai_idx)
+
+orbit heapify_down(heap, i):
+    star tamanho = length(heap)
+    star i_int = int(i)
+    star maior = i_int
+    star esq = int(filho_esquerdo(i_int))
+    star dir = int(filho_direito(i_int))
+    
+    nebula esq < tamanho and heap[esq] > heap[maior]:
+        maior = esq
+    
+    nebula dir < tamanho and heap[dir] > heap[maior]:
+        maior = dir
+    
+    nebula maior != i_int:
+        emit("  ⬇️ Heapify down: trocando " + str(heap[i_int]) + " com " + str(heap[maior]))
+        trocar(heap, i_int, maior)
+        heapify_down(heap, maior)
+
+orbit inserir_heap(heap, valor):
+    heap = heap + [valor]
+    emit("📥 Inserindo " + str(valor) + " na heap")
+    heapify_up(heap, length(heap) - 1)
+    warp heap
+
+orbit extrair_max(heap):
+    nebula length(heap) == 0:
+        warp "NULL"
+    
+    star max_val = heap[0]
+    star ultimo = heap[length(heap) - 1]
+    heap[0] = ultimo
+    
+    # Remover último elemento (simulação)
+    star nova_heap = []
+    star i = 0
+    void i < length(heap) - 1:
+        nova_heap = nova_heap + [heap[i]]
+        i = i + 1
+    heap = nova_heap
+    
+    emit("📤 Extraindo máximo: " + str(max_val))
+    heapify_down(heap, 0)
+    
+    warp {"valor": max_val, "heap": heap}
+
+orbit exibir_heap_estrutura(heap):
+    emit("📊 Heap (array): " + str(heap))
+    
+    star nivel = 0
+    star inicio = 0
+    void inicio < length(heap):
+        star fim = inicio + int(pow(2, nivel))
+        nebula fim > length(heap):
+            fim = length(heap)
+        
+        star nivel_elementos = []
+        star i = inicio
+        void i < fim:
+            nivel_elementos = nivel_elementos + [heap[i]]
+            i = i + 1
+        
+        emit("Nível " + str(nivel) + ": " + str(nivel_elementos))
+        
+        inicio = fim
+        nivel = nivel + 1
+
+emit("\n🧪 Testando Heap:")
+star minha_heap = criar_heap()
+star valores_heap = [15, 10, 20, 8, 25, 30, 5]
+
+star i = 0
+void i < length(valores_heap):
+    minha_heap = inserir_heap(minha_heap, valores_heap[i])
+    exibir_heap_estrutura(minha_heap)
+    emit("")
+    i = i + 1
+
+emit("📤 Extraindo elementos da heap:")
+void length(minha_heap) > 0:
+    star resultado = extrair_max(minha_heap)
+    minha_heap = resultado["heap"]
+    emit("Extraído: " + str(resultado["valor"]))
+    exibir_heap_estrutura(minha_heap)
+    emit("")
+
+# 9. ANÁLISE COMPLETA DE COMPLEXIDADE
+emit("\n=== 📊 ANÁLISE COMPLETA DE COMPLEXIDADE ===")
+
+orbit analisar_estruturas_completo():
+    emit("\n📈 ANÁLISE DETALHADA DE ESTRUTURAS DE DADOS:")
+    emit("")
+    emit("🌲 ÁRVORE BINÁRIA DE BUSCA (BST):")
+    emit("  Operações (melhor/médio caso - árvore balanceada):")
+    emit("    • Busca: O(log n)")
+    emit("    • Inserção: O(log n)")
+    emit("    • Remoção: O(log n)")
+    emit("  Operações (pior caso - árvore degenerada):")
+    emit("    • Todas: O(n)")
+    emit("  Espaço: O(n)")
+    emit("  Percursos: O(n)")
+    emit("")
+    emit("⚖️ ÁRVORE AVL (AUTO-BALANCEADA):")
+    emit("  Operações (todos os casos):")
+    emit("    • Busca: O(log n)")
+    emit("    • Inserção: O(log n)")
+    emit("    • Remoção: O(log n)")
+    emit("  Espaço: O(n)")
+    emit("  Rotações: O(1)")
+    emit("  Vantagem: Garantia de balanceamento")
+    emit("")
+    emit("🔗 GRAFOS:")
+    emit("  Lista de Adjacência:")
+    emit("    • Espaço: O(V + E)")
+    emit("    • Adicionar vértice: O(1)")
+    emit("    • Adicionar aresta: O(1)")
+    emit("    • Buscar aresta: O(grau do vértice)")
+    emit("")
+    emit("  Matriz de Adjacência:")
+    emit("    • Espaço: O(V²)")
+    emit("    • Adicionar vértice: O(V²)")
+    emit("    • Adicionar aresta: O(1)")
+    emit("    • Buscar aresta: O(1)")
+    emit("")
+    emit("🔍 ALGORITMOS DE BUSCA EM GRAFOS:")
+    emit("  DFS (Busca em Profundidade):")
+    emit("    • Tempo: O(V + E)")
+    emit("    • Espaço: O(V) - pilha de recursão")
+    emit("    • Uso: Detecção de ciclos, componentes conexos")
+    emit("")
+    emit("  BFS (Busca em Largura):")
+    emit("    • Tempo: O(V + E)")
+    emit("    • Espaço: O(V) - fila")
+    emit("    • Uso: Menor caminho (não ponderado), níveis")
+    emit("")
+    emit("🗻 HEAP (PRIORITY QUEUE):")
+    emit("  Operações:")
+    emit("    • Inserção: O(log n)")
+    emit("    • Extração do máximo: O(log n)")
+    emit("    • Peek (ver máximo): O(1)")
+    emit("    • Construir heap: O(n)")
+    emit("  Espaço: O(n)")
+    emit("  Uso: Ordenação (Heap Sort), Algoritmos de grafos")
+    emit("")
+    emit("💡 CASOS DE USO PRÁTICOS:")
+    emit("  • BST: Dicionários simples, sets ordenados")
+    emit("  • AVL: Bancos de dados, sistemas críticos")
+    emit("  • Grafos: Redes sociais, mapas, dependências")
+    emit("  • DFS: Labirintos, detecção de ciclos")
+    emit("  • BFS: Menor caminho, crawlers")
+    emit("  • Heap: Filas de prioridade, escalonamento")
+
+analisar_estruturas_completo()
+
+emit("\n=== ✅ ESTRUTURAS DE DADOS COMPLETAS ===")

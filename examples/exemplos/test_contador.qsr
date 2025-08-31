@@ -1,0 +1,5 @@
+star contador = 0
+
+void contador < 5:
+    emit "Contador: " + str(contador)
+    contador = contador + 1

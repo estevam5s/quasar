@@ -1,0 +1,565 @@
+# 🛣️ ALGORITMOS DE GRAFOS AVANÇADOS COMPLETOS
+emit("=== 🛣️ ALGORITMOS DE GRAFOS AVANÇADOS COMPLETOS ===")
+
+# Estruturas auxiliares para grafos
+orbit criar_grafo():
+    warp {}
+
+orbit adicionar_vertice(grafo, vertice):
+    star vertice_str = str(vertice)
+    nebula not (vertice_str in grafo):
+        grafo[vertice_str] = []
+
+orbit adicionar_aresta_ponderada(grafo, origem, destino, peso):
+    star origem_str = str(origem)
+    star destino_str = str(destino)
+    
+    adicionar_vertice(grafo, origem)
+    adicionar_vertice(grafo, destino)
+    
+    star aresta = {"destino": destino_str, "peso": peso}
+    grafo[origem_str] = grafo[origem_str] + [aresta]
+
+orbit exibir_grafo_ponderado(grafo):
+    emit("📋 Grafo Ponderado:")
+    foreach vertice in grafo:
+        star arestas = grafo[vertice]
+        star conexoes = []
+        star i = 0
+        void i < length(arestas):
+            star aresta = arestas[i]
+            conexoes = conexoes + [aresta["destino"] + "(" + str(aresta["peso"]) + ")"]
+            i = i + 1
+        emit("  " + vertice + " → " + str(conexoes))
+
+# Constante para representar infinito
+star INFINITO = 999999
+
+# 1. ALGORITMO DE DIJKSTRA
+emit("\n--- 🎯 ALGORITMO DE DIJKSTRA (MENOR CAMINHO) ---")
+
+orbit inicializar_dijkstra(grafo, origem):
+    star distancias = {}
+    star anteriores = {}
+    star nao_visitados = []
+    
+    foreach vertice in grafo:
+        distancias[vertice] = INFINITO
+        anteriores[vertice] = "NULL"
+        nao_visitados = nao_visitados + [vertice]
+    
+    star origem_str = str(origem)
+    distancias[origem_str] = 0
+    
+    warp {"distancias": distancias, "anteriores": anteriores, "nao_visitados": nao_visitados}
+
+orbit encontrar_vertice_min_distancia(distancias, nao_visitados):
+    star min_vertice = "NULL"
+    star min_dist = INFINITO
+    
+    star i = 0
+    void i < length(nao_visitados):
+        star vertice = nao_visitados[i]
+        nebula distancias[vertice] < min_dist:
+            min_dist = distancias[vertice]
+            min_vertice = vertice
+        i = i + 1
+    
+    warp min_vertice
+
+orbit remover_da_lista(lista, elemento):
+    star nova_lista = []
+    star i = 0
+    void i < length(lista):
+        nebula lista[i] != elemento:
+            nova_lista = nova_lista + [lista[i]]
+        i = i + 1
+    warp nova_lista
+
+orbit dijkstra(grafo, origem):
+    star dados = inicializar_dijkstra(grafo, origem)
+    star distancias = dados["distancias"]
+    star anteriores = dados["anteriores"]
+    star nao_visitados = dados["nao_visitados"]
+    
+    emit("🚀 Executando Dijkstra a partir do vértice " + str(origem))
+    
+    void length(nao_visitados) > 0:
+        star atual = encontrar_vertice_min_distancia(distancias, nao_visitados)
+        
+        nebula atual == "NULL":
+            break
+        
+        nao_visitados = remover_da_lista(nao_visitados, atual)
+        
+        emit("📍 Visitando vértice " + atual + " (distância: " + str(distancias[atual]) + ")")
+        
+        # Examinar vizinhos
+        star vizinhos = grafo[atual]
+        star i = 0
+        void i < length(vizinhos):
+            star vizinho = vizinhos[i]
+            star destino = vizinho["destino"]
+            star peso = vizinho["peso"]
+            
+            star nova_distancia = distancias[atual] + peso
+            
+            nebula nova_distancia < distancias[destino]:
+                distancias[destino] = nova_distancia
+                anteriores[destino] = atual
+                emit("  ↗️ Atualizando distância para " + destino + ": " + str(nova_distancia))
+            
+            i = i + 1
+    
+    warp {"distancias": distancias, "anteriores": anteriores}
+
+orbit reconstruir_caminho(anteriores, origem, destino):
+    star caminho = []
+    star atual = str(destino)
+    star origem_str = str(origem)
+    
+    void atual != "NULL":
+        caminho = [atual] + caminho
+        atual = anteriores[atual]
+    
+    # Verificar se há caminho válido
+    nebula length(caminho) == 0 or caminho[0] != origem_str:
+        warp []
+    
+    warp caminho
+
+# 2. ALGORITMO DE FLOYD-WARSHALL
+emit("\n--- 🌐 ALGORITMO DE FLOYD-WARSHALL (TODOS OS CAMINHOS) ---")
+
+orbit obter_vertices(grafo):
+    star vertices = []
+    foreach vertice in grafo:
+        vertices = vertices + [vertice]
+    warp vertices
+
+orbit inicializar_matriz_distancias(grafo):
+    star vertices = obter_vertices(grafo)
+    star n = length(vertices)
+    star matriz = {}
+    
+    # Inicializar com infinito
+    star i = 0
+    void i < n:
+        star vi = vertices[i]
+        matriz[vi] = {}
+        
+        star j = 0
+        void j < n:
+            star vj = vertices[j]
+            nebula i == j:
+                matriz[vi][vj] = 0
+            
+            nebula i != j:
+                matriz[vi][vj] = INFINITO
+            
+            j = j + 1
+        i = i + 1
+    
+    # Preencher com pesos das arestas
+    foreach origem in grafo:
+        star arestas = grafo[origem]
+        star k = 0
+        void k < length(arestas):
+            star aresta = arestas[k]
+            star destino = aresta["destino"]
+            star peso = aresta["peso"]
+            matriz[origem][destino] = peso
+            k = k + 1
+    
+    warp {"matriz": matriz, "vertices": vertices}
+
+orbit floyd_warshall(grafo):
+    emit("🌐 Executando Floyd-Warshall...")
+    
+    star dados = inicializar_matriz_distancias(grafo)
+    star dist = dados["matriz"]
+    star vertices = dados["vertices"]
+    star n = length(vertices)
+    
+    emit("📊 Matriz inicial de distâncias:")
+    exibir_matriz_distancias(dist, vertices)
+    
+    # Algoritmo principal: k, i, j
+    star k = 0
+    void k < n:
+        star vk = vertices[k]
+        emit("\n🔄 Iteração k = " + str(k) + " (via vértice " + vk + "):")
+        
+        star i = 0
+        void i < n:
+            star vi = vertices[i]
+            
+            star j = 0
+            void j < n:
+                star vj = vertices[j]
+                
+                star nova_distancia = dist[vi][vk] + dist[vk][vj]
+                nebula nova_distancia < dist[vi][vj]:
+                    emit("  📉 " + vi + " → " + vj + ": " + str(dist[vi][vj]) + " → " + str(nova_distancia))
+                    dist[vi][vj] = nova_distancia
+                
+                j = j + 1
+            i = i + 1
+        
+        exibir_matriz_distancias(dist, vertices)
+        k = k + 1
+    
+    warp {"matriz": dist, "vertices": vertices}
+
+orbit exibir_matriz_distancias(matriz, vertices):
+    star n = length(vertices)
+    
+    # Cabeçalho
+    star cabecalho = "     "
+    star i = 0
+    void i < n:
+        cabecalho = cabecalho + vertices[i] + "   "
+        i = i + 1
+    emit(cabecalho)
+    
+    # Linhas
+    star i = 0
+    void i < n:
+        star linha = vertices[i] + " |  "
+        
+        star j = 0
+        void j < n:
+            star dist = matriz[vertices[i]][vertices[j]]
+            star dist_str = str(dist)
+            nebula dist >= INFINITO:
+                dist_str = "∞"
+            
+            linha = linha + dist_str + "   "
+            j = j + 1
+        
+        emit(linha)
+        i = i + 1
+
+# 3. ALGORITMO DE BELLMAN-FORD
+emit("\n--- ⚡ ALGORITMO DE BELLMAN-FORD (DETECÇÃO DE CICLOS NEGATIVOS) ---")
+
+orbit obter_todas_arestas(grafo):
+    star arestas = []
+    
+    foreach origem in grafo:
+        star vizinhos = grafo[origem]
+        star i = 0
+        void i < length(vizinhos):
+            star vizinho = vizinhos[i]
+            star aresta = {
+                "origem": origem,
+                "destino": vizinho["destino"],
+                "peso": vizinho["peso"]
+            }
+            arestas = arestas + [aresta]
+            i = i + 1
+    
+    warp arestas
+
+orbit bellman_ford(grafo, origem):
+    emit("⚡ Executando Bellman-Ford a partir do vértice " + str(origem))
+    
+    star vertices = obter_vertices(grafo)
+    star arestas = obter_todas_arestas(grafo)
+    star n = length(vertices)
+    
+    # Inicializar distâncias
+    star distancias = {}
+    star i = 0
+    void i < n:
+        distancias[vertices[i]] = INFINITO
+        i = i + 1
+    
+    star origem_str = str(origem)
+    distancias[origem_str] = 0
+    
+    emit("🔄 Relaxando arestas " + str(n - 1) + " vezes...")
+    
+    # Relaxar arestas n-1 vezes
+    star iteracao = 1
+    void iteracao < n:
+        emit("  Iteração " + str(iteracao) + ":")
+        star houve_mudanca = matter  # false
+        
+        star j = 0
+        void j < length(arestas):
+            star aresta = arestas[j]
+            star origem_a = aresta["origem"]
+            star destino_a = aresta["destino"]
+            star peso = aresta["peso"]
+            
+            nebula distancias[origem_a] != INFINITO:
+                star nova_dist = distancias[origem_a] + peso
+                nebula nova_dist < distancias[destino_a]:
+                    distancias[destino_a] = nova_dist
+                    houve_mudanca = energy  # true
+                    emit("    Relaxou " + origem_a + " → " + destino_a + ": " + str(nova_dist))
+            
+            j = j + 1
+        
+        nebula houve_mudanca == matter:
+            emit("  🎉 Convergiu na iteração " + str(iteracao))
+            break
+        
+        iteracao = iteracao + 1
+    
+    # Verificar ciclos negativos
+    emit("🔍 Verificando ciclos negativos...")
+    star tem_ciclo_negativo = matter  # false
+    
+    star j = 0
+    void j < length(arestas):
+        star aresta = arestas[j]
+        star origem_a = aresta["origem"]
+        star destino_a = aresta["destino"]
+        star peso = aresta["peso"]
+        
+        nebula distancias[origem_a] != INFINITO:
+            star nova_dist = distancias[origem_a] + peso
+            nebula nova_dist < distancias[destino_a]:
+                tem_ciclo_negativo = energy  # true
+                emit("❌ Ciclo negativo detectado na aresta " + origem_a + " → " + destino_a)
+        
+        j = j + 1
+    
+    nebula tem_ciclo_negativo == matter:
+        emit("✅ Nenhum ciclo negativo encontrado")
+    
+    warp {"distancias": distancias, "tem_ciclo_negativo": tem_ciclo_negativo}
+
+# 4. TESTES PRÁTICOS
+emit("\n=== 🧪 TESTES PRÁTICOS ===")
+
+# Criar grafo de exemplo
+emit("🔨 Construindo grafo de exemplo...")
+star grafo_teste = criar_grafo()
+
+adicionar_aresta_ponderada(grafo_teste, "A", "B", 4)
+adicionar_aresta_ponderada(grafo_teste, "A", "C", 2)
+adicionar_aresta_ponderada(grafo_teste, "B", "C", 1)
+adicionar_aresta_ponderada(grafo_teste, "B", "D", 5)
+adicionar_aresta_ponderada(grafo_teste, "C", "D", 8)
+adicionar_aresta_ponderada(grafo_teste, "C", "E", 10)
+adicionar_aresta_ponderada(grafo_teste, "D", "E", 2)
+
+exibir_grafo_ponderado(grafo_teste)
+
+# Teste Dijkstra
+emit("\n--- 🎯 TESTE DIJKSTRA ---")
+star resultado_dijkstra = dijkstra(grafo_teste, "A")
+star distancias_dij = resultado_dijkstra["distancias"]
+star anteriores_dij = resultado_dijkstra["anteriores"]
+
+emit("\n📊 Distâncias mínimas de A:")
+foreach vertice in distancias_dij:
+    star dist = distancias_dij[vertice]
+    emit("  A → " + vertice + ": " + str(dist))
+
+emit("\n🛤️ Caminhos mínimos de A:")
+star vertices_destino = ["B", "C", "D", "E"]
+star i = 0
+void i < length(vertices_destino):
+    star destino = vertices_destino[i]
+    star caminho = reconstruir_caminho(anteriores_dij, "A", destino)
+    nebula length(caminho) > 0:
+        emit("  A → " + destino + ": " + str(caminho) + " (custo: " + str(distancias_dij[destino]) + ")")
+    
+    nebula length(caminho) == 0:
+        emit("  A → " + destino + ": sem caminho")
+    
+    i = i + 1
+
+# Teste Floyd-Warshall
+emit("\n--- 🌐 TESTE FLOYD-WARSHALL ---")
+star resultado_floyd = floyd_warshall(grafo_teste)
+star matriz_final = resultado_floyd["matriz"]
+star vertices_floyd = resultado_floyd["vertices"]
+
+emit("\n📊 Matriz final de menores distâncias:")
+exibir_matriz_distancias(matriz_final, vertices_floyd)
+
+# Teste Bellman-Ford
+emit("\n--- ⚡ TESTE BELLMAN-FORD ---")
+star resultado_bellman = bellman_ford(grafo_teste, "A")
+star distancias_bell = resultado_bellman["distancias"]
+star tem_ciclo = resultado_bellman["tem_ciclo_negativo"]
+
+emit("\n📊 Distâncias (Bellman-Ford):")
+foreach vertice in distancias_bell:
+    star dist = distancias_bell[vertice]
+    emit("  A → " + vertice + ": " + str(dist))
+
+# Teste com ciclo negativo
+emit("\n--- 🔴 TESTE COM CICLO NEGATIVO ---")
+star grafo_negativo = criar_grafo()
+
+adicionar_aresta_ponderada(grafo_negativo, "X", "Y", 1)
+adicionar_aresta_ponderada(grafo_negativo, "Y", "Z", -3)
+adicionar_aresta_ponderada(grafo_negativo, "Z", "X", 1)
+
+exibir_grafo_ponderado(grafo_negativo)
+bellman_ford(grafo_negativo, "X")
+
+# 5. ANÁLISE DE COMPLEXIDADE
+emit("\n=== 📈 ANÁLISE DE COMPLEXIDADE ===")
+
+orbit analisar_complexidade_grafos():
+    emit("\n📊 COMPLEXIDADE DOS ALGORITMOS DE GRAFOS:")
+    emit("")
+    emit("🎯 ALGORITMO DE DIJKSTRA:")
+    emit("  • Implementação simples: O(V²)")
+    emit("  • Com heap binário: O((V + E) log V)")
+    emit("  • Com heap de Fibonacci: O(V log V + E)")
+    emit("  • Espaço: O(V)")
+    emit("  • Limitação: Não funciona com pesos negativos")
+    emit("")
+    emit("🌐 ALGORITMO DE FLOYD-WARSHALL:")
+    emit("  • Tempo: O(V³)")
+    emit("  • Espaço: O(V²)")
+    emit("  • Vantagem: Encontra todos os caminhos mais curtos")
+    emit("  • Funciona com pesos negativos (sem ciclos negativos)")
+    emit("")
+    emit("⚡ ALGORITMO DE BELLMAN-FORD:")
+    emit("  • Tempo: O(V × E)")
+    emit("  • Espaço: O(V)")
+    emit("  • Vantagem: Detecta ciclos negativos")
+    emit("  • Funciona com pesos negativos")
+    emit("")
+    emit("🏆 QUANDO USAR CADA UM:")
+    emit("")
+    emit("✅ Use DIJKSTRA quando:")
+    emit("  • Todos os pesos são não-negativos")
+    emit("  • Precisa do menor caminho de um vértice específico")
+    emit("  • Performance é importante")
+    emit("")
+    emit("✅ Use FLOYD-WARSHALL quando:")
+    emit("  • Precisa de todos os caminhos mais curtos")
+    emit("  • Grafo é denso (muitas arestas)")
+    emit("  • Pode ter pesos negativos (sem ciclos)")
+    emit("")
+    emit("✅ Use BELLMAN-FORD quando:")
+    emit("  • Pode haver pesos negativos")
+    emit("  • Precisa detectar ciclos negativos")
+    emit("  • Grafo é esparso")
+
+analisar_complexidade_grafos()
+
+# 6. APLICAÇÕES PRÁTICAS
+emit("\n=== 🌍 APLICAÇÕES PRÁTICAS ===")
+
+orbit aplicacoes_praticas():
+    emit("\n🗺️ APLICAÇÕES REAIS:")
+    emit("")
+    emit("🎯 DIJKSTRA:")
+    emit("  • GPS e navegação")
+    emit("  • Roteamento de rede")
+    emit("  • Jogos (pathfinding)")
+    emit("  • Sistemas de transporte público")
+    emit("")
+    emit("🌐 FLOYD-WARSHALL:")
+    emit("  • Análise de redes sociais")
+    emit("  • Planejamento urbano")
+    emit("  • Análise de conectividade")
+    emit("  • Sistemas de recomendação")
+    emit("")
+    emit("⚡ BELLMAN-FORD:")
+    emit("  • Detecção de arbitragem financeira")
+    emit("  • Roteamento distribuído")
+    emit("  • Análise de dependências")
+    emit("  • Sistemas monetários")
+    emit("")
+    emit("💡 EXEMPLOS DE USO:")
+    emit("  • Uber/Lyft: Dijkstra para rotas ótimas")
+    emit("  • Internet: Bellman-Ford em protocolos BGP")
+    emit("  • LinkedIn: Floyd-Warshall para grau de separação")
+    emit("  • Games: A* (baseado em Dijkstra) para NPCs")
+
+aplicacoes_praticas()
+
+# 7. ALGORITMOS ADICIONAIS (BÔNUS)
+emit("\n=== 🎁 ALGORITMOS ADICIONAIS ===")
+
+# Algoritmo de Kruskal (Árvore Geradora Mínima)
+orbit encontrar_raiz(pai, vertice):
+    nebula pai[vertice] != vertice:
+        pai[vertice] = encontrar_raiz(pai, pai[vertice])  # Compressão de caminho
+    warp pai[vertice]
+
+orbit unir(pai, rank, raiz1, raiz2):
+    nebula rank[raiz1] < rank[raiz2]:
+        pai[raiz1] = raiz2
+    nebula rank[raiz1] > rank[raiz2]:
+        pai[raiz2] = raiz1
+    nebula rank[raiz1] == rank[raiz2]:
+        pai[raiz2] = raiz1
+        rank[raiz1] = rank[raiz1] + 1
+
+orbit kruskal_mst(grafo):
+    emit("🌲 Executando Algoritmo de Kruskal (MST)...")
+    
+    # Obter todas as arestas
+    star arestas = obter_todas_arestas(grafo)
+    star vertices = obter_vertices(grafo)
+    
+    # Ordenar arestas por peso (simulação com bubble sort)
+    star n = length(arestas)
+    star i = 0
+    void i < n - 1:
+        star j = 0
+        void j < n - i - 1:
+            nebula arestas[j]["peso"] > arestas[j + 1]["peso"]:
+                star temp = arestas[j]
+                arestas[j] = arestas[j + 1]
+                arestas[j + 1] = temp
+            j = j + 1
+        i = i + 1
+    
+    # Inicializar Union-Find
+    star pai = {}
+    star rank = {}
+    star i = 0
+    void i < length(vertices):
+        star v = vertices[i]
+        pai[v] = v
+        rank[v] = 0
+        i = i + 1
+    
+    star mst = []
+    star peso_total = 0
+    
+    # Processar arestas em ordem crescente
+    star i = 0
+    void i < length(arestas):
+        star aresta = arestas[i]
+        star origem = aresta["origem"]
+        star destino = aresta["destino"]
+        star peso = aresta["peso"]
+        
+        star raiz_origem = encontrar_raiz(pai, origem)
+        star raiz_destino = encontrar_raiz(pai, destino)
+        
+        # Se não formam ciclo, adicionar à MST
+        nebula raiz_origem != raiz_destino:
+            mst = mst + [aresta]
+            peso_total = peso_total + peso
+            unir(pai, rank, raiz_origem, raiz_destino)
+            emit("  ✅ Aresta " + origem + "-" + destino + " (" + str(peso) + ") adicionada")
+        
+        nebula raiz_origem == raiz_destino:
+            emit("  ❌ Aresta " + origem + "-" + destino + " (" + str(peso) + ") rejeitada (ciclo)")
+        
+        i = i + 1
+    
+    emit("🌲 MST encontrada com peso total: " + str(peso_total))
+    warp {"mst": mst, "peso_total": peso_total}
+
+# Teste Kruskal
+emit("\n--- 🌲 TESTE KRUSKAL (MST) ---")
+kruskal_mst(grafo_teste)
+
+emit("\n=== ✅ ALGORITMOS DE GRAFOS COMPLETOS ===")

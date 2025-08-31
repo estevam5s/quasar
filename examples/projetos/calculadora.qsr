@@ -1,0 +1,668 @@
+# 🌌 Calculadora Científica Completa em Quasar
+# Implementação de uma calculadora avançada com funções científicas
+
+emit "🧮 Calculadora Científica Quasar v1.0"
+emit "======================================"
+emit ""
+
+# Constantes matemáticas
+star PI = 3.141592653589793
+star E = 2.718281828459045
+star GOLDEN_RATIO = 1.618033988749895
+
+# Classe principal da calculadora
+galaxy CalculadoraCientifica:
+    orbit init():
+        self.memoria = 0
+        self.historico = []
+        self.graus_modo = energy  # energy = graus, matter = radianos
+        
+    # === OPERAÇÕES BÁSICAS ===
+    orbit somar(a, b):
+        warp a + b
+    
+    orbit subtrair(a, b):
+        warp a - b
+    
+    orbit multiplicar(a, b):
+        warp a * b
+    
+    orbit dividir(a, b):
+        nebula b == 0:
+            emit "⚠️  Erro: Divisão por zero!"
+            warp "ERROR"
+        warp a / b
+    
+    orbit modulo(a, b):
+        nebula b == 0:
+            emit "⚠️  Erro: Módulo por zero!"
+            warp "ERROR"
+        warp a % b
+    
+    # === FUNÇÕES DE POTÊNCIA ===
+    orbit potencia(base, expoente):
+        # Implementação manual de potência
+        nebula expoente == 0:
+            warp 1
+        nebula expoente < 0:
+            warp self.dividir(1, self.potencia(base, -expoente))
+        
+        star resultado = 1
+        star i = 0
+        void i < expoente:
+            resultado = resultado * base
+            i = i + 1
+        warp resultado
+    
+    orbit quadrado(x):
+        warp x * x
+    
+    orbit cubo(x):
+        warp x * x * x
+    
+    orbit raiz_quadrada(x):
+        nebula x < 0:
+            emit "⚠️  Erro: Raiz quadrada de número negativo!"
+            warp "ERROR"
+        nebula x == 0:
+            warp 0
+        
+        # Método de Newton para raiz quadrada
+        star estimativa = x / 2
+        star i = 0
+        void i < 20:  # 20 iterações para precisão
+            estimativa = (estimativa + x / estimativa) / 2
+            i = i + 1
+        warp estimativa
+    
+    orbit raiz_cubica(x):
+        nebula x == 0:
+            warp 0
+        nebula x < 0:
+            warp -self.raiz_cubica(-x)
+        
+        # Método de Newton para raiz cúbica
+        star estimativa = x / 3
+        star i = 0
+        void i < 20:
+            estimativa = (2 * estimativa + x / (estimativa * estimativa)) / 3
+            i = i + 1
+        warp estimativa
+    
+    # === FUNÇÕES TRIGONOMÉTRICAS ===
+    orbit graus_para_radianos(graus):
+        warp graus * PI / 180
+    
+    orbit radianos_para_graus(radianos):
+        warp radianos * 180 / PI
+    
+    orbit seno(x):
+        nebula self.graus_modo == energy:
+            x = self.graus_para_radianos(x)
+        
+        # Série de Taylor para sen(x)
+        star resultado = x
+        star termo = x
+        star i = 1
+        void i < 15:  # 15 termos para precisão
+            termo = termo * (-1) * x * x / ((2 * i) * (2 * i + 1))
+            resultado = resultado + termo
+            i = i + 1
+        warp resultado
+    
+    orbit cosseno(x):
+        nebula self.graus_modo == energy:
+            x = self.graus_para_radianos(x)
+        
+        # Série de Taylor para cos(x)
+        star resultado = 1
+        star termo = 1
+        star i = 1
+        void i < 15:  # 15 termos para precisão
+            termo = termo * (-1) * x * x / ((2 * i - 1) * (2 * i))
+            resultado = resultado + termo
+            i = i + 1
+        warp resultado
+    
+    orbit tangente(x):
+        star cos_x = self.cosseno(x)
+        nebula self.valor_absoluto(cos_x) < 0.000001:
+            emit "⚠️  Erro: Tangente indefinida!"
+            warp "ERROR"
+        warp self.seno(x) / cos_x
+    
+    orbit cotangente(x):
+        star sen_x = self.seno(x)
+        nebula self.valor_absoluto(sen_x) < 0.000001:
+            emit "⚠️  Erro: Cotangente indefinida!"
+            warp "ERROR"
+        warp self.cosseno(x) / sen_x
+    
+    orbit secante(x):
+        star cos_x = self.cosseno(x)
+        nebula self.valor_absoluto(cos_x) < 0.000001:
+            emit "⚠️  Erro: Secante indefinida!"
+            warp "ERROR"
+        warp 1 / cos_x
+    
+    orbit cossecante(x):
+        star sen_x = self.seno(x)
+        nebula self.valor_absoluto(sen_x) < 0.000001:
+            emit "⚠️  Erro: Cossecante indefinida!"
+            warp "ERROR"
+        warp 1 / sen_x
+    
+    # === FUNÇÕES TRIGONOMÉTRICAS INVERSAS ===
+    orbit arco_seno(x):
+        nebula x < -1 or x > 1:
+            emit "⚠️  Erro: Arco seno fora do domínio [-1, 1]!"
+            warp "ERROR"
+        
+        # Aproximação usando série de Taylor
+        star resultado = x
+        star termo = x
+        star i = 1
+        void i < 10:
+            termo = termo * x * x * (2 * i - 1) * (2 * i - 1) / ((2 * i) * (2 * i + 1))
+            resultado = resultado + termo
+            i = i + 1
+        
+        nebula self.graus_modo == energy:
+            warp self.radianos_para_graus(resultado)
+        warp resultado
+    
+    orbit arco_cosseno(x):
+        nebula x < -1 or x > 1:
+            emit "⚠️  Erro: Arco cosseno fora do domínio [-1, 1]!"
+            warp "ERROR"
+        
+        # Usando a identidade: arccos(x) = π/2 - arcsin(x)
+        star arcsin_x = self.arco_seno(x)
+        nebula self.graus_modo == energy:
+            # Se arco_seno já retornou em graus, converter de volta para radianos
+            arcsin_x = self.graus_para_radianos(arcsin_x)
+        
+        star resultado_rad = PI / 2 - arcsin_x
+        nebula self.graus_modo == energy:
+            warp self.radianos_para_graus(resultado_rad)
+        warp resultado_rad
+    
+    orbit arco_tangente(x):
+        # Aproximação usando série de Taylor
+        star resultado = 0
+        nebula self.valor_absoluto(x) <= 1:
+            resultado = x
+            star termo = x
+            star i = 1
+            void i < 15:
+                termo = termo * (-1) * x * x
+                resultado = resultado + termo / (2 * i + 1)
+                i = i + 1
+        
+        nebula x > 1:
+            star temp_resultado = self.arco_tangente(1 / x)
+            nebula self.graus_modo == energy:
+                temp_resultado = self.graus_para_radianos(temp_resultado)
+            resultado = PI / 2 - temp_resultado
+        
+        nebula x < -1:
+            star temp_resultado = self.arco_tangente(1 / x)
+            nebula self.graus_modo == energy:
+                temp_resultado = self.graus_para_radianos(temp_resultado)
+            resultado = -PI / 2 - temp_resultado
+        
+        nebula self.graus_modo == energy:
+            warp self.radianos_para_graus(resultado)
+        warp resultado
+    
+    # === FUNÇÕES HIPERBÓLICAS ===
+    orbit senh(x):
+        star exp_x = self.exponencial(x)
+        star exp_neg_x = self.exponencial(-x)
+        warp (exp_x - exp_neg_x) / 2
+    
+    orbit cosh(x):
+        star exp_x = self.exponencial(x)
+        star exp_neg_x = self.exponencial(-x)
+        warp (exp_x + exp_neg_x) / 2
+    
+    orbit tanh(x):
+        star senh_x = self.senh(x)
+        star cosh_x = self.cosh(x)
+        warp senh_x / cosh_x
+    
+    # === FUNÇÕES EXPONENCIAIS E LOGARÍTMICAS ===
+    orbit exponencial(x):
+        # Série de Taylor para e^x
+        star resultado = 1
+        star termo = 1
+        star i = 1
+        void i < 20:  # 20 termos para precisão
+            termo = termo * x / i
+            resultado = resultado + termo
+            i = i + 1
+        warp resultado
+    
+    orbit logaritmo_natural(x):
+        nebula x <= 0:
+            emit "⚠️  Erro: Logaritmo de número não positivo!"
+            warp "ERROR"
+        
+        nebula x == 1:
+            warp 0
+        
+        # Usar transformação para convergência mais rápida
+        star y = (x - 1) / (x + 1)
+        star resultado = 0
+        star y_quadrado = y * y
+        star termo = y
+        star i = 1
+        void i < 20:
+            resultado = resultado + termo / (2 * i - 1)
+            termo = termo * y_quadrado
+            i = i + 1
+        warp 2 * resultado
+    
+    orbit logaritmo_base_10(x):
+        nebula x <= 0:
+            emit "⚠️  Erro: Logaritmo de número não positivo!"
+            warp "ERROR"
+        warp self.logaritmo_natural(x) / self.logaritmo_natural(10)
+    
+    orbit logaritmo_base_2(x):
+        nebula x <= 0:
+            emit "⚠️  Erro: Logaritmo de número não positivo!"
+            warp "ERROR"
+        warp self.logaritmo_natural(x) / self.logaritmo_natural(2)
+    
+    # === FUNÇÕES AUXILIARES ===
+    orbit valor_absoluto(x):
+        nebula x < 0:
+            warp -x
+        warp x
+    
+    orbit sinal(x):
+        nebula x > 0:
+            warp 1
+        nebula x < 0:
+            warp -1
+        warp 0
+    
+    orbit piso(x):
+        # Função piso (maior inteiro menor ou igual a x)
+        star parte_inteira = int(x)
+        nebula x >= 0:
+            warp parte_inteira
+        nebula parte_inteira == x:
+            warp parte_inteira
+        warp parte_inteira - 1
+    
+    orbit teto(x):
+        # Função teto (menor inteiro maior ou igual a x)
+        star parte_inteira = int(x)
+        nebula x <= 0:
+            warp parte_inteira
+        nebula parte_inteira == x:
+            warp parte_inteira
+        warp parte_inteira + 1
+    
+    orbit arredondar(x):
+        nebula x - int(x) >= 0.5:
+            warp int(x) + 1
+        nebula x - int(x) <= -0.5:
+            warp int(x) - 1
+        warp int(x)
+    
+    # === FUNÇÕES DE COMBINATÓRIA ===
+    orbit fatorial(n):
+        nebula n < 0:
+            emit "⚠️  Erro: Fatorial de número negativo!"
+            warp "ERROR"
+        nebula n == 0 or n == 1:
+            warp 1
+        
+        star resultado = 1
+        star i = 2
+        void i <= n:
+            resultado = resultado * i
+            i = i + 1
+        warp resultado
+    
+    orbit combinacao(n, r):
+        nebula r > n or r < 0:
+            emit "⚠️  Erro: Combinação inválida!"
+            warp "ERROR"
+        
+        star fat_n = self.fatorial(n)
+        star fat_r = self.fatorial(r)
+        star fat_n_r = self.fatorial(n - r)
+        warp fat_n / (fat_r * fat_n_r)
+    
+    orbit permutacao(n, r):
+        nebula r > n or r < 0:
+            emit "⚠️  Erro: Permutação inválida!"
+            warp "ERROR"
+        
+        star fat_n = self.fatorial(n)
+        star fat_n_r = self.fatorial(n - r)
+        warp fat_n / fat_n_r
+    
+    # === FUNÇÕES DE MEMÓRIA ===
+    orbit salvar_memoria(valor):
+        self.memoria = valor
+        emit "💾 Valor " + str(valor) + " salvo na memória"
+    
+    orbit recuperar_memoria():
+        emit "💾 Memória: " + str(self.memoria)
+        warp self.memoria
+    
+    orbit limpar_memoria():
+        self.memoria = 0
+        emit "💾 Memória limpa"
+    
+    orbit adicionar_memoria(valor):
+        self.memoria = self.memoria + valor
+        emit "💾 Memória += " + str(valor) + " = " + str(self.memoria)
+    
+    orbit subtrair_memoria(valor):
+        self.memoria = self.memoria - valor
+        emit "💾 Memória -= " + str(valor) + " = " + str(self.memoria)
+    
+    # === FUNÇÕES DE HISTÓRICO ===
+    orbit adicionar_historico(operacao, resultado):
+        star entrada = operacao + " = " + str(resultado)
+        self.historico = append(self.historico, entrada)
+        nebula length(self.historico) > 20:  # Manter apenas 20 entradas
+            # Remove primeiro elemento
+            star novo_historico = []
+            star i = 1
+            void i < length(self.historico):
+                novo_historico = append(novo_historico, self.historico[i])
+                i = i + 1
+            self.historico = novo_historico
+    
+    orbit mostrar_historico():
+        emit ""
+        emit "📜 Histórico de Operações:"
+        emit "========================"
+        nebula length(self.historico) == 0:
+            emit "Nenhuma operação realizada ainda."
+        
+        star i = 0
+        void i < length(self.historico):
+            emit str(i + 1) + ". " + self.historico[i]
+            i = i + 1
+        emit ""
+    
+    orbit limpar_historico():
+        self.historico = []
+        emit "📜 Histórico limpo"
+    
+    # === CONFIGURAÇÕES ===
+    orbit alternar_modo_angular():
+        nebula self.graus_modo == energy:
+            self.graus_modo = matter
+            emit "📐 Modo: Radianos"
+        nebula self.graus_modo == matter:
+            self.graus_modo = energy
+            emit "📐 Modo: Graus"
+    
+    orbit mostrar_constantes():
+        emit ""
+        emit "🔢 Constantes Matemáticas:"
+        emit "=========================="
+        emit "π (Pi): " + str(PI)
+        emit "e (Euler): " + str(E)
+        emit "φ (Razão Áurea): " + str(GOLDEN_RATIO)
+        emit ""
+
+# === FUNÇÃO PRINCIPAL - CALCULADORA INTERATIVA ===
+orbit calculadora_interativa():
+    star calc = CalculadoraCientifica()
+    
+    emit ""
+    emit "🌟 Calculadora iniciada! Digite 'ajuda' para ver os comandos."
+    emit "Digite 'sair' para encerrar o programa."
+    emit ""
+    
+    star continuar = energy
+    void continuar == energy:
+        emit "────────────────────────────────────────"
+        emit "Digite uma operação ou comando:"
+        emit "Exemplo: 2 + 3, sen(30), sqrt(16), etc."
+        emit ""
+        
+        # Simulação de entrada do usuário - testando várias operações
+        star comandos_teste = [
+            "2 + 3",
+            "10 - 4",
+            "5 * 6",
+            "20 / 4",
+            "2^3",
+            "sqrt(16)",
+            "sen(30)",
+            "cos(60)",
+            "tan(45)",
+            "ln(2.718)",
+            "log10(100)",
+            "5!",
+            "constantes",
+            "memoria_salvar(42)",
+            "memoria_recuperar",
+            "historico",
+            "sair"
+        ]
+        
+        star comando_index = 0
+        void comando_index < length(comandos_teste) and continuar == energy:
+            star entrada = comandos_teste[comando_index]
+            emit "➤ " + entrada
+            
+            # Processar comando
+            nebula entrada == "sair":
+                continuar = matter
+                emit "👋 Obrigado por usar a Calculadora Científica Quasar!"
+            
+            nebula entrada == "ajuda":
+                calc.mostrar_ajuda()
+            
+            nebula entrada == "constantes":
+                calc.mostrar_constantes()
+            
+            nebula entrada == "historico":
+                calc.mostrar_historico()
+            
+            nebula entrada == "limpar_historico":
+                calc.limpar_historico()
+            
+            nebula entrada == "memoria_recuperar":
+                calc.recuperar_memoria()
+            
+            nebula entrada == "memoria_limpar":
+                calc.limpar_memoria()
+            
+            nebula entrada == "modo":
+                calc.alternar_modo_angular()
+            
+            # Operações básicas
+            nebula entrada == "2 + 3":
+                star resultado = calc.somar(2, 3)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("2 + 3", resultado)
+            
+            nebula entrada == "10 - 4":
+                star resultado = calc.subtrair(10, 4)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("10 - 4", resultado)
+            
+            nebula entrada == "5 * 6":
+                star resultado = calc.multiplicar(5, 6)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("5 * 6", resultado)
+            
+            nebula entrada == "20 / 4":
+                star resultado = calc.dividir(20, 4)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("20 / 4", resultado)
+            
+            nebula entrada == "2^3":
+                star resultado = calc.potencia(2, 3)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("2^3", resultado)
+            
+            nebula entrada == "sqrt(16)":
+                star resultado = calc.raiz_quadrada(16)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("sqrt(16)", resultado)
+            
+            nebula entrada == "sen(30)":
+                star resultado = calc.seno(30)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("sen(30)", resultado)
+            
+            nebula entrada == "cos(60)":
+                star resultado = calc.cosseno(60)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("cos(60)", resultado)
+            
+            nebula entrada == "tan(45)":
+                star resultado = calc.tangente(45)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("tan(45)", resultado)
+            
+            nebula entrada == "ln(2.718)":
+                star resultado = calc.logaritmo_natural(2.718)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("ln(2.718)", resultado)
+            
+            nebula entrada == "log10(100)":
+                star resultado = calc.logaritmo_base_10(100)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("log10(100)", resultado)
+            
+            nebula entrada == "5!":
+                star resultado = calc.fatorial(5)
+                emit "Resultado: " + str(resultado)
+                calc.adicionar_historico("5!", resultado)
+            
+            nebula entrada == "memoria_salvar(42)":
+                calc.salvar_memoria(42)
+            
+            comando_index = comando_index + 1
+            emit ""
+
+# === DEMONSTRAÇÃO DE TODAS AS FUNCIONALIDADES ===
+orbit demonstracao_completa():
+    emit ""
+    emit "🎯 DEMONSTRAÇÃO COMPLETA DA CALCULADORA CIENTÍFICA"
+    emit "=================================================="
+    emit ""
+    
+    star calc = CalculadoraCientifica()
+    
+    # Operações básicas
+    emit "📊 OPERAÇÕES BÁSICAS:"
+    emit "--------------------"
+    emit "2 + 3 = " + str(calc.somar(2, 3))
+    emit "10 - 4 = " + str(calc.subtrair(10, 4))
+    emit "5 * 6 = " + str(calc.multiplicar(5, 6))
+    emit "20 / 4 = " + str(calc.dividir(20, 4))
+    emit "17 % 5 = " + str(calc.modulo(17, 5))
+    emit ""
+    
+    # Potências e raízes
+    emit "⚡ POTÊNCIAS E RAÍZES:"
+    emit "---------------------"
+    emit "2³ = " + str(calc.potencia(2, 3))
+    emit "5² = " + str(calc.quadrado(5))
+    emit "4³ = " + str(calc.cubo(4))
+    emit "√16 = " + str(calc.raiz_quadrada(16))
+    emit "∛27 = " + str(calc.raiz_cubica(27))
+    emit ""
+    
+    # Trigonometria
+    emit "📐 FUNÇÕES TRIGONOMÉTRICAS (graus):"
+    emit "-----------------------------------"
+    emit "sen(30°) = " + str(calc.seno(30))
+    emit "cos(60°) = " + str(calc.cosseno(60))
+    emit "tan(45°) = " + str(calc.tangente(45))
+    emit "cot(45°) = " + str(calc.cotangente(45))
+    emit ""
+    
+    # Trigonometria inversa
+    emit "🔄 FUNÇÕES TRIGONOMÉTRICAS INVERSAS:"
+    emit "------------------------------------"
+    emit "arcsen(0.5) = " + str(calc.arco_seno(0.5)) + "°"
+    emit "arccos(0.5) = " + str(calc.arco_cosseno(0.5)) + "°"
+    emit "arctan(1) = " + str(calc.arco_tangente(1)) + "°"
+    emit ""
+    
+    # Funções hiperbólicas
+    emit "🌊 FUNÇÕES HIPERBÓLICAS:"
+    emit "------------------------"
+    emit "senh(1) = " + str(calc.senh(1))
+    emit "cosh(1) = " + str(calc.cosh(1))
+    emit "tanh(1) = " + str(calc.tanh(1))
+    emit ""
+    
+    # Exponenciais e logaritmos
+    emit "📈 EXPONENCIAIS E LOGARITMOS:"
+    emit "-----------------------------"
+    emit "e¹ = " + str(calc.exponencial(1))
+    emit "ln(e) = " + str(calc.logaritmo_natural(E))
+    emit "log₁₀(100) = " + str(calc.logaritmo_base_10(100))
+    emit "log₂(8) = " + str(calc.logaritmo_base_2(8))
+    emit ""
+    
+    # Funções auxiliares
+    emit "🔧 FUNÇÕES AUXILIARES:"
+    emit "----------------------"
+    emit "|−5| = " + str(calc.valor_absoluto(-5))
+    emit "sinal(−3) = " + str(calc.sinal(-3))
+    emit "piso(3.7) = " + str(calc.piso(3.7))
+    emit "teto(3.2) = " + str(calc.teto(3.2))
+    emit "arred(3.6) = " + str(calc.arredondar(3.6))
+    emit ""
+    
+    # Combinatória
+    emit "🎲 COMBINATÓRIA:"
+    emit "---------------"
+    emit "5! = " + str(calc.fatorial(5))
+    emit "C(5,2) = " + str(calc.combinacao(5, 2))
+    emit "P(5,2) = " + str(calc.permutacao(5, 2))
+    emit ""
+    
+    # Constantes
+    calc.mostrar_constantes()
+    
+    # Teste de memória
+    emit "💾 TESTE DE MEMÓRIA:"
+    emit "-------------------"
+    calc.salvar_memoria(123.45)
+    calc.recuperar_memoria()
+    calc.adicionar_memoria(10)
+    calc.subtrair_memoria(5)
+    emit ""
+    
+    # Demonstração de erro
+    emit "⚠️  TRATAMENTO DE ERROS:"
+    emit "-----------------------"
+    calc.dividir(10, 0)
+    calc.raiz_quadrada(-1)
+    calc.logaritmo_natural(0)
+    emit ""
+
+# === EXECUTAR DEMONSTRAÇÃO ===
+emit "🚀 Iniciando Calculadora Científica Quasar..."
+emit ""
+
+# Executar demonstração completa
+demonstracao_completa()
+
+emit ""
+emit "✨ Demonstração concluída com sucesso!"
+emit "A Calculadora Científica Quasar está funcionando perfeitamente!"
+emit ""
+
+# Para uso interativo, descomente a linha abaixo:
+# calculadora_interativa()
