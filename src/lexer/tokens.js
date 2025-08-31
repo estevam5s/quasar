@@ -52,6 +52,7 @@ const TokenType = {
     AND: 'AND',
     OR: 'OR',
     NOT: 'NOT',
+    IN: 'IN',               // in
 
     // Atribuição
     ASSIGN: 'ASSIGN',       // =
@@ -69,6 +70,11 @@ const TokenType = {
     DOT: 'DOT',
     COLON: 'COLON',
     ARROW: 'ARROW',         // ->
+    LAMBDA: 'LAMBDA',       // =>
+    MATCH: 'MATCH',         // match
+    CASE: 'CASE',           // case
+    DEFAULT: 'DEFAULT',     // default
+    FOREACH: 'FOREACH',     // foreach
 
     // Especiais
     NEWLINE: 'NEWLINE',

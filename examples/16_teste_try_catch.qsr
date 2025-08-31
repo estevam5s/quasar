@@ -1,0 +1,29 @@
+# Teste Try/Catch
+
+emit("=== Testando Try/Catch ===")
+
+# Teste 1: Try/Catch básico
+emit("--- Teste 1: Try/Catch básico ---")
+nova:
+    emit("Executando código no try")
+    star x = 10 / 0  # Divisão por zero
+    emit("Esta linha não deveria aparecer")
+eclipse erro:
+    emit("Erro capturado: " + erro)
+cosmos:
+    emit("Finally sempre executa")
+
+emit("Programa continua...")
+
+# Teste 2: Try sem erro
+emit("--- Teste 2: Try sem erro ---")
+nova:
+    emit("Código sem erro")
+    star resultado = 10 + 5
+    emit("Resultado: " + str(resultado))
+eclipse erro:
+    emit("Este catch não deve executar: " + erro)
+cosmos:
+    emit("Finally executado com sucesso")
+
+emit("=== Testes Try/Catch concluídos ===")

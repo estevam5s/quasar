@@ -38,7 +38,12 @@ class Lexer {
             ['super', TokenType.SUPER],
             ['and', TokenType.AND],
             ['or', TokenType.OR],
-            ['not', TokenType.NOT]
+            ['not', TokenType.NOT],
+            ['in', TokenType.IN],
+            ['match', TokenType.MATCH],
+            ['case', TokenType.CASE],
+            ['default', TokenType.DEFAULT],
+            ['foreach', TokenType.FOREACH]
         ]);
     }
 
@@ -142,7 +147,13 @@ class Lexer {
                 this.addToken(this.match('=') ? TokenType.NOT_EQUAL : TokenType.NOT);
                 break;
             case '=':
-                this.addToken(this.match('=') ? TokenType.EQUAL : TokenType.ASSIGN);
+                if (this.match('=')) {
+                    this.addToken(TokenType.EQUAL);
+                } else if (this.match('>')) {
+                    this.addToken(TokenType.LAMBDA);
+                } else {
+                    this.addToken(TokenType.ASSIGN);
+                }
                 break;
             case '<':
                 this.addToken(this.match('=') ? TokenType.LESS_EQUAL : TokenType.LESS);

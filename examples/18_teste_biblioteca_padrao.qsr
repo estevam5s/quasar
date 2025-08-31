@@ -1,0 +1,63 @@
+# Teste da Biblioteca Padrão Rica
+
+emit("=== 📚 TESTANDO BIBLIOTECA PADRÃO RICA ===")
+
+# Funções matemáticas
+emit("--- Funções Matemáticas ---")
+emit("abs(-10) = " + str(abs(-10)))
+emit("max(5, 8) = " + str(max(5, 8)))
+emit("min(5, 8) = " + str(min(5, 8)))
+emit("sqrt(16) = " + str(sqrt(16)))
+
+# Funções de string
+emit("--- Funções de String ---")
+star texto = "Quasar Programming"
+emit("Original: " + texto)
+emit("Upper: " + upper(texto))
+emit("Lower: " + lower(texto))
+
+star frase = "Hello,World,Programming"
+star palavras = split(frase, ",")
+emit("Split result:")
+emit(palavras)
+emit("Join result: " + join(palavras, " | "))
+
+# Funções de lista
+emit("--- Funções de Lista ---")
+star numeros = [3, 1, 4, 1, 5, 9, 2, 6]
+emit("Lista original: " + str(numeros))
+emit("Ordenada: " + str(sort(numeros)))
+emit("Reversa: " + str(reverse(numeros)))
+
+star minha_lista = [1, 2, 3]
+push(minha_lista, 4)
+emit("Após push(4): " + str(minha_lista))
+star ultimo = pop(minha_lista)
+emit("Pop result: " + str(ultimo))
+emit("Lista após pop: " + str(minha_lista))
+
+# Funções de data/hora
+emit("--- Funções de Data/Hora ---")
+emit("Data atual: " + date())
+emit("Hora atual: " + time())
+emit("Timestamp: " + str(now()))
+
+# Funções de conversão
+emit("--- Funções de Conversão ---")
+emit("int('42') = " + str(int("42")))
+emit("float('3.14') = " + str(float("3.14")))
+emit("range(5): " + str(range(5)))
+
+# Funções aleatórias
+emit("--- Funções Aleatórias ---")
+emit("Número aleatório: " + str(random()))
+emit("Inteiro aleatório (1-10): " + str(random_int(1, 10)))
+emit("Outro inteiro aleatório (1-10): " + str(random_int(1, 10)))
+
+# Funções de tipo
+emit("--- Funções de Tipo ---")
+emit("type(42): " + type(42))
+emit("type('texto'): " + type("texto"))
+emit("type([1,2,3]): " + type([1, 2, 3]))
+
+emit("=== ✅ BIBLIOTECA PADRÃO COMPLETA! ===")

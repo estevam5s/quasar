@@ -28,7 +28,13 @@ const {
     ListExpressionNode,
     DictionaryExpressionNode,
     LambdaExpressionNode,
-    ComprehensionExpressionNode
+    ComprehensionExpressionNode,
+    MatchStatementNode,
+    CaseNode,
+    ForEachStatementNode,
+    InExpressionNode,
+    SuperExpressionNode,
+    ModuleImportNode
 } = require('./ast');
 
 class Parser {
@@ -65,6 +71,8 @@ class Parser {
         if (this.match(TokenType.NEBULA)) return this.ifStatement();
         if (this.match(TokenType.VOID)) return this.whileStatement();
         if (this.match(TokenType.SPIN)) return this.forStatement();
+        if (this.match(TokenType.FOREACH)) return this.forEachStatement();
+        if (this.match(TokenType.MATCH)) return this.matchStatement();
         if (this.match(TokenType.WARP)) return this.returnStatement();
         if (this.match(TokenType.EMIT)) return this.emitStatement();
         if (this.match(TokenType.QUANTUM)) return this.importStatement();
@@ -163,14 +171,50 @@ class Parser {
 
     forStatement() {
         const variable = this.consume(TokenType.IDENTIFIER, "Expected variable name");
-        this.consume(TokenType.IN, "Expected 'in' in for loop"); // Assumindo que IN foi adicionado aos tokens
+        this.consume(TokenType.IN, "Expected 'in' in for loop");
         const iterable = this.expression();
         this.consume(TokenType.COLON, "Expected ':' after for clause");
         const body = this.block();
         
         // Converter for-in em while loop equivalente
-        // Isso é uma simplificação, implementação real seria mais complexa
         return new ForStatementNode(null, null, null, body);
+    }
+    
+    forEachStatement() {
+        const variable = this.consume(TokenType.IDENTIFIER, "Expected variable name");
+        this.consume(TokenType.IN, "Expected 'in' in foreach loop");
+        const iterable = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after foreach clause");
+        const body = this.block();
+        
+        return new ForEachStatementNode(variable, iterable, body);
+    }
+    
+    matchStatement() {
+        const expr = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after match expression");
+        this.skipNewlines();
+        this.consume(TokenType.INDENT, "Expected indented block");
+        
+        const cases = [];
+        while (!this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+            if (this.match(TokenType.CASE)) {
+                const pattern = this.expression();
+                this.consume(TokenType.COLON, "Expected ':' after case pattern");
+                const body = this.block();
+                cases.push(new CaseNode(pattern, body, false));
+            } else if (this.match(TokenType.DEFAULT)) {
+                this.consume(TokenType.COLON, "Expected ':' after default");
+                const body = this.block();
+                cases.push(new CaseNode(null, body, true));
+            } else {
+                throw new Error("Expected 'case' or 'default' in match statement");
+            }
+            this.skipNewlines();
+        }
+        
+        this.consume(TokenType.DEDENT, "Expected dedent after match body");
+        return new MatchStatementNode(expr, cases);
     }
 
     returnStatement() {
@@ -256,6 +300,11 @@ class Parser {
     }
 
     assignment() {
+        // Check for lambda first
+        if (this.check(TokenType.LEFT_PAREN) && this.isLambda()) {
+            return this.lambdaExpression();
+        }
+        
         const expr = this.logicalOr();
         
         if (this.match(TokenType.ASSIGN, TokenType.PLUS_ASSIGN, TokenType.MINUS_ASSIGN)) {
@@ -299,10 +348,14 @@ class Parser {
     equality() {
         let expr = this.comparison();
         
-        while (this.match(TokenType.NOT_EQUAL, TokenType.EQUAL)) {
+        while (this.match(TokenType.NOT_EQUAL, TokenType.EQUAL, TokenType.IN)) {
             const operator = this.previous();
             const right = this.comparison();
-            expr = new BinaryExpressionNode(expr, operator, right);
+            if (operator.type === TokenType.IN) {
+                expr = new InExpressionNode(expr, right);
+            } else {
+                expr = new BinaryExpressionNode(expr, operator, right);
+            }
         }
         
         return expr;
@@ -436,6 +489,11 @@ class Parser {
             return this.dictionaryExpression();
         }
         
+        // Lambda expressions: (param1, param2) => expression
+        if (this.check(TokenType.LEFT_PAREN) && this.isLambda()) {
+            return this.lambdaExpression();
+        }
+        
         throw new Error(`Unexpected token: ${this.peek().lexeme}`);
     }
 
@@ -516,6 +574,111 @@ class Parser {
 
     checkNewlineOrEnd() {
         return this.check(TokenType.NEWLINE) || this.isAtEnd();
+    }
+
+    forEachStatement() {
+        const variable = this.consume(TokenType.IDENTIFIER, "Expected variable name");
+        this.consume(TokenType.IN, "Expected 'in' in foreach loop");
+        const iterable = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after foreach clause");
+        const body = this.block();
+        
+        return new ForEachStatementNode(variable, iterable, body);
+    }
+
+    matchStatement() {
+        const expression = this.expression();
+        this.consume(TokenType.COLON, "Expected ':' after match expression");
+        this.skipNewlines();
+        this.consume(TokenType.INDENT, "Expected indented block after match");
+        
+        const cases = [];
+        
+        while (!this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+            this.skipNewlines();
+            
+            if (this.match(TokenType.CASE)) {
+                const pattern = this.expression();
+                this.consume(TokenType.COLON, "Expected ':' after case pattern");
+                this.skipNewlines();
+                
+                // Parse case body - single statement or block
+                const statements = [];
+                while (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
+                       !this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+                    this.skipNewlines();
+                    if (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
+                        !this.check(TokenType.DEDENT)) {
+                        statements.push(this.statement());
+                    }
+                }
+                
+                const body = new (require('./ast').BlockStatementNode)(statements);
+                cases.push(new CaseNode(pattern, body, false));
+            } else if (this.match(TokenType.DEFAULT)) {
+                this.consume(TokenType.COLON, "Expected ':' after default");
+                this.skipNewlines();
+                
+                // Parse default body - single statement or block
+                const statements = [];
+                while (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
+                       !this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+                    this.skipNewlines();
+                    if (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
+                        !this.check(TokenType.DEDENT)) {
+                        statements.push(this.statement());
+                    }
+                }
+                
+                const body = new (require('./ast').BlockStatementNode)(statements);
+                cases.push(new CaseNode(null, body, true));
+            } else {
+                break;
+            }
+        }
+        
+        this.consume(TokenType.DEDENT, "Expected dedent after match block");
+        
+        return new MatchStatementNode(expression, cases);
+    }
+
+    isLambda() {
+        // Look ahead to see if this is a lambda: () => or (param) => or (param1, param2) =>
+        let current = this.current;
+        
+        if (this.tokens[current].type !== TokenType.LEFT_PAREN) return false;
+        current++;
+        
+        // Skip parameters
+        while (current < this.tokens.length && 
+               this.tokens[current].type !== TokenType.RIGHT_PAREN) {
+            current++;
+        }
+        
+        if (current >= this.tokens.length) return false;
+        current++; // skip )
+        
+        // Check for =>
+        return current < this.tokens.length && 
+               this.tokens[current].type === TokenType.LAMBDA;
+    }
+
+    lambdaExpression() {
+        this.consume(TokenType.LEFT_PAREN, "Expected '(' for lambda");
+        
+        const params = [];
+        if (!this.check(TokenType.RIGHT_PAREN)) {
+            do {
+                params.push(this.consume(TokenType.IDENTIFIER, "Expected parameter name"));
+            } while (this.match(TokenType.COMMA));
+        }
+        
+        this.consume(TokenType.RIGHT_PAREN, "Expected ')' after lambda parameters");
+        this.consume(TokenType.LAMBDA, "Expected '=>' in lambda expression");
+        
+        const body = this.expression();
+        
+        return new LambdaExpressionNode(params, body);
     }
 
     synchronize() {

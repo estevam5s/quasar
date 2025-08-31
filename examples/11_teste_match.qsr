@@ -1,0 +1,16 @@
+# Teste Match/Case
+
+emit("Testando match/case")
+
+orbit testar_match(valor):
+    match valor:
+        case 1:
+            warp "Um"
+        case 2:
+            warp "Dois"
+        default:
+            warp "Outro"
+
+emit(testar_match(1))
+emit(testar_match(2))
+emit(testar_match(5))

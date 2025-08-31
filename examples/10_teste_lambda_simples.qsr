@@ -1,0 +1,7 @@
+# Teste Simples de Lambda
+
+emit("Testando lambda simples")
+
+star f = (x) => x + 1
+emit("Resultado:")
+emit(f(5))

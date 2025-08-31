@@ -210,6 +210,58 @@ class ComprehensionExpressionNode extends ASTNode {
     }
 }
 
+// Novos nós para funcionalidades avançadas
+class MatchStatementNode extends ASTNode {
+    constructor(expression, cases) {
+        super();
+        this.expression = expression;
+        this.cases = cases;
+    }
+}
+
+class CaseNode extends ASTNode {
+    constructor(pattern, body, isDefault = false) {
+        super();
+        this.pattern = pattern;
+        this.body = body;
+        this.isDefault = isDefault;
+    }
+}
+
+class ForEachStatementNode extends ASTNode {
+    constructor(variable, iterable, body) {
+        super();
+        this.variable = variable;
+        this.iterable = iterable;
+        this.body = body;
+    }
+}
+
+class InExpressionNode extends ASTNode {
+    constructor(element, container) {
+        super();
+        this.element = element;
+        this.container = container;
+    }
+}
+
+class SuperExpressionNode extends ASTNode {
+    constructor(method, args) {
+        super();
+        this.method = method;
+        this.args = args;
+    }
+}
+
+class ModuleImportNode extends ASTNode {
+    constructor(moduleName, importItems, alias) {
+        super();
+        this.moduleName = moduleName;
+        this.importItems = importItems;
+        this.alias = alias;
+    }
+}
+
 module.exports = {
     ASTNode,
     ProgramNode,
@@ -235,5 +287,11 @@ module.exports = {
     ListExpressionNode,
     DictionaryExpressionNode,
     LambdaExpressionNode,
-    ComprehensionExpressionNode
+    ComprehensionExpressionNode,
+    MatchStatementNode,
+    CaseNode,
+    ForEachStatementNode,
+    InExpressionNode,
+    SuperExpressionNode,
+    ModuleImportNode
 };

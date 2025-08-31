@@ -29,7 +29,12 @@ const {
     ListExpressionNode,
     DictionaryExpressionNode,
     LambdaExpressionNode,
-    ComprehensionExpressionNode
+    ComprehensionExpressionNode,
+    MatchStatementNode,
+    CaseNode,
+    ForEachStatementNode,
+    InExpressionNode,
+    SuperExpressionNode
 } = require('../parser/ast');
 const {
     QuasarFunction,
@@ -253,7 +258,12 @@ class Interpreter {
                 if (typeof left === 'string' || typeof right === 'string') {
                     return this.stringify(left) + this.stringify(right);
                 }
-                throw new QuasarRuntimeError("Operands must be two numbers or at least one string", node.operator);
+                if (left instanceof QuasarList && right instanceof QuasarList) {
+                    // List concatenation
+                    const newElements = [...left.elements, ...right.elements];
+                    return new QuasarList(newElements);
+                }
+                throw new QuasarRuntimeError("Operands must be two numbers, at least one string, or two lists", node.operator);
             case TokenType.SLASH:
                 this.checkNumberOperands(node.operator, left, right);
                 if (right === 0) throw new QuasarRuntimeError("Division by zero", node.operator);
@@ -430,6 +440,143 @@ class Interpreter {
 
     isEqual(a, b) {
         return a === b;
+    }
+
+    visitLambdaExpressionNode(node) {
+        // Create a lambda function
+        return new QuasarFunction(node, this.environment, false);
+    }
+
+    visitForEachStatementNode(node) {
+        const iterable = this.evaluate(node.iterable);
+        
+        if (iterable instanceof QuasarList) {
+            for (let i = 0; i < iterable.elements.length; i++) {
+                this.environment.define(node.variable.lexeme, iterable.elements[i]);
+                try {
+                    this.executeBlock(node.body.statements, this.environment);
+                } catch (error) {
+                    if (error instanceof ReturnException) {
+                        throw error;
+                    }
+                    throw error;
+                }
+            }
+        } else if (iterable instanceof QuasarDict) {
+            for (let key in iterable.map) {
+                this.environment.define(node.variable.lexeme, key);
+                try {
+                    this.executeBlock(node.body.statements, this.environment);
+                } catch (error) {
+                    if (error instanceof ReturnException) {
+                        throw error;
+                    }
+                    throw error;
+                }
+            }
+        } else {
+            throw new QuasarRuntimeError(node.variable, "Can only iterate over lists and dictionaries.");
+        }
+        
+        return null;
+    }
+
+    visitMatchStatementNode(node) {
+        const value = this.evaluate(node.expression);
+        
+        for (let caseNode of node.cases) {
+            if (caseNode.isDefault || this.isEqual(value, this.evaluate(caseNode.pattern))) {
+                return this.executeBlock(caseNode.body.statements, this.environment);
+            }
+        }
+        
+        return null;
+    }
+
+    visitCaseNode() {
+        // This shouldn't be called directly
+        return null;
+    }
+
+    visitInExpressionNode(node) {
+        const element = this.evaluate(node.element);
+        const container = this.evaluate(node.container);
+        
+        if (container instanceof QuasarList) {
+            return container.elements.includes(element);
+        } else if (container instanceof QuasarDict) {
+            return container.map.has(element);
+        } else if (typeof container === 'string') {
+            return container.includes(element);
+        }
+        
+        throw new QuasarRuntimeError(node.container, "Can only use 'in' with lists, dictionaries, or strings.");
+    }
+
+    visitSuperExpressionNode(node) {
+        // TODO: Implement super functionality
+        throw new QuasarRuntimeError(node, "Super functionality not yet implemented.");
+    }
+
+    visitImportStatementNode(node) {
+        const fs = require('fs');
+        const path = require('path');
+        const Lexer = require('../lexer/lexer');
+        const Parser = require('../parser/parser');
+        
+        try {
+            // Construct file path
+            const moduleName = typeof node.module === 'string' ? node.module : node.module.lexeme;
+            const modulePath = moduleName + '.qsr';
+            const fullPath = path.resolve(process.cwd(), modulePath);
+            
+            // Read and parse the module file
+            const source = fs.readFileSync(fullPath, 'utf8');
+            const lexer = new Lexer(source);
+            const tokens = lexer.scanTokens();
+            const parser = new Parser(tokens);
+            const program = parser.parse();
+            const statements = program.statements;
+            
+            // Create a new environment for the module
+            const moduleEnvironment = new Environment(this.globals);
+            const previousEnvironment = this.environment;
+            
+            try {
+                this.environment = moduleEnvironment;
+                
+                // Execute the module
+                for (const statement of statements) {
+                    this.execute(statement);
+                }
+                
+                // Import specific names or all
+                if (node.names && node.names.length > 0) {
+                    for (const name of node.names) {
+                        const value = moduleEnvironment.get(name);
+                        if (node.alias) {
+                            previousEnvironment.define(node.alias, value);
+                        } else {
+                            previousEnvironment.define(name, value);
+                        }
+                    }
+                } else {
+                    // Import all public names
+                    const moduleVars = moduleEnvironment.values;
+                    for (const [name, value] of moduleVars.entries()) {
+                        previousEnvironment.define(name, value);
+                    }
+                }
+                
+            } finally {
+                this.environment = previousEnvironment;
+            }
+            
+        } catch (error) {
+            throw new QuasarRuntimeError(node.module, `Cannot import module: ${error.message}`);
+        }
+        
+        return null;
     }
 
     stringify(object) {

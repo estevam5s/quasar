@@ -1,0 +1,73 @@
+# Teste das Funcionalidades Avançadas da Linguagem Quasar
+# Lambdas, foreach, match/case, operador in, concatenação de listas
+
+emit("=== 🚀 TESTANDO FUNCIONALIDADES AVANÇADAS ===")
+
+# 1. Funções Lambda
+emit("--- Testando Funções Lambda ---")
+
+star quadrado = (x) => x * x
+emit("Lambda quadrado(5):")
+emit(quadrado(5))
+
+star soma = (a, b) => a + b  
+emit("Lambda soma(3, 4):")
+emit(soma(3, 4))
+
+star lista = [1, 2, 3, 4, 5]
+
+# 2. Concatenação de Listas
+emit("--- Testando Concatenação de Listas ---")
+star lista1 = [1, 2, 3]
+star lista2 = [4, 5, 6]
+star concatenada = lista1 + lista2
+emit("Lista1 + Lista2:")
+emit(concatenada)
+
+# 3. Operador IN
+emit("--- Testando Operador IN ---")
+star numeros = [1, 2, 3, 4, 5]
+emit("3 in [1,2,3,4,5]:")
+emit(3 in numeros)
+emit("6 in [1,2,3,4,5]:")
+emit(6 in numeros)
+
+star dicionario = {"nome": "João", "idade": 25}
+emit("'nome' in dicionario:")
+emit("nome" in dicionario)
+emit("'altura' in dicionario:")
+emit("altura" in dicionario)
+
+# 4. For-Each Loops
+emit("--- Testando For-Each Loops ---")
+star frutas = ["maçã", "banana", "laranja"]
+emit("Iterando sobre frutas:")
+foreach fruta in frutas:
+    emit("Fruta: " + fruta)
+
+emit("Iterando sobre dicionário:")
+foreach chave in dicionario:
+    emit("Chave: " + chave)
+
+# 5. Match/Case (Switch)
+emit("--- Testando Match/Case ---")
+
+orbit testar_match(valor):
+    match valor:
+        case 1:
+            warp "Um"
+        case 2:
+            warp "Dois" 
+        case 3:
+            warp "Três"
+        default:
+            warp "Outro número"
+
+emit("Match com 1:")
+emit(testar_match(1))
+emit("Match com 2:")
+emit(testar_match(2))
+emit("Match com 5:")
+emit(testar_match(5))
+
+emit("=== ✅ TESTES CONCLUÍDOS ===")

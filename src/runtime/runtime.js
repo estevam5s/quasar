@@ -36,7 +36,18 @@ class QuasarFunction extends QuasarCallable {
         }
 
         try {
-            interpreter.executeBlock(this.declaration.body.statements, environment);
+            // Check if this is a lambda (has expression body) or regular function (has block body)
+            if (this.declaration.body.statements) {
+                // Regular function with block body
+                interpreter.executeBlock(this.declaration.body.statements, environment);
+            } else {
+                // Lambda with expression body
+                const previous = interpreter.environment;
+                interpreter.environment = environment;
+                const result = interpreter.evaluate(this.declaration.body);
+                interpreter.environment = previous;
+                return result;
+            }
         } catch (returnValue) {
             if (returnValue instanceof ReturnException) {
                 if (this.isInitializer) {
