@@ -82,7 +82,7 @@ star planets = ["Mercury", "Venus", "Earth"]
 star i = 0
 void i < length(planets):
     emit "Planet: " + planets[i]
-    star i = i + 1
+    i = i + 1  # Assignment (no 'star' keyword)
 ```
 
 </td>
@@ -244,7 +244,9 @@ galaxy Vehicle:
 
 galaxy Starship(Vehicle):
     orbit init(name, warp_capable):
-        super.init(name)
+        # Note: super.init() not yet implemented
+        self.name = name
+        self.speed = 0
         self.warp_capable = warp_capable
     
     orbit engage_warp():
@@ -340,18 +342,12 @@ star config = {
 ### 🔧 Built-in Functions
 
 ```quasar
-# Type and conversion functions
-emit type(42)           # "number"
-emit type("hello")      # "string"  
-emit type(energy)       # "energy"
-emit type([1, 2, 3])    # "list"
-
-star num_str = "123"
-star number = int(num_str)      # Convert to integer
-star decimal = float("3.14")    # Convert to float
+# String conversion (currently available)
 star text = str(42)             # Convert to string
+star text2 = str(3.14)          # Convert to string
+star text3 = str(energy)        # Convert to string
 
-# Collection functions
+# Collection functions (currently available)
 star items = [1, 2, 3, 4, 5]
 emit length(items)      # 5
 
@@ -361,11 +357,12 @@ emit length(text)       # 5
 star data = {"a": 1, "b": 2}
 emit length(data)       # 2
 
-# Utility functions
-star sequence = range(10)       # [0, 1, 2, ..., 9]
-star positive = abs(-42)        # 42
-star maximum = max(10, 20)      # 20
-star minimum = min(10, 20)      # 10
+# Note: The following are NOT YET IMPLEMENTED
+# star number = int("123")        # Not implemented
+# star decimal = float("3.14")    # Not implemented  
+# star sequence = range(10)       # Not implemented
+# star positive = abs(-42)        # Not implemented
+# star maximum = max(10, 20)      # Not implemented
 ```
 
 ### 🎛️ Control Flow
@@ -390,14 +387,14 @@ comet:
 star count = 0
 void count < 5:
     emit "Count: " + str(count)
-    star count = count + 1
+    count = count + 1  # Assignment (no 'star' keyword)
 
 # Iterate over list (using while)
 star fruits = ["apple", "banana", "cherry"]
 star i = 0
 void i < length(fruits):
     emit "Fruit " + str(i + 1) + ": " + fruits[i]
-    star i = i + 1
+    i = i + 1  # Assignment (no 'star' keyword)
 ```
 
 #### Exception Handling
@@ -462,7 +459,7 @@ galaxy BankAccount:
     orbit deposit(amount):
         nebula amount > 0:
             self.balance = self.balance + amount
-            self.transactions.append("Deposit: +" + str(amount))
+            # Note: List append not implemented yet
             emit "💰 Deposited " + str(amount) + ". New balance: " + str(self.balance)
         comet:
             emit "❌ Deposit amount must be positive!"
@@ -471,7 +468,7 @@ galaxy BankAccount:
         nebula amount > 0:
             nebula amount <= self.balance:
                 self.balance = self.balance - amount
-                self.transactions.append("Withdrawal: -" + str(amount))
+                # Note: List append not implemented yet
                 emit "💸 Withdrew " + str(amount) + ". New balance: " + str(self.balance)
             comet:
                 emit "❌ Insufficient funds!"
@@ -486,7 +483,7 @@ galaxy BankAccount:
         star i = 0
         void i < length(self.transactions):
             emit "  " + str(i + 1) + ". " + self.transactions[i]
-            star i = i + 1
+            i = i + 1  # Assignment without 'star'
 
 # Usage example
 star account = BankAccount("Alice", 1000)
@@ -538,7 +535,8 @@ galaxy Calculator:
             "arguments": args,
             "result": result
         }
-        self.history.append(record)
+        # Note: List append not implemented yet
+        emit "Operation recorded: " + op
     
     orbit show_history():
         emit "📊 Calculator History:"
@@ -553,7 +551,7 @@ galaxy Calculator:
                 star result = record["result"]
                 
                 emit "  " + str(i + 1) + ". " + op + "(" + str(args[0]) + ", " + str(args[1]) + ") = " + str(result)
-                star i = i + 1
+                i = i + 1  # Assignment without 'star'
     
     orbit clear_history():
         self.history = []
@@ -585,6 +583,138 @@ calc.show_history()
 
 ---
 
+## ✅ Verified Working Examples
+
+### 🧮 **Simple Calculator (Fully Tested)**
+
+```quasar
+# calculator_working.qsr
+galaxy SimpleCalculator:
+    orbit init():
+        emit "🧮 Calculator initialized!"
+    
+    orbit add(a, b):
+        star result = a + b
+        emit str(a) + " + " + str(b) + " = " + str(result)
+        warp result
+    
+    orbit multiply(a, b):
+        star result = a * b
+        emit str(a) + " * " + str(b) + " = " + str(result)
+        warp result
+    
+    orbit power(a, b):
+        star result = a ** b
+        emit str(a) + " ^ " + str(b) + " = " + str(result)
+        warp result
+
+# Usage that actually works
+star calc = SimpleCalculator()
+star sum = calc.add(15, 27)      # 42
+star product = calc.multiply(8, 7)  # 56
+star pow_result = calc.power(2, 8)   # 256
+```
+
+### 🎯 **Fibonacci with Recursion (Fully Tested)**
+
+```quasar
+# fibonacci_working.qsr
+orbit fibonacci(n):
+    nebula n <= 1:
+        warp n
+    comet:
+        warp fibonacci(n - 1) + fibonacci(n - 2)
+
+# Test it
+star result = fibonacci(10)
+emit "Fibonacci(10) = " + str(result)  # 55
+```
+
+### 🏫 **Student Management (Fully Tested)**
+
+```quasar
+# student_working.qsr
+galaxy Student:
+    orbit init(name, age, grade):
+        self.name = name
+        self.age = age
+        self.grade = grade
+        self.subjects = ["Math", "Science", "History"]
+    
+    orbit info():
+        emit "Student: " + self.name
+        emit "Age: " + str(self.age)
+        emit "Grade: " + str(self.grade)
+        emit "Subjects: " + str(length(self.subjects))
+    
+    orbit birthday():
+        self.age = self.age + 1
+        emit self.name + " is now " + str(self.age) + " years old!"
+
+# Create and use students
+star alice = Student("Alice", 16, 10)
+star bob = Student("Bob", 17, 11)
+
+alice.info()
+alice.birthday()
+bob.info()
+```
+
+---
+
+## ⚠️ Current Limitations
+
+### 🚧 **Important Notes for v1.0**
+
+Quasar is currently in **active development**. The following features are **NOT yet implemented**:
+
+#### ❌ **Missing Features:**
+- **List operations**: `list.append()`, list concatenation (`list1 + list2`)
+- **Super class calls**: `super.method()` in inheritance
+- **For-each loops**: `foreach item in list:`
+- **Advanced operators**: `+=`, `-=`, `in` operator
+- **Exception handling**: `nova`/`eclipse`/`cosmos` (try/catch/finally)
+- **Modules**: `quantum`/`dimension` (import/from)
+- **Built-in functions**: `int()`, `float()`, `range()`, `abs()`, `max()`, `min()`
+
+#### ✅ **What Currently Works:**
+- **Variable declarations**: `star variable = value`
+- **Variable assignments**: `variable = new_value` (no `star`)
+- **Functions**: `orbit name():` with `warp` (return)
+- **Classes**: `galaxy ClassName:` with methods
+- **Basic inheritance**: `galaxy Child(Parent):`
+- **Conditionals**: `nebula`/`comet` (if/else)
+- **While loops**: `void condition:`
+- **Collections**: Lists `[1,2,3]` and dictionaries `{"key": "value"}`
+- **Built-ins**: `emit()`, `str()`, `length()`
+
+#### 📝 **Syntax Rules:**
+1. **Declaration vs Assignment**:
+   - Use `star` only for **first declaration**: `star x = 10`
+   - Use **direct assignment** for changes: `x = 20`
+2. **Indentation**: Python-style indentation is **required**
+3. **Comments**: Use `#` for single-line comments
+4. **Functions**: Always use `warp` to return values
+
+### 🧪 **Testing Your Code**
+
+Before writing complex programs, test basic functionality:
+
+```quasar
+# Test basic features first
+star x = 5
+x = 10  # Assignment works
+emit str(x)
+
+orbit test():
+    warp 42
+
+star result = test()
+emit str(result)  # Should print 42
+```
+
+---
+
 ## 🛠️ Development
 
 ### 🏗️ Build from Source
@@ -593,36 +723,44 @@ calc.show_history()
 git clone https://github.com/your-username/quasar-lang.git
 cd quasar-lang
 
-# Run tests
-make test
-# or
-node tests/run-tests.js
+# Install dependencies
+npm install
 
-# Run examples
-make examples
-# or individual examples
+# Run individual examples
 node index.js examples/basic.qsr
 node index.js examples/oop.qsr
 node index.js examples/advanced.qsr
 
+# Run comprehensive tests
+cd tests
+chmod +x executar_todos_testes.sh
+./executar_todos_testes.sh
+
 # Start REPL
-make repl
-# or
 node index.js
 ```
 
 ### 🧪 Testing
 ```bash
-# Run all tests
-make test
+# Run comprehensive test suite
+cd tests
+./executar_todos_testes.sh
 
-# Run specific test categories
-npm run test-lexer
-npm run test-parser
-npm run test-interpreter
+# Run individual tests
+node ../index.js 01_tipos_primitivos.qsr
+node ../index.js 02_colecoes.qsr
+node ../index.js 03_operadores.qsr
+node ../index.js 04_controle_fluxo.qsr
+node ../index.js 05_funcoes.qsr
+node ../index.js 06_escopo_variaveis.qsr
+node ../index.js 07_classes_objetos.qsr
+node ../index.js 08_heranca.qsr
 
-# Test installation
-make test-install
+# Test basic functionality
+node ../index.js
+# Then in REPL:
+# star x = 42
+# emit str(x)
 ```
 
 ### 📁 Project Structure
