@@ -30,7 +30,8 @@ class QuasarFunction extends QuasarCallable {
         const environment = new Environment(this.closure);
         
         for (let i = 0; i < this.declaration.params.length; i++) {
-            const paramName = this.declaration.params[i].lexeme;
+            const param = this.declaration.params[i];
+            const paramName = param && param.lexeme ? param.lexeme : param;
             const argValue = args[i];
             environment.define(paramName, argValue);
         }
@@ -73,7 +74,13 @@ class QuasarFunction extends QuasarCallable {
     }
 
     toString() {
-        return `<orbit ${this.declaration.name.lexeme}>`;
+        // Check if this is a lambda (no name) or regular function (has name)
+        if (this.declaration.name && this.declaration.name.lexeme) {
+            return `<orbit ${this.declaration.name.lexeme}>`;
+        } else {
+            // Lambda function
+            return `<lambda>`;
+        }
     }
 }
 

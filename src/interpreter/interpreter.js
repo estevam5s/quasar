@@ -52,6 +52,7 @@ class Interpreter {
         this.globals = new Environment();
         this.environment = this.globals;
         this.locals = new Map();
+        this.currentScriptPath = null;
 
         // Define built-in functions
         this.defineStandardLibrary();
@@ -61,6 +62,10 @@ class Interpreter {
         for (const [name, func] of stdlib) {
             this.globals.define(name, func);
         }
+    }
+
+    setCurrentScript(scriptPath) {
+        this.currentScriptPath = scriptPath;
     }
 
     interpret(statements) {
@@ -463,7 +468,7 @@ class Interpreter {
                 }
             }
         } else if (iterable instanceof QuasarDict) {
-            for (let key in iterable.map) {
+            for (let [key] of iterable.map.entries()) {
                 this.environment.define(node.variable.lexeme, key);
                 try {
                     this.executeBlock(node.body.statements, this.environment);
@@ -514,8 +519,24 @@ class Interpreter {
     }
 
     visitSuperExpressionNode(node) {
-        // TODO: Implement super functionality
-        throw new QuasarRuntimeError(node, "Super functionality not yet implemented.");
+        // Basic super functionality - access parent class methods
+        try {
+            const superclass = this.environment.get('super');
+            if (!superclass || !superclass.findMethod) {
+                throw new QuasarRuntimeError(node, "Super can only be used in a class with a superclass.");
+            }
+            
+            const method = superclass.findMethod(node.method.lexeme);
+            if (!method) {
+                throw new QuasarRuntimeError(node.method, `Undefined super method '${node.method.lexeme}'.`);
+            }
+            
+            // Bind the method to current instance
+            const instance = this.environment.get('self');
+            return method.bind(instance);
+        } catch (error) {
+            throw new QuasarRuntimeError(node, "Super functionality requires proper class inheritance setup.");
+        }
     }
 
     visitImportStatementNode(node) {
@@ -528,7 +549,24 @@ class Interpreter {
             // Construct file path
             const moduleName = typeof node.module === 'string' ? node.module : node.module.lexeme;
             const modulePath = moduleName + '.qsr';
-            const fullPath = path.resolve(process.cwd(), modulePath);
+            
+            // Try multiple resolution strategies:
+            // 1. Relative to current working directory
+            // 2. Relative to the directory of the current script
+            let fullPath = path.resolve(process.cwd(), modulePath);
+            
+            if (!fs.existsSync(fullPath)) {
+                // Try relative to current script directory if we have access to it
+                if (this.currentScriptPath) {
+                    const scriptDir = path.dirname(this.currentScriptPath);
+                    fullPath = path.resolve(scriptDir, modulePath);
+                }
+                
+                // If still not found, try in examples directory (fallback)
+                if (!fs.existsSync(fullPath)) {
+                    fullPath = path.resolve(process.cwd(), 'examples', modulePath);
+                }
+            }
             
             // Read and parse the module file
             const source = fs.readFileSync(fullPath, 'utf8');
@@ -573,7 +611,7 @@ class Interpreter {
             }
             
         } catch (error) {
-            throw new QuasarRuntimeError(node.module, `Cannot import module: ${error.message}`);
+            throw new QuasarRuntimeError(`Cannot import module: ${error.message}`, node.module);
         }
         
         return null;

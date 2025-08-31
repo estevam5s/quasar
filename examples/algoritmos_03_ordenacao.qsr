@@ -1,0 +1,320 @@
+# 📊 ALGORITMOS DE ORDENAÇÃO
+emit("=== 📊 ALGORITMOS DE ORDENAÇÃO ===")
+
+# Função auxiliar para exibir lista
+orbit exibir_lista(nome, lista):
+    emit(nome + ": " + str(lista))
+
+# Função para medir trocas e comparações
+orbit criar_contador():
+    warp {"comparacoes": 0, "trocas": 0, "operacoes": 0}
+
+# 1. BUBBLE SORT - O(n²)
+emit("\n--- 🫧 BUBBLE SORT O(n²) ---")
+orbit bubble_sort(lista):
+    star n = length(lista)
+    star contador = criar_contador()
+    star i = 0
+    
+    emit("🔄 Executando Bubble Sort...")
+    exibir_lista("Lista inicial", lista)
+    
+    void i < n - 1:
+        star trocou = matter  # false
+        star j = 0
+        
+        void j < n - i - 1:
+            contador["operacoes"] = contador["operacoes"] + 1
+            contador["comparacoes"] = contador["comparacoes"] + 1
+            
+            nebula lista[j] > lista[j + 1]:
+                # Trocar elementos
+                star temp = lista[j]
+                lista[j] = lista[j + 1]
+                lista[j + 1] = temp
+                
+                contador["trocas"] = contador["trocas"] + 1
+                trocou = energy  # true
+                
+                emit("  Trocou " + str(temp) + " ↔ " + str(lista[j]))
+            
+            j = j + 1
+        
+        # Otimização: se não houve trocas, lista já está ordenada
+        nebula trocou == matter:
+            emit("🎉 Lista já ordenada na iteração " + str(i + 1))
+            break
+            
+        i = i + 1
+        emit("Iteração " + str(i) + ": " + str(lista))
+    
+    exibir_lista("Lista final", lista)
+    emit("📊 Estatísticas:")
+    emit("  Comparações: " + str(contador["comparacoes"]))
+    emit("  Trocas: " + str(contador["trocas"]))
+    emit("  Operações totais: " + str(contador["operacoes"]))
+    
+    warp lista
+
+# 2. SELECTION SORT - O(n²)
+emit("\n--- 🎯 SELECTION SORT O(n²) ---")
+orbit selection_sort(lista):
+    star n = length(lista)
+    star contador = criar_contador()
+    star i = 0
+    
+    emit("🔄 Executando Selection Sort...")
+    exibir_lista("Lista inicial", lista)
+    
+    void i < n - 1:
+        star min_index = i
+        star j = i + 1
+        
+        # Encontrar o menor elemento no restante da lista
+        void j < n:
+            contador["comparacoes"] = contador["comparacoes"] + 1
+            contador["operacoes"] = contador["operacoes"] + 1
+            
+            nebula lista[j] < lista[min_index]:
+                min_index = j
+            j = j + 1
+        
+        # Trocar se necessário
+        nebula min_index != i:
+            star temp = lista[i]
+            lista[i] = lista[min_index]
+            lista[min_index] = temp
+            contador["trocas"] = contador["trocas"] + 1
+            
+            emit("  Trocou posições " + str(i) + " e " + str(min_index) + ": " + str(temp) + " ↔ " + str(lista[i]))
+        
+        i = i + 1
+        emit("Iteração " + str(i) + ": " + str(lista))
+    
+    exibir_lista("Lista final", lista)
+    emit("📊 Estatísticas:")
+    emit("  Comparações: " + str(contador["comparacoes"]))
+    emit("  Trocas: " + str(contador["trocas"]))
+    emit("  Operações totais: " + str(contador["operacoes"]))
+    
+    warp lista
+
+# 3. INSERTION SORT - O(n²)
+emit("\n--- 📝 INSERTION SORT O(n²) ---")
+orbit insertion_sort(lista):
+    star n = length(lista)
+    star contador = criar_contador()
+    star i = 1
+    
+    emit("🔄 Executando Insertion Sort...")
+    exibir_lista("Lista inicial", lista)
+    
+    void i < n:
+        star chave = lista[i]
+        star j = i - 1
+        
+        emit("  Inserindo " + str(chave) + " na posição correta...")
+        
+        # Mover elementos maiores que a chave para a direita
+        void j >= 0 and lista[j] > chave:
+            contador["comparacoes"] = contador["comparacoes"] + 1
+            contador["operacoes"] = contador["operacoes"] + 1
+            contador["trocas"] = contador["trocas"] + 1
+            
+            lista[j + 1] = lista[j]
+            j = j - 1
+        
+        lista[j + 1] = chave
+        i = i + 1
+        
+        emit("Iteração " + str(i) + ": " + str(lista))
+    
+    exibir_lista("Lista final", lista)
+    emit("📊 Estatísticas:")
+    emit("  Comparações: " + str(contador["comparacoes"]))
+    emit("  Trocas: " + str(contador["trocas"]))
+    emit("  Operações totais: " + str(contador["operacoes"]))
+    
+    warp lista
+
+# 4. MERGE SORT - O(n log n)
+emit("\n--- ⚡ MERGE SORT O(n log n) ---")
+
+# Função auxiliar para mesclar duas metades ordenadas
+orbit merge(esquerda, direita):
+    star resultado = []
+    star i = 0
+    star j = 0
+    
+    # Mesclar as duas listas
+    void i < length(esquerda) and j < length(direita):
+        nebula esquerda[i] <= direita[j]:
+            resultado = resultado + [esquerda[i]]
+            i = i + 1
+        else:
+            resultado = resultado + [direita[j]]
+            j = j + 1
+    
+    # Adicionar elementos restantes
+    void i < length(esquerda):
+        resultado = resultado + [esquerda[i]]
+        i = i + 1
+    
+    void j < length(direita):
+        resultado = resultado + [direita[j]]
+        j = j + 1
+    
+    warp resultado
+
+orbit merge_sort(lista):
+    star n = length(lista)
+    
+    # Caso base: lista com 1 ou 0 elementos já está ordenada
+    nebula n <= 1:
+        warp lista
+    
+    # Dividir a lista ao meio
+    star meio = n / 2
+    star meio_int = int(meio)
+    
+    star esquerda = []
+    star direita = []
+    
+    # Dividir lista em duas metades
+    star i = 0
+    void i < meio_int:
+        esquerda = esquerda + [lista[i]]
+        i = i + 1
+    
+    void i < n:
+        direita = direita + [lista[i]]
+        i = i + 1
+    
+    emit("Dividindo: " + str(lista) + " → " + str(esquerda) + " + " + str(direita))
+    
+    # Recursão: ordenar as duas metades
+    star esquerda_ordenada = merge_sort(esquerda)
+    star direita_ordenada = merge_sort(direita)
+    
+    # Mesclar as metades ordenadas
+    star resultado = merge(esquerda_ordenada, direita_ordenada)
+    emit("Mesclando: " + str(esquerda_ordenada) + " + " + str(direita_ordenada) + " → " + str(resultado))
+    
+    warp resultado
+
+# 5. QUICK SORT - O(n log n) médio, O(n²) pior caso
+emit("\n--- 🚀 QUICK SORT O(n log n) ---")
+
+orbit particionar(lista, baixo, alto):
+    star pivot = lista[alto]  # Escolher último elemento como pivot
+    star i = baixo - 1
+    star j = baixo
+    
+    emit("  Particionando com pivot = " + str(pivot))
+    
+    void j < alto:
+        nebula lista[j] <= pivot:
+            i = i + 1
+            # Trocar elementos
+            star temp = lista[i]
+            lista[i] = lista[j]
+            lista[j] = temp
+        j = j + 1
+    
+    # Colocar pivot na posição correta
+    star temp = lista[i + 1]
+    lista[i + 1] = lista[alto]
+    lista[alto] = temp
+    
+    emit("  Após partição: " + str(lista) + " (pivot na posição " + str(i + 1) + ")")
+    warp i + 1
+
+orbit quick_sort_recursivo(lista, baixo, alto):
+    nebula baixo < alto:
+        star pos_pivot = particionar(lista, baixo, alto)
+        
+        # Recursão para as duas partições
+        quick_sort_recursivo(lista, baixo, pos_pivot - 1)
+        quick_sort_recursivo(lista, pos_pivot + 1, alto)
+
+orbit quick_sort(lista):
+    emit("🔄 Executando Quick Sort...")
+    exibir_lista("Lista inicial", lista)
+    
+    quick_sort_recursivo(lista, 0, length(lista) - 1)
+    
+    exibir_lista("Lista final", lista)
+    warp lista
+
+# 6. TESTES COMPARATIVOS
+emit("\n=== 🧪 TESTES COMPARATIVOS ===")
+
+# Dados de teste
+star dados_teste_1 = [64, 34, 25, 12, 22, 11, 90, 5]
+star dados_teste_2 = [64, 34, 25, 12, 22, 11, 90, 5]
+star dados_teste_3 = [64, 34, 25, 12, 22, 11, 90, 5]
+star dados_teste_4 = [64, 34, 25, 12, 22, 11, 90, 5]
+star dados_teste_5 = [64, 34, 25, 12, 22, 11, 90, 5]
+
+emit("\n--- 🫧 Teste Bubble Sort ---")
+bubble_sort(dados_teste_1)
+
+emit("\n--- 🎯 Teste Selection Sort ---")
+selection_sort(dados_teste_2)
+
+emit("\n--- 📝 Teste Insertion Sort ---")
+insertion_sort(dados_teste_3)
+
+emit("\n--- ⚡ Teste Merge Sort ---")
+star resultado_merge = merge_sort(dados_teste_4)
+exibir_lista("Resultado Merge Sort", resultado_merge)
+
+emit("\n--- 🚀 Teste Quick Sort ---")
+quick_sort(dados_teste_5)
+
+# 7. ANÁLISE DE COMPLEXIDADE
+emit("\n=== 📈 ANÁLISE DE COMPLEXIDADE DOS ALGORITMOS ===")
+
+orbit analisar_complexidade():
+    emit("\n📊 Resumo das Complexidades:")
+    emit("")
+    emit("🫧 Bubble Sort:")
+    emit("  • Melhor caso: O(n) - lista já ordenada")
+    emit("  • Caso médio: O(n²)")
+    emit("  • Pior caso: O(n²) - lista em ordem inversa")
+    emit("  • Memória: O(1) - in-place")
+    emit("  • Estável: Sim")
+    emit("")
+    emit("🎯 Selection Sort:")
+    emit("  • Todos os casos: O(n²)")
+    emit("  • Memória: O(1) - in-place")
+    emit("  • Estável: Não")
+    emit("")
+    emit("📝 Insertion Sort:")
+    emit("  • Melhor caso: O(n) - lista já ordenada")
+    emit("  • Caso médio: O(n²)")
+    emit("  • Pior caso: O(n²) - lista em ordem inversa")
+    emit("  • Memória: O(1) - in-place")
+    emit("  • Estável: Sim")
+    emit("")
+    emit("⚡ Merge Sort:")
+    emit("  • Todos os casos: O(n log n)")
+    emit("  • Memória: O(n) - precisa de espaço extra")
+    emit("  • Estável: Sim")
+    emit("")
+    emit("🚀 Quick Sort:")
+    emit("  • Melhor caso: O(n log n)")
+    emit("  • Caso médio: O(n log n)")
+    emit("  • Pior caso: O(n²) - pivot sempre é o menor/maior")
+    emit("  • Memória: O(log n) - devido à recursão")
+    emit("  • Estável: Não")
+    emit("")
+    emit("🏆 Recomendações:")
+    emit("  • Para listas pequenas (< 50): Insertion Sort")
+    emit("  • Para listas grandes: Merge Sort ou Quick Sort")
+    emit("  • Quando estabilidade é importante: Merge Sort")
+    emit("  • Quando memória é limitada: Quick Sort ou Heap Sort")
+
+analisar_complexidade()
+
+emit("\n=== ✅ ALGORITMOS DE ORDENAÇÃO CONCLUÍDOS ===")

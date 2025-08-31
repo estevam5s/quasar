@@ -494,18 +494,30 @@ class Parser {
             return this.lambdaExpression();
         }
         
-        throw new Error(`Unexpected token: ${this.peek().lexeme}`);
+        const token = this.peek();
+        throw new Error(`Unexpected token: '${token.lexeme}' at line ${token.line}`);
     }
 
     listExpression() {
         const elements = [];
         
+        // Skip any whitespace after opening bracket
+        this.skipWhitespace();
+        
         if (!this.check(TokenType.RIGHT_BRACKET)) {
             do {
+                // Skip whitespace before each element
+                this.skipWhitespace();
+                
                 elements.push(this.expression());
-            } while (this.match(TokenType.COMMA));
+                
+                // Skip whitespace after each element
+                this.skipWhitespace();
+            } while (this.match(TokenType.COMMA) && (this.skipWhitespace(), true));
         }
         
+        // Skip any whitespace before closing bracket
+        this.skipWhitespace();
         this.consume(TokenType.RIGHT_BRACKET, "Expected ']' after list elements");
         
         return new ListExpressionNode(elements);
@@ -514,15 +526,26 @@ class Parser {
     dictionaryExpression() {
         const pairs = [];
         
+        // Skip any newlines/indents after opening brace
+        this.skipWhitespace();
+        
         if (!this.check(TokenType.RIGHT_BRACE)) {
             do {
+                // Skip whitespace before each key-value pair
+                this.skipWhitespace();
+                
                 const key = this.expression();
                 this.consume(TokenType.COLON, "Expected ':' after dictionary key");
                 const value = this.expression();
                 pairs.push({ key, value });
-            } while (this.match(TokenType.COMMA));
+                
+                // Skip whitespace after each pair
+                this.skipWhitespace();
+            } while (this.match(TokenType.COMMA) && (this.skipWhitespace(), true));
         }
         
+        // Skip any whitespace before closing brace
+        this.skipWhitespace();
         this.consume(TokenType.RIGHT_BRACE, "Expected '}' after dictionary pairs");
         
         return new DictionaryExpressionNode(pairs);
@@ -572,6 +595,12 @@ class Parser {
         }
     }
 
+    skipWhitespace() {
+        while (this.match(TokenType.NEWLINE, TokenType.INDENT, TokenType.DEDENT)) {
+            // Skip newlines, indentation, and dedentation
+        }
+    }
+
     checkNewlineOrEnd() {
         return this.check(TokenType.NEWLINE) || this.isAtEnd();
     }
@@ -602,42 +631,67 @@ class Parser {
                 this.consume(TokenType.COLON, "Expected ':' after case pattern");
                 this.skipNewlines();
                 
-                // Parse case body - single statement or block
+                // Consume INDENT for case body
+                if (this.check(TokenType.INDENT)) {
+                    this.advance();
+                }
+                
+                // Parse case body as a single block
                 const statements = [];
-                while (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
-                       !this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+                while (!this.check(TokenType.DEDENT) && !this.check(TokenType.CASE) && 
+                       !this.check(TokenType.DEFAULT) && !this.isAtEnd()) {
                     this.skipNewlines();
-                    if (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
-                        !this.check(TokenType.DEDENT)) {
+                    if (!this.check(TokenType.DEDENT) && !this.check(TokenType.CASE) && 
+                        !this.check(TokenType.DEFAULT)) {
                         statements.push(this.statement());
                     }
+                }
+                
+                // Consume DEDENT for case body
+                if (this.check(TokenType.DEDENT)) {
+                    this.advance();
                 }
                 
                 const body = new (require('./ast').BlockStatementNode)(statements);
                 cases.push(new CaseNode(pattern, body, false));
+                
             } else if (this.match(TokenType.DEFAULT)) {
                 this.consume(TokenType.COLON, "Expected ':' after default");
                 this.skipNewlines();
                 
-                // Parse default body - single statement or block
+                // Consume INDENT for default body
+                if (this.check(TokenType.INDENT)) {
+                    this.advance();
+                }
+                
+                // Parse default body as a single block
                 const statements = [];
-                while (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
-                       !this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+                while (!this.check(TokenType.DEDENT) && !this.check(TokenType.CASE) && 
+                       !this.check(TokenType.DEFAULT) && !this.isAtEnd()) {
                     this.skipNewlines();
-                    if (!this.check(TokenType.CASE) && !this.check(TokenType.DEFAULT) && 
-                        !this.check(TokenType.DEDENT)) {
+                    if (!this.check(TokenType.DEDENT) && !this.check(TokenType.CASE) && 
+                        !this.check(TokenType.DEFAULT)) {
                         statements.push(this.statement());
                     }
                 }
                 
+                // Consume DEDENT for default body
+                if (this.check(TokenType.DEDENT)) {
+                    this.advance();
+                }
+                
                 const body = new (require('./ast').BlockStatementNode)(statements);
                 cases.push(new CaseNode(null, body, true));
+                
             } else {
                 break;
             }
         }
         
-        this.consume(TokenType.DEDENT, "Expected dedent after match block");
+        // Consume final DEDENT for match block
+        if (this.check(TokenType.DEDENT)) {
+            this.advance();
+        }
         
         return new MatchStatementNode(expression, cases);
     }

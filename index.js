@@ -34,6 +34,8 @@ class Quasar {
     runFile(path) {
         try {
             const source = fs.readFileSync(path, 'utf8');
+            // Set the current script path for module resolution
+            this.interpreter.setCurrentScript(path);
             this.run(source);
 
             if (this.hadError) process.exit(65);

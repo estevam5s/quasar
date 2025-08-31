@@ -1,0 +1,352 @@
+# 🌳 ESTRUTURAS DE DADOS - ÁRVORES E GRAFOS
+emit("=== 🌳 ESTRUTURAS DE DADOS AVANÇADAS ===")
+
+# 1. ÁRVORE BINÁRIA
+emit("\n--- 🌲 ÁRVORE BINÁRIA ---")
+
+# Simulação de nó usando dicionário
+orbit criar_no(valor):
+    warp {"valor": valor, "esquerda": null, "direita": null}
+
+# Inserção em árvore binária de busca
+orbit inserir_bst(raiz, valor):
+    nebula raiz == null:
+        warp criar_no(valor)
+    
+    nebula valor < raiz["valor"]:
+        raiz["esquerda"] = inserir_bst(raiz["esquerda"], valor)
+    else:
+        raiz["direita"] = inserir_bst(raiz["direita"], valor)
+    
+    warp raiz
+
+# Busca em árvore binária
+orbit buscar_bst(raiz, valor):
+    nebula raiz == null:
+        warp matter  # false
+    
+    nebula raiz["valor"] == valor:
+        warp energy  # true
+    
+    nebula valor < raiz["valor"]:
+        warp buscar_bst(raiz["esquerda"], valor)
+    else:
+        warp buscar_bst(raiz["direita"], valor)
+
+# Percursos da árvore
+orbit percurso_inorder(raiz, resultado):
+    nebula raiz != null:
+        percurso_inorder(raiz["esquerda"], resultado)
+        resultado = resultado + [raiz["valor"]]
+        percurso_inorder(raiz["direita"], resultado)
+    warp resultado
+
+orbit percurso_preorder(raiz, resultado):
+    nebula raiz != null:
+        resultado = resultado + [raiz["valor"]]
+        resultado = percurso_preorder(raiz["esquerda"], resultado)
+        resultado = percurso_preorder(raiz["direita"], resultado)
+    warp resultado
+
+orbit percurso_postorder(raiz, resultado):
+    nebula raiz != null:
+        resultado = percurso_postorder(raiz["esquerda"], resultado)
+        resultado = percurso_postorder(raiz["direita"], resultado)
+        resultado = resultado + [raiz["valor"]]
+    warp resultado
+
+# Teste da árvore binária
+emit("🔨 Construindo Árvore Binária de Busca...")
+star arvore = null
+star valores = [50, 30, 70, 20, 40, 60, 80, 10, 25, 35, 65]
+
+star i = 0
+void i < length(valores):
+    arvore = inserir_bst(arvore, valores[i])
+    emit("Inserido: " + str(valores[i]))
+    i = i + 1
+
+emit("\n🔍 Testando buscas:")
+emit("Buscar 40: " + str(buscar_bst(arvore, 40)))
+emit("Buscar 90: " + str(buscar_bst(arvore, 90)))
+
+emit("\n🚶 Percursos da árvore:")
+star inorder = percurso_inorder(arvore, [])
+star preorder = percurso_preorder(arvore, [])
+star postorder = percurso_postorder(arvore, [])
+
+emit("In-order (crescente): " + str(inorder))
+emit("Pre-order (raiz primeiro): " + str(preorder))
+emit("Post-order (raiz último): " + str(postorder))
+
+# 2. ALTURA E BALANCEAMENTO DA ÁRVORE
+emit("\n--- 📏 ANÁLISE DA ÁRVORE ---")
+
+orbit calcular_altura(raiz):
+    nebula raiz == null:
+        warp 0
+    
+    star altura_esq = calcular_altura(raiz["esquerda"])
+    star altura_dir = calcular_altura(raiz["direita"])
+    
+    nebula altura_esq > altura_dir:
+        warp altura_esq + 1
+    else:
+        warp altura_dir + 1
+
+orbit contar_nos(raiz):
+    nebula raiz == null:
+        warp 0
+    
+    warp 1 + contar_nos(raiz["esquerda"]) + contar_nos(raiz["direita"])
+
+star altura = calcular_altura(arvore)
+star total_nos = contar_nos(arvore)
+
+emit("📊 Estatísticas da árvore:")
+emit("  Altura: " + str(altura))
+emit("  Total de nós: " + str(total_nos))
+emit("  Altura mínima possível: " + str(int(log(total_nos) + 1)))
+emit("  Balanceamento: " + str(altura <= 2 * log(total_nos)))
+
+# 3. GRAFOS
+emit("\n=== 🔗 ESTRUTURAS DE GRAFOS ===")
+
+# Representação por lista de adjacência
+orbit criar_grafo():
+    warp {}
+
+orbit adicionar_vertice(grafo, vertice):
+    nebula not (str(vertice) in grafo):
+        grafo[str(vertice)] = []
+
+orbit adicionar_aresta(grafo, origem, destino, peso):
+    star origem_str = str(origem)
+    star destino_str = str(destino)
+    
+    # Garantir que os vértices existem
+    adicionar_vertice(grafo, origem)
+    adicionar_vertice(grafo, destino)
+    
+    # Adicionar aresta (grafo direcionado)
+    star aresta = {"destino": destino, "peso": peso}
+    grafo[origem_str] = grafo[origem_str] + [aresta]
+
+orbit adicionar_aresta_bidirecional(grafo, v1, v2, peso):
+    adicionar_aresta(grafo, v1, v2, peso)
+    adicionar_aresta(grafo, v2, v1, peso)
+
+orbit exibir_grafo(grafo):
+    emit("📋 Estrutura do grafo:")
+    foreach vertice in grafo:
+        star arestas = grafo[vertice]
+        star destinos = []
+        star i = 0
+        void i < length(arestas):
+            star aresta = arestas[i]
+            destinos = destinos + [str(aresta["destino"]) + "(" + str(aresta["peso"]) + ")"]
+            i = i + 1
+        
+        emit("  " + vertice + " → " + str(destinos))
+
+# 4. BUSCA EM PROFUNDIDADE (DFS)
+emit("\n--- 🔍 BUSCA EM PROFUNDIDADE (DFS) ---")
+
+orbit dfs(grafo, inicio, visitados, caminho):
+    star inicio_str = str(inicio)
+    visitados[inicio_str] = energy  # true
+    caminho = caminho + [inicio]
+    
+    emit("Visitando: " + str(inicio))
+    
+    # Visitar todos os vizinhos não visitados
+    star vizinhos = grafo[inicio_str]
+    star i = 0
+    void i < length(vizinhos):
+        star vizinho = vizinhos[i]
+        star destino_str = str(vizinho["destino"])
+        
+        nebula not (destino_str in visitados):
+            caminho = dfs(grafo, vizinho["destino"], visitados, caminho)
+        i = i + 1
+    
+    warp caminho
+
+# 5. BUSCA EM LARGURA (BFS)
+emit("\n--- 🔍 BUSCA EM LARGURA (BFS) ---")
+
+orbit bfs(grafo, inicio):
+    star visitados = {}
+    star fila = [inicio]
+    star caminho = []
+    star inicio_str = str(inicio)
+    
+    visitados[inicio_str] = energy
+    
+    void length(fila) > 0:
+        # Remover primeiro elemento da fila
+        star atual = fila[0]
+        star nova_fila = []
+        star i = 1
+        void i < length(fila):
+            nova_fila = nova_fila + [fila[i]]
+            i = i + 1
+        fila = nova_fila
+        
+        caminho = caminho + [atual]
+        emit("Visitando: " + str(atual))
+        
+        # Adicionar vizinhos não visitados à fila
+        star atual_str = str(atual)
+        star vizinhos = grafo[atual_str]
+        star j = 0
+        void j < length(vizinhos):
+            star vizinho = vizinhos[j]
+            star destino_str = str(vizinho["destino"])
+            
+            nebula not (destino_str in visitados):
+                visitados[destino_str] = energy
+                fila = fila + [vizinho["destino"]]
+            j = j + 1
+    
+    warp caminho
+
+# 6. TESTANDO GRAFOS
+emit("🔨 Construindo grafo de exemplo...")
+star meu_grafo = criar_grafo()
+
+# Adicionando arestas (grafo não-direcionado)
+adicionar_aresta_bidirecional(meu_grafo, 1, 2, 4)
+adicionar_aresta_bidirecional(meu_grafo, 1, 3, 2)
+adicionar_aresta_bidirecional(meu_grafo, 2, 3, 1)
+adicionar_aresta_bidirecional(meu_grafo, 2, 4, 5)
+adicionar_aresta_bidirecional(meu_grafo, 3, 4, 8)
+adicionar_aresta_bidirecional(meu_grafo, 3, 5, 10)
+adicionar_aresta_bidirecional(meu_grafo, 4, 5, 2)
+
+exibir_grafo(meu_grafo)
+
+emit("\n🔍 Testando DFS a partir do vértice 1:")
+star visitados_dfs = {}
+star caminho_dfs = dfs(meu_grafo, 1, visitados_dfs, [])
+emit("Caminho DFS: " + str(caminho_dfs))
+
+emit("\n🔍 Testando BFS a partir do vértice 1:")
+star caminho_bfs = bfs(meu_grafo, 1)
+emit("Caminho BFS: " + str(caminho_bfs))
+
+# 7. ANÁLISE DE COMPLEXIDADE E USO DE MEMÓRIA
+emit("\n=== 📊 ANÁLISE DE COMPLEXIDADE ===")
+
+orbit analisar_estruturas():
+    emit("\n🌳 ÁRVORE BINÁRIA DE BUSCA:")
+    emit("  Busca:")
+    emit("    • Melhor caso: O(log n) - árvore balanceada")
+    emit("    • Pior caso: O(n) - árvore degenerada (lista)")
+    emit("  Inserção:")
+    emit("    • Melhor caso: O(log n) - árvore balanceada") 
+    emit("    • Pior caso: O(n) - árvore degenerada")
+    emit("  Remoção:")
+    emit("    • Melhor caso: O(log n) - árvore balanceada")
+    emit("    • Pior caso: O(n) - árvore degenerada")
+    emit("  Espaço: O(n) - um nó por elemento")
+    emit("")
+    
+    emit("🔗 GRAFOS:")
+    emit("  Lista de Adjacência:")
+    emit("    • Espaço: O(V + E) - V vértices, E arestas")
+    emit("    • Buscar aresta: O(grau do vértice)")
+    emit("    • Adicionar aresta: O(1)")
+    emit("")
+    emit("  Matriz de Adjacência:")
+    emit("    • Espaço: O(V²)")
+    emit("    • Buscar aresta: O(1)")
+    emit("    • Adicionar aresta: O(1)")
+    emit("")
+    
+    emit("🔍 ALGORITMOS DE BUSCA:")
+    emit("  DFS (Busca em Profundidade):")
+    emit("    • Tempo: O(V + E)")
+    emit("    • Espaço: O(V) - pilha de recursão")
+    emit("    • Uso: Detecção de ciclos, componentes conexos")
+    emit("")
+    emit("  BFS (Busca em Largura):")
+    emit("    • Tempo: O(V + E)")
+    emit("    • Espaço: O(V) - fila")
+    emit("    • Uso: Menor caminho (não ponderado), árvore geradora")
+    emit("")
+    
+    emit("💡 CASOS DE USO:")
+    emit("  • Árvores BST: Dicionários, sistemas de busca")
+    emit("  • Grafos: Redes sociais, mapas, sistemas de recomendação")
+    emit("  • DFS: Quebra-cabeças, labirintos, análise de dependências")
+    emit("  • BFS: GPS (menor caminho), crawlers web")
+
+analisar_estruturas()
+
+# 8. HEAP (ÁRVORE BINÁRIA COMPLETA)
+emit("\n--- 🗻 HEAP (PRIORITY QUEUE) ---")
+
+orbit criar_heap():
+    warp []
+
+orbit pai(i):
+    warp (i - 1) / 2
+
+orbit filho_esquerdo(i):
+    warp 2 * i + 1
+
+orbit filho_direito(i):
+    warp 2 * i + 2
+
+orbit heapify_up(heap, i):
+    star i_int = int(i)
+    nebula i_int > 0:
+        star pai_idx = int(pai(i_int))
+        nebula heap[i_int] > heap[pai_idx]:
+            # Trocar com pai
+            star temp = heap[i_int]
+            heap[i_int] = heap[pai_idx]
+            heap[pai_idx] = temp
+            heapify_up(heap, pai_idx)
+
+orbit inserir_heap(heap, valor):
+    heap = heap + [valor]
+    heapify_up(heap, length(heap) - 1)
+    warp heap
+
+orbit exibir_heap(heap):
+    emit("Heap (array): " + str(heap))
+    
+    # Exibir níveis da árvore
+    star nivel = 0
+    star inicio = 0
+    void inicio < length(heap):
+        star fim = inicio + int(pow(2, nivel))
+        nebula fim > length(heap):
+            fim = length(heap)
+        
+        star nivel_elementos = []
+        star i = inicio
+        void i < fim:
+            nivel_elementos = nivel_elementos + [heap[i]]
+            i = i + 1
+        
+        emit("Nível " + str(nivel) + ": " + str(nivel_elementos))
+        
+        inicio = fim
+        nivel = nivel + 1
+
+emit("🔨 Testando Heap (Max-Heap)...")
+star meu_heap = criar_heap()
+star valores_heap = [10, 20, 15, 30, 40]
+
+star i = 0
+void i < length(valores_heap):
+    meu_heap = inserir_heap(meu_heap, valores_heap[i])
+    emit("Inseriu " + str(valores_heap[i]) + ":")
+    exibir_heap(meu_heap)
+    emit("")
+    i = i + 1
+
+emit("\n=== ✅ ESTRUTURAS DE DADOS CONCLUÍDAS ===")

@@ -1,0 +1,397 @@
+# 🔄 RECURSIVIDADE E ANÁLISE ITERATIVA
+emit("=== 🔄 RECURSIVIDADE VS ITERAÇÃO ===")
+
+# Contador global para operações
+star contador_operacoes = 0
+
+orbit resetar_contador():
+    contador_operacoes = 0
+
+orbit incrementar_contador():
+    contador_operacoes = contador_operacoes + 1
+
+orbit obter_contador():
+    warp contador_operacoes
+
+# 1. FIBONACCI - COMPARAÇÃO RECURSIVO VS ITERATIVO
+emit("\n--- 🐰 SEQUÊNCIA DE FIBONACCI ---")
+
+# Versão recursiva (ineficiente)
+orbit fibonacci_recursivo(n):
+    incrementar_contador()
+    
+    nebula n <= 1:
+        warp n
+    
+    warp fibonacci_recursivo(n - 1) + fibonacci_recursivo(n - 2)
+
+# Versão iterativa (eficiente)
+orbit fibonacci_iterativo(n):
+    nebula n <= 1:
+        incrementar_contador()
+        warp n
+    
+    star a = 0
+    star b = 1
+    star i = 2
+    
+    void i <= n:
+        incrementar_contador()
+        star temp = a + b
+        a = b
+        b = temp
+        i = i + 1
+    
+    warp b
+
+# Versão recursiva com memoização
+orbit fibonacci_memo_aux(n, memo):
+    incrementar_contador()
+    
+    star n_str = str(n)
+    nebula n_str in memo:
+        warp memo[n_str]
+    
+    nebula n <= 1:
+        memo[n_str] = n
+        warp n
+    
+    star resultado = fibonacci_memo_aux(n - 1, memo) + fibonacci_memo_aux(n - 2, memo)
+    memo[n_str] = resultado
+    warp resultado
+
+orbit fibonacci_memoizado(n):
+    star memo = {}
+    warp fibonacci_memo_aux(n, memo)
+
+# Teste Fibonacci
+emit("🧪 Testando Fibonacci para n = 10:")
+
+resetar_contador()
+star fib_rec = fibonacci_recursivo(10)
+star ops_rec = obter_contador()
+emit("Recursivo: F(10) = " + str(fib_rec) + " (" + str(ops_rec) + " operações)")
+
+resetar_contador()
+star fib_iter = fibonacci_iterativo(10)
+star ops_iter = obter_contador()
+emit("Iterativo: F(10) = " + str(fib_iter) + " (" + str(ops_iter) + " operações)")
+
+resetar_contador()
+star fib_memo = fibonacci_memoizado(10)
+star ops_memo = obter_contador()
+emit("Memoizado: F(10) = " + str(fib_memo) + " (" + str(ops_memo) + " operações)")
+
+star melhoria = ops_rec / ops_iter
+emit("💡 Iterativo é " + str(int(melhoria)) + "x mais eficiente que recursivo!")
+
+# 2. FATORIAL - ANÁLISE DETALHADA
+emit("\n--- ❗ CÁLCULO FATORIAL ---")
+
+# Fatorial recursivo
+orbit fatorial_recursivo(n):
+    incrementar_contador()
+    
+    emit("  Calculando fatorial(" + str(n) + ")")
+    
+    nebula n <= 1:
+        emit("  Caso base: fatorial(" + str(n) + ") = 1")
+        warp 1
+    
+    star resultado = n * fatorial_recursivo(n - 1)
+    emit("  Retornando: " + str(n) + " * fatorial(" + str(n - 1) + ") = " + str(resultado))
+    warp resultado
+
+# Fatorial iterativo
+orbit fatorial_iterativo(n):
+    star resultado = 1
+    star i = 2
+    
+    void i <= n:
+        incrementar_contador()
+        emit("  Iteração: resultado = " + str(resultado) + " * " + str(i) + " = " + str(resultado * i))
+        resultado = resultado * i
+        i = i + 1
+    
+    warp resultado
+
+emit("🧪 Testando Fatorial para n = 5:")
+
+emit("\n🔄 Versão Recursiva:")
+resetar_contador()
+star fat_rec = fatorial_recursivo(5)
+star ops_fat_rec = obter_contador()
+emit("Resultado: " + str(fat_rec) + " (" + str(ops_fat_rec) + " chamadas)")
+
+emit("\n🔁 Versão Iterativa:")
+resetar_contador()
+star fat_iter = fatorial_iterativo(5)
+star ops_fat_iter = obter_contador()
+emit("Resultado: " + str(fat_iter) + " (" + str(ops_fat_iter) + " iterações)")
+
+# 3. TORRE DE HANOI - RECURSÃO CLÁSSICA
+emit("\n--- 🗼 TORRE DE HANOI ---")
+
+star movimentos_hanoi = 0
+
+orbit torre_hanoi(n, origem, destino, auxiliar):
+    nebula n == 1:
+        movimentos_hanoi = movimentos_hanoi + 1
+        emit("  Movimento " + str(movimentos_hanoi) + ": Mover disco 1 de " + origem + " para " + destino)
+    else:
+        # Mover n-1 discos para o auxiliar
+        torre_hanoi(n - 1, origem, auxiliar, destino)
+        
+        # Mover o disco maior para o destino
+        movimentos_hanoi = movimentos_hanoi + 1
+        emit("  Movimento " + str(movimentos_hanoi) + ": Mover disco " + str(n) + " de " + origem + " para " + destino)
+        
+        # Mover n-1 discos do auxiliar para o destino
+        torre_hanoi(n - 1, auxiliar, destino, origem)
+
+emit("🗼 Resolvendo Torre de Hanoi com 3 discos:")
+movimentos_hanoi = 0
+torre_hanoi(3, "A", "C", "B")
+emit("Total de movimentos: " + str(movimentos_hanoi))
+emit("Fórmula teórica: 2^n - 1 = 2^3 - 1 = " + str(int(pow(2, 3) - 1)))
+
+# 4. BUSCA BINÁRIA - RECURSIVA VS ITERATIVA
+emit("\n--- 🔍 BUSCA BINÁRIA: RECURSIVA VS ITERATIVA ---")
+
+# Busca binária recursiva
+orbit busca_binaria_recursiva(lista, alvo, inicio, fim):
+    incrementar_contador()
+    
+    nebula inicio > fim:
+        warp -1
+    
+    star meio = (inicio + fim) / 2
+    star meio_int = int(meio)
+    
+    emit("  Buscando em [" + str(inicio) + ", " + str(fim) + "], meio = " + str(meio_int))
+    
+    nebula lista[meio_int] == alvo:
+        emit("  ✅ Encontrado na posição " + str(meio_int))
+        warp meio_int
+    
+    nebula lista[meio_int] < alvo:
+        emit("  Buscando à direita...")
+        warp busca_binaria_recursiva(lista, alvo, meio_int + 1, fim)
+    else:
+        emit("  Buscando à esquerda...")
+        warp busca_binaria_recursiva(lista, alvo, inicio, meio_int - 1)
+
+# Busca binária iterativa
+orbit busca_binaria_iterativa(lista, alvo):
+    star inicio = 0
+    star fim = length(lista) - 1
+    
+    void inicio <= fim:
+        incrementar_contador()
+        
+        star meio = (inicio + fim) / 2
+        star meio_int = int(meio)
+        
+        emit("  Buscando em [" + str(inicio) + ", " + str(fim) + "], meio = " + str(meio_int))
+        
+        nebula lista[meio_int] == alvo:
+            emit("  ✅ Encontrado na posição " + str(meio_int))
+            warp meio_int
+        
+        nebula lista[meio_int] < alvo:
+            emit("  Buscando à direita...")
+            inicio = meio_int + 1
+        else:
+            emit("  Buscando à esquerda...")
+            fim = meio_int - 1
+    
+    emit("  ❌ Elemento não encontrado")
+    warp -1
+
+star lista_teste = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+star alvo = 15
+
+emit("🧪 Testando busca do elemento " + str(alvo) + ":")
+
+emit("\n🔄 Versão Recursiva:")
+resetar_contador()
+star pos_rec = busca_binaria_recursiva(lista_teste, alvo, 0, length(lista_teste) - 1)
+star ops_busca_rec = obter_contador()
+emit("Resultado: posição " + str(pos_rec) + " (" + str(ops_busca_rec) + " chamadas)")
+
+emit("\n🔁 Versão Iterativa:")
+resetar_contador()
+star pos_iter = busca_binaria_iterativa(lista_teste, alvo)
+star ops_busca_iter = obter_contador()
+emit("Resultado: posição " + str(pos_iter) + " (" + str(ops_busca_iter) + " iterações)")
+
+# 5. ANÁLISE DE RELAÇÕES DE RECORRÊNCIA
+emit("\n=== 📐 ANÁLISE DE RECORRÊNCIA ===")
+
+orbit analisar_recorrencia():
+    emit("\n🧮 PRINCIPAIS RELAÇÕES DE RECORRÊNCIA:")
+    emit("")
+    emit("1️⃣ FIBONACCI:")
+    emit("   • Recorrência: T(n) = T(n-1) + T(n-2) + O(1)")
+    emit("   • Solução: T(n) = O(φⁿ) onde φ ≈ 1.618 (razão áurea)")
+    emit("   • Crescimento: Exponencial")
+    emit("")
+    emit("2️⃣ FATORIAL:")
+    emit("   • Recorrência: T(n) = T(n-1) + O(1)")
+    emit("   • Solução: T(n) = O(n)")
+    emit("   • Crescimento: Linear")
+    emit("")
+    emit("3️⃣ TORRE DE HANOI:")
+    emit("   • Recorrência: T(n) = 2*T(n-1) + O(1)")
+    emit("   • Solução: T(n) = O(2ⁿ)")
+    emit("   • Crescimento: Exponencial")
+    emit("")
+    emit("4️⃣ BUSCA BINÁRIA:")
+    emit("   • Recorrência: T(n) = T(n/2) + O(1)")
+    emit("   • Solução: T(n) = O(log n)")
+    emit("   • Crescimento: Logarítmico")
+    emit("")
+    emit("5️⃣ MERGE SORT:")
+    emit("   • Recorrência: T(n) = 2*T(n/2) + O(n)")
+    emit("   • Solução: T(n) = O(n log n)")
+    emit("   • Crescimento: Linearítmico")
+    emit("")
+    
+    emit("📏 TEOREMA MESTRE (simplificado):")
+    emit("Para T(n) = a*T(n/b) + f(n):")
+    emit("")
+    emit("  • Se f(n) = O(n^c) onde c < log_b(a):")
+    emit("    → T(n) = O(n^(log_b(a)))")
+    emit("")
+    emit("  • Se f(n) = O(n^c) onde c = log_b(a):")
+    emit("    → T(n) = O(n^c * log n)")
+    emit("")
+    emit("  • Se f(n) = O(n^c) onde c > log_b(a):")
+    emit("    → T(n) = O(f(n))")
+
+analisar_recorrencia()
+
+# 6. OTIMIZAÇÕES DE RECURSÃO
+emit("\n=== ⚡ TÉCNICAS DE OTIMIZAÇÃO ===")
+
+# Recursão de cauda (Tail Recursion)
+orbit fatorial_cauda_aux(n, acumulador):
+    nebula n <= 1:
+        warp acumulador
+    
+    warp fatorial_cauda_aux(n - 1, n * acumulador)
+
+orbit fatorial_cauda(n):
+    warp fatorial_cauda_aux(n, 1)
+
+# Demonstração de memoização avançada
+orbit criar_cache():
+    warp {}
+
+orbit fibonacci_cache_global(n, cache):
+    star n_str = str(n)
+    
+    nebula n_str in cache:
+        emit("  Cache hit para F(" + str(n) + ")")
+        warp cache[n_str]
+    
+    emit("  Calculando F(" + str(n) + ")...")
+    
+    star resultado = null
+    nebula n <= 1:
+        resultado = n
+    else:
+        resultado = fibonacci_cache_global(n - 1, cache) + fibonacci_cache_global(n - 2, cache)
+    
+    cache[n_str] = resultado
+    warp resultado
+
+emit("🚀 Demonstrando otimizações:")
+
+emit("\n1️⃣ Recursão de Cauda (Fatorial):")
+star fat_cauda = fatorial_cauda(5)
+emit("Fatorial com recursão de cauda: " + str(fat_cauda))
+
+emit("\n2️⃣ Memoização com Cache Global:")
+star cache_global = criar_cache()
+star fib_cached = fibonacci_cache_global(10, cache_global)
+emit("Fibonacci com cache: F(10) = " + str(fib_cached))
+emit("Cache final: " + str(cache_global))
+
+# 7. QUANDO USAR RECURSÃO VS ITERAÇÃO
+emit("\n=== 🤔 QUANDO USAR CADA ABORDAGEM ===")
+
+orbit comparar_abordagens():
+    emit("\n✅ USE RECURSÃO QUANDO:")
+    emit("  • O problema tem estrutura naturalmente recursiva")
+    emit("  • Árvores, grafos, divisão e conquista")
+    emit("  • Backtracking (quebra-cabeças, labirintos)")
+    emit("  • A solução recursiva é mais clara e legível")
+    emit("  • Memoização pode otimizar significativamente")
+    emit("")
+    emit("❌ EVITE RECURSÃO QUANDO:")
+    emit("  • Há muita sobreposição de subproblemas sem memoização")
+    emit("  • A profundidade pode causar stack overflow")
+    emit("  • Performance é crítica e iteração é muito mais rápida")
+    emit("  • Uso de memória (pilha de chamadas) é limitado")
+    emit("")
+    emit("⚡ USE ITERAÇÃO QUANDO:")
+    emit("  • Operações simples e repetitivas")
+    emit("  • Performance é crítica")
+    emit("  • Memória limitada")
+    emit("  • O problema é naturalmente iterativo")
+    emit("")
+    emit("🔄 OTIMIZAÇÕES PARA RECURSÃO:")
+    emit("  • Memoização (programação dinâmica)")
+    emit("  • Recursão de cauda")
+    emit("  • Transformação iterativa")
+    emit("  • Limites de profundidade")
+
+comparar_abordagens()
+
+# 8. PROBLEMAS CLÁSSICOS RECURSIVOS
+emit("\n=== 🏆 PROBLEMAS CLÁSSICOS ===")
+
+# Potência usando divisão e conquista
+orbit potencia_rapida(base, exp):
+    nebula exp == 0:
+        warp 1
+    
+    nebula exp % 2 == 0:
+        star metade = potencia_rapida(base, exp / 2)
+        warp metade * metade
+    else:
+        warp base * potencia_rapida(base, exp - 1)
+
+# Soma de dígitos
+orbit soma_digitos(n):
+    nebula n < 10:
+        warp n
+    
+    warp (n % 10) + soma_digitos(n / 10)
+
+# Palíndromo recursivo
+orbit eh_palindromo(texto, inicio, fim):
+    nebula inicio >= fim:
+        warp energy  # true
+    
+    # Simplificado: assumindo que texto é uma lista de caracteres
+    # Na Quasar, vamos simular com uma lista de números representando caracteres
+    nebula texto[inicio] != texto[fim]:
+        warp matter  # false
+    
+    warp eh_palindromo(texto, inicio + 1, fim - 1)
+
+emit("🧪 Testando problemas clássicos:")
+
+star potencia = potencia_rapida(2, 10)
+emit("2^10 = " + str(potencia) + " (usando divisão e conquista)")
+
+star soma = soma_digitos(12345)
+emit("Soma dos dígitos de 12345 = " + str(int(soma)))
+
+star palavra_teste = [1, 2, 3, 2, 1]  # Simulando "12321"
+star palindromo = eh_palindromo(palavra_teste, 0, length(palavra_teste) - 1)
+emit("É palíndromo [1,2,3,2,1]: " + str(palindromo))
+
+emit("\n=== ✅ RECURSIVIDADE E ITERAÇÃO CONCLUÍDAS ===")
