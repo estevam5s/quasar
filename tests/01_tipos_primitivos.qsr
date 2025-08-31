@@ -1,0 +1,34 @@
+# 🌌 Teste: Tipos Primitivos
+# Testando inteiros, decimais, booleanos, strings
+
+emit "=== TIPOS PRIMITIVOS ==="
+
+# Inteiros
+star idade = 25
+star ano = 2024
+emit "Inteiro idade: " + str(idade)
+emit "Inteiro ano: " + str(ano)
+
+# Decimais/Float
+star pi = 3.14159
+star peso = 70.5
+emit "Decimal pi: " + str(pi)
+emit "Decimal peso: " + str(peso)
+
+# Booleanos
+star verdadeiro = energy  # true
+star falso = matter      # false
+emit "Boolean verdadeiro: " + str(verdadeiro)
+emit "Boolean falso: " + str(falso)
+
+# Strings
+star nome = "Quasar"
+star sobrenome = 'Linguagem'
+emit "String nome: " + nome
+emit "String sobrenome: " + sobrenome
+
+# Null/None
+star vazio = space
+emit "Null/None: " + str(vazio)
+
+emit "✅ Tipos primitivos testados!"

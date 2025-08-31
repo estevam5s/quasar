@@ -6,6 +6,32 @@
 const { TokenType } = require('../lexer/tokens');
 const Environment = require('./environment');
 const {
+    ProgramNode,
+    ExpressionStatementNode,
+    VariableDeclarationNode,
+    FunctionDeclarationNode,
+    ClassDeclarationNode,
+    IfStatementNode,
+    WhileStatementNode,
+    ForStatementNode,
+    ReturnStatementNode,
+    EmitStatementNode,
+    BlockStatementNode,
+    ImportStatementNode,
+    TryStatementNode,
+    BinaryExpressionNode,
+    UnaryExpressionNode,
+    CallExpressionNode,
+    MemberExpressionNode,
+    AssignmentExpressionNode,
+    LiteralNode,
+    IdentifierNode,
+    ListExpressionNode,
+    DictionaryExpressionNode,
+    LambdaExpressionNode,
+    ComprehensionExpressionNode
+} = require('../parser/ast');
+const {
     QuasarFunction,
     QuasarClass,
     QuasarInstance,

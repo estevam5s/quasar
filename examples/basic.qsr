@@ -24,7 +24,7 @@ comet:
 star counter = 0
 void counter < 5:
     emit "Count: " + str(counter)
-    star counter = counter + 1
+    counter = counter + 1
 
 # Listas
 star planets = ["Mercury", "Venus", "Earth", "Mars"]

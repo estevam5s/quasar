@@ -1,0 +1,36 @@
+# 🌌 Teste: Coleções
+# Testando listas, dicionários/mapas
+
+emit "=== COLEÇÕES ==="
+
+# Listas/Arrays
+star numeros = [1, 2, 3, 4, 5]
+star nomes = ["Alice", "Bob", "Carol"]
+star misto = [1, "texto", energy, 3.14]
+
+emit "Lista números: " + str(numeros)
+emit "Lista nomes: " + str(nomes)
+emit "Lista mista: " + str(misto)
+
+# Acesso a elementos da lista
+emit "Primeiro número: " + str(numeros[0])
+emit "Segundo nome: " + nomes[1]
+emit "Último misto: " + str(misto[3])
+
+# Dicionários/Mapas
+star pessoa = {"nome": "João", "idade": 30, "ativo": energy}
+star coordenadas = {"x": 10, "y": 20, "z": 5}
+
+emit "Dicionário pessoa: " + str(pessoa)
+emit "Dicionário coordenadas: " + str(coordenadas)
+
+# Acesso a valores do dicionário
+emit "Nome da pessoa: " + pessoa["nome"]
+emit "Coordenada X: " + str(coordenadas["x"])
+emit "Pessoa ativa: " + str(pessoa["ativo"])
+
+# Verificar tamanho das coleções
+emit "Tamanho da lista números: " + str(length(numeros))
+emit "Tamanho da lista nomes: " + str(length(nomes))
+
+emit "✅ Coleções testadas!"

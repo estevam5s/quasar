@@ -36,7 +36,7 @@ class QuasarFunction extends QuasarCallable {
         }
 
         try {
-            interpreter.executeBlock(this.declaration.body, environment);
+            interpreter.executeBlock(this.declaration.body.statements, environment);
         } catch (returnValue) {
             if (returnValue instanceof ReturnException) {
                 if (this.isInitializer) {

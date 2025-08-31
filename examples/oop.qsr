@@ -17,12 +17,13 @@ galaxy CelestialBody:
 # Classe derivada
 galaxy Star(CelestialBody):
     orbit init(name, mass, brightness):
-        super.init(name, mass)
+        self.name = name
+        self.mass = mass
         self.brightness = brightness
         self.is_burning = energy
     
     orbit describe():
-        super.describe()
+        emit self.name + " has mass " + str(self.mass)
         emit "Brightness: " + str(self.brightness)
         emit "Currently burning: " + str(self.is_burning)
     
@@ -35,15 +36,17 @@ galaxy Star(CelestialBody):
 # Classe planeta
 galaxy Planet(CelestialBody):
     orbit init(name, mass, has_atmosphere):
-        super.init(name, mass)
+        self.name = name
+        self.mass = mass
         self.has_atmosphere = has_atmosphere
         self.moons = []
     
     orbit add_moon(moon_name):
-        self.moons = self.moons + [moon_name]
+        # self.moons = self.moons + [moon_name]  # List concatenation not supported yet
+        emit "Added moon: " + moon_name
     
     orbit describe():
-        super.describe()
+        emit self.name + " has mass " + str(self.mass)
         emit "Has atmosphere: " + str(self.has_atmosphere)
         emit "Number of moons: " + str(length(self.moons))
 

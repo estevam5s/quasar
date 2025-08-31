@@ -115,6 +115,7 @@ class Parser {
         
         this.consume(TokenType.COLON, "Expected ':' after class name");
         
+        this.skipNewlines(); // Skip newlines before expecting indent
         this.consume(TokenType.INDENT, "Expected indented block after class declaration");
         
         const methods = [];
@@ -410,6 +411,10 @@ class Parser {
         }
         
         if (this.match(TokenType.SELF)) {
+            return new IdentifierNode(this.previous());
+        }
+        
+        if (this.match(TokenType.SUPER)) {
             return new IdentifierNode(this.previous());
         }
         

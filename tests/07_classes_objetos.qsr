@@ -1,0 +1,96 @@
+# 🌌 Teste: Classes e Objetos
+# Testando definição de classes e instanciação
+
+emit "=== CLASSES E OBJETOS ==="
+
+# Classe básica
+galaxy Pessoa:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+        self.energia = 100
+    
+    orbit apresentar():
+        emit "Olá, eu sou " + self.nome
+        emit "Tenho " + str(self.idade) + " anos"
+        emit "Minha energia: " + str(self.energia)
+    
+    orbit aniversario():
+        self.idade = self.idade + 1
+        emit self.nome + " fez aniversário! Agora tem " + str(self.idade) + " anos"
+    
+    orbit gastar_energia(quantidade):
+        nebula self.energia >= quantidade:
+            self.energia = self.energia - quantidade
+            emit "Energia gasta. Restam: " + str(self.energia)
+        comet:
+            emit "Energia insuficiente!"
+
+# Classe para demonstrar diferentes tipos de dados
+galaxy ContadorEstatisticas:
+    orbit init():
+        self.contagem = 0
+        self.historico = []
+        self.configuracoes = {"max": 100, "incremento": 1}
+        self.ativo = energy
+    
+    orbit incrementar():
+        nebula self.ativo:
+            self.contagem = self.contagem + self.configuracoes["incremento"]
+            emit "Contagem: " + str(self.contagem)
+        comet:
+            emit "Contador desativado"
+    
+    orbit resetar():
+        self.contagem = 0
+        emit "Contador resetado"
+    
+    orbit ativar():
+        self.ativo = energy
+        emit "Contador ativado"
+    
+    orbit desativar():
+        self.ativo = matter
+        emit "Contador desativado"
+    
+    orbit status():
+        emit "Contagem atual: " + str(self.contagem)
+        emit "Status: " + str(self.ativo)
+        emit "Configurações: " + str(self.configuracoes)
+
+# Testando as classes
+emit "--- Testando Classes ---"
+
+# Criando objetos
+star pessoa1 = Pessoa("Alice", 25)
+star pessoa2 = Pessoa("Bob", 30)
+
+pessoa1.apresentar()
+pessoa2.apresentar()
+
+# Chamando métodos
+pessoa1.aniversario()
+pessoa1.gastar_energia(20)
+pessoa1.gastar_energia(90)  # Deve dar energia insuficiente
+
+# Testando contador
+star contador = ContadorEstatisticas()
+contador.status()
+contador.incrementar()
+contador.incrementar()
+contador.desativar()
+contador.incrementar()  # Não deve funcionar
+contador.ativar()
+contador.incrementar()
+contador.resetar()
+contador.status()
+
+# Múltiplas instâncias
+star contador2 = ContadorEstatisticas()
+contador.incrementar()
+contador2.incrementar()
+contador2.incrementar()
+contador.status()
+contador2.status()
+
+emit "✅ Classes e objetos testados!"

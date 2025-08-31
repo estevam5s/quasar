@@ -1,0 +1,123 @@
+# 🌌 Funcionalidades NÃO IMPLEMENTADAS
+# Este arquivo documenta o que ainda precisa ser implementado
+
+# ❌ NÃO FUNCIONARÁ - apenas documentação
+
+emit "=== FUNCIONALIDADES NÃO IMPLEMENTADAS ==="
+
+# 1. Funções Anônimas / Lambda
+# star quadrado = (x) -> x * x
+# star numeros = [1, 2, 3, 4, 5]
+# star quadrados = map(quadrado, numeros)
+
+# 2. Switch/Match Statement
+# star dia = 3
+# match dia:
+#     case 1: emit "Segunda"
+#     case 2: emit "Terça"
+#     case 3: emit "Quarta"
+#     default: emit "Outro dia"
+
+# 3. For Each Loop
+# star lista = [1, 2, 3, 4, 5]
+# foreach item in lista:
+#     emit str(item)
+
+# 4. List Comprehension
+# star pares = [x for x in range(10) if x % 2 == 0]
+
+# 5. Conjuntos (Sets)
+# star numeros_unicos = {1, 2, 3, 3, 4, 4, 5}
+
+# 6. Operador 'in' para containers
+# star lista = [1, 2, 3]
+# nebula 2 in lista:
+#     emit "2 está na lista"
+
+# 7. List Concatenation
+# star lista1 = [1, 2, 3]
+# star lista2 = [4, 5, 6]
+# star combined = lista1 + lista2
+
+# 8. Destructuring/Multiple Assignment
+# star [a, b, c] = [1, 2, 3]
+# star {nome, idade} = {"nome": "João", "idade": 25}
+
+# 9. Módulos e Imports
+# quantum math from "std/math"
+# star resultado = math.sqrt(16)
+
+# 10. Exception Handling (Try/Catch)
+# nova:
+#     star resultado = 10 / 0
+# eclipse error:
+#     emit "Erro: " + str(error)
+# cosmos:
+#     emit "Sempre executa"
+
+# 11. Generics/Templates
+# galaxy Lista<T>:
+#     orbit init():
+#         self.items = []
+#     orbit adicionar(item: T):
+#         self.items.append(item)
+
+# 12. Async/Await
+# async orbit buscar_dados():
+#     star dados = await fetch("api.com/dados")
+#     warp dados
+
+# 13. Pattern Matching Avançado
+# match pessoa:
+#     case {"nome": str nome, "idade": int idade} if idade >= 18:
+#         emit nome + " é maior de idade"
+#     case {"nome": str nome}:
+#         emit nome + " é menor de idade"
+
+# 14. Interfaces/Traits
+# interface Voador:
+#     orbit voar()
+#
+# galaxy Passaro(Voador):
+#     orbit voar():
+#         emit "Passaro voando"
+
+# 15. Enums
+# enum Cor:
+#     VERMELHO = 1
+#     VERDE = 2
+#     AZUL = 3
+
+# 16. Closures com Capture
+# orbit criar_contador():
+#     star count = 0
+#     orbit incrementar():
+#         count = count + 1
+#         warp count
+#     warp incrementar
+
+# 17. Operadores Avançados de Atribuição
+# star x = 10
+# x += 5    # x = x + 5
+# x -= 2    # x = x - 2
+# x *= 3    # x = x * 3
+# x /= 2    # x = x / 2
+
+# 18. String Interpolation
+# star nome = "João"
+# star idade = 25
+# emit "Olá ${nome}, você tem ${idade} anos"
+
+# 19. Range Objects
+# star numeros = range(1, 10)
+# star pares = range(0, 20, 2)
+
+# 20. Null Safety/Optional Types
+# star nome: string? = space
+# nebula nome != space:
+#     emit nome!  # Force unwrap
+# comet:
+#     emit "Nome não definido"
+
+emit "📝 Esta lista documenta funcionalidades avançadas não implementadas"
+emit "🚀 Implementações futuras podem incluir essas features"
