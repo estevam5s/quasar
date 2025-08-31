@@ -1,0 +1,5 @@
+tipo,arquivo,tamanho,data_backup,status
+CSV,vendas.csv,1024,2024-01-25,OK
+CSV,funcionarios.csv,512,2024-01-25,OK
+TXT,configuracao.txt,2048,2024-01-25,OK
+TXT,log.txt,1536,2024-01-25,OK

@@ -1,0 +1,205 @@
+# 📐 Biblioteca Matemática Quasar
+# Módulo com constantes e funções matemáticas fundamentais
+
+# === CONSTANTES MATEMÁTICAS ===
+star PI = 3.141592653589793
+star E = 2.718281828459045
+star GOLDEN_RATIO = 1.618033988749895
+star LN2 = 0.6931471805599453
+star LN10 = 2.302585092994046
+star SQRT2 = 1.4142135623730951
+
+# === FUNÇÕES BÁSICAS ===
+orbit abs(x):
+    nebula x < 0:
+        warp -x
+    warp x
+
+orbit max(a, b):
+    nebula a > b:
+        warp a
+    warp b
+
+orbit min(a, b):
+    nebula a < b:
+        warp a
+    warp b
+
+orbit sign(x):
+    nebula x > 0:
+        warp 1
+    nebula x < 0:
+        warp -1
+    warp 0
+
+# === FUNÇÕES DE POTÊNCIA ===
+orbit power(base, exponent):
+    nebula exponent == 0:
+        warp 1
+    nebula exponent < 0:
+        warp 1 / power(base, -exponent)
+    
+    star result = 1
+    star i = 0
+    void i < exponent:
+        result = result * base
+        i = i + 1
+    warp result
+
+orbit sqrt(x):
+    nebula x < 0:
+        warp "ERROR"
+    nebula x == 0:
+        warp 0
+    
+    # Método de Newton
+    star guess = x / 2
+    star i = 0
+    void i < 20:
+        guess = (guess + x / guess) / 2
+        i = i + 1
+    warp guess
+
+orbit cbrt(x):
+    nebula x == 0:
+        warp 0
+    nebula x < 0:
+        warp -cbrt(-x)
+    
+    # Método de Newton para raiz cúbica
+    star guess = x / 3
+    star i = 0
+    void i < 20:
+        guess = (2 * guess + x / (guess * guess)) / 3
+        i = i + 1
+    warp guess
+
+# === FUNÇÕES TRIGONOMÉTRICAS ===
+orbit to_radians(degrees):
+    warp degrees * PI / 180
+
+orbit to_degrees(radians):
+    warp radians * 180 / PI
+
+orbit sin(x):
+    # Série de Taylor para sen(x)
+    star result = x
+    star term = x
+    star i = 1
+    void i < 15:
+        term = term * (-1) * x * x / ((2 * i) * (2 * i + 1))
+        result = result + term
+        i = i + 1
+    warp result
+
+orbit cos(x):
+    # Série de Taylor para cos(x)
+    star result = 1
+    star term = 1
+    star i = 1
+    void i < 15:
+        term = term * (-1) * x * x / ((2 * i - 1) * (2 * i))
+        result = result + term
+        i = i + 1
+    warp result
+
+orbit tan(x):
+    star cos_x = cos(x)
+    nebula abs(cos_x) < 0.000001:
+        warp "ERROR"
+    warp sin(x) / cos_x
+
+# === FUNÇÕES EXPONENCIAIS ===
+orbit exp(x):
+    # Série de Taylor para e^x
+    star result = 1
+    star term = 1
+    star i = 1
+    void i < 20:
+        term = term * x / i
+        result = result + term
+        i = i + 1
+    warp result
+
+orbit ln(x):
+    nebula x <= 0:
+        warp "ERROR"
+    nebula x == 1:
+        warp 0
+    
+    # Transformação para convergência
+    star y = (x - 1) / (x + 1)
+    star result = 0
+    star y_squared = y * y
+    star term = y
+    star i = 1
+    void i < 20:
+        result = result + term / (2 * i - 1)
+        term = term * y_squared
+        i = i + 1
+    warp 2 * result
+
+orbit log10(x):
+    nebula x <= 0:
+        warp "ERROR"
+    warp ln(x) / LN10
+
+orbit log2(x):
+    nebula x <= 0:
+        warp "ERROR"
+    warp ln(x) / LN2
+
+# === FUNÇÕES DE ARREDONDAMENTO ===
+orbit floor(x):
+    star int_part = int(x)
+    nebula x >= 0:
+        warp int_part
+    nebula int_part == x:
+        warp int_part
+    warp int_part - 1
+
+orbit ceil(x):
+    star int_part = int(x)
+    nebula x <= 0:
+        warp int_part
+    nebula int_part == x:
+        warp int_part
+    warp int_part + 1
+
+orbit round(x):
+    nebula x - int(x) >= 0.5:
+        warp int(x) + 1
+    nebula x - int(x) <= -0.5:
+        warp int(x) - 1
+    warp int(x)
+
+# === FUNÇÕES COMBINATÓRIAS ===
+orbit factorial(n):
+    nebula n < 0:
+        warp "ERROR"
+    nebula n == 0 or n == 1:
+        warp 1
+    
+    star result = 1
+    star i = 2
+    void i <= n:
+        result = result * i
+        i = i + 1
+    warp result
+
+orbit combination(n, r):
+    nebula r > n or r < 0:
+        warp "ERROR"
+    
+    star fact_n = factorial(n)
+    star fact_r = factorial(r)
+    star fact_nr = factorial(n - r)
+    warp fact_n / (fact_r * fact_nr)
+
+orbit permutation(n, r):
+    nebula r > n or r < 0:
+        warp "ERROR"
+    
+    star fact_n = factorial(n)
+    star fact_nr = factorial(n - r)
+    warp fact_n / fact_nr

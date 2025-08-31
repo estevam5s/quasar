@@ -1,0 +1,379 @@
+# 🧮 Calculadora Científica - Demo Interativa
+# Demonstração do menu interativo usando a função 'absorb' do Quasar
+
+emit ""
+emit "🌌══════════════════════════════════════════════════════🌌"
+emit "      🧮 CALCULADORA CIENTÍFICA QUASAR - DEMO INTERATIVA "
+emit "        Demonstrando entrada de usuário real! 🌟         "
+emit "🌌══════════════════════════════════════════════════════🌌"
+emit ""
+
+# === CONSTANTES MATEMÁTICAS ===
+star PI = 3.141592653589793
+star E = 2.718281828459045
+
+# === CALCULADORA DEMO ===
+galaxy CalculadoraDemo:
+    orbit init():
+        self.memoria = 0
+        self.historico = []
+        self.operacoes_realizadas = 0
+        
+    # === OPERAÇÕES BÁSICAS ===
+    orbit operacoes_basicas():
+        emit ""
+        emit "📊 === OPERAÇÕES BÁSICAS ==="
+        emit "1. ➕ Adição (a + b)"
+        emit "2. ➖ Subtração (a - b)"  
+        emit "3. ✖️  Multiplicação (a × b)"
+        emit "4. ➗ Divisão (a ÷ b)"
+        emit "0. 🔙 Voltar ao menu principal"
+        emit "=========================="
+        emit ""
+        
+        star opcao = absorb("Escolha uma opção (0-4): ")
+        star opcao_num = int(opcao)
+        
+        emit "✅ Você escolheu a opção: " + str(opcao_num)
+        emit ""
+        
+        nebula opcao_num == 0:
+            emit "🔙 Voltando ao menu principal..."
+            warp
+        
+        nebula opcao_num >= 1 and opcao_num <= 4:
+            star a_str = absorb("Digite o primeiro número: ")
+            star a = float(a_str)
+            emit "✅ Primeiro número: " + str(a)
+            
+            star b_str = absorb("Digite o segundo número: ")
+            star b = float(b_str)
+            emit "✅ Segundo número: " + str(b)
+            
+            star resultado = 0
+            star operacao = ""
+            
+            nebula opcao_num == 1:
+                resultado = a + b
+                operacao = str(a) + " + " + str(b)
+            
+            nebula opcao_num == 2:
+                resultado = a - b
+                operacao = str(a) + " - " + str(b)
+            
+            nebula opcao_num == 3:
+                resultado = a * b
+                operacao = str(a) + " × " + str(b)
+            
+            nebula opcao_num == 4:
+                nebula b == 0:
+                    emit "❌ Erro: Divisão por zero não é permitida!"
+                    warp
+                resultado = a / b
+                operacao = str(a) + " ÷ " + str(b)
+            
+            self.mostrar_resultado(operacao, resultado)
+            self.adicionar_historico(operacao, resultado)
+        
+        nebula opcao_num < 0 or opcao_num > 4:
+            emit "❌ Opção inválida! Tente novamente."
+        
+        self.pausar()
+    
+    # === FUNÇÕES AVANÇADAS ===
+    orbit funcoes_avancadas():
+        emit ""
+        emit "⚡ === FUNÇÕES AVANÇADAS ==="
+        emit "1. 🟩 Quadrado (x²)"
+        emit "2. 🟦 Cubo (x³)"
+        emit "3. √️  Raiz Quadrada (√x)"
+        emit "0. 🔙 Voltar ao menu principal"
+        emit "==========================="
+        emit ""
+        
+        star opcao = absorb("Escolha uma opção (0-3): ")
+        star opcao_num = int(opcao)
+        
+        emit "✅ Você escolheu a opção: " + str(opcao_num)
+        emit ""
+        
+        nebula opcao_num == 0:
+            emit "🔙 Voltando ao menu principal..."
+            warp
+        
+        nebula opcao_num >= 1 and opcao_num <= 3:
+            star x_str = absorb("Digite o número: ")
+            star x = float(x_str)
+            emit "✅ Número digitado: " + str(x)
+            
+            star resultado = 0
+            star operacao = ""
+            
+            nebula opcao_num == 1:
+                resultado = x * x
+                operacao = str(x) + "²"
+            
+            nebula opcao_num == 2:
+                resultado = x * x * x
+                operacao = str(x) + "³"
+            
+            nebula opcao_num == 3:
+                nebula x < 0:
+                    emit "❌ Erro: Não é possível calcular raiz quadrada de número negativo!"
+                    self.pausar()
+                    warp
+                resultado = sqrt(x)
+                operacao = "√" + str(x)
+            
+            self.mostrar_resultado(operacao, resultado)
+            self.adicionar_historico(operacao, resultado)
+        
+        nebula opcao_num < 0 or opcao_num > 3:
+            emit "❌ Opção inválida! Tente novamente."
+        
+        self.pausar()
+    
+    # === MEMÓRIA ===
+    orbit gerenciar_memoria():
+        emit ""
+        emit "💾 === GERENCIAMENTO DE MEMÓRIA ==="
+        emit "Valor atual na memória: " + str(self.memoria)
+        emit ""
+        emit "1. 💿 Salvar número na memória"
+        emit "2. 📀 Recuperar valor da memória"
+        emit "3. ➕ Somar à memória (M+)"
+        emit "4. 🗑️  Limpar memória"
+        emit "0. 🔙 Voltar ao menu principal"
+        emit "================================="
+        emit ""
+        
+        star opcao = absorb("Escolha uma opção (0-4): ")
+        star opcao_num = int(opcao)
+        
+        emit "✅ Você escolheu a opção: " + str(opcao_num)
+        emit ""
+        
+        nebula opcao_num == 0:
+            emit "🔙 Voltando ao menu principal..."
+            warp
+        
+        nebula opcao_num == 1:
+            star valor_str = absorb("Digite o valor para salvar: ")
+            star valor = float(valor_str)
+            emit "✅ Valor digitado: " + str(valor)
+            self.memoria = valor
+            emit "💾✅ Valor " + str(valor) + " salvo na memória!"
+        
+        nebula opcao_num == 2:
+            emit "💾📋 Valor na memória: " + str(self.memoria)
+        
+        nebula opcao_num == 3:
+            star valor_str = absorb("Digite o valor para somar: ")
+            star valor = float(valor_str)
+            emit "✅ Valor digitado: " + str(valor)
+            self.memoria = self.memoria + valor
+            emit "💾➕ Novo valor da memória: " + str(self.memoria)
+        
+        nebula opcao_num == 4:
+            self.memoria = 0
+            emit "💾🗑️ Memória limpa (valor = 0)"
+        
+        nebula opcao_num < 0 or opcao_num > 4:
+            emit "❌ Opção inválida! Tente novamente."
+        
+        self.pausar()
+    
+    # === HISTÓRICO ===
+    orbit ver_historico():
+        emit ""
+        emit "📜 === HISTÓRICO DE OPERAÇÕES ==="
+        
+        nebula length(self.historico) == 0:
+            emit "📝 Nenhuma operação realizada ainda."
+        
+        nebula length(self.historico) > 0:
+            emit "🔢 Operações realizadas:"
+            star i = 0
+            void i < length(self.historico):
+                emit str(i + 1) + ". " + self.historico[i]
+                i = i + 1
+        
+        emit ""
+        emit "1. 🗑️  Limpar histórico"
+        emit "0. 🔙 Voltar ao menu principal"
+        emit "==============================="
+        emit ""
+        
+        star opcao = absorb("Escolha uma opção (0-1): ")
+        star opcao_num = int(opcao)
+        
+        emit "✅ Você escolheu a opção: " + str(opcao_num)
+        emit ""
+        
+        nebula opcao_num == 1:
+            self.historico = []
+            emit "🗑️✅ Histórico limpo com sucesso!"
+        
+        nebula opcao_num != 0 and opcao_num != 1:
+            emit "❌ Opção inválida! Tente novamente."
+        
+        self.pausar()
+    
+    # === SOBRE ===
+    orbit sobre():
+        emit ""
+        emit "ℹ️  === SOBRE A CALCULADORA ==="
+        emit "🌟 Calculadora Científica Quasar - Demo Interativa"
+        emit "🚀 Linguagem de Programação: Quasar"
+        emit ""
+        emit "✨ Demonstrando recursos:"
+        emit "• Menu interativo real"
+        emit "• Entrada de usuário com 'absorb'"
+        emit "• Operações matemáticas básicas"  
+        emit "• Sistema de memória"
+        emit "• Histórico de operações"
+        emit "• Estruturas de repetição (while loops)"
+        emit "• Programação orientada a objetos"
+        emit "• Tratamento de erros"
+        emit ""
+        emit "🌌 A função 'absorb' permite entrada real do usuário!"
+        emit "=============================="
+        emit ""
+        
+        absorb("Pressione Enter para continuar...")
+    
+    # === MENU PRINCIPAL ===
+    orbit mostrar_menu():
+        emit ""
+        emit "🌟 =============================================== 🌟"
+        emit "       🧮 CALCULADORA CIENTÍFICA QUASAR - DEMO    "
+        emit "🌟 =============================================== 🌟"
+        emit ""
+        emit "📋 MENU PRINCIPAL:"
+        emit "1. 📊 Operações Básicas (+, -, ×, ÷)"
+        emit "2. ⚡ Funções Avançadas (x², x³, √x)"
+        emit "3. 💾 Gerenciar Memória" 
+        emit "4. 📜 Ver Histórico"
+        emit "5. ℹ️  Sobre a Calculadora"
+        emit "0. 🚪 Sair"
+        emit ""
+        emit "💡 A função 'absorb' aguarda sua entrada!"
+        emit "================================================="
+        emit ""
+    
+    # === FUNÇÕES AUXILIARES ===
+    orbit mostrar_resultado(operacao, resultado):
+        emit ""
+        emit "🎯 ==================== RESULTADO ===================="
+        emit "📝 Operação: " + operacao
+        emit "✅ Resultado: " + str(resultado)
+        emit "======================================================"
+        emit ""
+    
+    orbit adicionar_historico(operacao, resultado):
+        star entrada = operacao + " = " + str(resultado)
+        nebula length(self.historico) == 0:
+            self.historico = [entrada]
+        nebula length(self.historico) == 1:
+            self.historico = [self.historico[0], entrada]
+        nebula length(self.historico) == 2:
+            self.historico = [self.historico[0], self.historico[1], entrada]
+        nebula length(self.historico) >= 3:
+            # Manter apenas as 3 últimas operações
+            self.historico = [self.historico[1], self.historico[2], entrada]
+        
+        self.operacoes_realizadas = self.operacoes_realizadas + 1
+    
+    orbit pausar():
+        absorb("Pressione Enter para continuar...")
+    
+    # === LOOP PRINCIPAL ===
+    orbit executar():
+        emit "🚀 Iniciando Demo da Calculadora Científica Quasar..."
+        emit "🌌 Sistema de entrada interativa 'absorb' ativo!"
+        emit "✨ Aguardando suas escolhas do menu!"
+        emit ""
+        
+        star executando = energy
+        star max_operacoes = 10
+        
+        void executando == energy and self.operacoes_realizadas < max_operacoes:
+            self.mostrar_menu()
+            
+            star opcao_str = absorb("➤ Digite sua opção: ")
+            star opcao = int(opcao_str)
+            
+            emit "✅ Você escolheu a opção: " + str(opcao)
+            emit ""
+            
+            nebula opcao == 0:
+                executando = matter
+                emit ""
+                emit "🌟 ======================= SAINDO ======================="
+                emit "        👋 Obrigado por testar a Calculadora Quasar!    "
+                emit "        🌌 A função 'absorb' funcionou perfeitamente! ✨ "
+                emit "========================================================"
+                emit ""
+            
+            nebula opcao == 1:
+                self.operacoes_basicas()
+            
+            nebula opcao == 2:
+                self.funcoes_avancadas()
+            
+            nebula opcao == 3:
+                self.gerenciar_memoria()
+            
+            nebula opcao == 4:
+                self.ver_historico()
+            
+            nebula opcao == 5:
+                self.sobre()
+            
+            nebula opcao < 0 or opcao > 5:
+                emit "❌ Opção inválida! Por favor, escolha um número de 0 a 5."
+                self.pausar()
+        
+        nebula self.operacoes_realizadas >= max_operacoes:
+            emit ""
+            emit "🎯 === DEMO CONCLUÍDA ==="
+            emit "✅ " + str(self.operacoes_realizadas) + " operações realizadas!"
+            emit "🧮 Menu interativo funcionando perfeitamente!"
+            emit "🌟 Função 'absorb' capturou entrada do usuário!"
+            emit "========================="
+
+# === TESTE RÁPIDO DA FUNÇÃO ABSORB ===
+emit "🧪 === TESTE RÁPIDO DA FUNÇÃO 'absorb' ==="
+emit "Vamos testar a entrada de usuário:"
+emit ""
+
+star nome = absorb("Digite seu nome: ")
+emit "👋 Olá, " + nome + "! Bem-vindo ao Quasar!"
+emit ""
+
+star idade_str = absorb("Digite sua idade: ")
+star idade = int(idade_str)
+emit "🎂 Você tem " + str(idade) + " anos."
+emit ""
+
+star numero_str = absorb("Digite um número para calcular o quadrado: ")
+star numero = float(numero_str)
+star quadrado = numero * numero
+emit "🔢 O quadrado de " + str(numero) + " é " + str(quadrado)
+emit ""
+
+emit "✅ Função 'absorb' funcionando perfeitamente!"
+emit "==========================================="
+emit ""
+
+# === EXECUÇÃO PRINCIPAL ===
+emit "🎯 Iniciando Demo da Calculadora..."
+emit ""
+
+star calculadora = CalculadoraDemo()
+calculadora.executar()
+
+emit ""
+emit "🎉 Demo finalizada com sucesso!"
+emit "🌟 A linguagem Quasar suporta entrada interativa real!"
+emit "🧮 Menu baseado em loops funcionando perfeitamente!"

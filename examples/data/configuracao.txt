@@ -1,0 +1,28 @@
+Sistema de Configuração Quasar
+============================
+
+Versão: 2.0.1
+Data de Criação: 2024-01-01
+Autor: Equipe Quasar
+Linguagem: Quasar Programming Language
+
+Configurações:
+- Debug: Ativado
+- Log Level: INFO
+- Max Connections: 100
+- Timeout: 30 segundos
+- Database: PostgreSQL
+- Cache: Redis
+- Environment: Production
+
+Módulos Carregados:
+1. Sistema de Arquivos
+2. Manipulação de CSV
+3. Processamento de Dados
+4. Interface de Usuário
+5. Calculadora Científica
+
+Observações:
+Este arquivo serve como exemplo para demonstrar
+as capacidades de leitura de arquivos texto
+da linguagem Quasar.

@@ -1,0 +1,10 @@
+[2024-01-01 10:00:00] INFO: Sistema iniciado
+[2024-01-01 10:00:01] INFO: Carregando configurações
+[2024-01-01 10:00:02] INFO: Conectando ao banco de dados
+[2024-01-01 10:00:03] INFO: Cache Redis inicializado
+[2024-01-01 10:01:15] INFO: Usuário João logou no sistema
+[2024-01-01 10:02:30] WARN: Conexão lenta detectada
+[2024-01-01 10:05:00] INFO: Backup automático executado
+[2024-01-01 10:10:45] ERROR: Falha na conexão com API externa
+[2024-01-01 10:11:00] INFO: Tentativa de reconexão realizada
+[2024-01-01 10:11:01] INFO: Conexão restaurada com sucesso

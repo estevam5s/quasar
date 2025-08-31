@@ -1,0 +1,721 @@
+# 🧮 Calculadora Científica Interativa Quasar v2.0
+# Calculadora avançada com menu interativo e estruturas de repetição
+
+emit ""
+emit "🌌══════════════════════════════════════════════════════🌌"
+emit "          🧮 CALCULADORA CIENTÍFICA QUASAR v2.0          "
+emit "🌌══════════════════════════════════════════════════════🌌"
+emit ""
+
+# === CONSTANTES MATEMÁTICAS ===
+star PI = 3.141592653589793
+star E = 2.718281828459045
+star GOLDEN_RATIO = 1.618033988749895
+star LN2 = 0.6931471805599453
+star LN10 = 2.302585092994046
+star SQRT2 = 1.4142135623730951
+
+# === BIBLIOTECA MATEMÁTICA INTEGRADA ===
+galaxy BibliotecaMatematica:
+    orbit abs(x):
+        nebula x < 0:
+            warp -x
+        warp x
+    
+    orbit max(a, b):
+        nebula a > b:
+            warp a
+        warp b
+    
+    orbit min(a, b):
+        nebula a < b:
+            warp a
+        warp b
+    
+    orbit power(base, exponent):
+        nebula exponent == 0:
+            warp 1
+        nebula exponent < 0:
+            warp 1 / self.power(base, -exponent)
+        
+        star result = 1
+        star i = 0
+        void i < exponent:
+            result = result * base
+            i = i + 1
+        warp result
+    
+    orbit sqrt(x):
+        nebula x < 0:
+            warp "ERROR"
+        nebula x == 0:
+            warp 0
+        
+        # Método de Newton
+        star guess = x / 2
+        star i = 0
+        void i < 20:
+            guess = (guess + x / guess) / 2
+            i = i + 1
+        warp guess
+    
+    orbit cbrt(x):
+        nebula x == 0:
+            warp 0
+        nebula x < 0:
+            warp -self.cbrt(-x)
+        
+        # Método de Newton para raiz cúbica
+        star guess = x / 3
+        star i = 0
+        void i < 20:
+            guess = (2 * guess + x / (guess * guess)) / 3
+            i = i + 1
+        warp guess
+    
+    orbit sin(x):
+        # Série de Taylor para sen(x)
+        star result = x
+        star term = x
+        star i = 1
+        void i < 15:
+            term = term * (-1) * x * x / ((2 * i) * (2 * i + 1))
+            result = result + term
+            i = i + 1
+        warp result
+    
+    orbit cos(x):
+        # Série de Taylor para cos(x)
+        star result = 1
+        star term = 1
+        star i = 1
+        void i < 15:
+            term = term * (-1) * x * x / ((2 * i - 1) * (2 * i))
+            result = result + term
+            i = i + 1
+        warp result
+    
+    orbit tan(x):
+        star cos_x = self.cos(x)
+        nebula self.abs(cos_x) < 0.000001:
+            warp "ERROR"
+        warp self.sin(x) / cos_x
+    
+    orbit exp(x):
+        # Série de Taylor para e^x
+        star result = 1
+        star term = 1
+        star i = 1
+        void i < 20:
+            term = term * x / i
+            result = result + term
+            i = i + 1
+        warp result
+    
+    orbit ln(x):
+        nebula x <= 0:
+            warp "ERROR"
+        nebula x == 1:
+            warp 0
+        
+        # Transformação para convergência
+        star y = (x - 1) / (x + 1)
+        star result = 0
+        star y_squared = y * y
+        star term = y
+        star i = 1
+        void i < 20:
+            result = result + term / (2 * i - 1)
+            term = term * y_squared
+            i = i + 1
+        warp 2 * result
+    
+    orbit factorial(n):
+        nebula n < 0:
+            warp "ERROR"
+        nebula n == 0 or n == 1:
+            warp 1
+        
+        star result = 1
+        star i = 2
+        void i <= n:
+            result = result * i
+            i = i + 1
+        warp result
+    
+    orbit combination(n, r):
+        nebula r > n or r < 0:
+            warp "ERROR"
+        
+        star fact_n = self.factorial(n)
+        star fact_r = self.factorial(r)
+        star fact_nr = self.factorial(n - r)
+        
+        nebula str(fact_n) == "ERROR" or str(fact_r) == "ERROR" or str(fact_nr) == "ERROR":
+            warp "ERROR"
+        
+        warp fact_n / (fact_r * fact_nr)
+
+# === CLASSE PRINCIPAL DA CALCULADORA ===
+galaxy CalculadoraInterativa:
+    orbit init():
+        self.memoria = 0
+        self.historico = []
+        self.modo_angular = "graus"
+        self.executando = energy
+        self.contador_demo = 0
+        self.math = BibliotecaMatematica()
+        
+    # === OPERAÇÕES BÁSICAS ===
+    orbit operacoes_basicas():
+        emit ""
+        emit "📊 OPERAÇÕES BÁSICAS"
+        emit "=================="
+        emit "1. Adição (a + b)"
+        emit "2. Subtração (a - b)"
+        emit "3. Multiplicação (a × b)"
+        emit "4. Divisão (a ÷ b)"
+        emit "5. Módulo (a mod b)"
+        emit "6. Potência (a ^ b)"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 0:
+            warp
+        
+        star a = self.simular_entrada_numero("primeiro")
+        star b = self.simular_entrada_numero("segundo")
+        
+        emit "Digite o primeiro número: " + str(a)
+        emit "Digite o segundo número: " + str(b)
+        
+        star resultado = 0
+        star operacao = ""
+        
+        nebula opcao == 1:
+            resultado = a + b
+            operacao = str(a) + " + " + str(b)
+        
+        nebula opcao == 2:
+            resultado = a - b
+            operacao = str(a) + " - " + str(b)
+        
+        nebula opcao == 3:
+            resultado = a * b
+            operacao = str(a) + " × " + str(b)
+        
+        nebula opcao == 4:
+            nebula b == 0:
+                emit "⚠️  Erro: Divisão por zero!"
+                warp
+            resultado = a / b
+            operacao = str(a) + " ÷ " + str(b)
+        
+        nebula opcao == 5:
+            nebula b == 0:
+                emit "⚠️  Erro: Módulo por zero!"
+                warp
+            resultado = a % b
+            operacao = str(a) + " mod " + str(b)
+        
+        nebula opcao == 6:
+            resultado = self.math.power(a, b)
+            operacao = str(a) + " ^ " + str(b)
+        
+        self.mostrar_resultado(operacao, resultado)
+        self.adicionar_historico(operacao, resultado)
+    
+    # === FUNÇÕES DE POTÊNCIA E RAIZ ===
+    orbit funcoes_potencia():
+        emit ""
+        emit "⚡ FUNÇÕES DE POTÊNCIA E RAIZ"
+        emit "============================="
+        emit "1. Quadrado (x²)"
+        emit "2. Cubo (x³)"
+        emit "3. Raiz Quadrada (√x)"
+        emit "4. Raiz Cúbica (∛x)"
+        emit "5. Potência personalizada (x^y)"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 0:
+            warp
+        
+        star x = self.simular_entrada_numero("número")
+        emit "Digite o número: " + str(x)
+        
+        star resultado = 0
+        star operacao = ""
+        
+        nebula opcao == 1:
+            resultado = x * x
+            operacao = str(x) + "²"
+        
+        nebula opcao == 2:
+            resultado = x * x * x
+            operacao = str(x) + "³"
+        
+        nebula opcao == 3:
+            resultado = self.math.sqrt(x)
+            operacao = "√" + str(x)
+            nebula str(resultado) == "ERROR":
+                emit "⚠️  Erro: Raiz quadrada de número negativo!"
+                warp
+        
+        nebula opcao == 4:
+            resultado = self.math.cbrt(x)
+            operacao = "∛" + str(x)
+        
+        nebula opcao == 5:
+            star y = self.simular_entrada_numero("expoente")
+            emit "Digite o expoente: " + str(y)
+            resultado = self.math.power(x, y)
+            operacao = str(x) + " ^ " + str(y)
+        
+        self.mostrar_resultado(operacao, resultado)
+        self.adicionar_historico(operacao, resultado)
+    
+    # === FUNÇÕES TRIGONOMÉTRICAS ===
+    orbit funcoes_trigonometricas():
+        emit ""
+        emit "📐 FUNÇÕES TRIGONOMÉTRICAS"
+        emit "========================="
+        emit "Modo atual: " + self.modo_angular
+        emit ""
+        emit "1. Seno (sen x)"
+        emit "2. Cosseno (cos x)"
+        emit "3. Tangente (tan x)"
+        emit "4. Alterar modo angular"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 0:
+            warp
+        
+        nebula opcao == 4:
+            nebula self.modo_angular == "graus":
+                self.modo_angular = "radianos"
+            nebula self.modo_angular == "radianos":
+                self.modo_angular = "graus"
+            emit "✅ Modo alterado para: " + self.modo_angular
+            warp
+        
+        star angulo = self.simular_entrada_numero("ângulo")
+        emit "Digite o ângulo (" + self.modo_angular + "): " + str(angulo)
+        
+        star x = angulo
+        # Converter para radianos se necessário
+        nebula self.modo_angular == "graus":
+            x = angulo * PI / 180
+        
+        star resultado = 0
+        star operacao = ""
+        star simbolo = "°"
+        
+        nebula self.modo_angular == "radianos":
+            simbolo = " rad"
+        
+        nebula opcao == 1:
+            resultado = self.math.sin(x)
+            operacao = "sen(" + str(angulo) + simbolo + ")"
+        
+        nebula opcao == 2:
+            resultado = self.math.cos(x)
+            operacao = "cos(" + str(angulo) + simbolo + ")"
+        
+        nebula opcao == 3:
+            resultado = self.math.tan(x)
+            operacao = "tan(" + str(angulo) + simbolo + ")"
+            nebula str(resultado) == "ERROR":
+                emit "⚠️  Erro: Tangente indefinida para este ângulo!"
+                warp
+        
+        self.mostrar_resultado(operacao, resultado)
+        self.adicionar_historico(operacao, resultado)
+    
+    # === FUNÇÕES EXPONENCIAIS ===
+    orbit funcoes_exponenciais():
+        emit ""
+        emit "📈 FUNÇÕES EXPONENCIAIS E LOGARÍTMICAS"
+        emit "======================================"
+        emit "1. Exponencial (e^x)"
+        emit "2. Logaritmo Natural (ln x)"
+        emit "3. Logaritmo Base 10 (log₁₀ x)"
+        emit "4. Logaritmo Base 2 (log₂ x)"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 0:
+            warp
+        
+        star x = self.simular_entrada_numero("número")
+        emit "Digite o número: " + str(x)
+        
+        star resultado = 0
+        star operacao = ""
+        
+        nebula opcao == 1:
+            resultado = self.math.exp(x)
+            operacao = "e^" + str(x)
+        
+        nebula opcao == 2:
+            resultado = self.math.ln(x)
+            operacao = "ln(" + str(x) + ")"
+            nebula str(resultado) == "ERROR":
+                emit "⚠️  Erro: Logaritmo de número não positivo!"
+                warp
+        
+        nebula opcao == 3:
+            star ln_x = self.math.ln(x)
+            nebula str(ln_x) == "ERROR":
+                emit "⚠️  Erro: Logaritmo de número não positivo!"
+                warp
+            resultado = ln_x / LN10
+            operacao = "log₁₀(" + str(x) + ")"
+        
+        nebula opcao == 4:
+            star ln_x = self.math.ln(x)
+            nebula str(ln_x) == "ERROR":
+                emit "⚠️  Erro: Logaritmo de número não positivo!"
+                warp
+            resultado = ln_x / LN2
+            operacao = "log₂(" + str(x) + ")"
+        
+        self.mostrar_resultado(operacao, resultado)
+        self.adicionar_historico(operacao, resultado)
+    
+    # === FUNÇÕES ESTATÍSTICAS ===
+    orbit funcoes_estatisticas():
+        emit ""
+        emit "🎲 FUNÇÕES ESTATÍSTICAS E COMBINATÓRIAS"
+        emit "======================================="
+        emit "1. Fatorial (n!)"
+        emit "2. Combinação C(n,r)"
+        emit "3. Valor Absoluto |x|"
+        emit "4. Máximo de dois números"
+        emit "5. Mínimo de dois números"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 0:
+            warp
+        
+        star resultado = 0
+        star operacao = ""
+        
+        nebula opcao == 1:
+            star n = self.simular_entrada_numero("n")
+            emit "Digite n para n!: " + str(n)
+            resultado = self.math.factorial(n)
+            operacao = str(n) + "!"
+            nebula str(resultado) == "ERROR":
+                emit "⚠️  Erro: Fatorial de número negativo!"
+                warp
+        
+        nebula opcao == 2:
+            star n = self.simular_entrada_numero("n")
+            star r = self.simular_entrada_numero("r")
+            emit "Digite n para C(n,r): " + str(n)
+            emit "Digite r para C(n,r): " + str(r)
+            resultado = self.math.combination(n, r)
+            operacao = "C(" + str(n) + "," + str(r) + ")"
+            nebula str(resultado) == "ERROR":
+                emit "⚠️  Erro: Combinação inválida!"
+                warp
+        
+        nebula opcao == 3:
+            star x = self.simular_entrada_numero("número")
+            emit "Digite o número: " + str(x)
+            resultado = self.math.abs(x)
+            operacao = "|" + str(x) + "|"
+        
+        nebula opcao == 4:
+            star a = self.simular_entrada_numero("primeiro")
+            star b = self.simular_entrada_numero("segundo")
+            emit "Digite o primeiro número: " + str(a)
+            emit "Digite o segundo número: " + str(b)
+            resultado = self.math.max(a, b)
+            operacao = "max(" + str(a) + ", " + str(b) + ")"
+        
+        nebula opcao == 5:
+            star a = self.simular_entrada_numero("primeiro")
+            star b = self.simular_entrada_numero("segundo")
+            emit "Digite o primeiro número: " + str(a)
+            emit "Digite o segundo número: " + str(b)
+            resultado = self.math.min(a, b)
+            operacao = "min(" + str(a) + ", " + str(b) + ")"
+        
+        self.mostrar_resultado(operacao, resultado)
+        self.adicionar_historico(operacao, resultado)
+    
+    # === GERENCIAMENTO DE MEMÓRIA ===
+    orbit gerenciar_memoria():
+        emit ""
+        emit "💾 GERENCIAMENTO DE MEMÓRIA"
+        emit "=========================="
+        emit "Memória atual: " + str(self.memoria)
+        emit ""
+        emit "1. Salvar valor na memória"
+        emit "2. Recuperar valor da memória"
+        emit "3. Adicionar à memória (M+)"
+        emit "4. Subtrair da memória (M-)"
+        emit "5. Limpar memória"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 0:
+            warp
+        
+        nebula opcao == 1:
+            star valor = self.simular_entrada_numero("valor")
+            emit "Digite o valor para salvar: " + str(valor)
+            self.memoria = valor
+            emit "💾 Valor " + str(valor) + " salvo na memória"
+        
+        nebula opcao == 2:
+            emit "💾 Memória contém: " + str(self.memoria)
+        
+        nebula opcao == 3:
+            star valor = self.simular_entrada_numero("valor")
+            emit "Digite o valor para adicionar: " + str(valor)
+            self.memoria = self.memoria + valor
+            emit "💾 Memória += " + str(valor) + " = " + str(self.memoria)
+        
+        nebula opcao == 4:
+            star valor = self.simular_entrada_numero("valor")
+            emit "Digite o valor para subtrair: " + str(valor)
+            self.memoria = self.memoria - valor
+            emit "💾 Memória -= " + str(valor) + " = " + str(self.memoria)
+        
+        nebula opcao == 5:
+            self.memoria = 0
+            emit "💾 Memória limpa (valor = 0)"
+    
+    # === HISTÓRICO ===
+    orbit gerenciar_historico():
+        emit ""
+        emit "📜 HISTÓRICO DE OPERAÇÕES"
+        emit "========================"
+        
+        nebula length(self.historico) == 0:
+            emit "Nenhuma operação realizada ainda."
+            emit ""
+            warp
+        
+        emit "Últimas operações realizadas:"
+        star i = 0
+        void i < length(self.historico):
+            emit str(i + 1) + ". " + self.historico[i]
+            i = i + 1
+        
+        emit ""
+        emit "1. Limpar histórico"
+        emit "0. Voltar ao menu principal"
+        emit ""
+        
+        star opcao = self.simular_entrada_opcao()
+        emit "➤ Opção selecionada: " + str(opcao)
+        
+        nebula opcao == 1:
+            self.historico = []
+            emit "📜 Histórico limpo com sucesso"
+    
+    # === CONSTANTES MATEMÁTICAS ===
+    orbit mostrar_constantes():
+        emit ""
+        emit "🔢 CONSTANTES MATEMÁTICAS DISPONÍVEIS"
+        emit "====================================="
+        emit "π (Pi): " + str(PI) + " - Razão circunferência/diâmetro"
+        emit "e (Euler): " + str(E) + " - Base do logaritmo natural"
+        emit "φ (Razão Áurea): " + str(GOLDEN_RATIO) + " - Proporção áurea"
+        emit "√2 (Raiz de 2): " + str(SQRT2) + " - Raiz quadrada de 2"
+        emit "ln(2): " + str(LN2) + " - Logaritmo natural de 2"
+        emit "ln(10): " + str(LN10) + " - Logaritmo natural de 10"
+        emit ""
+        emit "Estas constantes são utilizadas internamente nos cálculos."
+        emit ""
+    
+    # === SOBRE ===
+    orbit sobre():
+        emit ""
+        emit "ℹ️  SOBRE A CALCULADORA CIENTÍFICA QUASAR v2.0"
+        emit "=============================================="
+        emit "🌟 Características Principais:"
+        emit "  • Menu interativo com múltiplas categorias"
+        emit "  • Operações básicas (+, -, ×, ÷, mod, ^)"
+        emit "  • Funções de potência e raiz (x², x³, √x, ∛x)"
+        emit "  • Funções trigonométricas (sen, cos, tan)"
+        emit "  • Funções exponenciais (e^x, ln, log₁₀, log₂)"
+        emit "  • Funções estatísticas (n!, C(n,r), |x|, max, min)"
+        emit "  • Sistema de memória integrado (salvar, recuperar, M+, M-)"
+        emit "  • Histórico das últimas 20 operações"
+        emit "  • Constantes matemáticas precisas"
+        emit "  • Modo graus/radianos para trigonometria"
+        emit "  • Tratamento de erros robusto"
+        emit ""
+        emit "🔧 Implementação:"
+        emit "  • Linguagem: Quasar 🌌"
+        emit "  • Paradigma: Orientação a Objetos"
+        emit "  • Estruturas: Classes, loops, condicionais"
+        emit "  • Biblioteca matemática integrada"
+        emit ""
+        emit "Desenvolvida para demonstrar as capacidades da"
+        emit "linguagem de programação Quasar! 🚀"
+        emit ""
+    
+    # === MENU PRINCIPAL ===
+    orbit mostrar_menu_principal():
+        emit ""
+        emit "🌟 === MENU PRINCIPAL === 🌟"
+        emit "1. 📊 Operações Básicas"
+        emit "2. ⚡ Funções de Potência e Raiz"
+        emit "3. 📐 Funções Trigonométricas"
+        emit "4. 📈 Funções Exponenciais"
+        emit "5. 🎲 Funções Estatísticas"
+        emit "6. 💾 Gerenciar Memória"
+        emit "7. 📜 Histórico de Operações"
+        emit "8. 🔢 Constantes Matemáticas"
+        emit "9. ℹ️  Sobre a Calculadora"
+        emit "0. 🚪 Sair"
+        emit "============================="
+        emit ""
+    
+    # === FUNÇÕES DE SIMULAÇÃO (para demonstração) ===
+    orbit simular_entrada_opcao():
+        # Simula entrada de opções para demonstração
+        star opcoes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0]
+        star indice = self.contador_demo % length(opcoes)
+        warp opcoes[indice]
+    
+    orbit simular_entrada_numero(tipo):
+        # Simula entrada de números para demonstração
+        star numeros = [10, 5, 30, 45, 2, 3.14, 90, 16, 25, 100]
+        star indice = (self.contador_demo + length(self.historico)) % length(numeros)
+        warp numeros[indice]
+    
+    # === FUNÇÕES AUXILIARES ===
+    orbit mostrar_resultado(operacao, resultado):
+        emit ""
+        emit "🎯 ===== RESULTADO ====="
+        emit "📝 Operação: " + operacao
+        emit "✅ Resultado: " + str(resultado)
+        emit "========================"
+        emit ""
+    
+    orbit adicionar_historico(operacao, resultado):
+        star entrada = operacao + " = " + str(resultado)
+        # Simular adição ao histórico sem append
+        nebula length(self.historico) == 0:
+            self.historico = [entrada]
+        nebula length(self.historico) == 1:
+            self.historico = [self.historico[0], entrada]
+        nebula length(self.historico) == 2:
+            self.historico = [self.historico[0], self.historico[1], entrada]
+        nebula length(self.historico) == 3:
+            self.historico = [self.historico[0], self.historico[1], self.historico[2], entrada]
+        nebula length(self.historico) >= 4:
+            # Manter apenas as últimas 4 operações (simplificado)
+            self.historico = [self.historico[1], self.historico[2], self.historico[3], entrada]
+    
+    # === LOOP PRINCIPAL DE EXECUÇÃO ===
+    orbit executar():
+        emit "🎉 Calculadora inicializada com sucesso!"
+        emit "🎯 Sistema pronto para operações matemáticas!"
+        
+        # Loop principal com demonstração limitada
+        star max_operacoes = 15
+        star operacoes_realizadas = 0
+        
+        void self.executando == energy and operacoes_realizadas < max_operacoes:
+            self.mostrar_menu_principal()
+            star opcao = self.simular_entrada_opcao()
+            emit "➤ Opção selecionada: " + str(opcao)
+            self.contador_demo = self.contador_demo + 1
+            
+            nebula opcao == 0:
+                self.executando = matter
+                emit ""
+                emit "🌟 ===== SAINDO ===== 🌟"
+                emit "👋 Obrigado por usar a Calculadora"
+                emit "   Científica Quasar v2.0!"
+                emit "🌌 Até a próxima exploração matemática!"
+                emit "==========================="
+                emit ""
+            
+            nebula opcao == 1:
+                self.operacoes_basicas()
+                operacoes_realizadas = operacoes_realizadas + 1
+            
+            nebula opcao == 2:
+                self.funcoes_potencia()
+                operacoes_realizadas = operacoes_realizadas + 1
+            
+            nebula opcao == 3:
+                self.funcoes_trigonometricas()
+                operacoes_realizadas = operacoes_realizadas + 1
+            
+            nebula opcao == 4:
+                self.funcoes_exponenciais()
+                operacoes_realizadas = operacoes_realizadas + 1
+            
+            nebula opcao == 5:
+                self.funcoes_estatisticas()
+                operacoes_realizadas = operacoes_realizadas + 1
+            
+            nebula opcao == 6:
+                self.gerenciar_memoria()
+                operacoes_realizadas = operacoes_realizadas + 1
+            
+            nebula opcao == 7:
+                self.gerenciar_historico()
+            
+            nebula opcao == 8:
+                self.mostrar_constantes()
+            
+            nebula opcao == 9:
+                self.sobre()
+            
+            # Pausa visual entre operações
+            star pausa = 0
+            void pausa < 25000:
+                pausa = pausa + 1
+        
+        nebula operacoes_realizadas >= max_operacoes:
+            emit ""
+            emit "🎯 === DEMONSTRAÇÃO CONCLUÍDA ==="
+            emit "✅ " + str(operacoes_realizadas) + " operações realizadas com sucesso!"
+            emit "🧮 Calculadora funcionando perfeitamente!"
+            emit "================================"
+
+# === INICIALIZAÇÃO E EXECUÇÃO ===
+emit "🚀 Iniciando Sistema da Calculadora..."
+emit "🔧 Carregando módulos matemáticos..."
+emit "⚙️  Configurando interface interativa..."
+emit ""
+
+star calculadora = CalculadoraInterativa()
+calculadora.executar()
+
+emit ""
+emit "✨ === FIM DA EXECUÇÃO ==="
+emit "🌟 Calculadora Científica Quasar v2.0"
+emit "🎯 Demonstração completa realizada!"
+emit "=========================="

@@ -1,0 +1,15 @@
+RELATÓRIO DE VENDAS - JANEIRO 2024
+==================================
+
+Total de Produtos Vendidos: 215
+Receita Total: R$ 32.450,69
+Número de Vendedores Ativos: 10
+Ticket Médio: R$ 150,93
+
+Top 3 Produtos:
+1. Notebook - 5 unidades - R$ 12.500,00
+2. Placa de Video - 8 unidades - R$ 9.600,00
+3. Processador - 12 unidades - R$ 9.600,00
+
+Meta do Mês: R$ 30.000,00
+Resultado: META SUPERADA em 8,17%

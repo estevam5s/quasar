@@ -269,143 +269,149 @@ defiant.engage_warp()
 
 ---
 
-## 🌟 Language Features
+## 🌟 Características da Linguagem
 
-### 🔤 Cosmic Keywords
+### 🔤 Palavras-chave Cósmicas
 
-| Quasar Keyword | Traditional | Description |
-|----------------|-------------|-------------|
-| `star` | `var`/`let` | Variable declaration |
-| `orbit` | `function`/`def` | Function definition |
-| `galaxy` | `class` | Class definition |
-| `nebula` | `if` | Conditional statement |
-| `comet` | `else` | Else clause |
-| `void` | `while` | While loop |
-| `spin` | `for` | For loop (planned) |
-| `warp` | `return` | Return statement |
-| `emit` | `print`/`console.log` | Output statement |
-| `nova` | `try` | Exception handling |
-| `eclipse` | `catch`/`except` | Catch exceptions |
-| `cosmos` | `finally` | Finally block |
-| `energy` | `true` | Boolean true |
-| `matter` | `false` | Boolean false |
-| `space` | `null`/`None` | Null value |
-| `self` | `this`/`self` | Self reference |
-| `super` | `super` | Parent class reference |
-| `quantum` | `import` | Import modules (planned) |
-| `dimension` | `from` | From clause (planned) |
+| Palavra-chave Quasar | Tradicional | Descrição |
+|---------------------|-------------|----------|
+| `star` | `var`/`let` | Declaração de variável |
+| `orbit` | `function`/`def` | Definição de função |
+| `galaxy` | `class` | Definição de classe |
+| `nebula` | `if` | Instrução condicional |
+| `comet` | `else` | Cláusula else (planejada) |
+| `void` | `while` | Laço while |
+| `spin` | `for` | Laço for (planejado) |
+| `warp` | `return` | Instrução de retorno |
+| `emit` | `print`/`console.log` | Instrução de saída |
+| `nova` | `try` | Tratamento de exceção (planejado) |
+| `eclipse` | `catch`/`except` | Capturar exceções (planejado) |
+| `cosmos` | `finally` | Bloco finally (planejado) |
+| `energy` | `true` | Booleano verdadeiro |
+| `matter` | `false` | Booleano falso |
+| `space` | `null`/`None` | Valor nulo |
+| `self` | `this`/`self` | Referência própria |
+| `super` | `super` | Referência à classe pai (planejado) |
+| `import` | `import` | Importar módulos |
+| `from` | `from` | Cláusula from |
 
-### 🏗️ Data Types
+### 🏗️ Tipos de Dados
 
-#### Primitive Types
+#### Tipos Primitivos
 ```quasar
-# Numbers
-star integer = 42
-star float = 3.14159
-star negative = -17
-star scientific = 1.5e10
+# Números
+star inteiro = 42
+star decimal = 3.14159
+star negativo = -17
+star cientifico = 1.5e10
 
 # Strings
-star single = 'Hello'
-star double = "World"
-star multiline = "Line 1
-Line 2
-Line 3"
+star aspas_simples = 'Olá'
+star aspas_duplas = "Mundo"
+star multilinha = "Linha 1
+Linha 2
+Linha 3"
 
-# Booleans
-star truth = energy    # true
-star false = matter    # false
-star nothing = space   # null
+# Booleanos
+star verdadeiro = energy    # true
+star falso = matter         # false
+star nada = space          # null
 ```
 
-#### Collections
+#### Coleções
 ```quasar
-# Lists
-star numbers = [1, 2, 3, 4, 5]
-star mixed = [42, "hello", energy, space]
-star nested = [[1, 2], [3, 4], [5, 6]]
+# Listas
+star numeros = [1, 2, 3, 4, 5]
+star mista = [42, "olá", energy, space]
+star aninhada = [[1, 2], [3, 4], [5, 6]]
 
-# Dictionaries
-star person = {
-    "name": "Alice",
-    "age": 30,
-    "active": energy
+# Dicionários
+star pessoa = {
+    "nome": "Alice",
+    "idade": 30,
+    "ativo": energy
 }
 
-star config = {
+star configuracao = {
     "debug": energy,
-    "max_connections": 100,
+    "max_conexoes": 100,
     "timeout": 30.0
 }
 ```
 
-### 🔧 Built-in Functions
+### 🔧 Funções Integradas
 
 ```quasar
-# String conversion (currently available)
-star text = str(42)             # Convert to string
-star text2 = str(3.14)          # Convert to string
-star text3 = str(energy)        # Convert to string
+# Conversão para string (disponível atualmente)
+star texto = str(42)             # Converter para string
+star texto2 = str(3.14)          # Converter para string
+star texto3 = str(energy)        # Converter para string
 
-# Collection functions (currently available)
-star items = [1, 2, 3, 4, 5]
-emit length(items)      # 5
+# Funções de coleção (disponível atualmente)
+star itens = [1, 2, 3, 4, 5]
+emit length(itens)      # 5
 
-star text = "Hello"
-emit length(text)       # 5
+star texto = "Olá"
+emit length(texto)      # 5
 
-star data = {"a": 1, "b": 2}
-emit length(data)       # 2
+star dados = {"a": 1, "b": 2}
+emit length(dados)      # 2
 
-# Note: The following are NOT YET IMPLEMENTED
-# star number = int("123")        # Not implemented
-# star decimal = float("3.14")    # Not implemented  
-# star sequence = range(10)       # Not implemented
-# star positive = abs(-42)        # Not implemented
-# star maximum = max(10, 20)      # Not implemented
+# Função append para listas (disponível)
+star lista = [1, 2, 3]
+lista = append(lista, 4)  # Adiciona elemento
+emit lista  # [1, 2, 3, 4]
+
+# Nota: As seguintes NÃO ESTÃO IMPLEMENTADAS ainda
+# star numero = int("123")        # Não implementado
+# star decimal = float("3.14")    # Não implementado  
+# star sequencia = range(10)      # Não implementado
+# star positivo = abs(-42)        # Não implementado
+# star maximo = max(10, 20)       # Não implementado
 ```
 
-### 🎛️ Control Flow
+### 🎛️ Controle de Fluxo
 
-#### Conditionals
+#### Condicionais
 ```quasar
-star temperature = 25
+star temperatura = 25
 
-nebula temperature > 30:
-    emit "It's hot! 🔥"
-comet temperature > 20:
-    emit "It's warm ☀️"
-comet temperature > 10:
-    emit "It's cool 🌤️"
-comet:
-    emit "It's cold ❄️"
+nebula temperatura > 30:
+    emit "Está quente! 🔥"
+nebula temperatura > 20:
+    emit "Está morno ☀️"
+nebula temperatura > 10:
+    emit "Está fresco 🌤️"
+nebula temperatura <= 10:
+    emit "Está frio ❄️"
 ```
 
-#### Loops
+#### Laços
 ```quasar
-# While loop
-star count = 0
-void count < 5:
-    emit "Count: " + str(count)
-    count = count + 1  # Assignment (no 'star' keyword)
+# Laço while
+star contador = 0
+void contador < 5:
+    emit "Contador: " + str(contador)
+    contador = contador + 1  # Atribuição (sem 'star')
 
-# Iterate over list (using while)
-star fruits = ["apple", "banana", "cherry"]
+# Iterar sobre lista (usando while)
+star frutas = ["maçã", "banana", "cereja"]
 star i = 0
-void i < length(fruits):
-    emit "Fruit " + str(i + 1) + ": " + fruits[i]
-    i = i + 1  # Assignment (no 'star' keyword)
+void i < length(frutas):
+    emit "Fruta " + str(i + 1) + ": " + frutas[i]
+    i = i + 1  # Atribuição (sem 'star')
 ```
 
-#### Exception Handling
+#### Tratamento de Exceções (Planejado)
 ```quasar
-nova:
-    star result = 10 / 0  # This will cause an error
-    emit "Result: " + str(result)
-eclipse error:
-    emit "Caught an error: " + str(error)
-cosmos:
-    emit "This always executes"
+# NOTA: Ainda não implementado
+# nova:
+#     star resultado = 10 / 0  # Isto causará um erro
+#     emit "Resultado: " + str(resultado)
+# eclipse erro:
+#     emit "Erro capturado: " + str(erro)
+# cosmos:
+#     emit "Isto sempre executa"
 ```
 
 ---
@@ -662,91 +668,100 @@ bob.info()
 
 ---
 
-## ⚠️ Current Limitations
+## ⚠️ Limitações Atuais
 
-### 🚧 **Important Notes for v1.0**
+### 🚧 **Notas Importantes para v1.0**
 
-Quasar is currently in **active development**. The following features are **NOT yet implemented**:
+Quasar está atualmente em **desenvolvimento ativo**. As seguintes funcionalidades **NÃO estão implementadas ainda**:
 
-#### ❌ **Missing Features:**
-- **List operations**: `list.append()`, list concatenation (`list1 + list2`)
-- **Super class calls**: `super.method()` in inheritance
-- **For-each loops**: `foreach item in list:`
-- **Advanced operators**: `+=`, `-=`, `in` operator
-- **Exception handling**: `nova`/`eclipse`/`cosmos` (try/catch/finally)
-- **Modules**: `quantum`/`dimension` (import/from)
-- **Built-in functions**: `int()`, `float()`, `range()`, `abs()`, `max()`, `min()`
+#### ❌ **Recursos Faltantes:**
+- **Operações de lista avançadas**: concatenação (`list1 + list2`)
+- **Chamadas de superclasse**: `super.method()` em herança
+- **Laços for-each**: `foreach item in list:`
+- **Operadores avançados**: `+=`, `-=`, operador `in`
+- **Tratamento de exceções**: `nova`/`eclipse`/`cosmos` (try/catch/finally)
+- **Módulos avançados**: recursos de importação complexos
+- **Funções integradas**: `int()`, `float()`, `range()`, `abs()`, `max()`, `min()`
 
-#### ✅ **What Currently Works:**
-- **Variable declarations**: `star variable = value`
-- **Variable assignments**: `variable = new_value` (no `star`)
-- **Functions**: `orbit name():` with `warp` (return)
-- **Classes**: `galaxy ClassName:` with methods
-- **Basic inheritance**: `galaxy Child(Parent):`
-- **Conditionals**: `nebula`/`comet` (if/else)
-- **While loops**: `void condition:`
-- **Collections**: Lists `[1,2,3]` and dictionaries `{"key": "value"}`
-- **Built-ins**: `emit()`, `str()`, `length()`
+#### ✅ **O que Funciona Atualmente:**
+- **Declarações de variáveis**: `star variavel = valor`
+- **Atribuições de variáveis**: `variavel = novo_valor` (sem `star`)
+- **Funções**: `orbit nome():` com `warp` (return)
+- **Classes**: `galaxy NomeClasse:` com métodos
+- **Herança básica**: `galaxy Filha(Pai):`
+- **Condicionais**: `nebula` (if) - múltiplas condições
+- **Laços while**: `void condicao:`
+- **Coleções**: Listas `[1,2,3]` e dicionários `{"chave": "valor"}`
+- **Funções integradas**: `emit()`, `str()`, `length()`, `append()`
+- **Sistema de módulos**: `import` e `from` básicos
+- **Calculadora científica**: Implementação completa disponível
+- **Algoritmos**: Estruturas de dados e algoritmos de ordenação
 
-#### 📝 **Syntax Rules:**
-1. **Declaration vs Assignment**:
-   - Use `star` only for **first declaration**: `star x = 10`
-   - Use **direct assignment** for changes: `x = 20`
-2. **Indentation**: Python-style indentation is **required**
-3. **Comments**: Use `#` for single-line comments
-4. **Functions**: Always use `warp` to return values
+#### 📝 **Regras de Sintaxe:**
+1. **Declaração vs Atribuição**:
+   - Use `star` apenas para **primeira declaração**: `star x = 10`
+   - Use **atribuição direta** para mudanças: `x = 20`
+2. **Indentação**: Indentação no estilo Python é **obrigatória**
+3. **Comentários**: Use `#` para comentários de linha única
+4. **Funções**: Sempre use `warp` para retornar valores
+5. **Condicionais**: Use múltiplas `nebula` ao invés de `comet` (else)
 
-### 🧪 **Testing Your Code**
+### 🧪 **Testando Seu Código**
 
-Before writing complex programs, test basic functionality:
+Antes de escrever programas complexos, teste a funcionalidade básica:
 
 ```quasar
-# Test basic features first
+# Teste recursos básicos primeiro
 star x = 5
-x = 10  # Assignment works
+x = 10  # Atribuição funciona
 emit str(x)
 
-orbit test():
+orbit teste():
     warp 42
 
-star result = test()
-emit str(result)  # Should print 42
+star resultado = teste()
+emit str(resultado)  # Deve imprimir 42
+
+# Teste recursos avançados disponíveis
+star calc = CalculadoraCientifica()
+star resultado_seno = calc.seno(30)  # Função trigonométrica
+emit "sen(30°) = " + str(resultado_seno)
 ```
 
 ---
 
-## 🛠️ Development
+## 🛠️ Desenvolvimento
 
-### 🏗️ Build from Source
+### 🏗️ Compilar do Código Fonte
 ```bash
-# Clone repository
-git clone https://github.com/your-username/quasar-lang.git
+# Clonar repositório
+git clone https://github.com/seu-usuario/quasar-lang.git
 cd quasar-lang
 
-# Install dependencies
+# Instalar dependências
 npm install
 
-# Run individual examples
-node index.js examples/basic.qsr
-node index.js examples/oop.qsr
-node index.js examples/advanced.qsr
+# Executar exemplos individuais
+node index.js examples/projetos/calculadora.qsr
+node index.js examples/algoritmos_03_ordenacao.qsr
+node index.js examples/algoritmos_04_estruturas_dados.qsr
 
-# Run comprehensive tests
+# Executar testes abrangentes
 cd tests
 chmod +x executar_todos_testes.sh
 ./executar_todos_testes.sh
 
-# Start REPL
+# Iniciar REPL
 node index.js
 ```
 
-### 🧪 Testing
+### 🧪 Testes
 ```bash
-# Run comprehensive test suite
+# Executar suíte de testes abrangente
 cd tests
 ./executar_todos_testes.sh
 
-# Run individual tests
+# Executar testes individuais
 node ../index.js 01_tipos_primitivos.qsr
 node ../index.js 02_colecoes.qsr
 node ../index.js 03_operadores.qsr
@@ -756,63 +771,69 @@ node ../index.js 06_escopo_variaveis.qsr
 node ../index.js 07_classes_objetos.qsr
 node ../index.js 08_heranca.qsr
 
-# Test basic functionality
+# Testar projetos completos
+node ../index.js ../examples/projetos/calculadora.qsr
+node ../index.js ../examples/algoritmos_05_recursividade.qsr
+
+# Testar funcionalidade básica no REPL
 node ../index.js
-# Then in REPL:
+# Então no REPL:
 # star x = 42
 # emit str(x)
+# exit
 ```
 
-### 📁 Project Structure
+### 📁 Estrutura do Projeto
 ```
 quasar-lang/
-├── src/                    # Core language implementation
-│   ├── lexer/             # Lexical analysis
-│   │   ├── lexer.js       # Main lexer
-│   │   └── tokens.js      # Token definitions
-│   ├── parser/            # Syntax analysis
-│   │   ├── parser.js      # Recursive descent parser
-│   │   └── ast.js         # AST node definitions
-│   ├── interpreter/       # Execution engine
-│   │   ├── interpreter.js # Main interpreter
-│   │   └── environment.js # Variable scoping
-│   ├── runtime/           # Runtime support
-│   │   └── runtime.js     # Classes and functions
-│   └── stdlib/            # Standard library
-│       └── stdlib.js      # Built-in functions
-├── examples/              # Example programs
-│   ├── basic.qsr         # Basic syntax demo
-│   ├── oop.qsr           # Object-oriented example
-│   └── advanced.qsr      # Advanced features
-├── tests/                 # Test suite
-│   └── run-tests.js      # Main test runner
-├── docs/                  # Documentation
-│   └── syntax.md         # Complete syntax reference
-├── tools/                 # Development tools
-├── bin/                   # Executable scripts
-│   └── quasar            # CLI binary
-├── index.js              # Main entry point
-├── package.json          # Project configuration
-├── Makefile              # Build automation
-└── README.md             # This file
+├── src/                     # Implementação central da linguagem
+│   ├── lexer/              # Análise léxica
+│   │   ├── lexer.js        # Lexer principal
+│   │   └── tokens.js       # Definições de tokens
+│   ├── parser/             # Análise sintática
+│   │   ├── parser.js       # Parser descendente recursivo
+│   │   └── ast.js          # Definições de nós AST
+│   ├── interpreter/        # Mecanismo de execução
+│   │   ├── interpreter.js  # Interpretador principal
+│   │   └── environment.js  # Escopo de variáveis
+│   ├── runtime/            # Suporte em tempo de execução
+│   │   └── runtime.js      # Classes e funções
+│   └── stdlib/             # Biblioteca padrão
+│       └── stdlib.js       # Funções integradas
+├── examples/               # Programas de exemplo
+│   ├── projetos/           # Projetos completos
+│   │   └── calculadora.qsr # Calculadora científica
+│   ├── algoritmos_*.qsr    # Algoritmos implementados
+│   └── math_utils.qsr      # Utilitários matemáticos
+├── tests/                  # Suíte de testes
+│   ├── *.qsr              # Testes individuais
+│   └── executar_todos_testes.sh # Executor de testes
+├── docs/                   # Documentação
+│   └── ADVANCED_FEATURES.md # Referência de sintaxe
+├── index.js               # Ponto de entrada principal
+├── package.json           # Configuração do projeto
+├── quasar-language-documentation.tex # Doc LaTeX
+└── README.md              # Este arquivo
 ```
 
 ---
 
-## 🤝 Contributing
+## 🤝 Contribuindo
 
-We welcome contributions from the cosmic community! Here's how you can help make Quasar better:
+Recebemos contribuições da comunidade cósmica! Veja como você pode ajudar a tornar Quasar melhor:
 
-### 🐛 Reporting Issues
-- Use the [GitHub Issues](https://github.com/your-username/quasar-lang/issues) page
-- Include clear reproduction steps
-- Provide system information (OS, version)
-- Add code examples when relevant
+### 🐛 Reportando Problemas
+- Use a página [GitHub Issues](https://github.com/seu-usuario/quasar-lang/issues)
+- Inclua passos claros de reprodução
+- Forneça informações do sistema (SO, versão)
+- Adicione exemplos de código quando relevante
+- Descreva o comportamento esperado vs real
 
-### 💡 Feature Requests
-- Check existing [discussions](https://github.com/your-username/quasar-lang/discussions)
-- Describe the use case and benefits
-- Propose syntax if applicable
+### 💡 Solicitações de Recursos
+- Verifique [discussões existentes](https://github.com/seu-usuario/quasar-lang/discussions)
+- Descreva o caso de uso e benefícios
+- Proponha sintaxe se aplicável
+- Considere a compatibilidade com recursos existentes
 
 ### 🔧 Code Contributions
 
