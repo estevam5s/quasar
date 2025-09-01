@@ -221,6 +221,11 @@ class QuasarList {
     }
 
     get(index) {
+        // Support negative indices (Python-style)
+        if (index < 0) {
+            index = this.elements.length + index;
+        }
+        
         if (index < 0 || index >= this.elements.length) {
             throw new Error(`List index ${index} out of range`);
         }
@@ -228,6 +233,11 @@ class QuasarList {
     }
 
     set(index, value) {
+        // Support negative indices (Python-style)
+        if (index < 0) {
+            index = this.elements.length + index;
+        }
+        
         if (index < 0 || index >= this.elements.length) {
             throw new Error(`List index ${index} out of range`);
         }
@@ -386,6 +396,18 @@ class ReturnException extends Error {
     }
 }
 
+class BreakException extends Error {
+    constructor() {
+        super();
+    }
+}
+
+class ContinueException extends Error {
+    constructor() {
+        super();
+    }
+}
+
 class QuasarRuntimeError extends Error {
     constructor(message, token = null) {
         super(message);
@@ -403,5 +425,7 @@ module.exports = {
     QuasarDict,
     QuasarSet,
     ReturnException,
+    BreakException,
+    ContinueException,
     QuasarRuntimeError
 };

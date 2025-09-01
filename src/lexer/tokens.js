@@ -80,6 +80,8 @@ const TokenType = {
     CASE: 'CASE',           // case
     DEFAULT: 'DEFAULT',     // default
     FOREACH: 'FOREACH',     // foreach
+    BREAK: 'BREAK',         // break
+    CONTINUE: 'CONTINUE',   // continue
 
     // Especiais
     NEWLINE: 'NEWLINE',

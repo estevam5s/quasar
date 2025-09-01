@@ -1,0 +1,48 @@
+# Teste das correções implementadas
+
+emit "🔧 TESTANDO CORREÇÕES IMPLEMENTADAS"
+emit "==================================="
+emit ""
+
+# 1. Testando break/continue
+emit "📋 1. TESTANDO BREAK/CONTINUE"
+emit "============================"
+
+star i = 0
+void i < 10:
+    nebula i == 5:
+        emit "Breaking at " + str(i)
+        break
+    emit "Iteration: " + str(i)
+    i = i + 1
+
+emit ""
+
+# 2. Testando função log
+emit "📋 2. TESTANDO FUNÇÃO LOG"
+emit "========================"
+
+emit "log(10) = " + str(log(10))
+emit "log10(100) = " + str(log10(100))
+
+emit ""
+
+# 3. Testando variável date global
+emit "📋 3. TESTANDO VARIÁVEL DATE GLOBAL"
+emit "=================================="
+
+emit "Data atual: " + str(date)
+
+emit ""
+
+# 4. Testando índices negativos
+emit "📋 4. TESTANDO ÍNDICES NEGATIVOS"
+emit "==============================="
+
+star numbers = [1, 2, 3, 4, 5]
+emit "Lista: " + str(numbers)
+emit "Último elemento (index -1): " + str(numbers[-1])
+emit "Penúltimo elemento (index -2): " + str(numbers[-2])
+
+emit ""
+emit "✅ TESTES COMPLETADOS!"

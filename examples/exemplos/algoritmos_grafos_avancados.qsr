@@ -87,29 +87,31 @@ orbit dijkstra(grafo, origem):
     void length(nao_visitados) > 0:
         star atual = encontrar_vertice_min_distancia(distancias, nao_visitados)
         
+        nebula atual != "NULL":
+            nao_visitados = remover_da_lista(nao_visitados, atual)
+            
+            emit("📍 Visitando vértice " + atual + " (distância: " + str(distancias[atual]) + ")")
+            
+            # Examinar vizinhos
+            star vizinhos = grafo[atual]
+            star i = 0
+            void i < length(vizinhos):
+                star vizinho = vizinhos[i]
+                star destino = vizinho["destino"]
+                star peso = vizinho["peso"]
+                
+                star nova_distancia = distancias[atual] + peso
+                
+                nebula nova_distancia < distancias[destino]:
+                    distancias[destino] = nova_distancia
+                    anteriores[destino] = atual
+                    emit("  ↗️ Atualizando distância para " + destino + ": " + str(nova_distancia))
+                
+                i = i + 1
+        
         nebula atual == "NULL":
-            break
-        
-        nao_visitados = remover_da_lista(nao_visitados, atual)
-        
-        emit("📍 Visitando vértice " + atual + " (distância: " + str(distancias[atual]) + ")")
-        
-        # Examinar vizinhos
-        star vizinhos = grafo[atual]
-        star i = 0
-        void i < length(vizinhos):
-            star vizinho = vizinhos[i]
-            star destino = vizinho["destino"]
-            star peso = vizinho["peso"]
-            
-            star nova_distancia = distancias[atual] + peso
-            
-            nebula nova_distancia < distancias[destino]:
-                distancias[destino] = nova_distancia
-                anteriores[destino] = atual
-                emit("  ↗️ Atualizando distância para " + destino + ": " + str(nova_distancia))
-            
-            i = i + 1
+            # Forçar saída do loop quando não há mais vértices acessíveis
+            nao_visitados = []
     
     warp {"distancias": distancias, "anteriores": anteriores}
 
@@ -304,7 +306,8 @@ orbit bellman_ford(grafo, origem):
         
         nebula houve_mudanca == matter:
             emit("  🎉 Convergiu na iteração " + str(iteracao))
-            break
+            # Forçar saída do loop quando converge
+            iteracao = n
         
         iteracao = iteracao + 1
     

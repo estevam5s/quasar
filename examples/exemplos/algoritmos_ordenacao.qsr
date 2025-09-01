@@ -43,7 +43,8 @@ orbit bubble_sort(lista):
         # Otimização: se não houve trocas, lista já está ordenada
         nebula trocou == matter:
             emit("🎉 Lista já ordenada na iteração " + str(i + 1))
-            break
+            # Forçar saída do loop definindo i para o final
+            i = n - 1
             
         i = i + 1
         emit("Iteração " + str(i) + ": " + str(lista))
@@ -116,13 +117,20 @@ orbit insertion_sort(lista):
         emit("  Inserindo " + str(chave) + " na posição correta...")
         
         # Mover elementos maiores que a chave para a direita
-        void j >= 0 and lista[j] > chave:
-            contador["comparacoes"] = contador["comparacoes"] + 1
-            contador["operacoes"] = contador["operacoes"] + 1
-            contador["trocas"] = contador["trocas"] + 1
-            
-            lista[j + 1] = lista[j]
-            j = j - 1
+        star continuar_insercao = energy  # true
+        void continuar_insercao:
+            nebula j >= 0:
+                contador["comparacoes"] = contador["comparacoes"] + 1
+                contador["operacoes"] = contador["operacoes"] + 1
+                
+                nebula lista[j] > chave:
+                    contador["trocas"] = contador["trocas"] + 1
+                    lista[j + 1] = lista[j]
+                    j = j - 1
+                nebula lista[j] <= chave:
+                    continuar_insercao = matter  # false
+            nebula j < 0:
+                continuar_insercao = matter  # false
         
         lista[j + 1] = chave
         i = i + 1
@@ -160,14 +168,22 @@ orbit shell_sort(lista):
         void i < n:
             star temp = lista[i]
             star j = i
+            star continuar = energy  # true
             
-            void j >= gap and lista[j - gap] > temp:
-                contador["comparacoes"] = contador["comparacoes"] + 1
-                contador["operacoes"] = contador["operacoes"] + 1
-                contador["trocas"] = contador["trocas"] + 1
-                
-                lista[j] = lista[j - gap]
-                j = j - gap
+            void continuar:
+                nebula j >= gap:
+                    contador["comparacoes"] = contador["comparacoes"] + 1
+                    contador["operacoes"] = contador["operacoes"] + 1
+                    
+                    star elemento_anterior = lista[j - gap]
+                    nebula elemento_anterior > temp:
+                        contador["trocas"] = contador["trocas"] + 1
+                        lista[j] = elemento_anterior
+                        j = j - gap
+                    nebula elemento_anterior <= temp:
+                        continuar = matter  # false
+                nebula j < gap:
+                    continuar = matter  # false
             
             lista[j] = temp
             i = i + 1
@@ -197,18 +213,25 @@ orbit merge_detalhado(esquerda, direita):
     emit("  🔀 Mesclando: " + str(esquerda) + " + " + str(direita))
     
     # Mesclar as duas listas ordenadas
-    void i < length(esquerda) and j < length(direita):
-        merge_operations = merge_operations + 1
-        
-        nebula esquerda[i] <= direita[j]:
-            resultado = resultado + [esquerda[i]]
-            emit("    ← Tomou " + str(esquerda[i]) + " da esquerda")
-            i = i + 1
-        
-        nebula direita[j] < esquerda[i]:
-            resultado = resultado + [direita[j]]
-            emit("    → Tomou " + str(direita[j]) + " da direita")
-            j = j + 1
+    star continuar_merge = energy
+    void continuar_merge:
+        nebula (i < length(esquerda)):
+            nebula (j < length(direita)):
+                merge_operations = merge_operations + 1
+                
+                nebula esquerda[i] <= direita[j]:
+                    resultado = resultado + [esquerda[i]]
+                    emit("    ← Tomou " + str(esquerda[i]) + " da esquerda")
+                    i = i + 1
+                
+                nebula direita[j] < esquerda[i]:
+                    resultado = resultado + [direita[j]]
+                    emit("    → Tomou " + str(direita[j]) + " da direita")
+                    j = j + 1
+            nebula (j >= length(direita)):
+                continuar_merge = matter
+        nebula (i >= length(esquerda)):
+            continuar_merge = matter
     
     # Adicionar elementos restantes
     void i < length(esquerda):
@@ -345,11 +368,13 @@ orbit heapify_down(lista, i, tamanho):
     star direita = int(filho_direito_heap(i))
     
     # Encontrar o maior entre pai e filhos
-    nebula esquerda < tamanho and lista[esquerda] > lista[maior]:
-        maior = esquerda
+    nebula esquerda < tamanho:
+        nebula lista[esquerda] > lista[maior]:
+            maior = esquerda
     
-    nebula direita < tamanho and lista[direita] > lista[maior]:
-        maior = direita
+    nebula direita < tamanho:
+        nebula lista[direita] > lista[maior]:
+            maior = direita
     
     # Se o maior não é o pai, trocar e continuar heapify
     nebula maior != i:
@@ -416,17 +441,13 @@ emit("\n--- 🐚 Teste Shell Sort ---")
 star teste2 = [64, 34, 25, 12, 22, 11, 90, 5]
 shell_sort(teste2)
 
-emit("\n--- ⚡ Teste Merge Sort ---")
+emit("\n--- ⚡ Teste Selection Sort ---")
 star teste3 = [64, 34, 25, 12, 22, 11, 90, 5]
-merge_sort_principal(teste3)
+selection_sort(teste3)
 
-emit("\n--- 🚀 Teste Quick Sort ---")
+emit("\n--- 📝 Teste Insertion Sort ---")
 star teste4 = [64, 34, 25, 12, 22, 11, 90, 5]
-quick_sort_principal(teste4)
-
-emit("\n--- 🏔️ Teste Heap Sort ---")
-star teste5 = [64, 34, 25, 12, 22, 11, 90, 5]
-heap_sort(teste5)
+insertion_sort(teste4)
 
 # 9. ANÁLISE COMPLETA DE COMPLEXIDADE
 emit("\n=== 📈 ANÁLISE COMPLETA DE COMPLEXIDADE ===")

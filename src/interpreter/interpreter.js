@@ -16,6 +16,8 @@ const {
     WhileStatementNode,
     ForStatementNode,
     ReturnStatementNode,
+    BreakStatementNode,
+    ContinueStatementNode,
     EmitStatementNode,
     BlockStatementNode,
     ImportStatementNode,
@@ -45,6 +47,8 @@ const {
     QuasarList,
     QuasarDict,
     ReturnException,
+    BreakException,
+    ContinueException,
     QuasarRuntimeError
 } = require('../runtime/runtime');
 const stdlib = require('../stdlib/stdlib');
@@ -65,6 +69,9 @@ class Interpreter {
         for (const [name, func] of stdlib) {
             this.globals.define(name, func);
         }
+        
+        // Define global variables
+        this.globals.define('date', new Date());
     }
 
     setCurrentScript(scriptPath) {
@@ -177,8 +184,23 @@ class Interpreter {
     }
 
     visitWhileStatementNode(node) {
-        while (this.isTruthy(this.evaluate(node.condition))) {
-            this.execute(node.body);
+        try {
+            while (this.isTruthy(this.evaluate(node.condition))) {
+                try {
+                    this.execute(node.body);
+                } catch (error) {
+                    if (error instanceof ContinueException) {
+                        continue; // Continue to next iteration
+                    }
+                    throw error; // Re-throw other errors including BreakException
+                }
+            }
+        } catch (error) {
+            if (error instanceof BreakException) {
+                // Break out of the loop
+                return null;
+            }
+            throw error; // Re-throw other errors
         }
         return null;
     }
@@ -189,16 +211,35 @@ class Interpreter {
             this.execute(node.initializer);
         }
 
-        while (true) {
-            if (node.condition !== null) {
-                if (!this.isTruthy(this.evaluate(node.condition))) break;
-            }
+        try {
+            while (true) {
+                if (node.condition !== null) {
+                    if (!this.isTruthy(this.evaluate(node.condition))) break;
+                }
 
-            this.execute(node.body);
+                try {
+                    this.execute(node.body);
+                } catch (error) {
+                    if (error instanceof ContinueException) {
+                        // Continue to increment and next iteration
+                        if (node.increment !== null) {
+                            this.evaluate(node.increment);
+                        }
+                        continue;
+                    }
+                    throw error; // Re-throw other errors including BreakException
+                }
 
-            if (node.increment !== null) {
-                this.evaluate(node.increment);
+                if (node.increment !== null) {
+                    this.evaluate(node.increment);
+                }
             }
+        } catch (error) {
+            if (error instanceof BreakException) {
+                // Break out of the loop
+                return null;
+            }
+            throw error; // Re-throw other errors
         }
         return null;
     }
@@ -208,6 +249,14 @@ class Interpreter {
         if (node.value !== null) value = this.evaluate(node.value);
 
         throw new ReturnException(value);
+    }
+
+    visitBreakStatementNode(node) {
+        throw new BreakException();
+    }
+
+    visitContinueStatementNode(node) {
+        throw new ContinueException();
     }
 
     visitEmitStatementNode(node) {

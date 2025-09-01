@@ -50,6 +50,8 @@ class Lexer {
             ['case', TokenType.CASE],
             ['default', TokenType.DEFAULT],
             ['foreach', TokenType.FOREACH],
+            ['break', TokenType.BREAK],
+            ['continue', TokenType.CONTINUE],
             ['import', TokenType.QUANTUM],
             ['from', TokenType.DIMENSION]
         ]);

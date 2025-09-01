@@ -9,10 +9,11 @@ emit ""
 emit "📋 1. OBSERVABLES E OBSERVERS"
 emit "============================="
 
-interface Observer:
-    orbit next(value)
-    orbit error(err)
-    orbit complete()
+# Interface Observer simulada como classe abstrata
+abstract galaxy Observer:
+    abstract orbit next(value)
+    abstract orbit error(err)  
+    abstract orbit complete()
 
 galaxy Observable:
     orbit init():
@@ -21,7 +22,7 @@ galaxy Observable:
     orbit subscribe(observer):
         self.observers = append(self.observers, observer)
     
-    orbit emit(value):
+    orbit notifyObservers(value):
         star i = 0
         void i < length(self.observers):
             self.observers[i].next(value)
@@ -89,7 +90,7 @@ galaxy Stream:
         nebula self.isCompleted:
             observer.complete()
     
-    orbit emit(value):
+    orbit emitValue(value):
         nebula not self.isCompleted:
             self.values = append(self.values, value)
             star i = 0
@@ -118,12 +119,12 @@ star observer2 = ConsoleObserver("StreamObserver")
 star observer3 = ConsoleObserver("LateObserver")
 
 dataStream.subscribe(observer2)
-dataStream.emit("Primeira mensagem")
-dataStream.emit("Segunda mensagem")
+dataStream.emitValue("Primeira mensagem")
+dataStream.emitValue("Segunda mensagem")
 
 # Observer tardio - deve receber valores anteriores
 dataStream.subscribe(observer3)
-dataStream.emit("Terceira mensagem")
+dataStream.emitValue("Terceira mensagem")
 dataStream.complete()
 
 emit ""
@@ -141,7 +142,7 @@ galaxy EventEmitter:
             self.listeners[event] = []
         self.listeners[event] = append(self.listeners[event], callback)
     
-    orbit emit(event, data):
+    orbit emitEvent(event, data):
         nebula event in self.listeners:
             star callbacks = self.listeners[event]
             star i = 0
@@ -161,15 +162,15 @@ galaxy ShoppingCart:
     
     orbit addItem(item):
         self.items = append(self.items, item)
-        self.events.emit("item_added", item)
+        self.events.emitEvent("item_added", item)
     
     orbit removeItem(itemName):
         emit "🗑️ Removendo item: " + itemName
-        self.events.emit("item_removed", itemName)
+        self.events.emitEvent("item_removed", itemName)
     
     orbit checkout():
         star total = self.calculateTotal()
-        self.events.emit("checkout", {"items": self.items, "total": total})
+        self.events.emitEvent("checkout", {"items": self.items, "total": total})
         return total
     
     orbit calculateTotal():
@@ -218,15 +219,15 @@ star inventory = InventoryService()
 star notifications = NotificationService()
 star analytics = AnalyticsService()
 
-# Registrar event listeners
-cart.onItemAdded((item) => inventory.handleItemAdded(item))
-cart.onItemAdded((item) => notifications.handleItemAdded(item))
-cart.onItemAdded((item) => analytics.handleItemAdded(item))
+# Registrar event listeners usando funções de callback
+cart.onItemAdded(inventory.handleItemAdded)
+cart.onItemAdded(notifications.handleItemAdded)
+cart.onItemAdded(analytics.handleItemAdded)
 
-cart.onItemRemoved((itemName) => inventory.handleItemRemoved(itemName))
+cart.onItemRemoved(inventory.handleItemRemoved)
 
-cart.onCheckout((data) => notifications.handleCheckout(data))
-cart.onCheckout((data) => analytics.handleCheckout(data))
+cart.onCheckout(notifications.handleCheckout)
+cart.onCheckout(analytics.handleCheckout)
 
 # Executar ações que disparam eventos
 cart.addItem({"name": "Notebook", "price": 2500})
@@ -297,17 +298,24 @@ galaxy UserStore:
 # Componentes reativos
 galaxy HeaderComponent:
     orbit init(userStore):
-        userStore.subscribe((state, oldState) => self.render(state))
+        self.userStore = userStore
+        # Simular subscription inicial
+        self.render(userStore.state.getState())
     
     orbit render(state):
         nebula state["isLoggedIn"]:
             emit "🎯 Header: Bem-vindo, " + state["user"]["name"] + "!"
         comet:
             emit "🎯 Header: Usuário não logado"
+    
+    orbit updateState(state, oldState):
+        self.render(state)
 
 galaxy SidebarComponent:
     orbit init(userStore):
-        userStore.subscribe((state, oldState) => self.render(state))
+        self.userStore = userStore
+        # Simular subscription inicial
+        self.render(userStore.state.getState())
     
     orbit render(state):
         nebula state["loading"]:
@@ -316,6 +324,9 @@ galaxy SidebarComponent:
             emit "📋 Sidebar: Menu do usuário " + state["user"]["name"]
         comet:
             emit "📋 Sidebar: Menu público"
+    
+    orbit updateState(state, oldState):
+        self.render(state)
 
 # Testando Reactive State Management
 emit "Testando gerenciamento reativo de estado:"
@@ -330,14 +341,23 @@ emit "1. Estado inicial:"
 emit ""
 emit "2. Iniciando loading:"
 userStore.startLoading()
+# Simular notificação manual dos componentes
+header.updateState(userStore.state.getState(), space)
+sidebar.updateState(userStore.state.getState(), space)
 
 emit ""
 emit "3. Fazendo login:"
 userStore.login({"name": "João Silva", "email": "joao@email.com"})
+# Simular notificação manual dos componentes
+header.updateState(userStore.state.getState(), space)
+sidebar.updateState(userStore.state.getState(), space)
 
 emit ""
 emit "4. Fazendo logout:"
 userStore.logout()
+# Simular notificação manual dos componentes
+header.updateState(userStore.state.getState(), space)
+sidebar.updateState(userStore.state.getState(), space)
 
 emit ""
 
@@ -361,39 +381,30 @@ galaxy DataFlow:
             i = i + 1
         return result
 
-# Processadores de dados
-galaxy DataProcessors:
-    orbit filter(predicate):
-        return (data) => {
-            star filtered = []
-            star i = 0
-            void i < length(data):
-                nebula predicate(data[i]):
-                    filtered = append(filtered, data[i])
-                i = i + 1
-            return filtered
-        }
-    
-    orbit map(transform):
-        return (data) => {
-            star mapped = []
-            star i = 0
-            void i < length(data):
-                mapped = append(mapped, transform(data[i]))
-                i = i + 1
-            return mapped
-        }
-    
-    orbit log(message):
-        return (data) => {
-            emit "📝 " + message + ": " + str(length(data)) + " itens"
-            return data
-        }
+# Processadores de dados funcionais
+orbit filter_active_users(data):
+    star filtered = []
+    star i = 0
+    void i < length(data):
+        nebula data[i]["active"]:
+            filtered = append(filtered, data[i])
+        i = i + 1
+    return filtered
+
+orbit map_to_names(data):
+    star mapped = []
+    star i = 0
+    void i < length(data):
+        mapped = append(mapped, data[i]["name"])
+        i = i + 1
+    return mapped
+
+orbit log_data_count(data, message):
+    emit "📝 " + message + ": " + str(length(data)) + " itens"
+    return data
 
 # Testando Data Flow Reactive
 emit "Testando fluxo reativo de dados:"
-star processors = DataProcessors()
-star dataFlow = DataFlow()
 
 star rawData = [
     {"name": "João", "age": 25, "active": energy},
@@ -402,13 +413,16 @@ star rawData = [
     {"name": "Ana", "age": 28, "active": energy}
 ]
 
-star result = dataFlow
-    .pipe(processors.log("Dados originais"))
-    .pipe(processors.filter((user) => user["active"]))
-    .pipe(processors.log("Usuários ativos"))
-    .pipe(processors.map((user) => user["name"]))
-    .pipe(processors.log("Apenas nomes"))
-    .process(rawData)
+# Passo 1: Log inicial
+star step1 = log_data_count(rawData, "Dados originais")
+
+# Passo 2: Filtrar usuários ativos
+star step2 = filter_active_users(step1)
+star step2_logged = log_data_count(step2, "Usuários ativos")
+
+# Passo 3: Mapear para nomes
+star step3 = map_to_names(step2_logged)
+star result = log_data_count(step3, "Apenas nomes")
 
 emit "Resultado final: " + str(result)
 

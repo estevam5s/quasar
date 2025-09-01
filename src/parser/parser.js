@@ -15,6 +15,8 @@ const {
     WhileStatementNode,
     ForStatementNode,
     ReturnStatementNode,
+    BreakStatementNode,
+    ContinueStatementNode,
     EmitStatementNode,
     BlockStatementNode,
     ImportStatementNode,
@@ -80,6 +82,8 @@ class Parser {
         if (this.match(TokenType.FOREACH)) return this.forEachStatement();
         if (this.match(TokenType.MATCH)) return this.matchStatement();
         if (this.match(TokenType.WARP)) return this.returnStatement();
+        if (this.match(TokenType.BREAK)) return this.breakStatement();
+        if (this.match(TokenType.CONTINUE)) return this.continueStatement();
         if (this.match(TokenType.EMIT)) return this.emitStatement();
         if (this.match(TokenType.QUANTUM)) return this.importStatement();
         if (this.match(TokenType.DIMENSION)) return this.importStatement();
@@ -301,6 +305,14 @@ class Parser {
             value = this.expression();
         }
         return new ReturnStatementNode(value);
+    }
+
+    breakStatement() {
+        return new BreakStatementNode();
+    }
+
+    continueStatement() {
+        return new ContinueStatementNode();
     }
 
     emitStatement() {

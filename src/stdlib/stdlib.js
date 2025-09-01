@@ -207,6 +207,32 @@ class SqrtFunction extends QuasarCallable {
     toString() { return "<native fn sqrt>"; }
 }
 
+class LogFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const value = args[0];
+        if (typeof value !== 'number') throw new Error("Log requires a number");
+        if (value <= 0) throw new Error("Log requires a positive number");
+        return Math.log(value);
+    }
+    
+    toString() { return "<native fn log>"; }
+}
+
+class Log10Function extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const value = args[0];
+        if (typeof value !== 'number') throw new Error("Log10 requires a number");
+        if (value <= 0) throw new Error("Log10 requires a positive number");
+        return Math.log10(value);
+    }
+    
+    toString() { return "<native fn log10>"; }
+}
+
 // String functions
 class UpperFunction extends QuasarCallable {
     arity() { return 1; }
@@ -1390,6 +1416,8 @@ const stdlib = new Map([
     ['max', new MaxFunction()],
     ['min', new MinFunction()],
     ['sqrt', new SqrtFunction()],
+    ['log', new LogFunction()],
+    ['log10', new Log10Function()],
     
     // String functions
     ['upper', new UpperFunction()],

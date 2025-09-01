@@ -1,6 +1,17 @@
 # 🌳 ESTRUTURAS DE DADOS COMPLETAS - ÁRVORES E GRAFOS
 emit("=== 🌳 ESTRUTURAS DE DADOS AVANÇADAS COMPLETAS ===")
 
+# Função auxiliar de potenciação
+orbit power(base, exp):
+    nebula exp == 0:
+        warp 1
+    star result = base
+    star i = 1
+    void i < exp:
+        result = result * base
+        i = i + 1
+    warp result
+
 # 1. ÁRVORE BINÁRIA DE BUSCA SIMPLES
 emit("\n--- 🌲 ÁRVORE BINÁRIA DE BUSCA ---")
 
@@ -142,26 +153,34 @@ orbit inserir_avl(raiz, valor):
     # 4. Se desbalanceado, executar rotações
     
     # Caso Esquerda-Esquerda
-    nebula balance > 1 and valor < raiz["esquerda"]["valor"]:
-        emit("  ⚖️ Desbalanceamento Esquerda-Esquerda detectado")
-        warp rotacao_direita(raiz)
+    nebula balance > 1:
+        nebula raiz["esquerda"] != "NULL":
+            nebula valor < raiz["esquerda"]["valor"]:
+                emit("  ⚖️ Desbalanceamento Esquerda-Esquerda detectado")
+                warp rotacao_direita(raiz)
     
     # Caso Direita-Direita
-    nebula balance < -1 and valor > raiz["direita"]["valor"]:
-        emit("  ⚖️ Desbalanceamento Direita-Direita detectado")
-        warp rotacao_esquerda(raiz)
+    nebula balance < -1:
+        nebula raiz["direita"] != "NULL":
+            nebula valor > raiz["direita"]["valor"]:
+                emit("  ⚖️ Desbalanceamento Direita-Direita detectado")
+                warp rotacao_esquerda(raiz)
     
     # Caso Esquerda-Direita
-    nebula balance > 1 and valor > raiz["esquerda"]["valor"]:
-        emit("  ⚖️ Desbalanceamento Esquerda-Direita detectado")
-        raiz["esquerda"] = rotacao_esquerda(raiz["esquerda"])
-        warp rotacao_direita(raiz)
+    nebula balance > 1:
+        nebula raiz["esquerda"] != "NULL":
+            nebula valor > raiz["esquerda"]["valor"]:
+                emit("  ⚖️ Desbalanceamento Esquerda-Direita detectado")
+                raiz["esquerda"] = rotacao_esquerda(raiz["esquerda"])
+                warp rotacao_direita(raiz)
     
     # Caso Direita-Esquerda
-    nebula balance < -1 and valor < raiz["direita"]["valor"]:
-        emit("  ⚖️ Desbalanceamento Direita-Esquerda detectado")
-        raiz["direita"] = rotacao_direita(raiz["direita"])
-        warp rotacao_esquerda(raiz)
+    nebula balance < -1:
+        nebula raiz["direita"] != "NULL":
+            nebula valor < raiz["direita"]["valor"]:
+                emit("  ⚖️ Desbalanceamento Direita-Esquerda detectado")
+                raiz["direita"] = rotacao_direita(raiz["direita"])
+                warp rotacao_esquerda(raiz)
     
     # Árvore já está balanceada
     warp raiz
@@ -410,11 +429,13 @@ orbit heapify_down(heap, i):
     star esq = int(filho_esquerdo(i_int))
     star dir = int(filho_direito(i_int))
     
-    nebula esq < tamanho and heap[esq] > heap[maior]:
-        maior = esq
+    nebula esq < tamanho:
+        nebula heap[esq] > heap[maior]:
+            maior = esq
     
-    nebula dir < tamanho and heap[dir] > heap[maior]:
-        maior = dir
+    nebula dir < tamanho:
+        nebula heap[dir] > heap[maior]:
+            maior = dir
     
     nebula maior != i_int:
         emit("  ⬇️ Heapify down: trocando " + str(heap[i_int]) + " com " + str(heap[maior]))
@@ -454,7 +475,7 @@ orbit exibir_heap_estrutura(heap):
     star nivel = 0
     star inicio = 0
     void inicio < length(heap):
-        star fim = inicio + int(pow(2, nivel))
+        star fim = inicio + int(power(2, nivel))
         nebula fim > length(heap):
             fim = length(heap)
         

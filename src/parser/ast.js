@@ -99,6 +99,18 @@ class ReturnStatementNode extends ASTNode {
     }
 }
 
+class BreakStatementNode extends ASTNode {
+    constructor() {
+        super();
+    }
+}
+
+class ContinueStatementNode extends ASTNode {
+    constructor() {
+        super();
+    }
+}
+
 class EmitStatementNode extends ASTNode {
     constructor(expression) {
         super();
@@ -286,6 +298,8 @@ module.exports = {
     WhileStatementNode,
     ForStatementNode,
     ReturnStatementNode,
+    BreakStatementNode,
+    ContinueStatementNode,
     EmitStatementNode,
     BlockStatementNode,
     ImportStatementNode,
