@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="public/assets/quasar.png" alt="🌌 Quasar Programming Language" width="300" height="300">
+  <img src="public/assets/quasar.png" alt="🌌 Linguagem de Programação Quasar" width="300" height="300">
   
-  <h1>🌌 Quasar Programming Language</h1>
-  <h3><em>"Programming should feel like exploring the universe"</em></h3>
+  <h1>🌌 Linguagem de Programação Quasar</h1>
+  <h3><em>"Programar deve ser como explorar o universo"</em></h3>
   
   [![Release](https://img.shields.io/github/v/release/your-username/quasar-lang?style=for-the-badge&color=gold)](https://github.com/your-username/quasar-lang/releases)
   [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -18,842 +18,666 @@
 
 ---
 
-## 📖 Table of Contents
+## 📖 Índice
 
-- [🚀 What is Quasar?](#-what-is-quasar)
-- [⚡ Quick Start](#-quick-start)
-- [📦 Installation](#-installation)
-- [🌟 Language Features](#-language-features)
-- [🎯 Basic Syntax](#-basic-syntax)
-- [🏗️ Data Types & Collections](#%EF%B8%8F-data-types--collections)
-- [🎛️ Control Flow](#%EF%B8%8F-control-flow)
-- [🔧 Functions (Orbits)](#-functions-orbits)
-- [🌌 Classes & OOP (Galaxies)](#-classes--oop-galaxies)
-- [📊 Advanced OOP Features](#-advanced-oop-features)
-- [🧮 Built-in Functions](#-built-in-functions)
-- [🧬 Algorithms & Data Structures](#-algorithms--data-structures)
-- [🔬 Advanced Programming Patterns](#-advanced-programming-patterns)
-- [📚 Standard Library & Modules](#-standard-library--modules)
-- [🛠️ Development Tools](#%EF%B8%8F-development-tools)
-- [🗺️ Complete Feature Roadmap](#%EF%B8%8F-complete-feature-roadmap)
-- [💡 Examples & Projects](#-examples--projects)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+- [🚀 O que é Quasar?](#-o-que-é-quasar)
+- [⚡ Início Rápido](#-início-rápido)
+- [📦 Instalação](#-instalação)
+- [🌟 Características da Linguagem](#-características-da-linguagem)
+- [🎯 Sintaxe Básica](#-sintaxe-básica)
+- [🏗️ Tipos de Dados e Coleções](#%EF%B8%8F-tipos-de-dados-e-coleções)
+- [🎛️ Controle de Fluxo](#%EF%B8%8F-controle-de-fluxo)
+- [🔧 Funções (Orbits)](#-funções-orbits)
+- [🌌 Classes e POO (Galaxies)](#-classes-e-poo-galaxies)
+- [🧮 Funções Integradas](#-funções-integradas)
+- [🧬 Algoritmos e Estruturas de Dados](#-algoritmos-e-estruturas-de-dados)
+- [💡 Exemplos Funcionais](#-exemplos-funcionais)
+- [⚠️ Limitações Atuais](#%EF%B8%8F-limitações-atuais)
+- [🗺️ Roteiro de Desenvolvimento](#%EF%B8%8F-roteiro-de-desenvolvimento)
+- [🛠️ Configuração de Desenvolvimento](#%EF%B8%8F-configuração-de-desenvolvimento)
+- [🤝 Contribuindo](#-contribuindo)
+- [📄 Licença](#-licença)
 
 ---
 
-## 🚀 What is Quasar?
+## 🚀 O que é Quasar?
 
-**Quasar** is a modern, expressive programming language that transforms traditional programming concepts into an intuitive, universe-inspired experience. Combining Python's elegance with cosmic-themed keywords, Quasar makes coding feel like space exploration.
+**Quasar** é uma linguagem de programação moderna e expressiva que transforma conceitos tradicionais de programação em uma experiência intuitiva e inspirada no universo. Combinando a elegância do Python com palavras-chave temáticas cósmicas, Quasar faz a programação parecer uma exploração espacial.
 
-### ✨ Why Choose Quasar?
+### ✨ Por que Escolher Quasar?
 
-- **🌌 Cosmic Syntax**: Keywords like `star`, `orbit`, `galaxy`, `nebula` make code expressive and memorable
-- **🐍 Python-like Structure**: Familiar indentation-based syntax that's clean and readable
-- **🎓 Educational Focus**: Perfect for learning programming with intuitive naming conventions
-- **🏗️ Complete OOP**: Full object-oriented programming with classes, inheritance, polymorphism, and encapsulation
-- **⚡ Modern Features**: Lambda functions, pattern matching, reactive programming, and functional programming
-- **🧮 Rich Standard Library**: Built-in modules for math, I/O, data structures, algorithms, and more
-- **🔬 Advanced Algorithms**: Comprehensive implementations of sorting, searching, graph algorithms, and data structures
-- **🌐 Cross-Platform**: Runs on Linux, macOS, and Windows
+- **🌌 Sintaxe Cósmica**: Palavras-chave como `star`, `orbit`, `galaxy`, `nebula` tornam o código expressivo e memorável
+- **🐍 Estrutura Similar ao Python**: Sintaxe familiar baseada em indentação que é limpa e legível
+- **🎓 Foco Educacional**: Perfeita para aprender programação com convenções de nomenclatura intuitivas
+- **🏗️ Orientada a Objetos**: Suporte completo para classes, herança e métodos
+- **⚡ Linguagem Interpretada**: Feedback instantâneo com suporte REPL
+- **🌐 Multiplataforma**: Roda em Linux, macOS e Windows
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Início Rápido
 
-### 1. Hello Universe
+### 1. Olá Universo
 ```quasar
-star message = "Hello, Universe! 🌌"
-emit message
+star mensagem = "Olá, Universo! 🌌"
+emit mensagem
 
-orbit cosmic_greeting(name):
-    warp "Greetings from the cosmos, " + name + "! ✨"
+orbit saudacao_cosmica(nome):
+    warp "Saudações do cosmos, " + nome + "! ✨"
 
-star greeting = cosmic_greeting("Earth")
-emit greeting
+star saudacao = saudacao_cosmica("Terra")
+emit saudacao
 ```
 
-### 2. Interactive REPL
+### 2. REPL Interativo
 ```bash
-$ quasar
-🌌 Quasar Programming Language REPL
+$ node index.js
+🌌 Linguagem de Programação Quasar REPL
 🌌 quasar> star x = 42
 🌌 quasar> emit x * 2
 84
 ```
 
-### 3. Object-Oriented Programming
+### 3. Exemplo Simples de Classe
 ```quasar
-galaxy Starship:
-    orbit init(name, fuel):
-        self.name = name
-        self.fuel = fuel
+galaxy NaveCosmica:
+    orbit init(nome, combustivel):
+        self.nome = nome
+        self.combustivel = combustivel
     
-    orbit launch():
-        nebula self.fuel > 50:
-            emit self.name + " launching! 🚀"
-            self.fuel = self.fuel - 50
-        nebula self.fuel <= 50:
-            emit "Insufficient fuel!"
+    orbit lancar():
+        nebula self.combustivel > 50:
+            emit self.nome + " lançando! 🚀"
+            self.combustivel = self.combustivel - 50
+        nebula self.combustivel <= 50:
+            emit "Combustível insuficiente!"
 
-star enterprise = Starship("USS Enterprise", 100)
-enterprise.launch()
+star enterprise = NaveCosmica("USS Enterprise", 100)
+enterprise.lancar()
 ```
 
 ---
 
-## 📦 Installation
+## 📦 Instalação
 
-### 🚀 One-Line Install (Recommended)
+### 🚀 Do Código Fonte (Método Atual)
 
-**Linux & macOS:**
 ```bash
-curl -sSL https://quasar-lang.org/install.sh | bash
-```
+# Clone o repositório
+git clone https://github.com/your-username/quasar-lang.git
+cd quasar-lang
 
-**Windows (PowerShell):**
-```powershell
-iwr -useb https://quasar-lang.org/install.ps1 | iex
-```
+# Instale as dependências
+npm install
 
-### 📥 Manual Installation
+# Execute arquivos Quasar
+node index.js examples/exemplos/basic.qsr
 
-| Platform | Download | Size |
-|----------|----------|------|
-| 🐧 Linux x64 | [Download](https://github.com/your-username/quasar-lang/releases/latest/download/quasar-linux) | ~45 MB |
-| 🍎 macOS x64 | [Download](https://github.com/your-username/quasar-lang/releases/latest/download/quasar-macos) | ~45 MB |
-| 🪟 Windows x64 | [Download](https://github.com/your-username/quasar-lang/releases/latest/download/quasar-win.exe) | ~45 MB |
-
-### 🐳 Docker
-```bash
-docker run --rm -v $(pwd):/workspace quasar-lang:latest yourfile.qsr
-```
-
-### 🍺 Package Managers
-```bash
-# Homebrew (macOS)
-brew install quasar-lang
-
-# Snap (Linux)
-sudo snap install quasar-lang
+# Inicie o REPL interativo
+node index.js
 ```
 
 ---
 
-## 🌟 Language Features
+## 🌟 Características da Linguagem
 
-### 🔤 Cosmic Keywords
+### 🔤 Palavras-Chave Cósmicas (Atualmente Funcionando)
 
-| Quasar | Traditional | Description |
-|--------|------------|-------------|
-| `star` | `var`/`let` | Variable declaration |
-| `orbit` | `function`/`def` | Function definition |
-| `galaxy` | `class` | Class definition |
-| `nebula` | `if` | Conditional statement |
-| `comet` | `else` | Alternative condition |
-| `void` | `while` | While loop |
-| `foreach` | `for` | For-each loop |
-| `warp` | `return` | Return statement |
-| `emit` | `print` | Output statement |
-| `nova` | `try` | Exception handling |
-| `eclipse` | `catch` | Catch exceptions |
-| `cosmos` | `finally` | Finally block |
-| `energy` | `true` | Boolean true |
-| `matter` | `false` | Boolean false |
-| `space` | `null` | Null value |
-| `self` | `this` | Self reference |
-| `super` | `super` | Parent class reference |
+| Quasar | Tradicional | Status | Descrição |
+|--------|------------|--------|-----------|
+| `star` | `var`/`let` | ✅ Funcionando | Declaração de variável |
+| `orbit` | `function`/`def` | ✅ Funcionando | Definição de função |
+| `galaxy` | `class` | ✅ Funcionando | Definição de classe |
+| `nebula` | `if` | ✅ Funcionando | Declaração condicional |
+| `void` | `while` | ✅ Funcionando | Loop while |
+| `warp` | `return` | ✅ Funcionando | Declaração de retorno |
+| `emit` | `print` | ✅ Funcionando | Declaração de saída |
+| `energy` | `true` | ✅ Funcionando | Booleano verdadeiro |
+| `matter` | `false` | ✅ Funcionando | Booleano falso |
+| `space` | `null` | ✅ Funcionando | Valor nulo |
+| `self` | `this` | ✅ Funcionando | Referência própria |
 
----
+### 🚧 Recursos em Desenvolvimento
 
-## 🎯 Basic Syntax
-
-### Variables & Basic Operations
-```quasar
-# Variable declarations
-star name = "Universe"
-star age = 13800000000
-star active = energy  # true
-star empty = space     # null
-
-# Assignments (without 'star')
-age = age + 1
-active = matter
-
-# String operations
-star greeting = "Hello, " + name + "!"
-emit greeting
-```
-
-### Comments
-```quasar
-# Single line comment
-
-# Multi-line concepts
-# can be expressed with
-# multiple single-line comments
-```
+| Quasar | Tradicional | Status | Observações |
+|--------|------------|--------|-------------|
+| `comet` | `else` | 🚧 Parcial | Funcionalidade else básica |
+| `foreach` | `for` | 🚧 Planejado | Loops for-each |
+| `nova` | `try` | 🚧 Planejado | Tratamento de exceções |
+| `eclipse` | `catch` | 🚧 Planejado | Captura de exceções |
+| `super` | `super` | 🚧 Planejado | Referência à classe pai |
 
 ---
 
-## 🏗️ Data Types & Collections
+## 🎯 Sintaxe Básica
 
-### Primitive Types
+### Variáveis e Operações Básicas
 ```quasar
-# Numbers
-star integer = 42
+# Declarações de variáveis (use 'star' na primeira declaração)
+star nome = "Universo"
+star idade = 13800000000
+star ativo = energy  # verdadeiro
+star vazio = space   # nulo
+
+# Atribuições (sem 'star' após a primeira declaração)
+idade = idade + 1
+ativo = matter
+
+# Operações com strings
+star saudacao = "Olá, " + nome + "!"
+emit saudacao
+```
+
+### Comentários
+```quasar
+# Comentário de linha única
+
+# Conceitos multi-linha
+# podem ser expressos com
+# múltiplos comentários de linha única
+```
+
+### Operações Matemáticas
+```quasar
+star a = 10
+star b = 3
+
+emit "Adição: " + str(a + b)          # 13
+emit "Subtração: " + str(a - b)       # 7
+emit "Multiplicação: " + str(a * b)   # 30
+emit "Divisão: " + str(a / b)         # 3.333...
+emit "Potência: " + str(a ** b)       # 1000
+emit "Módulo: " + str(a % b)          # 1
+```
+
+---
+
+## 🏗️ Tipos de Dados e Coleções
+
+### Tipos Primitivos
+```quasar
+# Números
+star inteiro = 42
 star decimal = 3.14159
-star negative = -17
-star scientific = 1.5e10
+star negativo = -17
+star cientifico = 1.5e10
 
 # Strings
-star simple = 'Hello'
-star double_quotes = "World"
-star multiline = "Line 1
-Line 2
-Line 3"
+star simples = 'Olá'
+star aspas_duplas = "Mundo"
+star multilinha = "Linha 1
+Linha 2
+Linha 3"
 
-# Booleans
-star is_true = energy    # true
-star is_false = matter   # false
-star nothing = space     # null
+# Booleanos e nulo
+star verdadeiro = energy    # verdadeiro
+star falso = matter         # falso
+star nada = space           # nulo
 ```
 
-### Collections
+### Coleções
 
-#### Lists
+#### Listas (Arrays)
 ```quasar
-# Basic lists
-star numbers = [1, 2, 3, 4, 5]
-star mixed = [42, "hello", energy, space]
-star nested = [[1, 2], [3, 4], [5, 6]]
+# Listas básicas
+star numeros = [1, 2, 3, 4, 5]
+star misto = [42, "olá", energy, space]
+star aninhado = [[1, 2], [3, 4], [5, 6]]
 
-# List operations
-star fruits = ["apple", "banana"]
-fruits = append(fruits, "cherry")
-emit length(fruits)  # 3
+# Operações com listas
+star frutas = ["maçã", "banana"]
+frutas = append(frutas, "cereja")
+emit "Comprimento: " + str(length(frutas))  # 3
 
-# Accessing elements
-emit fruits[0]  # "apple"
-emit fruits[length(fruits) - 1]  # "cherry"
+# Acessando elementos
+emit "Primeiro: " + frutas[0]                      # "maçã"
+emit "Último: " + frutas[length(frutas) - 1]       # "cereja"
 ```
 
-#### Dictionaries
+#### Dicionários (Objetos)
 ```quasar
-# Basic dictionaries
-star person = {
-    "name": "Alice",
-    "age": 30,
-    "active": energy
+# Dicionários básicos
+star pessoa = {
+    "nome": "Alice",
+    "idade": 30,
+    "ativo": energy
 }
 
 star config = {
     "debug": energy,
-    "max_connections": 100,
+    "max_conexoes": 100,
     "timeout": 30.0
 }
 
-# Accessing values
-emit person["name"]    # "Alice"
-emit config["debug"]   # energy
-```
-
-#### Advanced Collections
-```quasar
-# Sets (using standard library)
-star unique_numbers = create_set([1, 2, 2, 3, 3, 4])
-unique_numbers = set_add(unique_numbers, 5)
-emit set_contains(unique_numbers, 3)  # energy
-
-# Tuples (immutable lists)
-star coordinates = tuple(10, 20, 30)
-emit tuple_get(coordinates, 0)  # 10
+# Acessando valores
+emit "Nome: " + pessoa["nome"]           # "Alice"
+emit "Debug: " + str(config["debug"])    # energy
 ```
 
 ---
 
-## 🎛️ Control Flow
+## 🎛️ Controle de Fluxo
 
-### Conditional Statements
+### Declarações Condicionais
 ```quasar
-star temperature = 25
+star temperatura = 25
 
-nebula temperature > 30:
-    emit "It's hot! 🔥"
-nebula temperature > 20:
-    emit "It's warm ☀️"
-nebula temperature > 10:
-    emit "It's cool 🌤️"
-nebula temperature <= 10:
-    emit "It's cold ❄️"
+# Múltiplas condições (ainda sem else)
+nebula temperatura > 30:
+    emit "Está quente! 🔥"
+nebula temperatura > 20:
+    emit "Está morno ☀️"  
+nebula temperatura > 10:
+    emit "Está fresco 🌤️"
+nebula temperatura <= 10:
+    emit "Está frio ❄️"
 
-# Using comet (else)
-star score = 85
-nebula score >= 90:
-    emit "A grade"
-comet score >= 80:
-    emit "B grade"
-comet score >= 70:
-    emit "C grade"
-comet:
-    emit "Need improvement"
+# Condições aninhadas
+star nota = 85
+nebula nota >= 70:
+    nebula nota >= 90:
+        emit "Excelente!"
+    nebula nota >= 80:
+        emit "Bom trabalho!"
+    nebula nota < 80:
+        emit "Nota suficiente"
 ```
 
 ### Loops
 
-#### While Loops
+#### Loops While
 ```quasar
-# Basic while loop
-star counter = 0
-void counter < 5:
-    emit "Counter: " + str(counter)
-    counter = counter + 1
+# Loop while básico
+star contador = 0
+void contador < 5:
+    emit "Contador: " + str(contador)
+    contador = contador + 1
 
-# Advanced while with conditions
-star attempts = 0
-star success = matter
-void (attempts < 3) and (success == matter):
-    emit "Attempting... " + str(attempts + 1)
-    # Simulate some condition
-    nebula attempts == 2:
-        success = energy
-    attempts = attempts + 1
+# Loop while com condição complexa
+star x = 10
+star executando = energy
+void (x > 0) and executando:
+    emit "X = " + str(x)
+    x = x - 1
+    nebula x == 5:
+        executando = matter  # Para o loop
 ```
 
-#### For-Each Loops
+#### Iteração Manual em Listas
 ```quasar
-# Iterate over lists
-star planets = ["Mercury", "Venus", "Earth", "Mars"]
-foreach planet in planets:
-    emit "Planet: " + planet
+# Como foreach não está implementado, use while com índice
+star planetas = ["Mercúrio", "Vênus", "Terra", "Marte"]
+star i = 0
+void i < length(planetas):
+    emit "Planeta " + str(i + 1) + ": " + planetas[i]
+    i = i + 1
 
-# Iterate over dictionaries
-star astronaut = {"name": "Neil", "mission": "Apollo 11"}
-foreach key in astronaut:
-    emit key + ": " + str(astronaut[key])
-
-# Iterate with indices
-star items = ["a", "b", "c"]
-foreach index, item in enumerate(items):
-    emit str(index) + ": " + item
-```
-
-#### Range-based Loops
-```quasar
-# Iterate over ranges
-foreach i in range(5):
-    emit "Number: " + str(i)
-
-foreach i in range(2, 8):
-    emit "From 2 to 7: " + str(i)
-
-foreach i in range(0, 10, 2):
-    emit "Even numbers: " + str(i)
+# Iteração em dicionário (manual)
+star astronauta = {"nome": "Neil", "missao": "Apollo 11", "ano": "1969"}
+star chaves = ["nome", "missao", "ano"]  # Lista manual de chaves
+star j = 0
+void j < length(chaves):
+    star chave = chaves[j]
+    emit chave + ": " + str(astronauta[chave])
+    j = j + 1
 ```
 
 ---
 
-## 🔧 Functions (Orbits)
+## 🔧 Funções (Orbits)
 
-### Basic Functions
+### Funções Básicas
 ```quasar
-# Simple function
-orbit greet(name):
-    warp "Hello, " + name + "!"
+# Função simples
+orbit cumprimentar(nome):
+    warp "Olá, " + nome + "!"
 
-# Function with multiple parameters
-orbit calculate_area(width, height):
-    star area = width * height
+# Função com múltiplos parâmetros
+orbit calcular_area(largura, altura):
+    star area = largura * altura
     warp area
 
-# Function with default parameters
-orbit power(base, exponent = 2):
-    star result = base ** exponent
-    warp result
+# Função com lógica condicional
+orbit obter_conceito(nota):
+    nebula nota >= 90:
+        warp "A"
+    nebula nota >= 80:
+        warp "B"
+    nebula nota >= 70:
+        warp "C"
+    nebula nota >= 60:
+        warp "D"
+    warp "F"
 
-# Using functions
-star message = greet("Alice")
-star area = calculate_area(10, 5)
-star squared = power(4)      # Uses default exponent
-star cubed = power(4, 3)     # Explicit exponent
+# Usando funções
+star mensagem = cumprimentar("Alice")
+star area = calcular_area(10, 5)
+star conceito = obter_conceito(85)
+
+emit mensagem  # "Olá, Alice!"
+emit "Área: " + str(area)         # "Área: 50"
+emit "Conceito: " + conceito      # "Conceito: B"
 ```
 
-### Advanced Function Features
-
-#### Lambda Functions
+### Funções Recursivas
 ```quasar
-# Basic lambda
-star double = lambda x: x * 2
-emit double(5)  # 10
-
-# Lambda with multiple parameters
-star add = lambda a, b: a + b
-emit add(3, 4)  # 7
-
-# Using lambdas with higher-order functions
-star numbers = [1, 2, 3, 4, 5]
-star doubled = map(lambda x: x * 2, numbers)
-star evens = filter(lambda x: x % 2 == 0, numbers)
-```
-
-#### Higher-Order Functions
-```quasar
-# Function that takes another function as parameter
-orbit apply_operation(list, operation):
-    star result = []
-    foreach item in list:
-        result = append(result, operation(item))
-    warp result
-
-# Function that returns a function
-orbit create_multiplier(factor):
-    orbit multiplier(x):
-        warp x * factor
-    warp multiplier
-
-# Using higher-order functions
-star numbers = [1, 2, 3, 4]
-star squared = apply_operation(numbers, lambda x: x ** 2)
-
-star triple = create_multiplier(3)
-emit triple(5)  # 15
-```
-
-#### Recursive Functions
-```quasar
-# Classic fibonacci
+# Sequência de Fibonacci
 orbit fibonacci(n):
     nebula n <= 1:
         warp n
-    comet:
+    nebula n > 1:
         warp fibonacci(n - 1) + fibonacci(n - 2)
 
-# Factorial
-orbit factorial(n):
+# Fatorial
+orbit fatorial(n):
     nebula n <= 1:
         warp 1
-    comet:
-        warp n * factorial(n - 1)
+    nebula n > 1:
+        warp n * fatorial(n - 1)
 
-# Tree traversal
-orbit traverse_tree(node):
-    nebula node == space:
-        warp []
-    
-    star result = [node.value]
-    foreach child in node.children:
-        result = result + traverse_tree(child)
-    warp result
+# Testando funções recursivas
+star fib_10 = fibonacci(10)
+star fat_5 = fatorial(5)
+
+emit "Fibonacci(10) = " + str(fib_10)  # 55
+emit "Fatorial(5) = " + str(fat_5)     # 120
 ```
 
 ---
 
-## 🌌 Classes & OOP (Galaxies)
+## 🌌 Classes e POO (Galaxies)
 
-### Basic Classes
+### Classes Básicas
 ```quasar
-galaxy Vehicle:
-    orbit init(name, speed):
-        self.name = name
-        self.speed = speed
-        self.active = matter
+galaxy Veiculo:
+    orbit init(nome, velocidade):
+        self.nome = nome
+        self.velocidade = velocidade
+        self.ativo = matter
     
-    orbit start():
-        self.active = energy
-        emit self.name + " started!"
+    orbit ligar():
+        self.ativo = energy
+        emit self.nome + " ligado!"
     
-    orbit stop():
-        self.active = matter
-        emit self.name + " stopped!"
+    orbit desligar():
+        self.ativo = matter
+        emit self.nome + " desligado!"
     
-    orbit accelerate(amount):
-        nebula self.active:
-            self.speed = self.speed + amount
-            emit "Accelerating to " + str(self.speed) + " km/h"
-        comet:
-            emit "Vehicle is not running!"
+    orbit acelerar(quantidade):
+        nebula self.ativo:
+            self.velocidade = self.velocidade + quantidade
+            emit "Acelerando para " + str(self.velocidade) + " km/h"
+        nebula not self.ativo:
+            emit "Veículo não está funcionando!"
+    
+    orbit obter_info():
+        emit "Veículo: " + self.nome + " (Velocidade: " + str(self.velocidade) + ")"
 
-# Creating and using objects
-star car = Vehicle("Tesla Model S", 0)
-car.start()
-car.accelerate(50)
+# Criando e usando objetos
+star carro = Veiculo("Tesla Model S", 0)
+carro.obter_info()
+carro.ligar()
+carro.acelerar(50)
+carro.desligar()
 ```
 
-### Inheritance
+### Herança
 ```quasar
-galaxy Starship(Vehicle):
-    orbit init(name, speed, warp_capable):
-        super.init(name, speed)  # Call parent constructor
-        self.warp_capable = warp_capable
-        self.shields_up = matter
+galaxy Animal:
+    orbit init(nome, especie):
+        self.nome = nome
+        self.especie = especie
+        self.nivel_energia = 100
     
-    orbit engage_warp():
-        nebula self.warp_capable:
-            self.speed = 299792458  # Speed of light
-            emit self.name + " engaging warp drive! 🌟"
-        comet:
-            emit "Warp drive not available!"
+    orbit comer():
+        self.nivel_energia = self.nivel_energia + 10
+        emit self.nome + " está comendo. Energia: " + str(self.nivel_energia)
     
-    orbit raise_shields():
-        self.shields_up = energy
-        emit "Shields up!"
+    orbit dormir():
+        self.nivel_energia = self.nivel_energia + 20
+        emit self.nome + " está dormindo. Energia: " + str(self.nivel_energia)
 
-# Advanced inheritance with multiple levels
-galaxy Federation_Starship(Starship):
-    orbit init(name, speed, crew_capacity):
-        super.init(name, speed, energy)  # Always warp capable
-        self.crew_capacity = crew_capacity
-        self.crew = []
+galaxy Cachorro(Animal):
+    orbit init(nome, raca):
+        # Nota: super() ainda não implementado, então inicializamos manualmente
+        self.nome = nome
+        self.especie = "Cachorro"
+        self.raca = raca
+        self.nivel_energia = 100
     
-    orbit add_crew_member(member):
-        nebula length(self.crew) < self.crew_capacity:
-            self.crew = append(self.crew, member)
-            emit member + " joined the crew!"
-        comet:
-            emit "Crew capacity reached!"
+    orbit latir():
+        self.nivel_energia = self.nivel_energia - 5
+        emit self.nome + " diz: Au au! Energia: " + str(self.nivel_energia)
+    
+    orbit buscar():
+        self.nivel_energia = self.nivel_energia - 15
+        emit self.nome + " buscou a bola! Energia: " + str(self.nivel_energia)
 
-# Usage
-star enterprise = Federation_Starship("USS Enterprise", 0, 1000)
-enterprise.add_crew_member("Captain Kirk")
-enterprise.engage_warp()
+galaxy Gato(Animal):
+    orbit init(nome, cor):
+        self.nome = nome
+        self.especie = "Gato"
+        self.cor = cor
+        self.nivel_energia = 100
+    
+    orbit miar():
+        self.nivel_energia = self.nivel_energia - 3
+        emit self.nome + " diz: Miau! Energia: " + str(self.nivel_energia)
+    
+    orbit cacar():
+        self.nivel_energia = self.nivel_energia - 20
+        emit self.nome + " está caçando! Energia: " + str(self.nivel_energia)
+
+# Usando herança
+star cachorro = Cachorro("Rex", "Golden Retriever")
+star gato = Gato("Whiskers", "Laranja")
+
+cachorro.latir()
+cachorro.buscar()
+cachorro.comer()
+
+gato.miar()
+gato.cacar()
+gato.dormir()
+```
+
+### Exemplo de Classe Complexa
+```quasar
+galaxy ContaBancaria:
+    orbit init(proprietario, saldo_inicial):
+        self.proprietario = proprietario
+        self.saldo = saldo_inicial
+        self.contador_transacoes = 0
+    
+    orbit depositar(valor):
+        nebula valor > 0:
+            self.saldo = self.saldo + valor
+            self.contador_transacoes = self.contador_transacoes + 1
+            emit "Depositado R$" + str(valor) + ". Novo saldo: R$" + str(self.saldo)
+            warp energy
+        nebula valor <= 0:
+            emit "Valor de depósito inválido!"
+            warp matter
+    
+    orbit sacar(valor):
+        nebula valor > 0:
+            nebula valor <= self.saldo:
+                self.saldo = self.saldo - valor
+                self.contador_transacoes = self.contador_transacoes + 1
+                emit "Sacado R$" + str(valor) + ". Novo saldo: R$" + str(self.saldo)
+                warp energy
+            nebula valor > self.saldo:
+                emit "Saldo insuficiente!"
+                warp matter
+        nebula valor <= 0:
+            emit "Valor de saque inválido!"
+            warp matter
+    
+    orbit obter_extrato():
+        emit "=== Extrato da Conta ==="
+        emit "Proprietário: " + self.proprietario
+        emit "Saldo: R$" + str(self.saldo)
+        emit "Total de Transações: " + str(self.contador_transacoes)
+        emit "========================"
+
+# Exemplo de uso
+star conta = ContaBancaria("Alice", 1000)
+conta.obter_extrato()
+conta.depositar(500)
+conta.sacar(200)
+conta.sacar(2000)  # Isso falhará
+conta.obter_extrato()
 ```
 
 ---
 
-## 📊 Advanced OOP Features
+## 🧮 Funções Integradas
 
-### Encapsulation & Access Modifiers
+### Funções Atualmente Funcionando
 ```quasar
-galaxy BankAccount:
-    orbit init(owner, initial_balance):
-        self.owner = owner
-        self._balance = initial_balance      # Protected
-        self.__account_number = generate_account()  # Private
-    
-    # Public methods
-    orbit get_balance():
-        warp self._balance
-    
-    orbit deposit(amount):
-        nebula amount > 0:
-            self._balance = self._balance + amount
-            emit "Deposited: $" + str(amount)
-        comet:
-            emit "Invalid deposit amount"
-    
-    # Private method
-    orbit __validate_transaction(amount):
-        warp (amount > 0) and (amount <= self._balance)
-    
-    orbit withdraw(amount):
-        nebula self.__validate_transaction(amount):
-            self._balance = self._balance - amount
-            emit "Withdrawn: $" + str(amount)
-        comet:
-            emit "Transaction failed"
+# Conversão de tipos
+star numero_str = str(42)           # "42"
+star decimal_str = str(3.14)        # "3.14"
+star bool_str = str(energy)         # "energy"
 
-star account = BankAccount("Alice", 1000)
-account.deposit(500)
-# account.__validate_transaction(100)  # Error: private method
+# Funções de coleção
+star itens = [1, 2, 3, 4, 5]
+emit "Comprimento: " + str(length(itens))       # 5
+
+star texto = "Olá"
+emit "Comprimento do texto: " + str(length(texto))  # 3
+
+star dados = {"a": 1, "b": 2}
+emit "Tamanho do dict: " + str(length(dados))       # 2
+
+# Operações com listas
+star frutas = ["maçã", "banana"]
+frutas = append(frutas, "cereja")
+emit "Frutas atualizadas: " + str(frutas)    # [maçã, banana, cereja]
 ```
 
-### Abstract Classes & Interfaces
+### Operações Matemáticas (Operadores integrados)
 ```quasar
-# Abstract class
-abstract galaxy Shape:
-    orbit init(name):
-        self.name = name
-    
-    # Abstract method - must be implemented by subclasses
-    abstract orbit area():
-        pass
-    
-    # Concrete method
-    orbit describe():
-        emit "This is a " + self.name + " with area " + str(self.area())
+# Operações matemáticas básicas funcionam com operadores
+orbit valor_absoluto(x):
+    nebula x < 0:
+        warp -x
+    warp x
 
-galaxy Rectangle(Shape):
-    orbit init(width, height):
-        super.init("Rectangle")
-        self.width = width
-        self.height = height
-    
-    orbit area():
-        warp self.width * self.height
+orbit valor_maximo(a, b):
+    nebula a > b:
+        warp a
+    warp b
 
-galaxy Circle(Shape):
-    orbit init(radius):
-        super.init("Circle")
-        self.radius = radius
-    
-    orbit area():
-        warp 3.14159 * self.radius * self.radius
+orbit valor_minimo(a, b):
+    nebula a < b:
+        warp a
+    warp b
 
-# Interface definition
-interface Drawable:
-    orbit draw():
-        pass
-
-galaxy GraphicRectangle(Rectangle, Drawable):
-    orbit draw():
-        emit "Drawing rectangle: " + str(self.width) + "x" + str(self.height)
+# Testando funções matemáticas personalizadas
+emit "Valor absoluto de -10: " + str(valor_absoluto(-10))  # 10
+emit "Máximo de 5 e 8: " + str(valor_maximo(5, 8))         # 8
+emit "Mínimo de 5 e 8: " + str(valor_minimo(5, 8))         # 5
 ```
 
-### Polymorphism & Dynamic Dispatch
+---
+
+## 🧬 Algoritmos e Estruturas de Dados
+
+### Estruturas de Dados
+
+#### Implementação de Pilha
 ```quasar
-orbit process_shapes(shapes):
-    foreach shape in shapes:
-        shape.describe()  # Polymorphic call
-        nebula implements(shape, Drawable):
-            shape.draw()
-
-star shapes = [
-    Rectangle(10, 5),
-    Circle(3),
-    GraphicRectangle(8, 4)
-]
-
-process_shapes(shapes)
-```
-
-### Design Patterns
-
-#### Singleton Pattern
-```quasar
-galaxy DatabaseConnection:
-    static star _instance = space
-    
+galaxy Pilha:
     orbit init():
-        nebula DatabaseConnection._instance != space:
-            warp DatabaseConnection._instance
-        
-        DatabaseConnection._instance = self
-        self.connected = matter
+        self.itens = []
+        self.tamanho = 0
     
-    static orbit get_instance():
-        nebula DatabaseConnection._instance == space:
-            DatabaseConnection._instance = DatabaseConnection()
-        warp DatabaseConnection._instance
+    orbit empilhar(item):
+        self.itens = append(self.itens, item)
+        self.tamanho = self.tamanho + 1
+        emit "Empilhado: " + str(item)
     
-    orbit connect():
-        nebula not self.connected:
-            self.connected = energy
-            emit "Connected to database"
-```
-
-#### Factory Pattern
-```quasar
-galaxy VehicleFactory:
-    static orbit create_vehicle(vehicle_type, name):
-        nebula vehicle_type == "car":
-            warp Car(name)
-        nebula vehicle_type == "bike":
-            warp Bike(name)
-        nebula vehicle_type == "starship":
-            warp Starship(name, 0, energy)
-        comet:
-            emit "Unknown vehicle type: " + vehicle_type
+    orbit desempilhar():
+        nebula self.tamanho > 0:
+            star item = self.itens[self.tamanho - 1]
+            # Corte manual da lista já que slice() pode não estar disponível
+            star novos_itens = []
+            star i = 0
+            void i < self.tamanho - 1:
+                novos_itens = append(novos_itens, self.itens[i])
+                i = i + 1
+            self.itens = novos_itens
+            self.tamanho = self.tamanho - 1
+            emit "Desempilhado: " + str(item)
+            warp item
+        nebula self.tamanho <= 0:
+            emit "Pilha está vazia!"
             warp space
+    
+    orbit topo():
+        nebula self.tamanho > 0:
+            warp self.itens[self.tamanho - 1]
+        warp space
+    
+    orbit esta_vazia():
+        warp self.tamanho == 0
+
+# Testando pilha
+star pilha = Pilha()
+pilha.empilhar(10)
+pilha.empilhar(20)
+pilha.empilhar(30)
+emit "Topo: " + str(pilha.topo())     # 30
+star removido = pilha.desempilhar()   # 30
+emit "Após remoção, topo: " + str(pilha.topo())  # 20
 ```
 
-#### Observer Pattern
+#### Implementação de Fila
 ```quasar
-galaxy Observable:
+galaxy Fila:
     orbit init():
-        self.observers = []
+        self.itens = []
+        self.tamanho = 0
     
-    orbit add_observer(observer):
-        self.observers = append(self.observers, observer)
+    orbit enfileirar(item):
+        self.itens = append(self.itens, item)
+        self.tamanho = self.tamanho + 1
+        emit "Enfileirado: " + str(item)
     
-    orbit notify_observers(event):
-        foreach observer in self.observers:
-            observer.update(event)
-
-galaxy WeatherStation(Observable):
-    orbit init():
-        super.init()
-        self.temperature = 0
-    
-    orbit set_temperature(temp):
-        self.temperature = temp
-        self.notify_observers({"type": "temperature", "value": temp})
-
-galaxy TemperatureDisplay:
-    orbit update(event):
-        nebula event["type"] == "temperature":
-            emit "Temperature updated: " + str(event["value"]) + "°C"
-```
-
----
-
-## 🧮 Built-in Functions
-
-### Core Functions
-```quasar
-# Type conversion
-star text = str(42)           # "42"
-star number = int("123")      # 123
-star decimal = float("3.14")  # 3.14
-
-# Collection functions
-star items = [1, 2, 3, 4, 5]
-emit length(items)            # 5
-emit sum(items)               # 15
-emit max(items)               # 5
-emit min(items)               # 1
-
-# String functions
-star message = "Hello, World!"
-emit upper(message)           # "HELLO, WORLD!"
-emit lower(message)           # "hello, world!"
-emit substring(message, 0, 5) # "Hello"
-emit find(message, "World")   # 7
-```
-
-### Advanced Built-ins
-
-#### Mathematical Functions
-```quasar
-import math_utils
-
-# Basic math
-emit abs(-42)                 # 42
-emit pow(2, 8)               # 256
-emit sqrt(16)                # 4.0
-emit round(3.14159, 2)       # 3.14
-
-# Trigonometric functions
-emit sin(30 * PI / 180)      # 0.5
-emit cos(60 * PI / 180)      # 0.5
-emit tan(45 * PI / 180)      # 1.0
-
-# Logarithmic functions
-emit log(100)                # 2.0 (base 10)
-emit ln(2.718281828)         # 1.0 (natural log)
-```
-
-#### Date and Time
-```quasar
-import date_time
-
-star now = current_time()
-star today = current_date()
-star formatted = format_date(today, "YYYY-MM-DD")
-
-emit "Current time: " + str(now)
-emit "Today: " + formatted
-```
-
-#### File I/O
-```quasar
-import file_io
-
-# Reading files
-star content = read_file("data.txt")
-star lines = read_lines("data.txt")
-
-# Writing files
-write_file("output.txt", "Hello, Quasar!")
-append_file("log.txt", "New log entry")
-
-# File operations
-nebula file_exists("config.json"):
-    star config = read_json("config.json")
-    emit "Config loaded: " + str(config)
-```
-
-#### Functional Programming Functions
-```quasar
-# Map, filter, reduce
-star numbers = [1, 2, 3, 4, 5]
-star doubled = map(lambda x: x * 2, numbers)
-star evens = filter(lambda x: x % 2 == 0, numbers)
-star sum_all = reduce(lambda a, b: a + b, numbers, 0)
-
-# Sorting
-star unsorted = [3, 1, 4, 1, 5, 9, 2, 6]
-star sorted_asc = sort(unsorted)
-star sorted_desc = sort(unsorted, reverse=energy)
-star sorted_custom = sort(people, key=lambda p: p.age)
-```
-
----
-
-## 🧬 Algorithms & Data Structures
-
-### Data Structures
-
-#### Stacks
-```quasar
-galaxy Stack:
-    orbit init():
-        self.items = []
-    
-    orbit push(item):
-        self.items = append(self.items, item)
-    
-    orbit pop():
-        nebula length(self.items) > 0:
-            star item = self.items[length(self.items) - 1]
-            self.items = slice(self.items, 0, length(self.items) - 1)
+    orbit desenfileirar():
+        nebula self.tamanho > 0:
+            star item = self.itens[0]
+            # Remoção manual do primeiro elemento
+            star novos_itens = []
+            star i = 1
+            void i < self.tamanho:
+                novos_itens = append(novos_itens, self.itens[i])
+                i = i + 1
+            self.itens = novos_itens
+            self.tamanho = self.tamanho - 1
+            emit "Desenfileirado: " + str(item)
             warp item
-        warp space
+        nebula self.tamanho <= 0:
+            emit "Fila está vazia!"
+            warp space
     
-    orbit peek():
-        nebula length(self.items) > 0:
-            warp self.items[length(self.items) - 1]
+    orbit frente():
+        nebula self.tamanho > 0:
+            warp self.itens[0]
         warp space
+
+# Testando fila
+star fila = Fila()
+fila.enfileirar(1)
+fila.enfileirar(2)
+fila.enfileirar(3)
+emit "Frente: " + str(fila.frente())  # 1
+star removido = fila.desenfileirar()  # 1
+emit "Nova frente: " + str(fila.frente())  # 2
 ```
 
-#### Queues
-```quasar
-galaxy Queue:
-    orbit init():
-        self.items = []
-    
-    orbit enqueue(item):
-        self.items = append(self.items, item)
-    
-    orbit dequeue():
-        nebula length(self.items) > 0:
-            star item = self.items[0]
-            self.items = slice(self.items, 1)
-            warp item
-        warp space
-```
-
-#### Trees
-```quasar
-galaxy TreeNode:
-    orbit init(value):
-        self.value = value
-        self.children = []
-        self.parent = space
-    
-    orbit add_child(child):
-        child.parent = self
-        self.children = append(self.children, child)
-
-galaxy BinaryTreeNode:
-    orbit init(value):
-        self.value = value
-        self.left = space
-        self.right = space
-    
-    orbit insert(value):
-        nebula value < self.value:
-            nebula self.left == space:
-                self.left = BinaryTreeNode(value)
-            comet:
-                self.left.insert(value)
-        comet:
-            nebula self.right == space:
-                self.right = BinaryTreeNode(value)
-            comet:
-                self.right.insert(value)
-```
-
-### Sorting Algorithms
+### Algoritmos de Ordenação
 
 #### Bubble Sort
 ```quasar
@@ -864,1069 +688,523 @@ orbit bubble_sort(arr):
         star j = 0
         void j < n - i - 1:
             nebula arr[j] > arr[j + 1]:
-                # Swap elements
+                # Trocar elementos
                 star temp = arr[j]
                 arr[j] = arr[j + 1]
                 arr[j + 1] = temp
+                emit "Trocou " + str(temp) + " e " + str(arr[j])
             j = j + 1
         i = i + 1
     warp arr
+
+# Testando bubble sort
+star desordenado = [64, 34, 25, 12, 22, 11, 90]
+emit "Original: " + str(desordenado)
+star array_ordenado = bubble_sort(desordenado)
+emit "Ordenado: " + str(array_ordenado)
 ```
 
-#### Quick Sort
+#### Selection Sort
 ```quasar
-orbit quick_sort(arr):
-    nebula length(arr) <= 1:
-        warp arr
-    
-    star pivot = arr[length(arr) / 2]
-    star left = []
-    star right = []
-    star equal = []
-    
-    foreach item in arr:
-        nebula item < pivot:
-            left = append(left, item)
-        nebula item > pivot:
-            right = append(right, item)
-        comet:
-            equal = append(equal, item)
-    
-    warp quick_sort(left) + equal + quick_sort(right)
-```
-
-#### Merge Sort
-```quasar
-orbit merge_sort(arr):
-    nebula length(arr) <= 1:
-        warp arr
-    
-    star mid = length(arr) / 2
-    star left = slice(arr, 0, mid)
-    star right = slice(arr, mid)
-    
-    warp merge(merge_sort(left), merge_sort(right))
-
-orbit merge(left, right):
-    star result = []
+orbit selection_sort(arr):
+    star n = length(arr)
     star i = 0
-    star j = 0
-    
-    void (i < length(left)) and (j < length(right)):
-        nebula left[i] <= right[j]:
-            result = append(result, left[i])
-            i = i + 1
-        comet:
-            result = append(result, right[j])
+    void i < n - 1:
+        star min_idx = i
+        star j = i + 1
+        void j < n:
+            nebula arr[j] < arr[min_idx]:
+                min_idx = j
             j = j + 1
-    
-    # Add remaining elements
-    void i < length(left):
-        result = append(result, left[i])
+        
+        # Trocar se necessário
+        nebula min_idx != i:
+            star temp = arr[i]
+            arr[i] = arr[min_idx]
+            arr[min_idx] = temp
+            emit "Trocou posições " + str(i) + " e " + str(min_idx)
+        
         i = i + 1
-    
-    void j < length(right):
-        result = append(result, right[j])
-        j = j + 1
-    
-    warp result
-```
+    warp arr
 
-### Search Algorithms
-
-#### Binary Search
-```quasar
-orbit binary_search(arr, target):
-    star left = 0
-    star right = length(arr) - 1
-    
-    void left <= right:
-        star mid = (left + right) / 2
-        
-        nebula arr[mid] == target:
-            warp mid
-        nebula arr[mid] < target:
-            left = mid + 1
-        comet:
-            right = mid - 1
-    
-    warp -1  # Not found
-```
-
-#### Graph Algorithms
-```quasar
-# Depth-First Search
-orbit dfs(graph, start, visited):
-    nebula visited == space:
-        visited = create_set([])
-    
-    visited = set_add(visited, start)
-    emit "Visiting: " + str(start)
-    
-    foreach neighbor in graph[start]:
-        nebula not set_contains(visited, neighbor):
-            dfs(graph, neighbor, visited)
-
-# Breadth-First Search
-orbit bfs(graph, start):
-    star visited = create_set([])
-    star queue = [start]
-    
-    void length(queue) > 0:
-        star current = queue[0]
-        queue = slice(queue, 1)  # Dequeue
-        
-        nebula not set_contains(visited, current):
-            visited = set_add(visited, current)
-            emit "Visiting: " + str(current)
-            
-            foreach neighbor in graph[current]:
-                nebula not set_contains(visited, neighbor):
-                    queue = append(queue, neighbor)
+# Testando selection sort
+star array_teste = [64, 25, 12, 22, 11]
+emit "Antes do selection sort: " + str(array_teste)
+star resultado = selection_sort(array_teste)
+emit "Após selection sort: " + str(resultado)
 ```
 
 ---
 
-## 🔬 Advanced Programming Patterns
+## 💡 Exemplos Funcionais
 
-### Functional Programming
-
-#### Immutable Data Structures
+### 🎮 Jogo de Texto Simples
 ```quasar
-# Using immutable operations
-orbit update_person(person, field, value):
-    star new_person = copy_dict(person)
-    new_person[field] = value
-    warp new_person
+galaxy Jogador:
+    orbit init(nome):
+        self.nome = nome
+        self.vida = 100
+        self.pontuacao = 0
+        self.nivel = 1
+    
+    orbit receber_dano(dano):
+        self.vida = self.vida - dano
+        nebula self.vida < 0:
+            self.vida = 0
+        emit self.nome + " recebe " + str(dano) + " de dano. Vida: " + str(self.vida)
+    
+    orbit curar(quantidade):
+        self.vida = self.vida + quantidade
+        nebula self.vida > 100:
+            self.vida = 100
+        emit self.nome + " cura " + str(quantidade) + " HP. Vida: " + str(self.vida)
+    
+    orbit adicionar_pontos(pontos):
+        self.pontuacao = self.pontuacao + pontos
+        emit "Pontuação aumentou em " + str(pontos) + ". Total: " + str(self.pontuacao)
+        # Subir de nível a cada 100 pontos
+        nebula self.pontuacao >= (self.nivel * 100):
+            self.nivel = self.nivel + 1
+            emit "Subiu de nível! Agora nível " + str(self.nivel)
 
-# Pure functions
-orbit calculate_tax(income, rate):
-    warp income * rate
+galaxy Inimigo:
+    orbit init(nome, vida, ataque):
+        self.nome = nome
+        self.vida = vida
+        self.ataque = ataque
+    
+    orbit atacar_jogador(jogador):
+        emit self.nome + " ataca " + jogador.nome + "!"
+        jogador.receber_dano(self.ataque)
+        warp jogador.vida > 0
 
-# Function composition
-orbit compose(f, g):
-    orbit composed(x):
-        warp f(g(x))
-    warp composed
+# Simulação do jogo
+star heroi = Jogador("Herói")
+star goblin = Inimigo("Goblin", 30, 15)
+star orc = Inimigo("Orc", 50, 20)
 
-star add_one = lambda x: x + 1
-star multiply_by_two = lambda x: x * 2
-star add_then_multiply = compose(multiply_by_two, add_one)
+emit "=== A Aventura Começa ==="
+heroi.adicionar_pontos(50)
 
-emit add_then_multiply(5)  # 12
+emit "\n=== Batalha com " + goblin.nome + " ==="
+star goblin_vivo = goblin.atacar_jogador(heroi)
+nebula goblin_vivo:
+    heroi.adicionar_pontos(25)
+    heroi.curar(20)
+
+emit "\n=== Batalha com " + orc.nome + " ==="
+star orc_vivo = orc.atacar_jogador(heroi)
+nebula orc_vivo:
+    heroi.adicionar_pontos(50)
+    
+emit "\n=== Estatísticas Finais ==="
+emit "Jogador: " + heroi.nome
+emit "Vida: " + str(heroi.vida)
+emit "Pontuação: " + str(heroi.pontuacao)
+emit "Nível: " + str(heroi.nivel)
 ```
 
-#### Monads (Optional Pattern)
+### 🧮 Calculadora Científica
 ```quasar
-galaxy Maybe:
-    orbit init(value):
-        self.value = value
-        self.has_value = (value != space)
-    
-    orbit bind(func):
-        nebula self.has_value:
-            warp func(self.value)
-        comet:
-            warp Maybe(space)
-    
-    orbit get_or_default(default):
-        nebula self.has_value:
-            warp self.value
-        comet:
-            warp default
-
-# Usage
-star maybe_number = Maybe(10)
-star result = maybe_number.bind(lambda x: Maybe(x * 2)).bind(lambda x: Maybe(x + 1))
-emit result.get_or_default(0)  # 21
-```
-
-### Reactive Programming
-```quasar
-galaxy Observable:
+galaxy Calculadora:
     orbit init():
-        self.observers = []
-        self.value = space
+        self.ultimo_resultado = 0
+        self.historico = []
     
-    orbit subscribe(observer):
-        self.observers = append(self.observers, observer)
+    orbit somar(a, b):
+        star resultado = a + b
+        self.ultimo_resultado = resultado
+        self.registrar_operacao("adição", a, b, resultado)
+        warp resultado
     
-    orbit next(value):
-        self.value = value
-        foreach observer in self.observers:
-            observer(value)
+    orbit subtrair(a, b):
+        star resultado = a - b
+        self.ultimo_resultado = resultado
+        self.registrar_operacao("subtração", a, b, resultado)
+        warp resultado
     
-    orbit map(transform):
-        star mapped = Observable()
-        self.subscribe(lambda value: mapped.next(transform(value)))
-        warp mapped
+    orbit multiplicar(a, b):
+        star resultado = a * b
+        self.ultimo_resultado = resultado
+        self.registrar_operacao("multiplicação", a, b, resultado)
+        warp resultado
     
-    orbit filter(predicate):
-        star filtered = Observable()
-        self.subscribe(lambda value:
-            nebula predicate(value):
-                filtered.next(value)
-        )
-        warp filtered
-
-# Usage
-star numbers = Observable()
-star doubled = numbers.map(lambda x: x * 2)
-star evens = doubled.filter(lambda x: x % 2 == 0)
-
-evens.subscribe(lambda x: emit("Even doubled number: " + str(x)))
-
-numbers.next(3)  # Emits: "Even doubled number: 6"
-numbers.next(5)  # No emission (5*2=10, but we started with odd)
-```
-
-### Pattern Matching
-```quasar
-orbit analyze_data(data):
-    match data:
-        case {"type": "user", "name": name}:
-            emit "Found user: " + name
-        
-        case {"type": "product", "price": price} if price > 100:
-            emit "Expensive product: $" + str(price)
-        
-        case [first, ...rest]:
-            emit "List starting with: " + str(first)
-            emit "Remaining items: " + str(length(rest))
-        
-        case int n if n > 0:
-            emit "Positive integer: " + str(n)
-        
-        case str s:
-            emit "String value: " + s
-        
-        case _:
-            emit "Unknown data type"
-
-# Usage
-analyze_data({"type": "user", "name": "Alice"})
-analyze_data([1, 2, 3, 4, 5])
-analyze_data(42)
-```
-
----
-
-## 📚 Standard Library & Modules
-
-### Core Modules
-
-#### Math Module
-```quasar
-import math
-
-# Constants
-emit math.PI        # 3.14159...
-emit math.E         # 2.71828...
-
-# Basic operations
-emit math.abs(-5)           # 5
-emit math.pow(2, 3)         # 8
-emit math.sqrt(16)          # 4.0
-emit math.ceil(3.2)         # 4
-emit math.floor(3.8)        # 3
-
-# Trigonometric
-emit math.sin(math.PI / 2)  # 1.0
-emit math.cos(0)            # 1.0
-emit math.tan(math.PI / 4)  # 1.0
-
-# Random numbers
-emit math.random()          # 0.0 to 1.0
-emit math.randint(1, 10)    # 1 to 10
-```
-
-#### String Utilities
-```quasar
-import string_utils
-
-star text = "  Hello, Quasar!  "
-emit string_utils.trim(text)                    # "Hello, Quasar!"
-emit string_utils.starts_with(text, "Hello")    # energy
-emit string_utils.ends_with(text, "!")          # energy
-emit string_utils.contains(text, "Quasar")      # energy
-
-# String manipulation
-star words = string_utils.split(text, " ")
-star joined = string_utils.join(words, "-")
-star replaced = string_utils.replace(text, "Quasar", "Universe")
-```
-
-#### Collections Module
-```quasar
-import collections
-
-# Advanced list operations
-star numbers = [1, 2, 3, 4, 5]
-star doubled = collections.map(numbers, lambda x: x * 2)
-star evens = collections.filter(numbers, lambda x: x % 2 == 0)
-star sum_all = collections.reduce(numbers, lambda a, b: a + b, 0)
-
-# Set operations
-star set1 = collections.create_set([1, 2, 3])
-star set2 = collections.create_set([3, 4, 5])
-star union = collections.set_union(set1, set2)
-star intersection = collections.set_intersection(set1, set2)
-```
-
-#### File System Operations
-```quasar
-import fs
-
-# File operations
-star content = fs.read_file("data.txt")
-fs.write_file("output.txt", "Hello, World!")
-fs.append_file("log.txt", "Log entry: " + current_time())
-
-# Directory operations
-star files = fs.list_directory("./examples")
-fs.create_directory("./temp")
-nebula fs.directory_exists("./config"):
-    star config_files = fs.list_directory("./config")
-
-# File information
-star info = fs.file_info("README.md")
-emit "File size: " + str(info.size)
-emit "Last modified: " + str(info.modified_time)
-```
-
-#### JSON Processing
-```quasar
-import json
-
-# Parse JSON
-star json_text = '{"name": "Alice", "age": 30}'
-star data = json.parse(json_text)
-emit data["name"]  # "Alice"
-
-# Generate JSON
-star person = {"name": "Bob", "age": 25, "active": energy}
-star json_string = json.stringify(person)
-emit json_string  # {"name":"Bob","age":25,"active":true}
-
-# File operations
-star config = json.load_file("config.json")
-json.save_file("backup.json", config)
-```
-
-### Advanced Modules
-
-#### Database Operations
-```quasar
-import database
-
-# SQLite operations
-star db = database.connect("example.db")
-database.execute(db, "CREATE TABLE users (id INTEGER, name TEXT)")
-database.execute(db, "INSERT INTO users VALUES (1, 'Alice')")
-
-star users = database.query(db, "SELECT * FROM users")
-foreach user in users:
-    emit "User: " + user["name"]
-
-database.close(db)
-```
-
-#### HTTP Client
-```quasar
-import http
-
-# GET request
-star response = http.get("https://api.example.com/users")
-nebula response.status == 200:
-    star data = json.parse(response.body)
-    emit "Received " + str(length(data)) + " users"
-
-# POST request
-star payload = {"name": "Alice", "email": "alice@example.com"}
-star post_response = http.post(
-    "https://api.example.com/users",
-    headers={"Content-Type": "application/json"},
-    body=json.stringify(payload)
-)
-```
-
-#### Cryptography
-```quasar
-import crypto
-
-# Hashing
-star password = "secret123"
-star hashed = crypto.hash_sha256(password)
-star verified = crypto.verify_hash(password, hashed)
-
-# Encryption
-star message = "Confidential data"
-star key = crypto.generate_key()
-star encrypted = crypto.encrypt(message, key)
-star decrypted = crypto.decrypt(encrypted, key)
-
-# Random generation
-star token = crypto.random_token(32)
-star uuid = crypto.generate_uuid()
-```
-
-### Creating Custom Modules
-```quasar
-# File: geometry.qsr
-orbit area_rectangle(width, height):
-    warp width * height
-
-orbit area_circle(radius):
-    warp 3.14159 * radius * radius
-
-orbit perimeter_rectangle(width, height):
-    warp 2 * (width + height)
-
-orbit perimeter_circle(radius):
-    warp 2 * 3.14159 * radius
-
-# Export functions
-export area_rectangle, area_circle, perimeter_rectangle, perimeter_circle
-```
-
-```quasar
-# File: main.qsr
-from geometry import area_rectangle, area_circle
-import geometry as geo
-
-star rect_area = area_rectangle(10, 5)      # Direct import
-star circle_area = geo.area_circle(3)       # Module alias
-emit "Rectangle area: " + str(rect_area)
-emit "Circle area: " + str(circle_area)
-```
-
----
-
-## 🛠️ Development Tools
-
-### Command Line Interface
-```bash
-# Run Quasar files
-quasar script.qsr
-quasar examples/calculator.qsr
-
-# Interactive REPL
-quasar
-quasar --interactive
-
-# Check syntax
-quasar --check script.qsr
-
-# Debug mode
-quasar --debug script.qsr
-
-# Version information
-quasar --version
-quasar --help
-```
-
-### Testing Framework
-```quasar
-# File: test_math.qsr
-import test_framework
-
-# Test function
-orbit test_addition():
-    test_framework.assert_equal(2 + 2, 4)
-    test_framework.assert_equal(0 + 5, 5)
-    test_framework.assert_equal(-1 + 1, 0)
-
-orbit test_multiplication():
-    test_framework.assert_equal(3 * 4, 12)
-    test_framework.assert_equal(0 * 100, 0)
-    test_framework.assert_not_equal(2 * 3, 7)
-
-# Test suite
-orbit run_tests():
-    test_framework.run_test("Addition", test_addition)
-    test_framework.run_test("Multiplication", test_multiplication)
-    test_framework.report_results()
-
-run_tests()
-```
-
-### Debugging Support
-```quasar
-import debug
-
-orbit complex_calculation(n):
-    debug.trace("Starting calculation with n = " + str(n))
+    orbit dividir(a, b):
+        nebula b == 0:
+            emit "Erro: Divisão por zero!"
+            warp space
+        star resultado = a / b
+        self.ultimo_resultado = resultado
+        self.registrar_operacao("divisão", a, b, resultado)
+        warp resultado
     
-    star result = 0
-    star i = 0
-    void i < n:
-        result = result + i * i
-        debug.log("Step " + str(i) + ": result = " + str(result))
-        i = i + 1
+    orbit potencia(base, expoente):
+        star resultado = base ** expoente
+        self.ultimo_resultado = resultado
+        self.registrar_operacao("potência", base, expoente, resultado)
+        warp resultado
     
-    debug.trace("Final result: " + str(result))
-    warp result
+    orbit registrar_operacao(op, a, b, resultado):
+        star operacao_str = str(a) + " " + op + " " + str(b) + " = " + str(resultado)
+        self.historico = append(self.historico, operacao_str)
+        emit "Calculado: " + operacao_str
+    
+    orbit mostrar_historico():
+        emit "=== Histórico da Calculadora ==="
+        star i = 0
+        void i < length(self.historico):
+            emit str(i + 1) + ". " + self.historico[i]
+            i = i + 1
+        emit "Último resultado: " + str(self.ultimo_resultado)
 
-# Profiling
-import profiler
+# Demo da calculadora
+star calc = Calculadora()
 
-profiler.start()
-star result = complex_calculation(1000)
-star stats = profiler.stop()
+emit "🧮 Demo da Calculadora Quasar"
+emit "=============================="
 
-emit "Execution time: " + str(stats.duration) + "ms"
-emit "Memory usage: " + str(stats.memory) + "MB"
+star soma = calc.somar(15, 27)
+star produto = calc.multiplicar(8, 7)
+star quociente = calc.dividir(100, 4)
+star resultado_potencia = calc.potencia(2, 8)
+
+# Tentar divisão por zero
+star invalido = calc.dividir(10, 0)
+
+calc.mostrar_historico()
 ```
 
-### Project Structure Tools
-```bash
-# Create new project
-quasar new my-project
-cd my-project
-
-# Project structure:
-my-project/
-├── src/
-│   └── main.qsr
-├── tests/
-│   └── test_main.qsr
-├── docs/
-├── quasar.config
-└── README.md
-
-# Build project
-quasar build
-
-# Run tests
-quasar test
-
-# Install dependencies
-quasar install module-name
-```
-
----
-
-## 🗺️ Complete Feature Roadmap
-
-### ✅ **Currently Implemented (v1.0)**
-
-#### Core Language Features
-- [x] **Variables & Data Types**: `star` declarations, numbers, strings, booleans
-- [x] **Collections**: Lists, dictionaries, basic operations
-- [x] **Control Flow**: `nebula` (if), `void` (while), conditional chains
-- [x] **Functions**: `orbit` definitions with `warp` (return)
-- [x] **Classes**: `galaxy` definitions with inheritance
-- [x] **Object-Oriented**: Methods, `self`, basic inheritance
-- [x] **Built-in Functions**: `emit()`, `str()`, `length()`, `append()`
-- [x] **Module System**: Basic `import` and `from` statements
-
-#### Advanced Features
-- [x] **Encapsulation**: Public, protected (`_`), private (`__`) members
-- [x] **Abstract Classes**: `abstract` keyword and abstract methods
-- [x] **Interfaces**: Interface definitions and implementation
-- [x] **Polymorphism**: Method overriding and dynamic dispatch
-- [x] **Lambda Functions**: Anonymous function expressions
-- [x] **Higher-Order Functions**: Functions as first-class objects
-- [x] **Pattern Matching**: Advanced `match` statements with guards
-- [x] **For-Each Loops**: `foreach` iteration over collections
-- [x] **Exception Handling**: `nova`/`eclipse`/`cosmos` (try/catch/finally)
-
-#### Standard Library
-- [x] **Math Module**: Trigonometric, logarithmic, statistical functions
-- [x] **String Utils**: Advanced string manipulation and utilities
-- [x] **Collections**: Set operations, functional programming utilities
-- [x] **File I/O**: File system operations, JSON processing
-- [x] **Date/Time**: Date manipulation and formatting
-- [x] **Crypto**: Hashing, encryption, random generation
-
-#### Data Structures & Algorithms
-- [x] **Basic Structures**: Stack, Queue, Linked List implementations
-- [x] **Trees**: Binary trees, BST, AVL trees with balancing
-- [x] **Graphs**: DFS, BFS, Dijkstra's algorithm, Floyd-Warshall
-- [x] **Sorting**: Bubble, Selection, Insertion, Merge, Quick, Heap Sort
-- [x] **Searching**: Linear, binary search algorithms
-- [x] **Advanced Algorithms**: Dynamic programming, greedy algorithms
-
-#### Development Tools
-- [x] **REPL**: Interactive command-line interface
-- [x] **Testing Framework**: Built-in unit testing capabilities
-- [x] **Debug Support**: Tracing, logging, profiling tools
-- [x] **Syntax Checking**: Static analysis and error reporting
-
-### 🚧 **In Progress (v1.1 - Q2 2025)**
-
-#### Enhanced Language Features
-- [ ] **Enhanced Error Handling**: Better error messages with line numbers
-- [ ] **Type Annotations**: Optional static typing system
-- [ ] **Generators**: `yield` keyword and generator functions
-- [ ] **Decorators**: Function and class decoration syntax
-- [ ] **Context Managers**: `with` statements for resource management
-- [ ] **Async/Await**: Asynchronous programming support
-
-#### Improved Standard Library
-- [ ] **HTTP Module**: Built-in web client and server capabilities
-- [ ] **Database ORM**: Object-relational mapping for databases
-- [ ] **Regular Expressions**: Pattern matching for strings
-- [ ] **XML/YAML**: Additional data format support
-- [ ] **Image Processing**: Basic image manipulation capabilities
-- [ ] **Audio Processing**: Sound file handling and generation
-
-#### Development Environment
-- [ ] **Package Manager**: `quasar install package-name`
-- [ ] **Project Templates**: Scaffolding for different project types
-- [ ] **IDE Extensions**: VS Code, Sublime Text language support
-- [ ] **Linting Tools**: Code style and quality checking
-- [ ] **Documentation Generator**: Automated API documentation
-
-### 🔮 **Planned (v1.2 - Q3 2025)**
-
-#### Advanced Programming Paradigms
-- [ ] **Reactive Programming**: Complete reactive extensions
-- [ ] **Functional Programming**: Monads, functors, advanced composition
-- [ ] **Metaprogramming**: Runtime code generation and modification
-- [ ] **Reflection**: Runtime type information and dynamic method calls
-- [ ] **Macros**: Compile-time code generation
-
-#### Performance & Optimization
-- [ ] **JIT Compilation**: Just-in-time compilation for critical paths
-- [ ] **Memory Management**: Garbage collection optimization
-- [ ] **Parallel Processing**: Multi-threading and parallel execution
-- [ ] **SIMD Operations**: Single instruction, multiple data operations
-- [ ] **Profile-Guided Optimization**: Performance optimization based on usage
-
-#### Enterprise Features
-- [ ] **Security Framework**: Authentication, authorization, encryption
-- [ ] **Logging Framework**: Structured logging with multiple outputs
-- [ ] **Configuration Management**: Environment-specific configurations
-- [ ] **Monitoring**: Application performance monitoring
-- [ ] **Microservices**: Service discovery and communication
-
-### 🌟 **Future Vision (v2.0+ - Q4 2025)**
-
-#### Language Evolution
-- [ ] **Quantum Computing**: Integration with quantum computing libraries
-- [ ] **Machine Learning**: First-class AI/ML library support
-- [ ] **WebAssembly**: Compile to WebAssembly for browser execution
-- [ ] **Native Compilation**: Compile to native machine code
-- [ ] **Mobile Support**: Android and iOS runtime environments
-
-#### Ecosystem Development
-- [ ] **Visual Programming**: Node-based code editor interface
-- [ ] **Educational Platform**: Interactive learning environment
-- [ ] **Cloud Integration**: Serverless function deployment
-- [ ] **Container Support**: Docker and Kubernetes integration
-- [ ] **Blockchain**: Cryptocurrency and smart contract support
-
-#### Community & Adoption
-- [ ] **University Partnerships**: Curriculum integration programs
-- [ ] **Industry Certification**: Professional certification programs
-- [ ] **Conference**: Annual Quasar developer conference
-- [ ] **Foundation**: Open source foundation governance
-- [ ] **Internationalization**: Multi-language error messages and docs
-
-### 📊 **Features by Category**
-
-#### 🔧 **Core Language (90% Complete)**
-- Variables, functions, classes, control flow
-- Object-oriented programming with inheritance
-- Module system with import/export
-- Exception handling and error management
-
-#### 📚 **Standard Library (75% Complete)**
-- Math, string, collection utilities
-- File I/O and JSON processing
-- Date/time manipulation
-- Cryptographic functions
-
-#### 🧬 **Advanced Features (60% Complete)**
-- Lambda functions and functional programming
-- Pattern matching with guard clauses
-- Abstract classes and interfaces
-- Reactive programming basics
-
-#### 🛠️ **Development Tools (40% Complete)**
-- REPL and basic debugging
-- Testing framework
-- Syntax checking
-- Project structure tools
-
-#### 🚀 **Performance & Ecosystem (20% Complete)**
-- Basic interpreter optimization
-- Community packages beginning
-- Educational resources growing
-- Industry adoption starting
-
----
-
-## 💡 Examples & Projects
-
-### 🎮 **Game Development**
+### 🏦 Sistema Bancário
 ```quasar
-# Simple text-based RPG
-galaxy Character:
-    orbit init(name, health, attack):
-        self.name = name
-        self.health = health
-        self.attack = attack
-        self.level = 1
+galaxy ContaPoupanca:
+    orbit init(proprietario, saldo_inicial, taxa_juros):
+        self.proprietario = proprietario
+        self.saldo = saldo_inicial
+        self.taxa_juros = taxa_juros
+        self.transacoes = []
+        self.numero_conta = self.gerar_numero_conta()
     
-    orbit take_damage(damage):
-        self.health = self.health - damage
-        nebula self.health <= 0:
-            emit self.name + " has been defeated!"
-            warp energy  # died
-        warp matter  # still alive
+    orbit gerar_numero_conta():
+        # Geração simples de número de conta
+        warp "CONTA" + str(length(self.proprietario) * 1000 + 123)
     
-    orbit attack_enemy(enemy):
-        emit self.name + " attacks " + enemy.name + "!"
-        warp enemy.take_damage(self.attack)
-
-galaxy Game:
-    orbit init():
-        self.player = Character("Hero", 100, 20)
-        self.enemies = [
-            Character("Goblin", 30, 10),
-            Character("Orc", 50, 15),
-            Character("Dragon", 200, 30)
-        ]
+    orbit depositar(valor):
+        nebula valor > 0:
+            self.saldo = self.saldo + valor
+            star transacao = "Depósito: R$" + str(valor)
+            self.transacoes = append(self.transacoes, transacao)
+            emit "✅ " + transacao + " - Novo Saldo: R$" + str(self.saldo)
+            warp energy
+        emit "❌ Valor de depósito inválido"
+        warp matter
     
-    orbit battle(enemy):
-        emit "Battle begins: " + self.player.name + " vs " + enemy.name
-        
-        void (self.player.health > 0) and (enemy.health > 0):
-            # Player attacks
-            star enemy_died = self.player.attack_enemy(enemy)
-            nebula enemy_died:
-                emit "Victory! " + enemy.name + " defeated!"
-                self.player.level = self.player.level + 1
-                warp
-            
-            # Enemy attacks
-            star player_died = enemy.attack_enemy(self.player)
-            nebula player_died:
-                emit "Game Over!"
-                warp
-
-star game = Game()
-foreach enemy in game.enemies:
-    game.battle(enemy)
-```
-
-### 💰 **Financial Calculator**
-```quasar
-galaxy FinancialCalculator:
-    orbit compound_interest(principal, rate, time, frequency):
-        star amount = principal * ((1 + rate / frequency) ** (frequency * time))
-        warp amount - principal
+    orbit sacar(valor):
+        nebula valor > 0:
+            nebula valor <= self.saldo:
+                self.saldo = self.saldo - valor
+                star transacao = "Saque: R$" + str(valor)
+                self.transacoes = append(self.transacoes, transacao)
+                emit "✅ " + transacao + " - Novo Saldo: R$" + str(self.saldo)
+                warp energy
+            emit "❌ Saldo insuficiente"
+            warp matter
+        emit "❌ Valor de saque inválido"
+        warp matter
     
-    orbit simple_interest(principal, rate, time):
-        warp principal * rate * time
+    orbit aplicar_juros():
+        star juros = self.saldo * self.taxa_juros
+        self.saldo = self.saldo + juros
+        star transacao = "Juros Aplicados: R$" + str(juros)
+        self.transacoes = append(self.transacoes, transacao)
+        emit "💰 Juros de R$" + str(juros) + " aplicados. Novo Saldo: R$" + str(self.saldo)
     
-    orbit loan_payment(principal, rate, periods):
-        nebula rate == 0:
-            warp principal / periods
-        
-        star monthly_rate = rate / 12
-        star payment = principal * (monthly_rate * (1 + monthly_rate) ** periods) / 
-                      ((1 + monthly_rate) ** periods - 1)
-        warp payment
-    
-    orbit investment_growth(initial, monthly, rate, years):
-        star monthly_rate = rate / 12
-        star periods = years * 12
-        star total = initial
+    orbit obter_extrato():
+        emit "═══ EXTRATO DA CONTA ═══"
+        emit "Número da Conta: " + self.numero_conta
+        emit "Proprietário: " + self.proprietario
+        emit "Saldo Atual: R$" + str(self.saldo)
+        emit "Taxa de Juros: " + str(self.taxa_juros * 100) + "%"
+        emit ""
+        emit "Transações Recentes:"
         
         star i = 0
-        void i < periods:
-            total = total * (1 + monthly_rate) + monthly
+        void i < length(self.transacoes):
+            emit "  " + str(i + 1) + ". " + self.transacoes[i]
             i = i + 1
         
-        warp total
+        emit "═════════════════════════"
 
-star calc = FinancialCalculator()
+# Demo bancário
+emit "🏦 Demo do Sistema Bancário Quasar"
+emit "=================================="
 
-# Calculate compound interest
-star interest = calc.compound_interest(10000, 0.05, 10, 4)  # $5,000 at 5% for 10 years, quarterly
-emit "Compound interest: $" + str(round(interest, 2))
+star conta_alice = ContaPoupanca("Alice Johnson", 1000, 0.05)
+star conta_bob = ContaPoupanca("Bob Smith", 500, 0.03)
 
-# Calculate loan payment
-star payment = calc.loan_payment(250000, 0.04, 360)  # $250k at 4% for 30 years
-emit "Monthly payment: $" + str(round(payment, 2))
+# Transações da Alice
+emit "\n👤 Atividade da Conta da Alice:"
+conta_alice.depositar(500)
+conta_alice.sacar(200)
+conta_alice.aplicar_juros()
+conta_alice.obter_extrato()
+
+# Transações do Bob  
+emit "\n👤 Atividade da Conta do Bob:"
+conta_bob.depositar(300)
+conta_bob.sacar(1000)  # Isso deve falhar
+conta_bob.aplicar_juros()
+conta_bob.obter_extrato()
 ```
 
-### 🌐 **Web Scraper**
+---
+
+## ⚠️ Limitações Atuais
+
+### 🚧 Recursos NÃO Implementados Ainda
+
+Os seguintes recursos aparecem nas definições de tokens mas **não estão totalmente funcionais**:
+
+#### ❌ **Recursos de Linguagem Ausentes:**
+- **Funções Lambda**: `lambda x: x * 2` - Parser existe mas não funciona
+- **Loops For-Each**: `foreach item in list:` - Tokens existem mas implementação incompleta
+- **Declarações Else**: `comet` - Parsing básico mas não totalmente funcional
+- **Tratamento de Exceções**: `nova`/`eclipse`/`cosmos` (try/catch/finally)
+- **Sistema de Módulos**: `import`/`from` - Estrutura básica mas não funcional
+- **Chamadas Super**: `super.init()` na herança
+- **Sobrecarga de Métodos**: Múltiplos métodos com mesmo nome
+- **Métodos Estáticos**: Métodos de classe sem instância
+
+#### ❌ **Funções Integradas Ausentes:**
+- **Conversão de Tipos**: `int()`, `float()`, `bool()`
+- **Funções Matemáticas**: `abs()`, `max()`, `min()`, `round()`
+- **Funções de String**: `upper()`, `lower()`, `split()`, `join()`
+- **Operações Avançadas de Lista**: `slice()`, `reverse()`, `sort()`
+- **Função Range**: `range(start, end, step)`
+
+#### ❌ **Operadores Ausentes:**
+- **Operadores de Atribuição**: `+=`, `-=`, `*=`, `/=`
+- **Operadores Lógicos**: `and`, `or`, `not` (parcialmente funcionando)
+- **Operador de Pertencimento**: `in` para coleções
+- **Operador Ternário**: `condition ? true_val : false_val`
+
+### ✅ O que Atualmente Funciona de Forma Confiável
+
+#### **Núcleo da Linguagem:**
+- ✅ Declaração de variável com `star`
+- ✅ Atribuição de variável (sem `star`)
+- ✅ Tipos de dados básicos (números, strings, booleanos, nulo)
+- ✅ Listas e dicionários
+- ✅ Definições de função com `orbit` e `warp`
+- ✅ Definições de classe com `galaxy`
+- ✅ Herança básica
+- ✅ Chamadas de método e referência `self`
+- ✅ Declarações condicionais com `nebula`
+- ✅ Loops while com `void`
+- ✅ Operadores aritméticos e de comparação básicos
+
+#### **Funções Integradas:**
+- ✅ `emit()` - Saída/impressão
+- ✅ `str()` - Converter para string
+- ✅ `length()` - Obter tamanho da coleção
+- ✅ `append()` - Adicionar à lista
+
+### 📝 Escrevendo Código Quasar Confiável
+
+Para escrever código que funciona consistentemente, siga estes padrões:
+
 ```quasar
-import http
-import json
-import string_utils
+# ✅ FAÇA: Use estes padrões
+star variavel = valor            # Primeira declaração
+variavel = novo_valor           # Atribuições subsequentes
 
-galaxy WebScraper:
-    orbit init():
-        self.headers = {
-            "User-Agent": "Quasar Web Scraper 1.0"
-        }
-    
-    orbit get_page(url):
-        star response = http.get(url, headers=self.headers)
-        nebula response.status == 200:
-            warp response.body
-        comet:
-            emit "Failed to fetch " + url + " (Status: " + str(response.status) + ")"
-            warp space
-    
-    orbit extract_links(html_content):
-        star links = []
-        star link_pattern = r'href="([^"]*)"'
-        star matches = regex_find_all(html_content, link_pattern)
-        
-        foreach match in matches:
-            nebula string_utils.starts_with(match, "http"):
-                links = append(links, match)
-        
-        warp links
-    
-    orbit scrape_data(urls):
-        star results = []
-        
-        foreach url in urls:
-            emit "Scraping: " + url
-            star content = self.get_page(url)
-            
-            nebula content != space:
-                star data = {
-                    "url": url,
-                    "title": self.extract_title(content),
-                    "links": self.extract_links(content),
-                    "word_count": self.count_words(content)
-                }
-                results = append(results, data)
-        
-        warp results
+orbit nome_funcao(params):      # Funções
+    # corpo da função
+    warp resultado              # Valores de retorno
 
-star scraper = WebScraper()
-star urls = [
-    "https://example.com",
-    "https://github.com",
-    "https://stackoverflow.com"
-]
-star data = scraper.scrape_data(urls)
-
-# Save results
-import fs
-fs.write_file("scraper_results.json", json.stringify(data, indent=2))
-```
-
-### 🤖 **AI Chatbot (Simple)**
-```quasar
-import string_utils
-import random
-
-galaxy SimpleChatbot:
-    orbit init(name):
-        self.name = name
-        self.responses = {
-            "greeting": [
-                "Hello! How can I help you today?",
-                "Hi there! What's on your mind?",
-                "Greetings, human! How may I assist you?"
-            ],
-            "goodbye": [
-                "Goodbye! Have a great day!",
-                "See you later!",
-                "Until next time!"
-            ],
-            "default": [
-                "That's interesting! Tell me more.",
-                "I see. Can you elaborate?",
-                "Hmm, let me think about that...",
-                "Could you rephrase that question?"
-            ]
-        }
-        self.context = []
+galaxy NomeClasse:              # Classes
+    orbit init(params):         # Construtor
+        self.propriedade = valor # Propriedades
     
-    orbit classify_input(text):
-        star lower_text = string_utils.lower(text)
-        
-        # Check for greetings
-        star greetings = ["hello", "hi", "hey", "greetings"]
-        foreach greeting in greetings:
-            nebula string_utils.contains(lower_text, greeting):
-                warp "greeting"
-        
-        # Check for goodbyes
-        star goodbyes = ["bye", "goodbye", "see you", "farewell"]
-        foreach goodbye in goodbyes:
-            nebula string_utils.contains(lower_text, goodbye):
-                warp "goodbye"
-        
-        warp "default"
-    
-    orbit get_response(user_input):
-        star category = self.classify_input(user_input)
-        star possible_responses = self.responses[category]
-        star random_index = random_int(0, length(possible_responses) - 1)
-        
-        # Add to context
-        self.context = append(self.context, user_input)
-        nebula length(self.context) > 5:
-            self.context = slice(self.context, 1)  # Keep last 5 interactions
-        
-        warp possible_responses[random_index]
-    
-    orbit chat_session():
-        emit "🤖 " + self.name + " is ready to chat! (Type 'quit' to exit)"
-        
-        void energy:
-            star user_input = input("You: ")
-            
-            nebula string_utils.lower(user_input) == "quit":
-                emit "🤖 Thanks for chatting! Goodbye!"
-                break
-            
-            star response = self.get_response(user_input)
-            emit "🤖 " + self.name + ": " + response
+    orbit nome_metodo():        # Métodos
+        # corpo do método
 
-star bot = SimpleChatbot("Quasar Bot")
-bot.chat_session()
+nebula condicao:                # Condicionais
+    # corpo do if
+nebula outra_condicao:          # Encadear condições ao invés de else
+    # corpo alternativo
+
+void condicao:                  # Loops
+    # corpo do loop
+    contador = contador + 1     # Incremento manual
+
+# ✅ Coleções
+star lista = [item1, item2, item3]
+star dict = {"chave": "valor", "numero": 42}
+
+# ❌ EVITE: Estes não funcionam ainda
+# lambda x: x * 2              # Funções lambda
+# foreach item in list:        # Loops foreach  
+# import module               # Importações de módulo
+# super.init()                # Chamadas super
+# variable += 1               # Atribuição composta
 ```
 
 ---
 
-## 🤝 Contributing
+## 🗺️ Roteiro de Desenvolvimento
 
-### 🐛 **Reporting Issues**
-- Use [GitHub Issues](https://github.com/your-username/quasar-lang/issues)
-- Include clear reproduction steps
-- Provide system information (OS, version)
-- Add code examples when relevant
+### 🎯 **Fase 1: Estabilidade do Núcleo (Foco Atual)**
+- [x] **Núcleo Básico da Linguagem** - Variáveis, funções, classes
+- [x] **Programação Orientada a Objetos** - Herança, métodos
+- [x] **Controle de Fluxo** - Condicionais, loops
+- [x] **Coleções** - Listas, dicionários
+- [x] **Funções Integradas** - Funções essenciais
+- [ ] **Tratamento de Erros** - Melhores mensagens de erro
+- [ ] **Documentação** - Exemplos abrangentes
 
-### 💡 **Feature Requests**
-- Check [existing discussions](https://github.com/your-username/quasar-lang/discussions)
-- Describe the use case and benefits
-- Propose syntax if applicable
-- Consider compatibility with existing features
+### 🚀 **Fase 2: Completude da Linguagem (Próximo)**
+- [ ] **Declarações Else** - Implementação completa do `comet`
+- [ ] **Loops For-Each** - Loops `foreach` funcionais
+- [ ] **Funções Lambda** - Funções anônimas
+- [ ] **Sistema de Módulos** - `import`/`from` funcionando
+- [ ] **Tratamento de Exceções** - `nova`/`eclipse`/`cosmos`
+- [ ] **Chamadas Super** - Chamadas de métodos da classe pai
+- [ ] **Biblioteca Padrão** - Operações matemáticas, string, arquivo
 
-### 🔧 **Code Contributions**
+### 🌟 **Fase 3: Recursos Avançados (Futuro)**
+- [ ] **Correspondência de Padrões** - Declarações `match` avançadas
+- [ ] **Geradores** - Funções `yield` e gerador
+- [ ] **Decoradores** - Decoradores de função e classe
+- [ ] **Dicas de Tipo** - Sistema de tipagem estática opcional
+- [ ] **Async/Await** - Programação assíncrona
+- [ ] **Gerenciador de Pacotes** - Gerenciamento de dependências
 
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/cosmic-feature`
-3. **Make** changes and add tests
-4. **Run** tests: `npm test`
-5. **Commit**: `git commit -m "Add cosmic feature"`
-6. **Push**: `git push origin feature/cosmic-feature`
-7. **Open** a Pull Request
-
-### 📚 **Documentation**
-- Fix typos and improve clarity
-- Add more examples and tutorials
-- Translate documentation to other languages
-- Create video tutorials and demos
-
-### 🎯 **Areas We Need Help**
-
-#### High Priority
-- [ ] **Performance optimization** - JIT compilation, memory management
-- [ ] **Standard library expansion** - More built-in modules
-- [ ] **IDE support** - Language servers, syntax highlighting
-- [ ] **Package manager** - Dependency management system
-- [ ] **Testing tools** - Coverage reports, benchmarking
-
-#### Medium Priority
-- [ ] **Web playground** - Online code editor and runner
-- [ ] **Mobile runtime** - iOS/Android execution environment
-- [ ] **Documentation** - More comprehensive tutorials
-- [ ] **Community packages** - Third-party module ecosystem
-- [ ] **Educational materials** - Coursework and exercises
-
-#### Future Goals
-- [ ] **WebAssembly compilation** - Browser execution
-- [ ] **Machine learning libraries** - AI/ML integration
-- [ ] **Quantum computing** - Quantum algorithm support
-- [ ] **Blockchain integration** - Smart contract capabilities
-- [ ] **Visual programming** - Node-based code editor
+### 🔧 **Ferramentas de Desenvolvimento**
+- [ ] **Debugger** - Depuração passo a passo
+- [ ] **Melhorias no REPL** - Shell interativo melhor
+- [ ] **Suporte IDE** - Destaque de sintaxe, autocompletar
+- [ ] **Framework de Testes** - Testes unitários integrados
+- [ ] **Ferramentas de Performance** - Profiling e otimização
 
 ---
 
-## 📄 License
+## 🛠️ Configuração de Desenvolvimento
 
-**Quasar Programming Language** is open source software licensed under the [MIT License](LICENSE).
+### Requisitos
+- **Node.js** 14+ (para executar o interpretador)
+- **Git** (para clonar o repositório)
 
+### Começando
+```bash
+# Clone o repositório
+git clone https://github.com/your-username/quasar-lang.git
+cd quasar-lang
+
+# Instale as dependências
+npm install
+
+# Teste a linguagem com exemplos
+node index.js examples/exemplos/basic.qsr
+node index.js examples/exemplos/classes_objetos.qsr
+node index.js examples/exemplos/algoritmos_ordenacao.qsr
+
+# Inicie o REPL interativo
+node index.js
+
+# Execute um teste específico
+echo 'star x = 42; emit "Resultado: " + str(x * 2)' > teste.qsr
+node index.js teste.qsr
 ```
-MIT License
 
-Copyright (c) 2025 Quasar Programming Language Contributors
+### Estrutura do Projeto
+```
+quasar-lang/
+├── src/                    # Código fonte do interpretador
+│   ├── lexer/             # Tokenização
+│   ├── parser/            # Análise sintática  
+│   ├── interpreter/       # Execução de código
+│   ├── runtime/           # Suporte de runtime
+│   └── stdlib/            # Funções integradas
+├── examples/              # Programas de exemplo
+│   ├── exemplos/          # Exemplos básicos
+│   └── projetos/          # Projetos completos
+├── tests/                 # Suíte de testes
+├── docs/                  # Documentação
+└── index.js              # Ponto de entrada principal
+```
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+### Executando Testes
+```bash
+# Execute exemplos funcionais
+node index.js examples/exemplos/tipos_primitivos.qsr
+node index.js examples/exemplos/funcoes.qsr  
+node index.js examples/exemplos/classes_objetos.qsr
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+# Teste algoritmos matemáticos
+node index.js examples/exemplos/algoritmos_estruturas_dados.qsr
+node index.js examples/exemplos/algoritmos_ordenacao.qsr
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+# Teste interativo
+node index.js
+# Então no REPL:
+# star fatorial = orbit(n): nebula n <= 1: warp 1; nebula n > 1: warp n * fatorial(n-1)
+# emit str(fatorial(5))
 ```
 
 ---
 
-## 🙏 Acknowledgments
+## 🤝 Contribuindo
 
-### Core Team
-- **Lead Developer & Language Designer** - Primary architect of Quasar
-- **Community Manager** - Fostering the growing Quasar community
-- **Documentation Lead** - Creating comprehensive learning resources
-- **DevTools Maintainer** - Building development environment tools
+### 🐛 **Relatórios de Bug**
+Encontrou um bug? Por favor, relate-o com:
+- Descrição clara do problema
+- Código que reproduz o problema  
+- Comportamento esperado vs. atual
+- Informações do sistema (OS, versão do Node.js)
 
-### Special Thanks
-- **Python Software Foundation** - Syntax and design inspiration
-- **Open Source Community** - Tools, libraries, and continuous support
-- **Early Adopters** - Brave developers testing and providing feedback
-- **Educators** - Teachers integrating Quasar into curricula
-- **Students** - Learning and growing with the language
+### 💡 **Solicitações de Recursos**
+Tem uma ideia? Adoraríamos ouvir sobre:
+- Caso de uso para o recurso
+- Sintaxe proposta (se aplicável)
+- Como se encaixa com recursos existentes
 
-### Tools & Technologies
-- **Node.js** - Runtime foundation
-- **GitHub** - Code hosting and collaboration
-- **npm** - Package management and distribution
-- **Various Open Source Libraries** - Building blocks for the interpreter
+### 🔧 **Contribuições de Código**
+1. **Fork** o repositório
+2. **Crie** branch de recurso: `git checkout -b feature/melhoria-cosmica`
+3. **Teste** suas alterações completamente
+4. **Commit** com mensagens claras
+5. **Push** e crie um Pull Request
+
+### 🎯 **Áreas de Alta Prioridade**
+- **Núcleo da Linguagem**: Corrigir recursos incompletos (comet, foreach, lambda)
+- **Biblioteca Padrão**: Implementar funções integradas ausentes
+- **Tratamento de Erros**: Melhores mensagens de erro e depuração
+- **Documentação**: Mais exemplos e tutoriais
+- **Testes**: Cobertura de teste abrangente
+
+---
+
+## 📄 Licença
+
+**Linguagem de Programação Quasar** é software de código aberto licenciado sob a [Licença MIT](LICENSE).
 
 ---
 
 <div align="center">
 
-### 🌟 Join the Cosmic Journey
+### 🌟 Junte-se à Jornada Cósmica
 
-[![Discord](https://img.shields.io/discord/YOUR_DISCORD_ID?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/quasar-lang)
-[![Twitter](https://img.shields.io/twitter/follow/QuasarLang?style=for-the-badge&logo=twitter)](https://twitter.com/QuasarLang)
-[![Reddit](https://img.shields.io/reddit/subreddit-subscribers/QuasarLang?style=for-the-badge&logo=reddit)](https://reddit.com/r/QuasarLang)
+**Feito com ❤️ e ☕ pela comunidade Quasar**
 
-### 📈 Project Stats
-
-![GitHub stars](https://img.shields.io/github/stars/your-username/quasar-lang?style=social)
-![GitHub forks](https://img.shields.io/github/forks/your-username/quasar-lang?style=social)
-![GitHub watchers](https://img.shields.io/github/watchers/your-username/quasar-lang?style=social)
-
----
-
-**Made with ❤️ and ☕ by the Quasar community**
-
-**🌌 Happy Coding in the Cosmos! ✨**
+**🌌 Feliz Codificação no Cosmos! ✨**
 
 ---
 
 <sub>
   <em>
-    "In the vast universe of programming languages, 
+    "No vasto universo das linguagens de programação,
     <br>
-    Quasar shines as a beacon for curious minds exploring the cosmos of code."
+    Quasar brilha como um farol para mentes curiosas explorando o cosmos do código."
   </em>
 </sub>
 
