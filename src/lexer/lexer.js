@@ -53,7 +53,32 @@ class Lexer {
             ['break', TokenType.BREAK],
             ['continue', TokenType.CONTINUE],
             ['import', TokenType.QUANTUM],
-            ['from', TokenType.DIMENSION]
+            ['from', TokenType.DIMENSION],
+            // Database keywords
+            ['constellation', TokenType.CONSTELLATION],
+            ['pulsar', TokenType.PULSAR],
+            ['supernova', TokenType.SUPERNOVA],
+            ['blackhole', TokenType.BLACKHOLE],
+            ['meteorite', TokenType.METEORITE],
+            ['asteroid', TokenType.ASTEROID],
+            ['comet_tail', TokenType.COMET_TAIL],
+            ['nebula_dust', TokenType.NEBULA_DUST],
+            ['starfield', TokenType.STARFIELD],
+            ['cosmos_from', TokenType.COSMOS_FROM],
+            ['universe_where', TokenType.UNIVERSE_WHERE],
+            ['galactic_order', TokenType.GALACTIC_ORDER],
+            ['dimension_limit', TokenType.DIMENSION_LIMIT],
+            ['galaxy_model', TokenType.GALAXY_MODEL],
+            ['solar_system', TokenType.SOLAR_SYSTEM],
+            ['planet_create', TokenType.PLANET_CREATE],
+            ['moon_find', TokenType.MOON_FIND],
+            ['star_find_all', TokenType.STAR_FIND_ALL],
+            ['orbit_update', TokenType.ORBIT_UPDATE],
+            ['void_delete', TokenType.VOID_DELETE],
+            ['gravity_count', TokenType.GRAVITY_COUNT],
+            ['temporal_shift', TokenType.TEMPORAL_SHIFT],
+            ['time_warp', TokenType.TIME_WARP],
+            ['constellation_sync', TokenType.CONSTELLATION_SYNC]
         ]);
     }
 

@@ -57,14 +57,6 @@ Suporte multiplataforma (compilar para WebAssembly, nativo, etc.).
 69. Benchmarking e profiling de código
 70. Configuração de ambientes (dev, staging, prod)
 
-📌 Banco de Dados
-52. Conexão com bancos relacionais (SQL)
-53. Integração com bancos NoSQL (MongoDB, Redis, Cassandra)
-54. Query Builders
-55. ORM com Quasar
-56. Migrações de banco de dados
-57. Otimização de consultas
-
 📌 Deploy e DevOps
 77. Compilação e build da linguagem
 78. Automação com scripts Quasar

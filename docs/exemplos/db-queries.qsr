@@ -1,0 +1,152 @@
+# Exemplo de Queries Avançadas - SQL Personalizado
+
+emit "🌌 === EXEMPLO QUERIES AVANÇADAS === 🌌"
+
+constellation "exemplo_queries.db"
+
+# SETUP: Criar tabelas relacionadas
+emit "🏗️ Criando estrutura do banco..."
+
+# Tabela usuários
+star usuarios_schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL",
+    "cidade": "TEXT"
+}
+blackhole "usuarios", usuarios_schema
+
+# Tabela pedidos
+star pedidos_schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "usuario_id": "INTEGER",
+    "produto": "TEXT NOT NULL",
+    "valor": "REAL NOT NULL",
+    "data_pedido": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "pedidos", pedidos_schema
+
+# POPULAR COM DADOS DE TESTE
+emit "📝 Inserindo dados de teste..."
+
+# Usuários
+star usuario1 = {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "cidade": "São Paulo"}
+star usuario2 = {"nome": "Bob Galaxy", "email": "bob@galaxy.universe", "cidade": "Rio de Janeiro"}
+star usuario3 = {"nome": "Carol Nebula", "email": "carol@nebula.space", "cidade": "São Paulo"}
+
+meteorite "usuarios", usuario1
+meteorite "usuarios", usuario2 
+meteorite "usuarios", usuario3
+
+# Pedidos
+star pedido1 = {"usuario_id": 1, "produto": "Telescópio", "valor": 1299.99}
+star pedido2 = {"usuario_id": 1, "produto": "Mapa Estelar", "valor": 49.99}
+star pedido3 = {"usuario_id": 2, "produto": "Cometa Artificial", "valor": 599.99}
+star pedido4 = {"usuario_id": 3, "produto": "Telescópio", "valor": 1299.99}
+star pedido5 = {"usuario_id": 3, "produto": "Livro Astronomia", "valor": 89.99}
+
+meteorite "pedidos", pedido1
+meteorite "pedidos", pedido2
+meteorite "pedidos", pedido3
+meteorite "pedidos", pedido4
+meteorite "pedidos", pedido5
+
+emit "✅ Dados inseridos!"
+
+# QUERIES BÁSICAS
+emit "\n🔍 Executando queries básicas..."
+
+# Query simples
+star query1 = "SELECT nome, email FROM usuarios WHERE cidade = 'São Paulo'"
+star usuarios_sp = pulsar query1
+emit "🏙️ Usuários de São Paulo consultados"
+
+# Query com parâmetros
+star query2 = "SELECT * FROM pedidos WHERE valor > ?"
+star parametros = [500]
+star pedidos_altos = pulsar query2, parametros
+emit "💰 Pedidos de alto valor consultados"
+
+# QUERIES DE AGREGAÇÃO
+emit "\n📊 Executando queries de agregação..."
+
+# Total de vendas por usuário
+star query_vendas = "
+    SELECT 
+        u.nome,
+        COUNT(p.id) as total_pedidos,
+        SUM(p.valor) as valor_total,
+        AVG(p.valor) as ticket_medio
+    FROM usuarios u
+    LEFT JOIN pedidos p ON u.id = p.usuario_id
+    GROUP BY u.id, u.nome
+    ORDER BY valor_total DESC
+"
+
+star relatorio_vendas = pulsar query_vendas
+emit "📈 Relatório de vendas gerado"
+
+# Produtos mais vendidos
+star query_produtos = "
+    SELECT 
+        produto,
+        COUNT(*) as quantidade_vendida,
+        SUM(valor) as receita_total
+    FROM pedidos
+    GROUP BY produto
+    ORDER BY quantidade_vendida DESC
+"
+
+star produtos_populares = pulsar query_produtos
+emit "🏆 Ranking de produtos populares gerado"
+
+# QUERIES COMPLEXAS
+emit "\n🔬 Executando queries complexas..."
+
+# Análise por cidade
+star query_cidades = "
+    SELECT 
+        u.cidade,
+        COUNT(DISTINCT u.id) as total_usuarios,
+        COUNT(p.id) as total_pedidos,
+        COALESCE(SUM(p.valor), 0) as receita_total,
+        COALESCE(AVG(p.valor), 0) as ticket_medio
+    FROM usuarios u
+    LEFT JOIN pedidos p ON u.id = p.usuario_id
+    GROUP BY u.cidade
+    ORDER BY receita_total DESC
+"
+
+star analise_cidades = pulsar query_cidades
+emit "🌆 Análise por cidades concluída"
+
+# Clientes sem pedidos
+star query_inativos = "
+    SELECT u.nome, u.email
+    FROM usuarios u
+    LEFT JOIN pedidos p ON u.id = p.usuario_id
+    WHERE p.id IS NULL
+"
+
+star usuarios_inativos = pulsar query_inativos
+emit "😴 Usuários inativos identificados"
+
+# ESTATÍSTICAS GERAIS
+emit "\n📊 Gerando estatísticas gerais..."
+
+star query_stats = "
+    SELECT 
+        (SELECT COUNT(*) FROM usuarios) as total_usuarios,
+        (SELECT COUNT(*) FROM pedidos) as total_pedidos,
+        (SELECT COUNT(DISTINCT produto) FROM pedidos) as produtos_unicos,
+        (SELECT SUM(valor) FROM pedidos) as receita_total,
+        (SELECT AVG(valor) FROM pedidos) as ticket_medio,
+        (SELECT MAX(valor) FROM pedidos) as maior_pedido,
+        (SELECT MIN(valor) FROM pedidos) as menor_pedido
+"
+
+star estatisticas = pulsar query_stats
+emit "📋 Estatísticas gerais calculadas"
+
+supernova
+emit "🎉 Exemplo de queries avançadas concluído!"

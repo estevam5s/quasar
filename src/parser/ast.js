@@ -286,6 +286,90 @@ class ModuleImportNode extends ASTNode {
     }
 }
 
+// Database AST Nodes
+class DatabaseConnectionNode extends ASTNode {
+    constructor(path, options = {}) {
+        super();
+        this.path = path;
+        this.options = options;
+    }
+}
+
+class DatabaseQueryNode extends ASTNode {
+    constructor(query, params = []) {
+        super();
+        this.query = query;
+        this.params = params;
+    }
+}
+
+class DatabaseCloseNode extends ASTNode {
+    constructor(connectionName = null) {
+        super();
+        this.connectionName = connectionName;
+    }
+}
+
+class DatabaseCreateTableNode extends ASTNode {
+    constructor(tableName, schema) {
+        super();
+        this.tableName = tableName;
+        this.schema = schema;
+    }
+}
+
+class DatabaseInsertNode extends ASTNode {
+    constructor(tableName, data) {
+        super();
+        this.tableName = tableName;
+        this.data = data;
+    }
+}
+
+class DatabaseSelectNode extends ASTNode {
+    constructor(tableName, conditions = {}, options = {}) {
+        super();
+        this.tableName = tableName;
+        this.conditions = conditions;
+        this.options = options;
+    }
+}
+
+class DatabaseUpdateNode extends ASTNode {
+    constructor(tableName, data, conditions) {
+        super();
+        this.tableName = tableName;
+        this.data = data;
+        this.conditions = conditions;
+    }
+}
+
+class DatabaseDeleteNode extends ASTNode {
+    constructor(tableName, conditions) {
+        super();
+        this.tableName = tableName;
+        this.conditions = conditions;
+    }
+}
+
+class DatabaseModelNode extends ASTNode {
+    constructor(name, schema, options = {}) {
+        super();
+        this.name = name;
+        this.schema = schema;
+        this.options = options;
+    }
+}
+
+class DatabaseMigrationNode extends ASTNode {
+    constructor(name, upFunction, downFunction = null) {
+        super();
+        this.name = name;
+        this.upFunction = upFunction;
+        this.downFunction = downFunction;
+    }
+}
+
 module.exports = {
     ASTNode,
     ProgramNode,
@@ -320,5 +404,15 @@ module.exports = {
     ForEachStatementNode,
     InExpressionNode,
     SuperExpressionNode,
-    ModuleImportNode
+    ModuleImportNode,
+    DatabaseConnectionNode,
+    DatabaseQueryNode,
+    DatabaseCloseNode,
+    DatabaseCreateTableNode,
+    DatabaseInsertNode,
+    DatabaseSelectNode,
+    DatabaseUpdateNode,
+    DatabaseDeleteNode,
+    DatabaseModelNode,
+    DatabaseMigrationNode
 };

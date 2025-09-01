@@ -1,0 +1,80 @@
+# Exemplo CRUD Completo - Create, Read, Update, Delete
+
+emit "🌌 === EXEMPLO CRUD COMPLETO === 🌌"
+
+constellation "exemplo_crud.db"
+
+# SETUP: Criar tabela de produtos
+emit "🏗️ Configurando tabela de produtos..."
+star produtos_schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "preco": "REAL NOT NULL",
+    "categoria": "TEXT",
+    "estoque": "INTEGER DEFAULT 0"
+}
+
+blackhole "produtos", produtos_schema
+
+# CREATE - Inserir produtos
+emit "\n📝 CREATE - Inserindo produtos..."
+star produto1 = {"nome": "Telescópio Lunar", "preco": 899.99, "categoria": "Astronomia", "estoque": 3}
+star produto2 = {"nome": "Mapa Estelar Digital", "preco": 149.99, "categoria": "Educação", "estoque": 15}
+star produto3 = {"nome": "Cometa Simulador", "preco": 1299.99, "categoria": "Tecnologia", "estoque": 2}
+
+meteorite "produtos", produto1
+meteorite "produtos", produto2  
+meteorite "produtos", produto3
+emit "✅ 3 produtos inseridos!"
+
+# READ - Consultar produtos
+emit "\n📖 READ - Consultando produtos..."
+
+# Todos os produtos
+star todos_produtos = asteroid "produtos"
+emit "📦 Total de produtos consultados"
+
+# Produtos por categoria
+star filtro_categoria = {"categoria": "Astronomia"}
+star produtos_astronomia = asteroid "produtos", filtro_categoria
+emit "🔭 Produtos de Astronomia consultados"
+
+# Produtos com opções avançadas
+star opcoes = {"orderBy": "preco", "direction": "DESC", "limit": 2}
+star produtos_caros = asteroid "produtos", {}, opcoes
+emit "💎 Produtos mais caros consultados"
+
+# UPDATE - Atualizar produtos
+emit "\n🔄 UPDATE - Atualizando produtos..."
+
+# Aumentar estoque de produtos de astronomia
+star novos_dados = {"estoque": 5}
+star condicoes = {"categoria": "Astronomia"}
+comet_tail "produtos", novos_dados, condicoes
+emit "📈 Estoque de produtos de Astronomia atualizado!"
+
+# Aplicar desconto em produto específico
+star desconto = {"preco": 1099.99}
+star condicao_produto = {"nome": "Cometa Simulador"}
+comet_tail "produtos", desconto, condicao_produto
+emit "🏷️ Preço do Cometa Simulador atualizado!"
+
+# DELETE - Remover produtos
+emit "\n🗑️ DELETE - Removendo produtos sem estoque..."
+
+# Primeiro, criar um produto com estoque zero para demonstrar
+star produto_sem_estoque = {"nome": "Produto Temporário", "preco": 10.00, "categoria": "Teste", "estoque": 0}
+meteorite "produtos", produto_sem_estoque
+
+# Agora remover produtos com estoque zero
+star condicoes_delete = {"estoque": 0}
+nebula_dust "produtos", condicoes_delete
+emit "🧹 Produtos sem estoque removidos!"
+
+# VERIFICAÇÃO FINAL
+emit "\n🔍 Verificação final..."
+star produtos_finais = asteroid "produtos"
+emit "📊 Verificação concluída!"
+
+supernova
+emit "🎉 Exemplo CRUD completo finalizado!"

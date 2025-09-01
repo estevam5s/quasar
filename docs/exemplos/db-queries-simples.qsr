@@ -1,0 +1,51 @@
+# Exemplo de Queries Simples - SQL Personalizado
+
+emit "🌌 === EXEMPLO QUERIES SIMPLES === 🌌"
+
+constellation "exemplo_queries_simples.db"
+
+# SETUP: Criar tabela simples
+emit "🏗️ Criando tabela..."
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "valor": "REAL NOT NULL"
+}
+blackhole "vendas", schema
+
+# INSERIR DADOS
+emit "📝 Inserindo dados..."
+star venda1 = {"nome": "Produto A", "valor": 100.50}
+star venda2 = {"nome": "Produto B", "valor": 250.75}
+star venda3 = {"nome": "Produto A", "valor": 100.50}
+
+meteorite "vendas", venda1
+meteorite "vendas", venda2
+meteorite "vendas", venda3
+
+# QUERIES BÁSICAS
+emit "🔍 Executando queries..."
+
+# Query simples - todos os registros
+star query1 = "SELECT * FROM vendas"
+star todos = pulsar query1
+emit "📊 Todos os registros consultados"
+
+# Query com filtro
+star query2 = "SELECT * FROM vendas WHERE valor > 200"
+star vendas_altas = pulsar query2
+emit "💰 Vendas acima de R$ 200 consultadas"
+
+# Query com parâmetros
+star query3 = "SELECT * FROM vendas WHERE nome = ?"
+star params = ["Produto A"]
+star produto_a = pulsar query3, params
+emit "🎯 Vendas do Produto A consultadas"
+
+# Query de agregação
+star query4 = "SELECT nome, COUNT(*) as quantidade, SUM(valor) as total FROM vendas GROUP BY nome"
+star resumo = pulsar query4
+emit "📈 Resumo por produto gerado"
+
+supernova
+emit "🎉 Exemplo de queries simples concluído!"

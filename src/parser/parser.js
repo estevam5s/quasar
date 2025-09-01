@@ -37,7 +37,17 @@ const {
     ForEachStatementNode,
     InExpressionNode,
     SuperExpressionNode,
-    ModuleImportNode
+    ModuleImportNode,
+    DatabaseConnectionNode,
+    DatabaseQueryNode,
+    DatabaseCloseNode,
+    DatabaseCreateTableNode,
+    DatabaseInsertNode,
+    DatabaseSelectNode,
+    DatabaseUpdateNode,
+    DatabaseDeleteNode,
+    DatabaseModelNode,
+    DatabaseMigrationNode
 } = require('./ast');
 
 class Parser {
@@ -88,6 +98,18 @@ class Parser {
         if (this.match(TokenType.QUANTUM)) return this.importStatement();
         if (this.match(TokenType.DIMENSION)) return this.importStatement();
         if (this.match(TokenType.NOVA)) return this.tryStatement();
+        
+        // Database statements
+        if (this.match(TokenType.CONSTELLATION)) return this.databaseConnectionStatement();
+        if (this.match(TokenType.PULSAR)) return this.databaseQueryStatement();
+        if (this.match(TokenType.SUPERNOVA)) return this.databaseCloseStatement();
+        if (this.match(TokenType.BLACKHOLE)) return this.databaseCreateTableStatement();
+        if (this.match(TokenType.METEORITE)) return this.databaseInsertStatement();
+        if (this.match(TokenType.ASTEROID)) return this.databaseSelectStatement();
+        if (this.match(TokenType.COMET_TAIL)) return this.databaseUpdateStatement();
+        if (this.match(TokenType.NEBULA_DUST)) return this.databaseDeleteStatement();
+        if (this.match(TokenType.GALAXY_MODEL)) return this.databaseModelStatement();
+        if (this.match(TokenType.TEMPORAL_SHIFT)) return this.databaseMigrationStatement();
 
         return this.expressionStatement();
     }
@@ -388,6 +410,168 @@ class Parser {
         return new TryStatementNode(tryBlock, catchBlock, catchVariable, finallyBlock);
     }
 
+    // Database statement parsing methods
+    databaseConnectionStatement() {
+        const path = this.expression();
+        let options = {};
+        
+        if (this.match(TokenType.LEFT_BRACE)) {
+            options = this.dictionaryExpression();
+        }
+        
+        return new DatabaseConnectionNode(path, options);
+    }
+
+    databaseQueryStatement() {
+        const query = this.expression();
+        let params = [];
+        
+        if (this.match(TokenType.COMMA)) {
+            params = this.expression();
+        }
+        
+        return new DatabaseQueryNode(query, params);
+    }
+
+    databaseCloseStatement() {
+        let connectionName = null;
+        if (!this.check(TokenType.NEWLINE) && !this.isAtEnd()) {
+            connectionName = this.expression();
+        }
+        
+        return new DatabaseCloseNode(connectionName);
+    }
+
+    databaseCreateTableStatement() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const schema = this.expression();
+        
+        return new DatabaseCreateTableNode(tableName, schema);
+    }
+
+    databaseInsertStatement() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const data = this.expression();
+        
+        return new DatabaseInsertNode(tableName, data);
+    }
+
+    databaseSelectStatement() {
+        const tableName = this.expression();
+        let conditions = {};
+        let options = {};
+        
+        if (this.match(TokenType.COMMA)) {
+            conditions = this.expression();
+            
+            if (this.match(TokenType.COMMA)) {
+                options = this.expression();
+            }
+        }
+        
+        return new DatabaseSelectNode(tableName, conditions, options);
+    }
+
+    databaseUpdateStatement() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const data = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after data");
+        const conditions = this.expression();
+        
+        return new DatabaseUpdateNode(tableName, data, conditions);
+    }
+
+    databaseDeleteStatement() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const conditions = this.expression();
+        
+        return new DatabaseDeleteNode(tableName, conditions);
+    }
+
+    databaseModelStatement() {
+        const name = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after model name");
+        const schema = this.expression();
+        let options = {};
+        
+        if (this.match(TokenType.COMMA)) {
+            options = this.expression();
+        }
+        
+        return new DatabaseModelNode(name, schema, options);
+    }
+
+    databaseMigrationStatement() {
+        const name = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after migration name");
+        const upFunction = this.expression();
+        let downFunction = null;
+        
+        if (this.match(TokenType.COMMA)) {
+            downFunction = this.expression();
+        }
+        
+        return new DatabaseMigrationNode(name, upFunction, downFunction);
+    }
+
+    // Database expression methods
+    databaseSelectExpression() {
+        const tableName = this.expression();
+        let conditions = {};
+        let options = {};
+        
+        if (this.match(TokenType.COMMA)) {
+            conditions = this.expression();
+            
+            if (this.match(TokenType.COMMA)) {
+                options = this.expression();
+            }
+        }
+        
+        return new DatabaseSelectNode(tableName, conditions, options);
+    }
+
+    databaseInsertExpression() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const data = this.expression();
+        
+        return new DatabaseInsertNode(tableName, data);
+    }
+
+    databaseUpdateExpression() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const data = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after data");
+        const conditions = this.expression();
+        
+        return new DatabaseUpdateNode(tableName, data, conditions);
+    }
+
+    databaseDeleteExpression() {
+        const tableName = this.expression();
+        this.consume(TokenType.COMMA, "Expected ',' after table name");
+        const conditions = this.expression();
+        
+        return new DatabaseDeleteNode(tableName, conditions);
+    }
+
+    databaseQueryExpression() {
+        const query = this.expression();
+        let params = [];
+        
+        if (this.match(TokenType.COMMA)) {
+            params = this.expression();
+        }
+        
+        return new DatabaseQueryNode(query, params);
+    }
+
     block() {
         this.skipNewlines(); // Skip newlines before expecting indent
         this.consume(TokenType.INDENT, "Expected indented block");
@@ -612,6 +796,13 @@ class Parser {
         if (this.check(TokenType.LEFT_PAREN) && this.isLambda()) {
             return this.lambdaExpression();
         }
+        
+        // Database expressions
+        if (this.match(TokenType.ASTEROID)) return this.databaseSelectExpression();
+        if (this.match(TokenType.METEORITE)) return this.databaseInsertExpression(); 
+        if (this.match(TokenType.COMET_TAIL)) return this.databaseUpdateExpression();
+        if (this.match(TokenType.NEBULA_DUST)) return this.databaseDeleteExpression();
+        if (this.match(TokenType.PULSAR)) return this.databaseQueryExpression();
         
         const token = this.peek();
         throw new Error(`Unexpected token: '${token.lexeme}' at line ${token.line}`);

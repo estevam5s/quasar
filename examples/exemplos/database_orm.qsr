@@ -1,0 +1,87 @@
+# Exemplo ORM (Object-Relational Mapping) - Quasar Language 🌌
+# Demonstra o uso do ORM cósmico para operações avançadas
+
+emit "🌌 Conectando à constellation de dados..."
+constellation "test_database.db"
+
+emit "\n🏗️ Definindo modelos ORM:"
+
+# Definir modelo de usuário
+star usuario_schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL", 
+    "email": "TEXT UNIQUE NOT NULL",
+    "idade": "INTEGER",
+    "ativo": "BOOLEAN DEFAULT 1",
+    "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+
+galaxy_model "Usuario", usuario_schema
+
+# Definir modelo de produto  
+star produto_schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "preco": "REAL NOT NULL", 
+    "categoria": "TEXT",
+    "estoque": "INTEGER DEFAULT 0",
+    "descricao": "TEXT"
+}
+
+galaxy_model "Produto", produto_schema
+
+emit "✅ Modelos ORM definidos!"
+
+emit "\n🔍 Usando métodos do ORM:"
+
+# Buscar um usuário
+emit "👤 Buscando usuário..."
+star usuario_model = solar_system("Usuario") 
+star usuario = moon_find({"nome": "Alice Cosmic"})
+
+nebula usuario != space
+    emit "🎯 Usuário encontrado: " + usuario["email"]
+comet
+    emit "❌ Usuário não encontrado"
+
+# Buscar todos os produtos
+emit "\n📦 Listando todos os produtos:"
+star produto_model = solar_system("Produto")
+star todos_produtos = star_find_all({})
+
+spin i = 0, len(todos_produtos)
+    star produto = todos_produtos[i]
+    emit "🌟 " + produto["nome"] + " - Estoque: " + str(produto["estoque"])
+
+# Criar novo produto
+emit "\n✨ Criando novo produto:"
+star novo_produto = {
+    "nome": "Cometa Artificial",
+    "preco": 599.99,
+    "categoria": "Tecnologia",
+    "estoque": 5,
+    "descricao": "Simulador de cometa para estudos astronômicos"
+}
+
+planet_create(novo_produto)
+emit "🎉 Produto criado com sucesso!"
+
+# Atualizar produto
+emit "\n🔄 Atualizando estoque:"
+star dados_atualizacao = {"estoque": 25}
+star condicoes_update = {"nome": "Mapa Estelar"}
+orbit_update(dados_atualizacao, condicoes_update) 
+emit "✅ Estoque atualizado via ORM!"
+
+# Contar registros
+emit "\n📊 Contando registros:"
+star total_usuarios = gravity_count({})
+star produtos_categoria = gravity_count({"categoria": "Educação"})
+
+emit "👥 Total de usuários: " + str(total_usuarios)
+emit "📚 Produtos educacionais: " + str(produtos_categoria)
+
+emit "\n🌟 Fechando constellation..."
+supernova
+
+emit "🚀 Exemplo ORM concluído!"

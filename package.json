@@ -58,6 +58,8 @@
     "LICENSE"
   ],
   "dependencies": {
-    "readline-sync": "^1.4.10"
+    "deasync": "^0.1.30",
+    "readline-sync": "^1.4.10",
+    "sqlite3": "^5.1.7"
   }
 }

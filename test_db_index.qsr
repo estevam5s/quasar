@@ -1,0 +1,5 @@
+constellation "test_database.db"
+star usuarios = asteroid "usuarios"
+star primeiro = usuarios[0]
+emit "Primeiro usuario: " + str(primeiro)
+emit "Type: " + type(primeiro)

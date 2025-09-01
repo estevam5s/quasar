@@ -37,7 +37,17 @@ const {
     CaseNode,
     ForEachStatementNode,
     InExpressionNode,
-    SuperExpressionNode
+    SuperExpressionNode,
+    DatabaseConnectionNode,
+    DatabaseQueryNode,
+    DatabaseCloseNode,
+    DatabaseCreateTableNode,
+    DatabaseInsertNode,
+    DatabaseSelectNode,
+    DatabaseUpdateNode,
+    DatabaseDeleteNode,
+    DatabaseModelNode,
+    DatabaseMigrationNode
 } = require('../parser/ast');
 const {
     QuasarFunction,
@@ -726,6 +736,521 @@ class Interpreter {
         return null;
     }
 
+    // Database visitor methods
+    visitDatabaseConnectionNode(node) {
+        try {
+            const path = this.evaluate(node.path);
+            const options = (node.options && typeof node.options.accept === 'function') ? this.evaluate(node.options) : {};
+            
+            if (!this.database) {
+                const { QuasarDatabase } = require('../database/database');
+                this.database = new QuasarDatabase();
+            }
+            
+            const result = this.database.constellation(path, options);
+            return result;
+        } catch (error) {
+            throw new QuasarRuntimeError(`Database connection error: ${error.message}`);
+        }
+    }
+
+    visitDatabaseQueryNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const query = this.evaluate(node.query);
+        const params = (node.params && typeof node.params.accept === 'function') ? this.evaluate(node.params) : [];
+        
+        return this.database.pulsar_sync(query, params);
+    }
+
+    visitDatabaseCloseNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection to close.");
+        }
+        
+        const connectionName = (node.connectionName && typeof node.connectionName.accept === 'function') ? this.evaluate(node.connectionName) : null;
+        return this.database.supernova(connectionName);
+    }
+
+    visitDatabaseCreateTableNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const schema = this.evaluate(node.schema);
+        
+        return this.database.blackhole(tableName, schema);
+    }
+
+    visitDatabaseInsertNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const data = this.evaluate(node.data);
+        
+        return this.database.meteorite(tableName, data);
+    }
+
+    visitDatabaseSelectNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const conditions = (node.conditions && typeof node.conditions.accept === 'function') ? this.evaluate(node.conditions) : {};
+        const options = (node.options && typeof node.options.accept === 'function') ? this.evaluate(node.options) : {};
+        
+        return this.database.asteroid(tableName, conditions, options);
+    }
+
+    visitDatabaseUpdateNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const data = this.evaluate(node.data);
+        const conditions = this.evaluate(node.conditions);
+        
+        return this.database.comet_tail(tableName, data, conditions);
+    }
+
+    visitDatabaseDeleteNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const conditions = this.evaluate(node.conditions);
+        
+        return this.database.nebula_dust(tableName, conditions);
+    }
+
+    visitDatabaseModelNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const name = this.evaluate(node.name);
+        const schema = this.evaluate(node.schema);
+        const options = (node.options && typeof node.options.accept === 'function') ? this.evaluate(node.options) : {};
+        
+        const orm = this.database.getORM();
+        return orm.galaxy_model(name, schema, options);
+    }
+
+    visitDatabaseMigrationNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const name = this.evaluate(node.name);
+        const upFunction = this.evaluate(node.upFunction);
+        const downFunction = (node.downFunction && typeof node.downFunction.accept === 'function') ? this.evaluate(node.downFunction) : null;
+        
+        if (!this.migrationSystem) {
+            this.migrationSystem = new (require('../database/database').QuasarMigration)(this.database);
+            this.migrationSystem.init();
+        }
+        
+        return this.migrationSystem.temporal_shift(name, upFunction, downFunction);
+    }
+
+    visitMigrationInitNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        if (!this.migrationSystem) {
+            this.migrationSystem = new (require('../database/database').QuasarMigration)(this.database);
+        }
+        
+        return this.migrationSystem.init();
+    }
+
+    visitMigrationHistoryNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        if (!this.migrationSystem) {
+            this.migrationSystem = new (require('../database/database').QuasarMigration)(this.database);
+        }
+        
+        return this.migrationSystem.cosmic_history();
+    }
+
+    visitMigrationRollbackNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const name = this.evaluate(node.name);
+        
+        if (!this.migrationSystem) {
+            this.migrationSystem = new (require('../database/database').QuasarMigration)(this.database);
+        }
+        
+        return this.migrationSystem.time_warp(name);
+    }
+
+    visitMigrationPendingNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const availableMigrations = this.evaluate(node.availableMigrations);
+        
+        if (!this.migrationSystem) {
+            this.migrationSystem = new (require('../database/database').QuasarMigration)(this.database);
+        }
+        
+        return this.migrationSystem.pending_migrations(availableMigrations);
+    }
+
+    // ORM Methods
+    visitORMGetModelNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const orm = this.database.getORM();
+        return orm.solar_system(modelName);
+    }
+
+    visitORMCreateNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const data = this.evaluate(node.data);
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.planet_create(data);
+    }
+
+    visitORMFindOneNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const conditions = this.evaluate(node.conditions);
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.moon_find(conditions);
+    }
+
+    visitORMFindAllNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const conditions = (node.conditions && typeof node.conditions.accept === 'function') ? this.evaluate(node.conditions) : {};
+        const options = (node.options && typeof node.options.accept === 'function') ? this.evaluate(node.options) : {};
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.star_find_all(conditions, options);
+    }
+
+    visitORMUpdateNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const data = this.evaluate(node.data);
+        const conditions = this.evaluate(node.conditions);
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.orbit_update(data, conditions);
+    }
+
+    visitORMDeleteNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const conditions = this.evaluate(node.conditions);
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.void_delete(conditions);
+    }
+
+    visitORMCountNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        const conditions = (node.conditions && typeof node.conditions.accept === 'function') ? this.evaluate(node.conditions) : {};
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.gravity_count(conditions);
+    }
+
+    visitORMSyncNode(node) {
+        if (!this.database) {
+            throw new QuasarRuntimeError("No database connection. Use constellation first.");
+        }
+        
+        const modelName = this.evaluate(node.modelName);
+        
+        const orm = this.database.getORM();
+        const model = orm.solar_system(modelName);
+        if (!model) {
+            throw new QuasarRuntimeError(`Model ${modelName} not found. Use galaxy_model first.`);
+        }
+        
+        return model.sync();
+    }
+
+    // NoSQL Database Methods
+    visitNoSQLConnectNode(node) {
+        try {
+            const type = this.evaluate(node.type);
+            const config = this.evaluate(node.config);
+            
+            const { NoSQLFactory } = require('../database/nosql');
+            this.nosqlAdapter = NoSQLFactory.create(type, config);
+            
+            return this.nosqlAdapter.connect();
+        } catch (error) {
+            throw new QuasarRuntimeError(`NoSQL connection error: ${error.message}`);
+        }
+    }
+
+    visitNoSQLDisconnectNode(node) {
+        if (!this.nosqlAdapter) {
+            throw new QuasarRuntimeError("No NoSQL connection to close.");
+        }
+        
+        const result = this.nosqlAdapter.disconnect();
+        this.nosqlAdapter = null;
+        return result;
+    }
+
+    // MongoDB Methods
+    visitMongoCollectionNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'MongoDBAdapter') {
+            throw new QuasarRuntimeError("No MongoDB connection. Connect to MongoDB first.");
+        }
+        
+        const collectionName = this.evaluate(node.collectionName);
+        return this.nosqlAdapter.nebula_collection(collectionName);
+    }
+
+    visitMongoInsertNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'MongoDBAdapter') {
+            throw new QuasarRuntimeError("No MongoDB connection. Connect to MongoDB first.");
+        }
+        
+        const collection = this.evaluate(node.collection);
+        const document = this.evaluate(node.document);
+        return this.nosqlAdapter.stardust_insert(collection, document);
+    }
+
+    visitMongoFindNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'MongoDBAdapter') {
+            throw new QuasarRuntimeError("No MongoDB connection. Connect to MongoDB first.");
+        }
+        
+        const collection = this.evaluate(node.collection);
+        const query = (node.query && typeof node.query.accept === 'function') ? this.evaluate(node.query) : {};
+        const options = (node.options && typeof node.options.accept === 'function') ? this.evaluate(node.options) : {};
+        
+        return this.nosqlAdapter.cosmic_find(collection, query, options);
+    }
+
+    visitMongoUpdateNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'MongoDBAdapter') {
+            throw new QuasarRuntimeError("No MongoDB connection. Connect to MongoDB first.");
+        }
+        
+        const collection = this.evaluate(node.collection);
+        const query = this.evaluate(node.query);
+        const update = this.evaluate(node.update);
+        
+        return this.nosqlAdapter.galaxy_update(collection, query, update);
+    }
+
+    visitMongoDeleteNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'MongoDBAdapter') {
+            throw new QuasarRuntimeError("No MongoDB connection. Connect to MongoDB first.");
+        }
+        
+        const collection = this.evaluate(node.collection);
+        const query = this.evaluate(node.query);
+        
+        return this.nosqlAdapter.void_delete(collection, query);
+    }
+
+    // Redis Methods
+    visitRedisSetNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const key = this.evaluate(node.key);
+        const value = this.evaluate(node.value);
+        const options = (node.options && typeof node.options.accept === 'function') ? this.evaluate(node.options) : {};
+        
+        return this.nosqlAdapter.photon_set(key, value, options);
+    }
+
+    visitRedisGetNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const key = this.evaluate(node.key);
+        return this.nosqlAdapter.photon_get(key);
+    }
+
+    visitRedisDeleteNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const key = this.evaluate(node.key);
+        return this.nosqlAdapter.photon_delete(key);
+    }
+
+    visitRedisKeysNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const pattern = (node.pattern && typeof node.pattern.accept === 'function') ? this.evaluate(node.pattern) : '*';
+        return this.nosqlAdapter.wave_keys(pattern);
+    }
+
+    visitRedisHashSetNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const hash = this.evaluate(node.hash);
+        const field = this.evaluate(node.field);
+        const value = this.evaluate(node.value);
+        
+        return this.nosqlAdapter.quantum_hash_set(hash, field, value);
+    }
+
+    visitRedisHashGetNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const hash = this.evaluate(node.hash);
+        const field = this.evaluate(node.field);
+        
+        return this.nosqlAdapter.quantum_hash_get(hash, field);
+    }
+
+    visitRedisHashGetAllNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'RedisAdapter') {
+            throw new QuasarRuntimeError("No Redis connection. Connect to Redis first.");
+        }
+        
+        const hash = this.evaluate(node.hash);
+        return this.nosqlAdapter.quantum_hash_getall(hash);
+    }
+
+    // Cassandra Methods  
+    visitCassandraKeyspaceCreateNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'CassandraAdapter') {
+            throw new QuasarRuntimeError("No Cassandra connection. Connect to Cassandra first.");
+        }
+        
+        const name = this.evaluate(node.name);
+        const replication = (node.replication && typeof node.replication.accept === 'function') ? this.evaluate(node.replication) : 1;
+        
+        return this.nosqlAdapter.keyspace_create(name, replication);
+    }
+
+    visitCassandraKeyspaceUseNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'CassandraAdapter') {
+            throw new QuasarRuntimeError("No Cassandra connection. Connect to Cassandra first.");
+        }
+        
+        const name = this.evaluate(node.name);
+        return this.nosqlAdapter.keyspace_use(name);
+    }
+
+    visitCassandraTableCreateNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'CassandraAdapter') {
+            throw new QuasarRuntimeError("No Cassandra connection. Connect to Cassandra first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const schema = this.evaluate(node.schema);
+        const primaryKey = this.evaluate(node.primaryKey);
+        
+        return this.nosqlAdapter.table_create(tableName, schema, primaryKey);
+    }
+
+    visitCassandraInsertNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'CassandraAdapter') {
+            throw new QuasarRuntimeError("No Cassandra connection. Connect to Cassandra first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const data = this.evaluate(node.data);
+        
+        return this.nosqlAdapter.ring_insert(tableName, data);
+    }
+
+    visitCassandraSelectNode(node) {
+        if (!this.nosqlAdapter || this.nosqlAdapter.constructor.name !== 'CassandraAdapter') {
+            throw new QuasarRuntimeError("No Cassandra connection. Connect to Cassandra first.");
+        }
+        
+        const tableName = this.evaluate(node.tableName);
+        const where = (node.where && typeof node.where.accept === 'function') ? this.evaluate(node.where) : {};
+        
+        return this.nosqlAdapter.cluster_select(tableName, where);
+    }
+
     stringify(object) {
         if (object === null) return "space";
         if (object === true) return "energy";
@@ -736,6 +1261,42 @@ class Interpreter {
                 text = text.substring(0, text.length - 2);
             }
             return text;
+        }
+        if (typeof object === 'string') {
+            return object;
+        }
+        if (Array.isArray(object)) {
+            return '[' + object.map(item => this.stringify(item)).join(', ') + ']';
+        }
+        if (typeof object === 'object' && object !== null) {
+            // Handle QuasarDict and regular objects
+            if (object.constructor && object.constructor.name === 'QuasarDict') {
+                const data = object.data || object;
+                const entries = Object.entries(data)
+                    .map(([key, value]) => `${key}: ${this.stringify(value)}`)
+                    .join(', ');
+                return `{${entries}}`;
+            }
+            // Handle QuasarList
+            if (object.constructor && object.constructor.name === 'QuasarList') {
+                return '[' + object.elements.map(item => this.stringify(item)).join(', ') + ']';
+            }
+            // Check if it's a database result that should be treated as an array
+            if (object.length !== undefined && typeof object.length === 'number' && object.length >= 0) {
+                // Convert array-like object to real array
+                const array = Array.from(object);
+                return '[' + array.map(item => this.stringify(item)).join(', ') + ']';
+            }
+            // Handle regular JavaScript objects
+            try {
+                const entries = Object.entries(object)
+                    .map(([key, value]) => `${key}: ${this.stringify(value)}`)
+                    .join(', ');
+                return `{${entries}}`;
+            } catch (e) {
+                // Fallback for complex objects
+                return object.toString();
+            }
         }
         return object.toString();
     }

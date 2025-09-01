@@ -1,0 +1,16 @@
+# Debug detalhado
+
+constellation "debug_detailed.db"
+
+star schema = {"id": "INTEGER PRIMARY KEY", "nome": "TEXT"}
+blackhole "teste", schema
+
+star dados = {"nome": "Alice"}
+meteorite "teste", dados
+
+# Testar consulta simples
+star resultado = pulsar "SELECT nome FROM teste"
+
+emit "Acabou o debug"
+
+supernova
