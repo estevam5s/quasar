@@ -1,0 +1,194 @@
+# 🧪 Teste de Sets/Coleções Únicas
+# Testando a nova funcionalidade de Sets implementada
+
+emit "🚀 TESTE DE SETS/COLEÇÕES ÚNICAS"
+emit "================================="
+emit ""
+
+# === 1. CRIAÇÃO DE SETS ===
+emit "📋 1. CRIAÇÃO DE SETS"
+emit "===================="
+
+# Set vazio
+star set_vazio = Set()
+emit "✓ Set vazio: " + str(set_vazio)
+emit "✓ Tamanho set vazio: " + str(length(set_vazio))
+
+# Set com lista como argumento para simular múltiplos elementos
+star lista_elementos = [1, 2, 3, 4, 5]
+star set_numeros = Set()
+set_add(set_numeros, 1)
+set_add(set_numeros, 2)
+set_add(set_numeros, 3)
+set_add(set_numeros, 4)
+set_add(set_numeros, 5)
+emit "✓ Set números: " + str(set_numeros)
+emit "✓ Tamanho: " + str(length(set_numeros))
+
+# Set com duplicatas (deve remover)
+star set_com_duplicatas = Set()
+set_add(set_com_duplicatas, 1)
+set_add(set_com_duplicatas, 2)
+set_add(set_com_duplicatas, 2)  # duplicata
+set_add(set_com_duplicatas, 3)
+set_add(set_com_duplicatas, 3)  # duplicata
+emit "✓ Set com duplicatas: " + str(set_com_duplicatas)
+emit "✓ Tamanho (sem duplicatas): " + str(length(set_com_duplicatas))
+
+# Set misto
+star set_misto = Set()
+set_add(set_misto, "texto")
+set_add(set_misto, 42)
+set_add(set_misto, energy)
+set_add(set_misto, space)
+emit "✓ Set misto: " + str(set_misto)
+emit ""
+
+# === 2. OPERAÇÕES BÁSICAS ===
+emit "📋 2. OPERAÇÕES BÁSICAS"
+emit "======================"
+
+star meu_set = Set()
+set_add(meu_set, 1)
+set_add(meu_set, 2)
+set_add(meu_set, 3)
+emit "Set inicial: " + str(meu_set)
+
+# Adicionar elemento
+set_add(meu_set, 4)
+emit "✓ Após adicionar 4: " + str(meu_set)
+
+# Adicionar elemento duplicado (não deve mudar)
+set_add(meu_set, 2)
+emit "✓ Após adicionar 2 (duplicado): " + str(meu_set)
+
+# Verificar se contém
+star tem_3 = set_has(meu_set, 3)
+star tem_10 = set_has(meu_set, 10)
+emit "✓ Contém 3? " + str(tem_3)
+emit "✓ Contém 10? " + str(tem_10)
+
+# Remover elemento
+star removeu_2 = set_remove(meu_set, 2)
+star removeu_100 = set_remove(meu_set, 100)
+emit "✓ Removeu 2? " + str(removeu_2)
+emit "✓ Removeu 100? " + str(removeu_100)
+emit "✓ Set após remoção: " + str(meu_set)
+emit ""
+
+# === 3. OPERAÇÕES DE CONJUNTO ===
+emit "📋 3. OPERAÇÕES DE CONJUNTO"
+emit "=========================="
+
+star set_a = Set()
+set_add(set_a, 1)
+set_add(set_a, 2)
+set_add(set_a, 3)
+set_add(set_a, 4)
+set_add(set_a, 5)
+
+star set_b = Set()
+set_add(set_b, 4)
+set_add(set_b, 5)
+set_add(set_b, 6)
+set_add(set_b, 7)
+set_add(set_b, 8)
+
+emit "Set A: " + str(set_a)
+emit "Set B: " + str(set_b)
+
+# União
+star uniao = set_union(set_a, set_b)
+emit "✓ União A ∪ B: " + str(uniao)
+
+# Interseção
+star intersecao = set_intersection(set_a, set_b)
+emit "✓ Interseção A ∩ B: " + str(intersecao)
+
+# Diferença
+star diferenca_a_b = set_difference(set_a, set_b)
+star diferenca_b_a = set_difference(set_b, set_a)
+emit "✓ Diferença A - B: " + str(diferenca_a_b)
+emit "✓ Diferença B - A: " + str(diferenca_b_a)
+emit ""
+
+# === 4. CONVERSÕES ===
+emit "📋 4. CONVERSÕES"
+emit "==============="
+
+star set_para_lista = set_to_list(set_a)
+emit "✓ Set para lista: " + str(set_para_lista)
+emit "✓ Tipo original: " + type(set_a)
+emit "✓ Tipo convertido: " + type(set_para_lista)
+emit ""
+
+# === 5. CASOS DE USO PRÁTICOS ===
+emit "📋 5. CASOS DE USO PRÁTICOS"
+emit "=========================="
+
+# Remover duplicatas de uma lista
+star lista_com_duplicatas = [1, 2, 3, 2, 4, 3, 5, 1, 4, 6]
+emit "Lista com duplicatas: " + str(lista_com_duplicatas)
+
+# Converter para set (remove duplicatas) e voltar para lista
+star set_temp = Set()
+star elementos_duplicados = [1, 2, 3, 2, 4, 3, 5, 1, 4, 6]
+star i = 0
+void i < length(elementos_duplicados):
+    set_add(set_temp, elementos_duplicados[i])
+    i = i + 1
+star lista_sem_duplicatas = set_to_list(set_temp)
+emit "✓ Lista sem duplicatas: " + str(lista_sem_duplicatas)
+
+# Verificar elementos únicos em duas listas
+star lista1 = Set()
+set_add(lista1, "a")
+set_add(lista1, "b")
+set_add(lista1, "c")
+set_add(lista1, "d")
+
+star lista2 = Set()
+set_add(lista2, "c")
+set_add(lista2, "d")
+set_add(lista2, "e")
+set_add(lista2, "f")
+
+star elementos_comuns = set_intersection(lista1, lista2)
+star elementos_unicos_1 = set_difference(lista1, lista2)
+star elementos_unicos_2 = set_difference(lista2, lista1)
+star todos_elementos = set_union(lista1, lista2)
+
+emit "✓ Lista 1: " + str(lista1)
+emit "✓ Lista 2: " + str(lista2)
+emit "✓ Elementos comuns: " + str(elementos_comuns)
+emit "✓ Únicos em lista 1: " + str(elementos_unicos_1)
+emit "✓ Únicos em lista 2: " + str(elementos_unicos_2)
+emit "✓ Todos elementos: " + str(todos_elementos)
+emit ""
+
+# === RELATÓRIO FINAL ===
+emit "📊 RELATÓRIO DE SETS"
+emit "==================="
+emit ""
+emit "✅ FUNCIONALIDADES TESTADAS:"
+emit "  • Criação de Sets vazios e com elementos"
+emit "  • Remoção automática de duplicatas"
+emit "  • Adição de elementos (set_add)"
+emit "  • Remoção de elementos (set_remove)"
+emit "  • Verificação de pertencimento (set_has)"
+emit "  • União de conjuntos (set_union)"
+emit "  • Interseção de conjuntos (set_intersection)"
+emit "  • Diferença de conjuntos (set_difference)"
+emit "  • Conversão para lista (set_to_list)"
+emit "  • Função length() para Sets"
+emit "  • Função type() retorna 'set'"
+emit "  • Suporte a tipos mistos"
+emit ""
+emit "🎯 CASOS DE USO CONFIRMADOS:"
+emit "  • Remoção de duplicatas"
+emit "  • Operações matemáticas de conjuntos"
+emit "  • Verificação de pertencimento eficiente"
+emit "  • Comparação de listas/coleções"
+emit ""
+emit "🌟 SETS IMPLEMENTADOS COM SUCESSO!"
+emit "🎉 TESTE CONCLUÍDO!"

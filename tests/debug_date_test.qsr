@@ -1,0 +1,3 @@
+emit "Testing Date() call..."
+star date = Date()
+emit date

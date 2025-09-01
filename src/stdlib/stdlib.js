@@ -3,7 +3,7 @@
  * Built-in functions and utilities
  */
 
-const { QuasarCallable, QuasarList, QuasarDict } = require('../runtime/runtime');
+const { QuasarCallable, QuasarList, QuasarDict, QuasarSet } = require('../runtime/runtime');
 
 // Built-in functions
 class LengthFunction extends QuasarCallable {
@@ -15,6 +15,9 @@ class LengthFunction extends QuasarCallable {
             return obj.length();
         }
         if (obj instanceof QuasarDict) {
+            return obj.size();
+        }
+        if (obj instanceof QuasarSet) {
             return obj.size();
         }
         if (typeof obj === 'string') {
@@ -34,6 +37,7 @@ class TypeFunction extends QuasarCallable {
         if (value === null) return 'space';
         if (value instanceof QuasarList) return 'list';
         if (value instanceof QuasarDict) return 'dict';
+        if (value instanceof QuasarSet) return 'set';
         if (typeof value === 'boolean') return value ? 'energy' : 'matter';
         return typeof value;
     }
@@ -275,6 +279,529 @@ class JoinFunction extends QuasarCallable {
     toString() { return "<native fn join>"; }
 }
 
+// Advanced String functions
+class ReplaceFunction extends QuasarCallable {
+    arity() { return 3; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const searchValue = args[1];
+        const replaceValue = args[2];
+        
+        if (typeof str !== 'string') throw new Error("Replace requires a string as first argument");
+        if (typeof searchValue !== 'string') throw new Error("Search value must be a string");
+        if (typeof replaceValue !== 'string') throw new Error("Replace value must be a string");
+        
+        return str.replace(new RegExp(searchValue, 'g'), replaceValue);
+    }
+    
+    toString() { return "<native fn replace>"; }
+}
+
+class SubstringFunction extends QuasarCallable {
+    arity() { return 3; } // str, start, end
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const start = args[1];
+        const end = args[2] || str.length;
+        
+        if (typeof str !== 'string') throw new Error("Substring requires a string");
+        if (typeof start !== 'number') throw new Error("Start index must be a number");
+        if (typeof end !== 'number') throw new Error("End index must be a number");
+        
+        return str.substring(start, end);
+    }
+    
+    toString() { return "<native fn substring>"; }
+}
+
+class CharAtFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const index = args[1];
+        
+        if (typeof str !== 'string') throw new Error("charAt requires a string");
+        if (typeof index !== 'number') throw new Error("Index must be a number");
+        
+        if (index < 0 || index >= str.length) {
+            return '';
+        }
+        
+        return str.charAt(index);
+    }
+    
+    toString() { return "<native fn charAt>"; }
+}
+
+class IndexOfFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const searchValue = args[1];
+        
+        if (typeof str !== 'string') throw new Error("indexOf requires a string");
+        if (typeof searchValue !== 'string') throw new Error("Search value must be a string");
+        
+        return str.indexOf(searchValue);
+    }
+    
+    toString() { return "<native fn indexOf>"; }
+}
+
+class TrimFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        if (typeof str !== 'string') throw new Error("Trim requires a string");
+        return str.trim();
+    }
+    
+    toString() { return "<native fn trim>"; }
+}
+
+class StartsWithFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const prefix = args[1];
+        
+        if (typeof str !== 'string') throw new Error("startsWith requires a string");
+        if (typeof prefix !== 'string') throw new Error("Prefix must be a string");
+        
+        return str.startsWith(prefix);
+    }
+    
+    toString() { return "<native fn startsWith>"; }
+}
+
+class EndsWithFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const suffix = args[1];
+        
+        if (typeof str !== 'string') throw new Error("endsWith requires a string");
+        if (typeof suffix !== 'string') throw new Error("Suffix must be a string");
+        
+        return str.endsWith(suffix);
+    }
+    
+    toString() { return "<native fn endsWith>"; }
+}
+
+class PadStartFunction extends QuasarCallable {
+    arity() { return 3; } // str, targetLength, padString
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const targetLength = args[1];
+        const padString = args[2] || ' ';
+        
+        if (typeof str !== 'string') throw new Error("padStart requires a string");
+        if (typeof targetLength !== 'number') throw new Error("Target length must be a number");
+        if (typeof padString !== 'string') throw new Error("Pad string must be a string");
+        
+        return str.padStart(targetLength, padString);
+    }
+    
+    toString() { return "<native fn padStart>"; }
+}
+
+class PadEndFunction extends QuasarCallable {
+    arity() { return 3; }
+    
+    call(interpreter, args) {
+        const str = args[0];
+        const targetLength = args[1];
+        const padString = args[2] || ' ';
+        
+        if (typeof str !== 'string') throw new Error("padEnd requires a string");
+        if (typeof targetLength !== 'number') throw new Error("Target length must be a number");
+        if (typeof padString !== 'string') throw new Error("Pad string must be a string");
+        
+        return str.padEnd(targetLength, padString);
+    }
+    
+    toString() { return "<native fn padEnd>"; }
+}
+
+// === DATE AND TIME FUNCTIONS ===
+
+class NowFunction extends QuasarCallable {
+    arity() { return 0; }
+    
+    call(interpreter, args) {
+        return Date.now(); // Returns timestamp in milliseconds
+    }
+    
+    toString() { return "<native fn now>"; }
+}
+
+class DateFunction extends QuasarCallable {
+    arity() { return -1; } // Variable arguments
+    
+    call(interpreter, args) {
+        if (args.length === 0) {
+            return new Date();
+        } else if (args.length === 1) {
+            if (typeof args[0] === 'number') {
+                return new Date(args[0]); // From timestamp
+            } else if (typeof args[0] === 'string') {
+                return new Date(args[0]); // From string
+            }
+        } else if (args.length >= 3) {
+            // Year, month, day, hour, minute, second
+            const year = args[0];
+            const month = args[1] - 1; // JavaScript months are 0-indexed
+            const day = args[2];
+            const hour = args[3] || 0;
+            const minute = args[4] || 0;
+            const second = args[5] || 0;
+            return new Date(year, month, day, hour, minute, second);
+        }
+        
+        throw new Error("Invalid arguments for Date constructor");
+    }
+    
+    toString() { return "<native fn Date>"; }
+}
+
+class GetYearFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getYear requires a Date object");
+        return date.getFullYear();
+    }
+    
+    toString() { return "<native fn getYear>"; }
+}
+
+class GetMonthFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getMonth requires a Date object");
+        return date.getMonth() + 1; // Return 1-indexed month
+    }
+    
+    toString() { return "<native fn getMonth>"; }
+}
+
+class GetDayFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getDay requires a Date object");
+        return date.getDate();
+    }
+    
+    toString() { return "<native fn getDay>"; }
+}
+
+class GetHourFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getHour requires a Date object");
+        return date.getHours();
+    }
+    
+    toString() { return "<native fn getHour>"; }
+}
+
+class GetMinuteFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getMinute requires a Date object");
+        return date.getMinutes();
+    }
+    
+    toString() { return "<native fn getMinute>"; }
+}
+
+class GetSecondFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getSecond requires a Date object");
+        return date.getSeconds();
+    }
+    
+    toString() { return "<native fn getSecond>"; }
+}
+
+class GetWeekdayFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        if (!(date instanceof Date)) throw new Error("getWeekday requires a Date object");
+        return date.getDay(); // 0-6, Sunday = 0
+    }
+    
+    toString() { return "<native fn getWeekday>"; }
+}
+
+class FormatDateFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        const format = args[1];
+        
+        if (!(date instanceof Date)) throw new Error("formatDate requires a Date object");
+        if (typeof format !== 'string') throw new Error("Format must be a string");
+        
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hour = String(date.getHours()).padStart(2, '0');
+        const minute = String(date.getMinutes()).padStart(2, '0');
+        const second = String(date.getSeconds()).padStart(2, '0');
+        
+        const weekdays = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+        const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                       'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        
+        return format
+            .replace(/YYYY/g, year)
+            .replace(/MM/g, month)
+            .replace(/DD/g, day)
+            .replace(/HH/g, hour)
+            .replace(/mm/g, minute)
+            .replace(/ss/g, second)
+            .replace(/WEEKDAY/g, weekdays[date.getDay()])
+            .replace(/MONTH/g, months[date.getMonth()]);
+    }
+    
+    toString() { return "<native fn formatDate>"; }
+}
+
+class AddDaysFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        const days = args[1];
+        
+        if (!(date instanceof Date)) throw new Error("addDays requires a Date object");
+        if (typeof days !== 'number') throw new Error("Days must be a number");
+        
+        const newDate = new Date(date);
+        newDate.setDate(newDate.getDate() + days);
+        return newDate;
+    }
+    
+    toString() { return "<native fn addDays>"; }
+}
+
+class AddMonthsFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const date = args[0];
+        const months = args[1];
+        
+        if (!(date instanceof Date)) throw new Error("addMonths requires a Date object");
+        if (typeof months !== 'number') throw new Error("Months must be a number");
+        
+        const newDate = new Date(date);
+        newDate.setMonth(newDate.getMonth() + months);
+        return newDate;
+    }
+    
+    toString() { return "<native fn addMonths>"; }
+}
+
+class DaysBetweenFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const date1 = args[0];
+        const date2 = args[1];
+        
+        if (!(date1 instanceof Date)) throw new Error("daysBetween requires Date objects");
+        if (!(date2 instanceof Date)) throw new Error("daysBetween requires Date objects");
+        
+        const diffTime = Math.abs(date2 - date1);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        return diffDays;
+    }
+    
+    toString() { return "<native fn daysBetween>"; }
+}
+
+class IsLeapYearFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const year = args[0];
+        if (typeof year !== 'number') throw new Error("isLeapYear requires a number");
+        
+        return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+    
+    toString() { return "<native fn isLeapYear>"; }
+}
+
+// === CHARACTER FUNCTIONS ===
+
+class CharCodeFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("charCode requires a string");
+        if (char.length === 0) throw new Error("charCode requires a non-empty string");
+        
+        return char.charCodeAt(0);
+    }
+    
+    toString() { return "<native fn charCode>"; }
+}
+
+class CharFromCodeFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const code = args[0];
+        if (typeof code !== 'number') throw new Error("charFromCode requires a number");
+        if (code < 0 || code > 1114111) throw new Error("Character code out of valid range");
+        
+        return String.fromCharCode(code);
+    }
+    
+    toString() { return "<native fn charFromCode>"; }
+}
+
+class IsAlphaFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("isAlpha requires a string");
+        if (char.length === 0) return false;
+        
+        const code = char.charCodeAt(0);
+        return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || 
+               (code >= 192 && code <= 255); // Support accented characters
+    }
+    
+    toString() { return "<native fn isAlpha>"; }
+}
+
+class IsDigitFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("isDigit requires a string");
+        if (char.length === 0) return false;
+        
+        const code = char.charCodeAt(0);
+        return code >= 48 && code <= 57; // 0-9
+    }
+    
+    toString() { return "<native fn isDigit>"; }
+}
+
+class IsAlphaNumFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("isAlphaNum requires a string");
+        if (char.length === 0) return false;
+        
+        const code = char.charCodeAt(0);
+        return (code >= 48 && code <= 57) || // 0-9
+               (code >= 65 && code <= 90) || // A-Z
+               (code >= 97 && code <= 122) || // a-z
+               (code >= 192 && code <= 255); // accented characters
+    }
+    
+    toString() { return "<native fn isAlphaNum>"; }
+}
+
+class IsWhitespaceFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("isWhitespace requires a string");
+        if (char.length === 0) return false;
+        
+        return /\s/.test(char);
+    }
+    
+    toString() { return "<native fn isWhitespace>"; }
+}
+
+class IsUpperFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("isUpper requires a string");
+        if (char.length === 0) return false;
+        
+        return char === char.toUpperCase() && char !== char.toLowerCase();
+    }
+    
+    toString() { return "<native fn isUpper>"; }
+}
+
+class IsLowerFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const char = args[0];
+        if (typeof char !== 'string') throw new Error("isLower requires a string");
+        if (char.length === 0) return false;
+        
+        return char === char.toLowerCase() && char !== char.toUpperCase();
+    }
+    
+    toString() { return "<native fn isLower>"; }
+}
+
+class CharCompareFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const char1 = args[0];
+        const char2 = args[1];
+        
+        if (typeof char1 !== 'string') throw new Error("charCompare requires strings");
+        if (typeof char2 !== 'string') throw new Error("charCompare requires strings");
+        if (char1.length === 0 || char2.length === 0) throw new Error("charCompare requires non-empty strings");
+        
+        const code1 = char1.charCodeAt(0);
+        const code2 = char2.charCodeAt(0);
+        
+        if (code1 < code2) return -1;
+        if (code1 > code2) return 1;
+        return 0;
+    }
+    
+    toString() { return "<native fn charCompare>"; }
+}
+
 // List functions
 class PushFunction extends QuasarCallable {
     arity() { return 2; }
@@ -354,26 +881,6 @@ class ReverseFunction extends QuasarCallable {
 }
 
 // Date and time functions
-class NowFunction extends QuasarCallable {
-    arity() { return 0; }
-    
-    call(interpreter, args) {
-        return Date.now();
-    }
-    
-    toString() { return "<native fn now>"; }
-}
-
-class DateFunction extends QuasarCallable {
-    arity() { return 0; }
-    
-    call(interpreter, args) {
-        return new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
-    }
-    
-    toString() { return "<native fn date>"; }
-}
-
 class TimeFunction extends QuasarCallable {
     arity() { return 0; }
     
@@ -680,6 +1187,26 @@ class GetDirectoryStructureFunction extends QuasarCallable {
     toString() { return "<native fn get_dir_structure>"; }
 }
 
+class ImportModuleFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const moduleName = args[0];
+        if (typeof moduleName !== 'string') {
+            throw new Error("import requires a module name");
+        }
+        
+        try {
+            const { moduleLoader } = require('../modules/module_loader');
+            return moduleLoader.importModule(moduleName, interpreter);
+        } catch (error) {
+            throw new Error(`Failed to import module '${moduleName}': ${error.message}`);
+        }
+    }
+    
+    toString() { return "<native fn import>"; }
+}
+
 class FindFilesFunction extends QuasarCallable {
     arity() { return 2; }
     
@@ -729,6 +1256,123 @@ class FindFilesFunction extends QuasarCallable {
     toString() { return "<native fn find_files>"; }
 }
 
+// Set functions
+class SetFunction extends QuasarCallable {
+    arity() { return -1; } // Variable arguments
+    
+    call(interpreter, args) {
+        // Aceita qualquer número de argumentos
+        return new QuasarSet(args || []);
+    }
+    
+    toString() { return "<native fn Set>"; }
+}
+
+class SetAddFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const set = args[0];
+        const element = args[1];
+        if (!(set instanceof QuasarSet)) {
+            throw new Error("First argument must be a Set");
+        }
+        set.add(element);
+        return set;
+    }
+    
+    toString() { return "<native fn set_add>"; }
+}
+
+class SetRemoveFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const set = args[0];
+        const element = args[1];
+        if (!(set instanceof QuasarSet)) {
+            throw new Error("First argument must be a Set");
+        }
+        return set.remove(element);
+    }
+    
+    toString() { return "<native fn set_remove>"; }
+}
+
+class SetHasFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const set = args[0];
+        const element = args[1];
+        if (!(set instanceof QuasarSet)) {
+            throw new Error("First argument must be a Set");
+        }
+        return set.has(element);
+    }
+    
+    toString() { return "<native fn set_has>"; }
+}
+
+class SetUnionFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const set1 = args[0];
+        const set2 = args[1];
+        if (!(set1 instanceof QuasarSet) || !(set2 instanceof QuasarSet)) {
+            throw new Error("Both arguments must be Sets");
+        }
+        return set1.union(set2);
+    }
+    
+    toString() { return "<native fn set_union>"; }
+}
+
+class SetIntersectionFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const set1 = args[0];
+        const set2 = args[1];
+        if (!(set1 instanceof QuasarSet) || !(set2 instanceof QuasarSet)) {
+            throw new Error("Both arguments must be Sets");
+        }
+        return set1.intersection(set2);
+    }
+    
+    toString() { return "<native fn set_intersection>"; }
+}
+
+class SetDifferenceFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const set1 = args[0];
+        const set2 = args[1];
+        if (!(set1 instanceof QuasarSet) || !(set2 instanceof QuasarSet)) {
+            throw new Error("Both arguments must be Sets");
+        }
+        return set1.difference(set2);
+    }
+    
+    toString() { return "<native fn set_difference>"; }
+}
+
+class SetToListFunction extends QuasarCallable {
+    arity() { return 1; }
+    
+    call(interpreter, args) {
+        const set = args[0];
+        if (!(set instanceof QuasarSet)) {
+            throw new Error("Argument must be a Set");
+        }
+        return set.toList();
+    }
+    
+    toString() { return "<native fn set_to_list>"; }
+}
+
 // Export all standard library functions
 const stdlib = new Map([
     // Basic functions
@@ -753,6 +1397,15 @@ const stdlib = new Map([
     ['split', new SplitFunction()],
     ['find', new FindFunction()],
     ['join', new JoinFunction()],
+    ['replace', new ReplaceFunction()],
+    ['substring', new SubstringFunction()],
+    ['charAt', new CharAtFunction()],
+    ['indexOf', new IndexOfFunction()],
+    ['trim', new TrimFunction()],
+    ['startsWith', new StartsWithFunction()],
+    ['endsWith', new EndsWithFunction()],
+    ['padStart', new PadStartFunction()],
+    ['padEnd', new PadEndFunction()],
     
     // List functions
     ['push', new PushFunction()],
@@ -761,10 +1414,42 @@ const stdlib = new Map([
     ['sort', new SortFunction()],
     ['reverse', new ReverseFunction()],
     
+    // Set functions
+    ['Set', new SetFunction()],
+    ['set_add', new SetAddFunction()],
+    ['set_remove', new SetRemoveFunction()],
+    ['set_has', new SetHasFunction()],
+    ['set_union', new SetUnionFunction()],
+    ['set_intersection', new SetIntersectionFunction()],
+    ['set_difference', new SetDifferenceFunction()],
+    ['set_to_list', new SetToListFunction()],
+    
     // Date and time functions
     ['now', new NowFunction()],
-    ['date', new DateFunction()],
-    ['time', new TimeFunction()],
+    ['Date', new DateFunction()],
+    ['getYear', new GetYearFunction()],
+    ['getMonth', new GetMonthFunction()],
+    ['getDay', new GetDayFunction()],
+    ['getHour', new GetHourFunction()],
+    ['getMinute', new GetMinuteFunction()],
+    ['getSecond', new GetSecondFunction()],
+    ['getWeekday', new GetWeekdayFunction()],
+    ['formatDate', new FormatDateFunction()],
+    ['addDays', new AddDaysFunction()],
+    ['addMonths', new AddMonthsFunction()],
+    ['daysBetween', new DaysBetweenFunction()],
+    ['isLeapYear', new IsLeapYearFunction()],
+    
+    // Character functions
+    ['charCode', new CharCodeFunction()],
+    ['charFromCode', new CharFromCodeFunction()],
+    ['isAlpha', new IsAlphaFunction()],
+    ['isDigit', new IsDigitFunction()],
+    ['isAlphaNum', new IsAlphaNumFunction()],
+    ['isWhitespace', new IsWhitespaceFunction()],
+    ['isUpper', new IsUpperFunction()],
+    ['isLower', new IsLowerFunction()],
+    ['charCompare', new CharCompareFunction()],
     
     // Random functions
     ['random', new RandomFunction()],
@@ -781,7 +1466,10 @@ const stdlib = new Map([
     ['create_dir', new CreateDirectoryFunction()],
     ['get_file_info', new GetFileInfoFunction()],
     ['get_dir_structure', new GetDirectoryStructureFunction()],
-    ['find_files', new FindFilesFunction()]
+    ['find_files', new FindFilesFunction()],
+    
+    // Module system
+    ['import', new ImportModuleFunction()]
 ]);
 
 module.exports = stdlib;

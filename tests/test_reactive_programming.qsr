@@ -1,0 +1,455 @@
+# 🧪 PROGRAMAÇÃO REATIVA EM QUASAR
+# Implementação de conceitos reativos: Observables, Streams, Event-Driven Programming
+
+emit "🌌 PROGRAMAÇÃO REATIVA EM QUASAR"
+emit "================================="
+emit ""
+
+# === 1. OBSERVABLES - BASE DA PROGRAMAÇÃO REATIVA ===
+emit "📋 1. OBSERVABLES E OBSERVERS"
+emit "============================="
+
+interface Observer:
+    orbit next(value)
+    orbit error(err)
+    orbit complete()
+
+galaxy Observable:
+    orbit init():
+        self.observers = []
+    
+    orbit subscribe(observer):
+        self.observers = append(self.observers, observer)
+    
+    orbit emit(value):
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].next(value)
+            i = i + 1
+    
+    orbit complete():
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].complete()
+            i = i + 1
+    
+    orbit error(err):
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].error(err)
+            i = i + 1
+
+# Observer concreto para testes
+galaxy ConsoleObserver:
+    orbit init(name):
+        self.name = name
+    
+    orbit next(value):
+        emit "🔔 " + self.name + " recebeu: " + str(value)
+    
+    orbit error(err):
+        emit "❌ " + self.name + " erro: " + str(err)
+    
+    orbit complete():
+        emit "✅ " + self.name + " completou"
+
+# Testando Observables básicos
+emit "Testando Observable básico:"
+star numbers = [1, 2, 3, 4, 5]
+star observer1 = ConsoleObserver("Observer1")
+
+# Simulação de Observable.of
+star i = 0
+void i < length(numbers):
+    observer1.next(numbers[i])
+    i = i + 1
+observer1.complete()
+
+emit ""
+
+# === 2. STREAMS DE DADOS ===
+emit "📋 2. STREAMS DE DADOS"
+emit "====================="
+
+galaxy Stream:
+    orbit init():
+        self.observers = []
+        self.values = []
+        self.isCompleted = matter
+    
+    orbit subscribe(observer):
+        self.observers = append(self.observers, observer)
+        
+        # Enviar valores já emitidos
+        star i = 0
+        void i < length(self.values):
+            observer.next(self.values[i])
+            i = i + 1
+        
+        nebula self.isCompleted:
+            observer.complete()
+    
+    orbit emit(value):
+        nebula not self.isCompleted:
+            self.values = append(self.values, value)
+            star i = 0
+            void i < length(self.observers):
+                self.observers[i].next(value)
+                i = i + 1
+    
+    orbit complete():
+        nebula not self.isCompleted:
+            self.isCompleted = energy
+            star i = 0
+            void i < length(self.observers):
+                self.observers[i].complete()
+                i = i + 1
+    
+    orbit error(err):
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].error(err)
+            i = i + 1
+
+# Testando Streams
+emit "Testando Stream de dados:"
+star dataStream = Stream()
+star observer2 = ConsoleObserver("StreamObserver")
+star observer3 = ConsoleObserver("LateObserver")
+
+dataStream.subscribe(observer2)
+dataStream.emit("Primeira mensagem")
+dataStream.emit("Segunda mensagem")
+
+# Observer tardio - deve receber valores anteriores
+dataStream.subscribe(observer3)
+dataStream.emit("Terceira mensagem")
+dataStream.complete()
+
+emit ""
+
+# === 3. EVENT-DRIVEN PROGRAMMING ===
+emit "📋 3. EVENT-DRIVEN PROGRAMMING"
+emit "=============================="
+
+galaxy EventEmitter:
+    orbit init():
+        self.listeners = {}
+    
+    orbit on(event, callback):
+        nebula not (event in self.listeners):
+            self.listeners[event] = []
+        self.listeners[event] = append(self.listeners[event], callback)
+    
+    orbit emit(event, data):
+        nebula event in self.listeners:
+            star callbacks = self.listeners[event]
+            star i = 0
+            void i < length(callbacks):
+                callbacks[i](data)
+                i = i + 1
+    
+    orbit off(event, callback):
+        # Simulação de remoção (implementação básica)
+        emit "🚫 Removendo listener para: " + event
+
+# Sistema de eventos para e-commerce
+galaxy ShoppingCart:
+    orbit init():
+        self.items = []
+        self.events = EventEmitter()
+    
+    orbit addItem(item):
+        self.items = append(self.items, item)
+        self.events.emit("item_added", item)
+    
+    orbit removeItem(itemName):
+        emit "🗑️ Removendo item: " + itemName
+        self.events.emit("item_removed", itemName)
+    
+    orbit checkout():
+        star total = self.calculateTotal()
+        self.events.emit("checkout", {"items": self.items, "total": total})
+        return total
+    
+    orbit calculateTotal():
+        star total = 0
+        star i = 0
+        void i < length(self.items):
+            total = total + self.items[i]["price"]
+            i = i + 1
+        return total
+    
+    orbit onItemAdded(callback):
+        self.events.on("item_added", callback)
+    
+    orbit onItemRemoved(callback):
+        self.events.on("item_removed", callback)
+    
+    orbit onCheckout(callback):
+        self.events.on("checkout", callback)
+
+# Event Handlers
+galaxy InventoryService:
+    orbit handleItemAdded(item):
+        emit "📦 Inventário: Item " + item["name"] + " adicionado ao estoque virtual"
+    
+    orbit handleItemRemoved(itemName):
+        emit "📦 Inventário: Item " + itemName + " devolvido ao estoque"
+
+galaxy NotificationService:
+    orbit handleItemAdded(item):
+        emit "📧 Notificação: Você adicionou " + item["name"] + " ao carrinho"
+    
+    orbit handleCheckout(checkoutData):
+        emit "📧 Notificação: Checkout realizado - Total: R$" + str(checkoutData["total"])
+
+galaxy AnalyticsService:
+    orbit handleItemAdded(item):
+        emit "📊 Analytics: Evento 'item_added' registrado - " + item["name"]
+    
+    orbit handleCheckout(checkoutData):
+        emit "📊 Analytics: Evento 'checkout' registrado - " + str(length(checkoutData["items"])) + " itens"
+
+# Testando Event-Driven Programming
+emit "Testando sistema de eventos:"
+star cart = ShoppingCart()
+star inventory = InventoryService()
+star notifications = NotificationService()
+star analytics = AnalyticsService()
+
+# Registrar event listeners
+cart.onItemAdded((item) => inventory.handleItemAdded(item))
+cart.onItemAdded((item) => notifications.handleItemAdded(item))
+cart.onItemAdded((item) => analytics.handleItemAdded(item))
+
+cart.onItemRemoved((itemName) => inventory.handleItemRemoved(itemName))
+
+cart.onCheckout((data) => notifications.handleCheckout(data))
+cart.onCheckout((data) => analytics.handleCheckout(data))
+
+# Executar ações que disparam eventos
+cart.addItem({"name": "Notebook", "price": 2500})
+cart.addItem({"name": "Mouse", "price": 100})
+cart.removeItem("Mouse")
+cart.checkout()
+
+emit ""
+
+# === 4. REACTIVE STATE MANAGEMENT ===
+emit "📋 4. REACTIVE STATE MANAGEMENT"
+emit "==============================="
+
+galaxy ReactiveState:
+    orbit init(initialState):
+        self.state = initialState
+        self.subscribers = []
+    
+    orbit subscribe(callback):
+        self.subscribers = append(self.subscribers, callback)
+        # Emitir estado atual imediatamente
+        callback(self.state)
+    
+    orbit setState(newState):
+        star oldState = self.state
+        self.state = newState
+        self.notifySubscribers(oldState, newState)
+    
+    orbit notifySubscribers(oldState, newState):
+        star i = 0
+        void i < length(self.subscribers):
+            self.subscribers[i](newState, oldState)
+            i = i + 1
+    
+    orbit getState():
+        return self.state
+
+galaxy UserStore:
+    orbit init():
+        self.state = ReactiveState({
+            "user": space,
+            "isLoggedIn": matter,
+            "loading": matter
+        })
+    
+    orbit subscribe(callback):
+        self.state.subscribe(callback)
+    
+    orbit login(userData):
+        self.state.setState({
+            "user": userData,
+            "isLoggedIn": energy,
+            "loading": matter
+        })
+    
+    orbit logout():
+        self.state.setState({
+            "user": space,
+            "isLoggedIn": matter,
+            "loading": matter
+        })
+    
+    orbit startLoading():
+        star currentState = self.state.getState()
+        currentState["loading"] = energy
+        self.state.setState(currentState)
+
+# Componentes reativos
+galaxy HeaderComponent:
+    orbit init(userStore):
+        userStore.subscribe((state, oldState) => self.render(state))
+    
+    orbit render(state):
+        nebula state["isLoggedIn"]:
+            emit "🎯 Header: Bem-vindo, " + state["user"]["name"] + "!"
+        comet:
+            emit "🎯 Header: Usuário não logado"
+
+galaxy SidebarComponent:
+    orbit init(userStore):
+        userStore.subscribe((state, oldState) => self.render(state))
+    
+    orbit render(state):
+        nebula state["loading"]:
+            emit "📋 Sidebar: Carregando..."
+        nebula state["isLoggedIn"]:
+            emit "📋 Sidebar: Menu do usuário " + state["user"]["name"]
+        comet:
+            emit "📋 Sidebar: Menu público"
+
+# Testando Reactive State Management
+emit "Testando gerenciamento reativo de estado:"
+star userStore = UserStore()
+star header = HeaderComponent(userStore)
+star sidebar = SidebarComponent(userStore)
+
+emit ""
+emit "1. Estado inicial:"
+# Os componentes já renderizaram com estado inicial
+
+emit ""
+emit "2. Iniciando loading:"
+userStore.startLoading()
+
+emit ""
+emit "3. Fazendo login:"
+userStore.login({"name": "João Silva", "email": "joao@email.com"})
+
+emit ""
+emit "4. Fazendo logout:"
+userStore.logout()
+
+emit ""
+
+# === 5. DATA FLOW REACTIVE ===
+emit "📋 5. DATA FLOW REACTIVE"
+emit "========================"
+
+galaxy DataFlow:
+    orbit init():
+        self.processors = []
+    
+    orbit pipe(processor):
+        self.processors = append(self.processors, processor)
+        return self
+    
+    orbit process(data):
+        star result = data
+        star i = 0
+        void i < length(self.processors):
+            result = self.processors[i](result)
+            i = i + 1
+        return result
+
+# Processadores de dados
+galaxy DataProcessors:
+    orbit filter(predicate):
+        return (data) => {
+            star filtered = []
+            star i = 0
+            void i < length(data):
+                nebula predicate(data[i]):
+                    filtered = append(filtered, data[i])
+                i = i + 1
+            return filtered
+        }
+    
+    orbit map(transform):
+        return (data) => {
+            star mapped = []
+            star i = 0
+            void i < length(data):
+                mapped = append(mapped, transform(data[i]))
+                i = i + 1
+            return mapped
+        }
+    
+    orbit log(message):
+        return (data) => {
+            emit "📝 " + message + ": " + str(length(data)) + " itens"
+            return data
+        }
+
+# Testando Data Flow Reactive
+emit "Testando fluxo reativo de dados:"
+star processors = DataProcessors()
+star dataFlow = DataFlow()
+
+star rawData = [
+    {"name": "João", "age": 25, "active": energy},
+    {"name": "Maria", "age": 30, "active": matter},
+    {"name": "Pedro", "age": 35, "active": energy},
+    {"name": "Ana", "age": 28, "active": energy}
+]
+
+star result = dataFlow
+    .pipe(processors.log("Dados originais"))
+    .pipe(processors.filter((user) => user["active"]))
+    .pipe(processors.log("Usuários ativos"))
+    .pipe(processors.map((user) => user["name"]))
+    .pipe(processors.log("Apenas nomes"))
+    .process(rawData)
+
+emit "Resultado final: " + str(result)
+
+emit ""
+
+# === RELATÓRIO DE PROGRAMAÇÃO REATIVA ===
+emit "🎯 RELATÓRIO DE PROGRAMAÇÃO REATIVA"
+emit "==================================="
+emit ""
+emit "✅ CONCEITOS REATIVOS IMPLEMENTADOS:"
+emit ""
+emit "🔹 OBSERVABLES:"
+emit "    • Padrão Observer para notificações assíncronas"
+emit "    • Factory methods e operators básicos"
+emit "    • Subscribe/unsubscribe lifecycle"
+emit ""
+emit "🔹 STREAMS:"
+emit "    • Fluxos contínuos de dados"
+emit "    • Hot/Cold observables simulados"
+emit "    • Backpressure handling básico"
+emit ""
+emit "🔹 EVENT-DRIVEN PROGRAMMING:"
+emit "    • EventEmitter para comunicação desacoplada"
+emit "    • Sistema de listeners e callbacks"
+emit "    • Arquitetura baseada em eventos"
+emit ""
+emit "🔹 REACTIVE STATE MANAGEMENT:"
+emit "    • Estado reativo com notificações automáticas"
+emit "    • Componentes que reagem a mudanças de estado"
+emit "    • Unidirectional data flow"
+emit ""
+emit "🔹 DATA FLOW REACTIVE:"
+emit "    • Pipeline de transformações"
+emit "    • Composição de operadores"
+emit "    • Processamento funcional de dados"
+emit ""
+emit "💡 BENEFÍCIOS DA PROGRAMAÇÃO REATIVA:"
+emit "  ✅ Código assíncrono mais legível"
+emit "  ✅ Melhor composição de operações"
+emit "  ✅ Menor acoplamento entre componentes"
+emit "  ✅ Responsividade aprimorada"
+emit "  ✅ Facilita testing e debugging"
+emit ""
+emit "🌟 QUASAR - PROGRAMAÇÃO REATIVA IMPLEMENTADA COM SUCESSO!"

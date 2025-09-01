@@ -36,20 +36,32 @@ class VariableDeclarationNode extends ASTNode {
 }
 
 class FunctionDeclarationNode extends ASTNode {
-    constructor(name, params, body) {
+    constructor(name, params, body, accessModifier = 'public', isAbstract = false) {
         super();
         this.name = name;
         this.params = params;
         this.body = body;
+        this.accessModifier = accessModifier; // 'public', 'private', 'protected'
+        this.isAbstract = isAbstract;
     }
 }
 
 class ClassDeclarationNode extends ASTNode {
-    constructor(name, superclass, methods) {
+    constructor(name, superclass, methods, interfaces = [], isAbstract = false) {
         super();
         this.name = name;
         this.superclass = superclass;
         this.methods = methods;
+        this.interfaces = interfaces;
+        this.isAbstract = isAbstract;
+    }
+}
+
+class InterfaceDeclarationNode extends ASTNode {
+    constructor(name, methods) {
+        super();
+        this.name = name;
+        this.methods = methods; // Array de assinaturas de métodos
     }
 }
 
@@ -269,6 +281,7 @@ module.exports = {
     VariableDeclarationNode,
     FunctionDeclarationNode,
     ClassDeclarationNode,
+    InterfaceDeclarationNode,
     IfStatementNode,
     WhileStatementNode,
     ForStatementNode,

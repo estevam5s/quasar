@@ -10,6 +10,7 @@
     "start": "node index.js",
     "test": "node tests/run-tests.js",
     "repl": "node index.js",
+    "create-project": "node create-quasar-project.js",
     "examples": "make examples",
     "docs": "make docs"
   },

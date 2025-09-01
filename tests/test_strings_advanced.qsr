@@ -1,0 +1,180 @@
+# 🧪 Teste de Manipulação Avançada de Strings
+# Testando funções avançadas de string na linguagem Quasar
+
+emit "🚀 TESTE DE MANIPULAÇÃO AVANÇADA DE STRINGS"
+emit "============================================="
+emit ""
+
+# === 1. FUNÇÃO REPLACE ===
+emit "📋 1. FUNÇÃO REPLACE"
+emit "===================="
+
+star texto_original = "Hello World! Hello Universe!"
+star texto_substituido = replace(texto_original, "Hello", "Hi")
+emit "✓ replace('Hello World! Hello Universe!', 'Hello', 'Hi'): " + texto_substituido
+
+star numeros_texto = "123-456-789"
+star numeros_limpos = replace(numeros_texto, "-", "")
+emit "✓ replace('123-456-789', '-', ''): " + numeros_limpos
+
+star espacos_duplos = "Texto  com   espaços   duplos"
+star espacos_simples = replace(espacos_duplos, "  ", " ")
+emit "✓ Removendo espaços duplos: " + espacos_simples
+emit ""
+
+# === 2. FUNÇÃO SUBSTRING ===
+emit "📋 2. FUNÇÃO SUBSTRING"
+emit "======================"
+
+star frase_completa = "Programação em Quasar"
+star primeira_palavra = substring(frase_completa, 0, 11)
+star ultima_palavra = substring(frase_completa, 15, 21)
+star meio_texto = substring(frase_completa, 5, 15)
+
+emit "✓ substring('Programação em Quasar', 0, 11): " + primeira_palavra
+emit "✓ substring('Programação em Quasar', 15, 21): " + ultima_palavra
+emit "✓ substring('Programação em Quasar', 5, 15): " + meio_texto
+emit ""
+
+# === 3. FUNÇÃO CHARAT ===
+emit "📋 3. FUNÇÃO CHARAT"
+emit "=================="
+
+star palavra = "Quasar"
+star primeiro_char = charAt(palavra, 0)
+star ultimo_char = charAt(palavra, 5)
+star meio_char = charAt(palavra, 2)
+
+emit "✓ charAt('Quasar', 0): " + primeiro_char
+emit "✓ charAt('Quasar', 5): " + ultimo_char
+emit "✓ charAt('Quasar', 2): " + meio_char
+emit ""
+
+# === 4. FUNÇÃO INDEXOF ===
+emit "📋 4. FUNÇÃO INDEXOF"
+emit "==================="
+
+star texto_busca = "JavaScript e Python são linguagens populares"
+star pos_python = indexOf(texto_busca, "Python")
+star pos_java = indexOf(texto_busca, "Java")
+star pos_inexistente = indexOf(texto_busca, "Ruby")
+
+emit "✓ indexOf('...JavaScript e Python...', 'Python'): " + str(pos_python)
+emit "✓ indexOf('...JavaScript e Python...', 'Java'): " + str(pos_java)
+emit "✓ indexOf('...JavaScript e Python...', 'Ruby'): " + str(pos_inexistente)
+emit ""
+
+# === 5. FUNÇÃO TRIM ===
+emit "📋 5. FUNÇÃO TRIM"
+emit "================"
+
+star texto_com_espacos = "   Texto com espaços   "
+star texto_limpo = trim(texto_com_espacos)
+star texto_tabs = "\t\tTexto com tabs\t\t"
+star texto_tabs_limpo = trim(texto_tabs)
+
+emit "✓ trim('   Texto com espaços   '): '" + texto_limpo + "'"
+emit "✓ trim('\\t\\tTexto com tabs\\t\\t'): '" + texto_tabs_limpo + "'"
+emit ""
+
+# === 6. FUNÇÕES STARTSWITH E ENDSWITH ===
+emit "📋 6. STARTSWITH E ENDSWITH"
+emit "==========================="
+
+star arquivo = "documento.pdf"
+star url = "https://www.exemplo.com"
+star codigo = "function minhaFuncao() {}"
+
+star eh_pdf = startsWith(arquivo, "documento")
+star eh_https = startsWith(url, "https://")
+star termina_pdf = endsWith(arquivo, ".pdf")
+star termina_chaves = endsWith(codigo, "}")
+
+emit "✓ startsWith('documento.pdf', 'documento'): " + str(eh_pdf)
+emit "✓ startsWith('https://www.exemplo.com', 'https://'): " + str(eh_https)
+emit "✓ endsWith('documento.pdf', '.pdf'): " + str(termina_pdf)
+emit "✓ endsWith('function minhaFuncao() {}', '}'): " + str(termina_chaves)
+emit ""
+
+# === 7. FUNÇÕES PADSTART E PADEND ===
+emit "📋 7. PADSTART E PADEND"
+emit "======================"
+
+star numero = "42"
+star numero_zeros = padStart(numero, 5, "0")
+star numero_espacos = padStart(numero, 6, " ")
+star texto_pontos = padEnd("Loading", 10, ".")
+star texto_tracos = padEnd("Nome", 15, "-")
+
+emit "✓ padStart('42', 5, '0'): '" + numero_zeros + "'"
+emit "✓ padStart('42', 6, ' '): '" + numero_espacos + "'"
+emit "✓ padEnd('Loading', 10, '.'): '" + texto_pontos + "'"
+emit "✓ padEnd('Nome', 15, '-'): '" + texto_tracos + "'"
+emit ""
+
+# === 8. CASOS DE USO PRÁTICOS ===
+emit "📋 8. CASOS DE USO PRÁTICOS"
+emit "==========================="
+
+# Formatação de CPF
+star cpf_numeros = "12345678901"
+star cpf_formatado = substring(cpf_numeros, 0, 3) + "." + substring(cpf_numeros, 3, 6) + "." + substring(cpf_numeros, 6, 9) + "-" + substring(cpf_numeros, 9, 11)
+emit "✓ Formatação CPF: " + cpf_formatado
+
+# Validação de email simples
+star email = "usuario@exemplo.com"
+star tem_arroba = indexOf(email, "@") != -1
+star tem_ponto = indexOf(email, ".") != -1
+star email_valido = tem_arroba and tem_ponto
+emit "✓ Email válido (básico): " + str(email_valido)
+
+# Limpeza e formatação de texto
+star texto_sujo = "  TEXTO EM MAIÚSCULO COM ESPAÇOS  "
+star texto_processado = trim(replace(texto_sujo, "MAIÚSCULO", "minúsculo"))
+emit "✓ Texto processado: '" + texto_processado + "'"
+
+# Extrair extensão de arquivo
+star nome_arquivo = "relatorio-2024.xlsx"
+star pos_ponto = indexOf(nome_arquivo, ".")
+nebula pos_ponto != -1:
+    star extensao = substring(nome_arquivo, pos_ponto + 1, length(nome_arquivo))
+    emit "✓ Extensão do arquivo: " + extensao
+comet:
+    emit "✓ Arquivo sem extensão"
+
+# Padding para tabela
+star col1 = padEnd("Nome", 15, " ")
+star col2 = padEnd("Idade", 8, " ")
+star col3 = padEnd("Cidade", 12, " ")
+emit "✓ Cabeçalho tabela: |" + col1 + "|" + col2 + "|" + col3 + "|"
+
+star dados1 = padEnd("João", 15, " ")
+star dados2 = padEnd("25", 8, " ")
+star dados3 = padEnd("São Paulo", 12, " ")
+emit "✓ Linha tabela:     |" + dados1 + "|" + dados2 + "|" + dados3 + "|"
+emit ""
+
+# === RELATÓRIO FINAL ===
+emit "📊 RELATÓRIO DE STRINGS AVANÇADAS"
+emit "=================================="
+emit ""
+emit "✅ FUNCIONALIDADES TESTADAS:"
+emit "  • replace() - Substituição de substrings"
+emit "  • substring() - Extração de partes do texto"
+emit "  • charAt() - Acesso a caracteres individuais"
+emit "  • indexOf() - Busca de posições"
+emit "  • trim() - Remoção de espaços/tabs"
+emit "  • startsWith() - Verificação de prefixo"
+emit "  • endsWith() - Verificação de sufixo"
+emit "  • padStart() - Preenchimento à esquerda"
+emit "  • padEnd() - Preenchimento à direita"
+emit ""
+emit "🎯 CASOS DE USO CONFIRMADOS:"
+emit "  • Formatação de documentos (CPF)"
+emit "  • Validação básica de dados (email)"
+emit "  • Limpeza e processamento de texto"
+emit "  • Extração de informações (extensões)"
+emit "  • Formatação de tabelas e relatórios"
+emit ""
+emit "🌟 MANIPULAÇÃO AVANÇADA DE STRINGS IMPLEMENTADA!"
+emit "🎉 TESTE CONCLUÍDO!"

@@ -15,6 +15,7 @@ const TokenType = {
     STAR: 'STAR',           // Declarar variáveis (como let/var)
     ORBIT: 'ORBIT',         // Função
     GALAXY: 'GALAXY',       // Classe
+    INTERFACE: 'INTERFACE', // Interface
     NEBULA: 'NEBULA',       // If
     COMET: 'COMET',         // Else
     VOID: 'VOID',           // While
@@ -31,6 +32,10 @@ const TokenType = {
     SPACE: 'SPACE',         // None/null
     SELF: 'SELF',          // Self
     SUPER: 'SUPER',        // Super
+    PRIVATE: 'PRIVATE',    // Private
+    PROTECTED: 'PROTECTED', // Protected
+    PUBLIC: 'PUBLIC',      // Public
+    ABSTRACT: 'ABSTRACT',  // Abstract
 
     // Operadores
     PLUS: 'PLUS',

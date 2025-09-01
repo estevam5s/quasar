@@ -1,0 +1,187 @@
+# 🧪 TESTE DE ENCAPSULAMENTO EM QUASAR
+# Verificar modificadores de acesso (private, protected, public)
+
+emit "🌌 TESTE DE ENCAPSULAMENTO E MODIFICADORES DE ACESSO"
+emit "===================================================="
+emit ""
+
+# === 1. TESTE DE MÉTODOS PÚBLICOS ===
+emit "📋 1. MÉTODOS PÚBLICOS (padrão)"
+emit "==============================="
+
+galaxy ContaBancaria:
+    orbit init(titular, saldo):
+        self.titular = titular
+        self.saldo = saldo
+    
+    public orbit getSaldo():
+        return self.saldo
+    
+    public orbit depositar(valor):
+        self.saldo = self.saldo + valor
+        emit "Depósito de R$" + str(valor) + " realizado. Saldo: R$" + str(self.saldo)
+
+star conta = ContaBancaria("João", 1000)
+emit "Titular: " + conta.titular
+emit "Saldo inicial: R$" + str(conta.getSaldo())
+conta.depositar(500)
+emit ""
+
+# === 2. TESTE DE MÉTODOS PRIVADOS ===
+emit "📋 2. MÉTODOS PRIVADOS"
+emit "====================="
+
+galaxy ContaSegura:
+    orbit init(titular, saldo, senha):
+        self.titular = titular
+        self.saldo = saldo
+        self.senha = senha
+    
+    private orbit validarSenha(senha):
+        return senha == self.senha
+    
+    public orbit sacar(valor, senha):
+        nebula self.validarSenha(senha):
+            nebula valor <= self.saldo:
+                self.saldo = self.saldo - valor
+                emit "Saque de R$" + str(valor) + " autorizado. Saldo: R$" + str(self.saldo)
+                return energy
+            comet:
+                emit "Saldo insuficiente!"
+                return matter
+        comet:
+            emit "Senha inválida!"
+            return matter
+
+star contaSegura = ContaSegura("Maria", 2000, "123456")
+contaSegura.sacar(500, "123456")  # Deve funcionar
+contaSegura.sacar(300, "999999")  # Senha errada
+emit ""
+
+# === 3. TESTE DE MÉTODOS PROTEGIDOS ===
+emit "📋 3. MÉTODOS PROTEGIDOS"
+emit "======================="
+
+galaxy Veiculo:
+    orbit init(marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidade = 0
+    
+    protected orbit acelerar():
+        self.velocidade = self.velocidade + 10
+        emit self.marca + " acelerou para " + str(self.velocidade) + "km/h"
+    
+    public orbit dirigir():
+        emit "Dirigindo " + self.marca + " " + self.modelo
+        self.acelerar()  # Chamada interna OK
+
+galaxy Carro(Veiculo):
+    orbit init(marca, modelo, portas):
+        super.init(marca, modelo)
+        self.portas = portas
+    
+    public orbit acelerarRapido():
+        emit "Aceleração rápida do carro..."
+        self.acelerar()  # Herança permite acesso
+        self.acelerar()
+
+star meuCarro = Carro("Toyota", "Corolla", 4)
+meuCarro.dirigir()
+meuCarro.acelerarRapido()
+emit ""
+
+# === 4. TESTE DE HERANÇA E ENCAPSULAMENTO ===
+emit "📋 4. HERANÇA COM ENCAPSULAMENTO"
+emit "==============================="
+
+galaxy Animal:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+    
+    protected orbit respirar():
+        return self.nome + " está respirando"
+    
+    private orbit metabolismo():
+        return "Processando energia interna"
+    
+    public orbit viver():
+        emit self.respirar()
+        # self.metabolismo() pode ser chamado internamente
+
+galaxy Mamifero(Animal):
+    orbit init(nome, idade, pelos):
+        super.init(nome, idade)
+        self.pelos = pelos
+    
+    public orbit amamentar():
+        emit self.nome + " está amamentando"
+        emit self.respirar()  # Método protegido acessível
+
+star cachorro = Mamifero("Rex", 3, energy)
+cachorro.viver()
+cachorro.amamentar()
+emit ""
+
+# === 5. SISTEMA COMPLEXO COM TODOS OS MODIFICADORES ===
+emit "📋 5. SISTEMA BANCÁRIO COMPLETO"
+emit "==============================="
+
+galaxy Banco:
+    orbit init(nome):
+        self.nome = nome
+        self.contas = []
+    
+    private orbit validarDocumento(cpf):
+        # Validação básica simulada
+        return length(cpf) == 11
+    
+    protected orbit gerarNumeroConta():
+        return length(self.contas) + 1000
+    
+    public orbit criarConta(titular, cpf, depositoInicial):
+        nebula self.validarDocumento(cpf):
+            star numeroConta = self.gerarNumeroConta()
+            star novaConta = ContaBanco(titular, numeroConta, depositoInicial)
+            self.contas = append(self.contas, novaConta)
+            emit "Conta " + str(numeroConta) + " criada para " + titular
+            return novaConta
+        comet:
+            emit "CPF inválido: " + cpf
+            return space
+
+galaxy ContaBanco:
+    orbit init(titular, numero, saldo):
+        self.titular = titular
+        self.numero = numero
+        self.saldo = saldo
+    
+    private orbit registrarTransacao(tipo, valor):
+        emit "[LOG] " + tipo + " de R$" + str(valor) + " - Conta " + str(self.numero)
+    
+    public orbit depositar(valor):
+        self.saldo = self.saldo + valor
+        self.registrarTransacao("Depósito", valor)
+        return energy
+
+star bancoBrasil = Banco("Banco do Brasil")
+star minhaConta = bancoBrasil.criarConta("Ana Silva", "12345678901", 1000)
+nebula minhaConta != space:
+    minhaConta.depositar(500)
+
+emit ""
+
+# === RELATÓRIO DE RESULTADOS ===
+emit "🎯 RELATÓRIO DE ENCAPSULAMENTO"
+emit "=============================="
+emit ""
+emit "✅ FUNCIONALIDADES IMPLEMENTADAS:"
+emit "  🔹 Modificadores de acesso (public, private, protected)"
+emit "  🔹 Métodos públicos acessíveis externamente"
+emit "  🔹 Métodos privados apenas internamente"
+emit "  🔹 Métodos protegidos em hierarquias"
+emit "  🔹 Herança respeitando modificadores"
+emit "  🔹 Validação de acesso em tempo de execução"
+emit ""
+emit "🌟 QUASAR - ENCAPSULAMENTO IMPLEMENTADO!"

@@ -1,0 +1,89 @@
+emit "🌌 PROGRAMAÇÃO FUNCIONAL BÁSICA EM QUASAR"
+emit "========================================"
+emit ""
+
+# Map function
+galaxy Mapper:
+    orbit map(array, transformer):
+        star result = []
+        star i = 0
+        void i < length(array):
+            result = append(result, transformer.transform(array[i]))
+            i = i + 1
+        return result
+
+# Filter function  
+galaxy Filter:
+    orbit filter(array, predicate):
+        star result = []
+        star i = 0
+        void i < length(array):
+            nebula predicate.test(array[i]):
+                result = append(result, array[i])
+            i = i + 1
+        return result
+
+# Transformador que dobra valores
+galaxy Doubler:
+    orbit transform(x):
+        return x * 2
+
+# Predicado para números pares
+galaxy EvenChecker:
+    orbit test(x):
+        return x % 2 == 0
+
+# Testando conceitos funcionais
+star numbers = [1, 2, 3, 4, 5]
+star mapper = Mapper()
+star filter = Filter()
+star doubler = Doubler()
+star evenChecker = EvenChecker()
+
+emit "Array original: " + str(numbers)
+
+star doubled = mapper.map(numbers, doubler)
+emit "Números dobrados: " + str(doubled)
+
+star evens = filter.filter(numbers, evenChecker)
+emit "Números pares: " + str(evens)
+
+# Option/Maybe pattern
+galaxy Option:
+    orbit init(value):
+        self.value = value
+        self.hasValue = value != space
+    
+    orbit map(transformer):
+        nebula self.hasValue:
+            return Option(transformer.transform(self.value))
+        return Option(space)
+    
+    orbit getOrElse(defaultValue):
+        nebula self.hasValue:
+            return self.value
+        return defaultValue
+
+# Safe division
+galaxy SafeDivider:
+    orbit divide(a, b):
+        nebula b != 0:
+            return Option(a / b)
+        return Option(space)
+
+star divider = SafeDivider()
+star result1 = divider.divide(10, 2).map(doubler)
+star result2 = divider.divide(10, 0).map(doubler)
+
+emit "10 ÷ 2 e dobrar: " + str(result1.getOrElse("erro"))
+emit "10 ÷ 0 e dobrar: " + str(result2.getOrElse("erro"))
+
+emit ""
+emit "✅ PROGRAMAÇÃO FUNCIONAL BÁSICA:"
+emit "  • Map implementado"
+emit "  • Filter implementado"  
+emit "  • Option/Maybe pattern"
+emit "  • Higher-order functions"
+emit "  • Safe operations"
+emit ""
+emit "🌟 QUASAR - CONCEITOS FUNCIONAIS IMPLEMENTADOS!"

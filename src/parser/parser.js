@@ -10,6 +10,7 @@ const {
     VariableDeclarationNode,
     FunctionDeclarationNode,
     ClassDeclarationNode,
+    InterfaceDeclarationNode,
     IfStatementNode,
     WhileStatementNode,
     ForStatementNode,
@@ -67,7 +68,12 @@ class Parser {
     statement() {
         if (this.match(TokenType.STAR)) return this.variableDeclaration();
         if (this.match(TokenType.ORBIT)) return this.functionDeclaration();
+        if (this.match(TokenType.ABSTRACT)) {
+            this.consume(TokenType.GALAXY, "Expected 'galaxy' after 'abstract'");
+            return this.classDeclaration(true);
+        }
         if (this.match(TokenType.GALAXY)) return this.classDeclaration();
+        if (this.match(TokenType.INTERFACE)) return this.interfaceDeclaration();
         if (this.match(TokenType.NEBULA)) return this.ifStatement();
         if (this.match(TokenType.VOID)) return this.whileStatement();
         if (this.match(TokenType.SPIN)) return this.forStatement();
@@ -113,7 +119,7 @@ class Parser {
         return new FunctionDeclarationNode(name, params, body);
     }
 
-    classDeclaration() {
+    classDeclaration(isAbstract = false) {
         const name = this.consume(TokenType.IDENTIFIER, "Expected class name");
         
         let superclass = null;
@@ -129,8 +135,29 @@ class Parser {
         
         const methods = [];
         while (!this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+            let accessModifier = 'public';
+            let isMethodAbstract = false;
+            
+            // Check for access modifiers and abstract
+            if (this.match(TokenType.ABSTRACT)) {
+                isMethodAbstract = true;
+            }
+            
+            if (this.match(TokenType.PRIVATE)) {
+                accessModifier = 'private';
+            } else if (this.match(TokenType.PROTECTED)) {
+                accessModifier = 'protected';
+            } else if (this.match(TokenType.PUBLIC)) {
+                accessModifier = 'public';
+            }
+            
             if (this.match(TokenType.ORBIT)) {
-                methods.push(this.functionDeclaration());
+                const method = isMethodAbstract ? 
+                    this.abstractMethodDeclaration() : 
+                    this.functionDeclaration();
+                method.accessModifier = accessModifier;
+                method.isAbstract = isMethodAbstract;
+                methods.push(method);
             } else {
                 throw new Error("Expected method declaration in class");
             }
@@ -139,7 +166,57 @@ class Parser {
         
         this.consume(TokenType.DEDENT, "Expected dedent after class body");
         
-        return new ClassDeclarationNode(name, superclass, methods);
+        return new ClassDeclarationNode(name, superclass, methods, [], isAbstract);
+    }
+    
+    abstractMethodDeclaration() {
+        const name = this.consume(TokenType.IDENTIFIER, "Expected method name");
+        this.consume(TokenType.LEFT_PAREN, "Expected '(' after method name");
+        
+        const params = [];
+        if (!this.check(TokenType.RIGHT_PAREN)) {
+            do {
+                params.push(this.consume(TokenType.IDENTIFIER, "Expected parameter name"));
+            } while (this.match(TokenType.COMMA));
+        }
+        
+        this.consume(TokenType.RIGHT_PAREN, "Expected ')' after parameters");
+        
+        // Abstract methods don't have body
+        return new FunctionDeclarationNode(name, params, null, 'public', true);
+    }
+
+    interfaceDeclaration() {
+        const name = this.consume(TokenType.IDENTIFIER, "Expected interface name");
+        this.consume(TokenType.COLON, "Expected ':' after interface name");
+        
+        this.skipNewlines();
+        this.consume(TokenType.INDENT, "Expected indented block after interface declaration");
+        
+        const methods = [];
+        while (!this.check(TokenType.DEDENT) && !this.isAtEnd()) {
+            if (this.match(TokenType.ORBIT)) {
+                const methodName = this.consume(TokenType.IDENTIFIER, "Expected method name");
+                this.consume(TokenType.LEFT_PAREN, "Expected '(' after method name");
+                
+                const params = [];
+                if (!this.check(TokenType.RIGHT_PAREN)) {
+                    do {
+                        params.push(this.consume(TokenType.IDENTIFIER, "Expected parameter name"));
+                    } while (this.match(TokenType.COMMA));
+                }
+                
+                this.consume(TokenType.RIGHT_PAREN, "Expected ')' after parameters");
+                methods.push({name: methodName, params: params});
+            } else {
+                throw new Error("Expected method signature in interface");
+            }
+            this.skipNewlines();
+        }
+        
+        this.consume(TokenType.DEDENT, "Expected dedent after interface body");
+        
+        return new InterfaceDeclarationNode(name, methods);
     }
 
     ifStatement() {
@@ -496,7 +573,9 @@ class Parser {
         }
         
         if (this.match(TokenType.SUPER)) {
-            return new IdentifierNode(this.previous());
+            this.consume(TokenType.DOT, "Expected '.' after 'super'");
+            const method = this.consume(TokenType.IDENTIFIER, "Expected method name after 'super.'");
+            return new SuperExpressionNode(method, []);
         }
         
         if (this.match(TokenType.IDENTIFIER)) {

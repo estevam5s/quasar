@@ -950,6 +950,636 @@ node index.js main.qsr
         console.log(colorize('\n🌟 Bom desenvolvimento com Quasar! 🌟\n', 'magenta'));
     }
 
+    // Métodos de geração de arquivos específicos
+    generateAPIFiles() {
+        // Criar estrutura de API
+        this.createDir('src/routes');
+        this.createDir('src/middleware');
+        this.createDir('src/models');
+        this.createDir('src/controllers');
+        this.createDir('src/utils');
+
+        // Arquivo de rotas
+        this.writeFile('src/routes/api_router.qsr', `# 🛣️ Roteador da API
+
+star rotas = {
+    "GET": {
+        "/api/health": "health_check",
+        "/api/users": "get_users",
+        "/api/users/{id}": "get_user"
+    },
+    "POST": {
+        "/api/users": "create_user"
+    },
+    "PUT": {
+        "/api/users/{id}": "update_user"
+    },
+    "DELETE": {
+        "/api/users/{id}": "delete_user"
+    }
+}
+
+orbit registrar_rotas():
+    emit "📝 Registrando rotas da API..."
+    
+orbit health_check():
+    return {
+        "status": "ok",
+        "timestamp": "2024-01-01T00:00:00Z",
+        "version": "1.0.0"
+    }
+
+orbit get_users():
+    return [
+        {"id": 1, "name": "João", "email": "joao@example.com"},
+        {"id": 2, "name": "Maria", "email": "maria@example.com"}
+    ]
+
+orbit get_user(id):
+    return {"id": id, "name": "Usuário " + str(id), "email": "user" + str(id) + "@example.com"}
+
+orbit create_user(data):
+    emit "🆕 Criando novo usuário..."
+    return {"id": 3, "name": data["name"], "email": data["email"], "created": energy}
+
+orbit update_user(id, data):
+    emit "✏️ Atualizando usuário " + str(id)
+    return {"id": id, "name": data["name"], "email": data["email"], "updated": energy}
+
+orbit delete_user(id):
+    emit "🗑️ Removendo usuário " + str(id)
+    return {"deleted": energy, "id": id}`);
+
+        // Middleware CORS
+        this.writeFile('src/middleware/cors_middleware.qsr', `# 🌐 Middleware CORS
+
+star cors_config = {
+    "origin": "*",
+    "methods": ["GET", "POST", "PUT", "DELETE"],
+    "headers": ["Content-Type", "Authorization"]
+}
+
+orbit configurar():
+    emit "🔧 Configurando CORS..."
+    emit "   Origin: " + cors_config["origin"]
+    emit "   Methods: " + str(cors_config["methods"])
+    emit "   Headers: " + str(cors_config["headers"])
+
+orbit aplicar_cors(request, response):
+    response["Access-Control-Allow-Origin"] = cors_config["origin"]
+    response["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE"
+    response["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    return response`);
+
+        // Modelo de usuário
+        this.writeFile('src/models/user.qsr', `# 👤 Modelo de Usuário
+
+galaxy User:
+    orbit init(id, name, email):
+        self.id = id
+        self.name = name
+        self.email = email
+        self.created_at = "2024-01-01T00:00:00Z"
+        self.updated_at = "2024-01-01T00:00:00Z"
+    
+    orbit to_dict():
+        return {
+            "id": self.id,
+            "name": self.name,
+            "email": self.email,
+            "created_at": self.created_at,
+            "updated_at": self.updated_at
+        }
+    
+    orbit validate():
+        nebula length(self.name) < 2:
+            return matter
+        nebula "@" not in self.email:
+            return matter
+        return energy
+
+orbit create_user(data):
+    star user = User(data["id"], data["name"], data["email"])
+    nebula user.validate():
+        return user
+    comet:
+        return space
+
+orbit find_user_by_id(id):
+    return User(id, "User " + str(id), "user" + str(id) + "@example.com")`);
+    }
+
+    generateDataAnalysisFiles() {
+        // Criar estrutura de análise de dados
+        this.createDir('src/analysis');
+        this.createDir('src/data');
+        this.createDir('src/visualization');
+        this.createDir('src/utils');
+        this.createDir('data/raw');
+        this.createDir('data/processed');
+        this.createDir('reports');
+
+        // Carregador de dados
+        this.writeFile('src/data/data_loader.qsr', `# 📂 Carregador de Dados
+
+orbit carregar_csv(caminho):
+    emit "📄 Carregando arquivo: " + caminho
+    
+    # Simulação de dados de vendas
+    nebula "vendas" in caminho:
+        return [
+            {"id": 1, "produto": "Notebook", "valor": 2500.00, "mes": "2024-01", "categoria": "Eletrônicos"},
+            {"id": 2, "produto": "Mouse", "valor": 50.00, "mes": "2024-01", "categoria": "Acessórios"},
+            {"id": 3, "produto": "Teclado", "valor": 150.00, "mes": "2024-02", "categoria": "Acessórios"},
+            {"id": 4, "produto": "Monitor", "valor": 800.00, "mes": "2024-02", "categoria": "Eletrônicos"},
+            {"id": 5, "produto": "Smartphone", "valor": 1200.00, "mes": "2024-03", "categoria": "Eletrônicos"}
+        ]
+    
+    return []
+
+orbit validar_dados(dados):
+    nebula length(dados) == 0:
+        emit "⚠️ Aviso: Dataset vazio"
+        return matter
+    
+    emit "✅ Dados válidos: " + str(length(dados)) + " registros"
+    return energy`);
+
+        // Processador de dados
+        this.writeFile('src/data/data_processor.qsr', `# ⚙️ Processador de Dados
+
+orbit limpar_dados(dados):
+    emit "🧹 Limpando dados..."
+    star dados_limpos = []
+    star i = 0
+    
+    void i < length(dados):
+        star registro = dados[i]
+        nebula registro["valor"] > 0:
+            dados_limpos.append(registro)
+        i = i + 1
+    
+    emit "✅ Dados limpos: " + str(length(dados_limpos)) + "/" + str(length(dados)) + " registros válidos"
+    return dados_limpos
+
+orbit agregar_vendas_por_mes(dados):
+    emit "📊 Agregando vendas por mês..."
+    star agregado = {}
+    star i = 0
+    
+    void i < length(dados):
+        star registro = dados[i]
+        star mes = registro["mes"]
+        
+        nebula mes not in agregado:
+            agregado[mes] = {"total": 0, "quantidade": 0}
+        
+        agregado[mes]["total"] = agregado[mes]["total"] + registro["valor"]
+        agregado[mes]["quantidade"] = agregado[mes]["quantidade"] + 1
+        i = i + 1
+    
+    return agregado`);
+
+        // Análise estatística
+        this.writeFile('src/analysis/statistics.qsr', `# 📈 Análises Estatísticas
+
+orbit calcular_estatisticas(dados):
+    emit "📈 Calculando estatísticas descritivas..."
+    
+    star valores = []
+    star total = 0
+    star i = 0
+    
+    void i < length(dados):
+        star valor = dados[i]["valor"]
+        valores.append(valor)
+        total = total + valor
+        i = i + 1
+    
+    star media = total / length(dados)
+    star maior = encontrar_maximo(valores)
+    star menor = encontrar_minimo(valores)
+    
+    return {
+        "total": total,
+        "media": media,
+        "media_mensal": total / 12,
+        "maior_venda": maior,
+        "menor_venda": menor
+    }
+
+orbit encontrar_maximo(lista):
+    star maximo = lista[0]
+    star i = 1
+    
+    void i < length(lista):
+        nebula lista[i] > maximo:
+            maximo = lista[i]
+        i = i + 1
+    
+    return maximo
+
+orbit encontrar_minimo(lista):
+    star minimo = lista[0]
+    star i = 1
+    
+    void i < length(lista):
+        nebula lista[i] < minimo:
+            minimo = lista[i]
+        i = i + 1
+    
+    return minimo`);
+
+        // Dados de exemplo
+        this.writeFile('data/raw/vendas.csv', `id,produto,valor,mes,categoria
+1,Notebook,2500.00,2024-01,Eletrônicos
+2,Mouse,50.00,2024-01,Acessórios
+3,Teclado,150.00,2024-02,Acessórios
+4,Monitor,800.00,2024-02,Eletrônicos
+5,Smartphone,1200.00,2024-03,Eletrônicos`);
+    }
+
+    generateGameFiles() {
+        // Criar estrutura do jogo
+        this.createDir('src/game');
+        this.createDir('src/entities');
+        this.createDir('src/systems');
+        this.createDir('src/scenes');
+        this.createDir('src/utils');
+        this.createDir('assets/sprites');
+        this.createDir('assets/sounds');
+
+        // Engine do jogo
+        this.writeFile('src/game/engine.qsr', `# ⚙️ Game Engine Core
+
+galaxy GameEngine:
+    orbit init(config):
+        self.config = config
+        self.running = energy
+        self.delta_time = 0.016  # ~60 FPS
+        self.total_time = 0
+        
+        emit "⚙️ GameEngine inicializado"
+        emit "   Título: " + config["titulo"]
+        emit "   Resolução: " + str(config["largura"]) + "x" + str(config["altura"])
+    
+    orbit update(delta):
+        self.delta_time = delta
+        self.total_time = self.total_time + delta
+    
+    orbit is_running():
+        return self.running
+    
+    orbit shutdown():
+        self.running = matter
+        emit "🛑 GameEngine desligado"
+    
+    orbit get_fps():
+        nebula self.delta_time > 0:
+            return 1.0 / self.delta_time
+        return 0`);
+
+        // Sistema de renderização
+        this.writeFile('src/game/renderer.qsr', `# 🖼️ Sistema de Renderização
+
+galaxy Renderer:
+    orbit init(width, height):
+        self.width = width
+        self.height = height
+        self.background_color = {"r": 0, "g": 0, "b": 0}
+        self.draw_calls = 0
+        
+        emit "🖼️ Renderer inicializado: " + str(width) + "x" + str(height)
+    
+    orbit clear():
+        self.draw_calls = 0
+    
+    orbit present():
+        pass
+    
+    orbit draw_rect(x, y, width, height, color):
+        self.draw_calls = self.draw_calls + 1
+    
+    orbit draw_text(text, x, y):
+        self.draw_calls = self.draw_calls + 1`);
+
+        // Entidade do jogador
+        this.writeFile('src/entities/player.qsr', `# 🚀 Entidade do Jogador
+
+galaxy Player:
+    orbit init(x, y):
+        self.x = x
+        self.y = y
+        self.health = 100
+        self.speed = 5
+        self.size = 16
+        self.alive = energy
+        
+        emit "🚀 Jogador criado em (" + str(x) + ", " + str(y) + ")"
+    
+    orbit update(input_manager):
+        nebula not self.alive:
+            return
+        
+        nebula input_manager.key_held("LEFT"):
+            self.x = self.x - self.speed
+        
+        nebula input_manager.key_held("RIGHT"):
+            self.x = self.x + self.speed
+        
+        nebula input_manager.key_held("UP"):
+            self.y = self.y - self.speed
+        
+        nebula input_manager.key_held("DOWN"):
+            self.y = self.y + self.speed
+    
+    orbit render(renderer):
+        nebula self.alive:
+            renderer.draw_rect(self.x, self.y, self.size, self.size, {"r": 0, "g": 255, "b": 0})
+    
+    orbit take_damage(amount):
+        self.health = self.health - amount
+        nebula self.health <= 0:
+            self.health = 0
+            self.alive = matter
+            emit "💀 Jogador morreu!"
+        comet:
+            emit "💔 Jogador tomou " + str(amount) + " de dano! Vida: " + str(self.health)`);
+    }
+
+    generateFullStackFiles() {
+        // Criar estrutura full-stack
+        this.createDir('frontend/src/components');
+        this.createDir('frontend/src/pages');
+        this.createDir('frontend/src/services');
+        this.createDir('backend/src/api');
+        this.createDir('backend/src/models');
+        this.createDir('backend/src/services');
+        this.createDir('shared/types');
+        this.createDir('database');
+
+        // Backend server
+        this.writeFile('backend/src/api/server.qsr', `# ⚙️ Servidor Backend
+
+galaxy BackendServer:
+    orbit init(config):
+        self.config = config
+        self.routes = {}
+        
+        emit "⚙️ BackendServer configurado"
+        self.setup_routes()
+    
+    orbit setup_routes():
+        self.routes["/api/users"] = self.get_users
+        self.routes["/api/posts"] = self.get_posts
+        
+        emit "🛣️ Rotas configuradas: " + str(length(self.routes))
+    
+    orbit start():
+        emit "🚀 Servidor iniciado em http://" + self.config["host"] + ":" + str(self.config["porta"])
+    
+    orbit get_users(request):
+        return {
+            "success": energy,
+            "data": [
+                {"id": 1, "name": "João Silva", "email": "joao@example.com"},
+                {"id": 2, "name": "Maria Santos", "email": "maria@example.com"}
+            ]
+        }
+    
+    orbit get_posts(request):
+        return {
+            "success": energy,
+            "data": [
+                {"id": 1, "title": "Primeiro Post", "content": "Conteúdo do primeiro post"},
+                {"id": 2, "title": "Segundo Post", "content": "Conteúdo do segundo post"}
+            ]
+        }`);
+
+        // Frontend app
+        this.writeFile('frontend/src/app.qsr', `# 🖥️ Aplicação Frontend
+
+galaxy FrontendApp:
+    orbit init(config):
+        self.config = config
+        self.state = {}
+        
+        emit "🖥️ FrontendApp configurado"
+        self.initialize_state()
+    
+    orbit initialize_state():
+        self.state["user"] = space
+        self.state["authenticated"] = matter
+        self.state["posts"] = []
+        
+        emit "📊 Estado inicial configurado"
+    
+    orbit start():
+        emit "🚀 Frontend iniciado em http://localhost:" + str(self.config["porta"])
+        self.render_app()
+    
+    orbit render_app():
+        emit "🎨 Renderizando aplicação..."
+        emit "📄 Carregando componentes..."
+        emit "🏠 Página inicial carregada"
+    
+    orbit load_data():
+        emit "📡 Carregando dados da API..."
+        # Simulação de carregamento de dados
+        self.state["posts"] = [
+            {"id": 1, "title": "Post 1", "content": "Conteúdo 1"},
+            {"id": 2, "title": "Post 2", "content": "Conteúdo 2"}
+        ]
+        emit "✅ Dados carregados: " + str(length(self.state["posts"])) + " posts"`);
+
+        // Database manager
+        this.writeFile('database/db_manager.qsr', `# 🗄️ Gerenciador de Banco de Dados
+
+galaxy DatabaseManager:
+    orbit init():
+        self.connection = space
+        self.tables = []
+        
+        emit "🗄️ DatabaseManager inicializado"
+    
+    orbit initialize():
+        emit "🔌 Conectando ao banco de dados..."
+        self.connection = {
+            "host": "localhost",
+            "database": "${this.projectName.toLowerCase()}",
+            "user": "quasar_user",
+            "connected": energy
+        }
+        
+        emit "✅ Conectado ao banco: " + self.connection["database"]
+        self.create_tables()
+    
+    orbit create_tables():
+        emit "📋 Criando tabelas..."
+        
+        # Simular criação de tabelas
+        self.tables.append("users")
+        self.tables.append("posts")
+        
+        emit "✅ Tabelas criadas: " + str(self.tables)
+    
+    orbit query(sql):
+        emit "📊 Executando query: " + sql
+        
+        nebula "SELECT * FROM users" in sql:
+            return [
+                {"id": 1, "name": "João Silva", "email": "joao@example.com"},
+                {"id": 2, "name": "Maria Santos", "email": "maria@example.com"}
+            ]
+        
+        return []`);
+    }
+
+    // Métodos de recursos extras (features)
+    async addLinting() {
+        this.createDir('.quasar');
+        this.writeFile('.quasar/lint-config.qsr', `# 🔍 Configurações de Linting
+star lint_rules = {
+    "max_line_length": 100,
+    "indent_size": 4,
+    "check_unused_vars": energy,
+    "check_syntax": energy
+}
+
+orbit validate_code(file_path):
+    emit "🔍 Validando código: " + file_path
+    return energy`);
+
+        console.log(colorize('✅ Linting configurado', 'green'));
+    }
+
+    async addGitHooks() {
+        this.createDir('.git/hooks');
+        this.writeFile('.git/hooks/pre-commit', `#!/bin/sh
+# Pre-commit hook para projetos Quasar
+echo "🔍 Executando verificações pre-commit..."
+npm run lint
+echo "✅ Verificações concluídas"`);
+
+        console.log(colorize('✅ Git hooks adicionados', 'green'));
+    }
+
+    async addDocker() {
+        this.writeFile('Dockerfile', `# Dockerfile para projeto Quasar
+FROM node:16-alpine
+
+WORKDIR /app
+COPY . .
+
+RUN npm install
+EXPOSE 3000
+
+CMD ["npm", "start"]`);
+
+        this.writeFile('docker-compose.yml', `version: '3.8'
+services:
+  quasar-app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development`);
+
+        console.log(colorize('✅ Docker configurado', 'green'));
+    }
+
+    async addCICD() {
+        this.createDir('.github/workflows');
+        this.writeFile('.github/workflows/ci.yml', `name: Quasar CI/CD
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Setup Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '16'
+    - run: npm install
+    - run: npm test`);
+
+        console.log(colorize('✅ CI/CD configurado', 'green'));
+    }
+
+    async addDocumentation() {
+        this.createDir('docs');
+        this.writeFile('docs/API.md', `# ${this.projectName} - Documentação da API
+
+## Visão Geral
+Este documento descreve a API do projeto ${this.projectName}.
+
+## Endpoints
+- GET /api/health - Health check
+- GET /api/data - Obter dados`);
+
+        console.log(colorize('✅ Documentação adicionada', 'green'));
+    }
+
+    async addLogging() {
+        this.createDir('logs');
+        this.writeFile('src/utils/logger.qsr', `# 📝 Sistema de Logging
+
+galaxy Logger:
+    orbit init(level):
+        self.level = level
+        self.log_file = "logs/app.log"
+    
+    orbit info(message):
+        emit "[INFO] " + message
+    
+    orbit error(message):
+        emit "[ERROR] " + message
+    
+    orbit debug(message):
+        nebula self.level == "debug":
+            emit "[DEBUG] " + message`);
+
+        console.log(colorize('✅ Sistema de logging adicionado', 'green'));
+    }
+
+    async addDatabase() {
+        this.createDir('database');
+        this.writeFile('database/schema.sql', `-- Schema do banco de dados para ${this.projectName}
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);`);
+
+        this.writeFile('src/database/connection.qsr', `# 🗄️ Conexão com Banco de Dados
+
+galaxy DatabaseConnection:
+    orbit init():
+        self.connected = matter
+    
+    orbit connect():
+        emit "🔌 Conectando ao banco de dados..."
+        self.connected = energy
+        emit "✅ Conectado com sucesso!"
+    
+    orbit query(sql):
+        nebula not self.connected:
+            emit "❌ Banco não conectado"
+            return space
+        
+        emit "🔍 Executando: " + sql
+        return []`);
+
+        console.log(colorize('✅ Banco de dados configurado', 'green'));
+    }
+
     // Método principal
     async run() {
         try {
@@ -972,4 +1602,3 @@ if (require.main === module) {
 }
 
 module.exports = QuasarProjectGenerator;
-`;

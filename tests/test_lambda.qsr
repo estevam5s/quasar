@@ -1,0 +1,153 @@
+# 🧪 Teste de Funções Lambda/Anônimas
+# Testando funções anônimas na linguagem Quasar
+
+emit "🚀 TESTE DE FUNÇÕES LAMBDA/ANÔNIMAS"
+emit "===================================="
+emit ""
+
+# === 1. LAMBDAS BÁSICAS ===
+emit "📋 1. LAMBDAS BÁSICAS"
+emit "===================="
+
+# Lambda simples que dobra um número
+star dobrar = (x) => x * 2
+star resultado_dobrar = dobrar(5)
+emit "✓ Lambda dobrar(5): " + str(resultado_dobrar)
+
+# Lambda que soma dois números
+star somar_lambda = (a, b) => a + b
+star resultado_soma = somar_lambda(10, 15)
+emit "✓ Lambda soma(10, 15): " + str(resultado_soma)
+
+# Lambda sem parâmetros
+star obter_pi = () => 3.14159
+star pi_valor = obter_pi()
+emit "✓ Lambda sem params: " + str(pi_valor)
+
+# Lambda com string
+star saudar = (nome) => "Olá, " + nome + "!"
+star saudacao = saudar("Lambda")
+emit "✓ Lambda com string: " + saudacao
+emit ""
+
+# === 2. LAMBDAS COMO ARGUMENTOS ===
+emit "📋 2. LAMBDAS COMO ARGUMENTOS"
+emit "=========================="
+
+# Função que aplica uma lambda a dois números
+orbit aplicar_operacao(a, b, operacao):
+    return operacao(a, b)
+
+# Usar lambdas como argumentos
+star soma_resultado = aplicar_operacao(8, 7, (x, y) => x + y)
+star mult_resultado = aplicar_operacao(6, 4, (x, y) => x * y)
+star div_resultado = aplicar_operacao(20, 4, (x, y) => x / y)
+
+emit "✓ Lambda soma como argumento: " + str(soma_resultado)
+emit "✓ Lambda multiplicação: " + str(mult_resultado) 
+emit "✓ Lambda divisão: " + str(div_resultado)
+emit ""
+
+# === 3. LAMBDAS PARA PROCESSAMENTO DE LISTAS ===
+emit "📋 3. LAMBDAS COM LISTAS"
+emit "======================"
+
+# Função map simulada que aceita lambda
+orbit map_com_lambda(lista, func_lambda):
+    star resultado = []
+    star i = 0
+    void i < length(lista):
+        star novo_valor = func_lambda(lista[i])
+        resultado = append(resultado, novo_valor)
+        i = i + 1
+    return resultado
+
+# Função filter simulada com lambda
+orbit filter_com_lambda(lista, predicado_lambda):
+    star resultado = []
+    star i = 0
+    void i < length(lista):
+        nebula predicado_lambda(lista[i]):
+            resultado = append(resultado, lista[i])
+        i = i + 1
+    return resultado
+
+star numeros = [1, 2, 3, 4, 5]
+emit "Lista original: " + str(numeros)
+
+# Aplicar lambdas com map
+star quadrados = map_com_lambda(numeros, (n) => n * n)
+star dobrados = map_com_lambda(numeros, (n) => n * 2)
+star strings = map_com_lambda(numeros, (n) => "num_" + str(n))
+
+emit "✓ Quadrados: " + str(quadrados)
+emit "✓ Dobrados: " + str(dobrados)
+emit "✓ Strings: " + str(strings)
+
+# Aplicar lambdas com filter
+star pares = filter_com_lambda(numeros, (n) => n % 2 == 0)
+star maiores_que_3 = filter_com_lambda(numeros, (n) => n > 3)
+
+emit "✓ Pares: " + str(pares)
+emit "✓ Maiores que 3: " + str(maiores_que_3)
+emit ""
+
+# === 4. LAMBDAS ANINHADAS ===
+emit "📋 4. LAMBDAS ANINHADAS"
+emit "======================"
+
+# Lambda que retorna outra lambda
+orbit criar_multiplicador(fator):
+    return (x) => x * fator
+
+star multiplicar_por_3 = criar_multiplicador(3)
+star multiplicar_por_5 = criar_multiplicador(5)
+
+star resultado_3 = multiplicar_por_3(10)
+star resultado_5 = multiplicar_por_5(7)
+
+emit "✓ Multiplicar 10 por 3: " + str(resultado_3)
+emit "✓ Multiplicar 7 por 5: " + str(resultado_5)
+emit ""
+
+# === 5. LAMBDAS CONDICIONAIS ===
+emit "📋 5. LAMBDAS CONDICIONAIS"
+emit "========================="
+
+# Lambda simples para classificar números
+star eh_positivo = (n) => n > 0
+star eh_par_lambda = (n) => n % 2 == 0
+
+star teste_positivo = eh_positivo(5)
+star teste_negativo = eh_positivo(-3)
+star teste_par = eh_par_lambda(8)
+star teste_impar = eh_par_lambda(7)
+
+emit "✓ 5 é positivo? " + str(teste_positivo)
+emit "✓ -3 é positivo? " + str(teste_negativo)
+emit "✓ 8 é par? " + str(teste_par)
+emit "✓ 7 é par? " + str(teste_impar)
+emit ""
+
+# === RELATÓRIO FINAL ===
+emit "📊 RELATÓRIO DE LAMBDAS"
+emit "======================"
+emit ""
+emit "✅ FUNCIONALIDADES TESTADAS:"
+emit "  • Lambdas básicas com parâmetros"
+emit "  • Lambdas sem parâmetros"
+emit "  • Lambdas como argumentos de funções"
+emit "  • Lambdas para processamento de listas"
+emit "  • Lambdas que retornam lambdas (closures)"
+emit "  • Lambdas para predicados e condições"
+emit "  • Operações matemáticas com lambdas"
+emit "  • Manipulação de strings com lambdas"
+emit ""
+emit "🎯 CASOS DE USO CONFIRMADOS:"
+emit "  • Map funcional com lambdas"
+emit "  • Filter funcional com lambdas"
+emit "  • Criação de funções especializadas"
+emit "  • Processamento inline de dados"
+emit ""
+emit "🌟 LAMBDAS IMPLEMENTADAS COM SUCESSO!"
+emit "🎉 TESTE CONCLUÍDO!"

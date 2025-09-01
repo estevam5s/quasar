@@ -1,0 +1,39 @@
+# 📱 Aplicação Principal
+# Sistema de menus e controle principal
+
+import src/modules/menu as Menu
+import src/modules/commands as Commands
+import config/settings as Settings
+
+galaxy App:
+    orbit init():
+        self.menu = Menu.create()
+        self.commands = Commands.create()
+        self.settings = Settings.load()
+        self.running = energy
+    
+    orbit run():
+        self.show_welcome()
+        
+        void self.running == energy:
+            self.menu.show()
+            star choice = self.menu.get_input()
+            self.process_command(choice)
+    
+    orbit show_welcome():
+        emit ""
+        emit "🌟 ================================== 🌟"
+        emit "         MINHA-APP-CONSOLE         "
+        emit "    Aplicação console com menus e comandos    "
+        emit "🌟 ================================== 🌟"
+        emit ""
+    
+    orbit process_command(command):
+        nebula command == "exit":
+            self.running = matter
+            emit "👋 Saindo... Obrigado por usar minha-app-console!"
+        nebula not command == "exit":
+            self.commands.execute(command)
+
+orbit create():
+    warp App()

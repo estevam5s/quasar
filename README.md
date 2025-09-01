@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/assets/quasar.png" alt="🌌 Quasar Programming Language" width="300" height="300">
   
-  <h3><em>"Programming should feel like exploring the universe"</em></h3>
+  <h3><em>"🌌 Programming should feel like exploring the universe"</em></h3>
   
   [![Release](https://img.shields.io/github/v/release/your-username/quasar-lang?style=for-the-badge&color=gold)](https://github.com/your-username/quasar-lang/releases)
   [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)

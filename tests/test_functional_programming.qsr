@@ -1,0 +1,443 @@
+# 🧪 PROGRAMAÇÃO FUNCIONAL AVANÇADA EM QUASAR
+# Implementação de conceitos de programação funcional com lambdas e higher-order functions
+
+emit "🌌 PROGRAMAÇÃO FUNCIONAL AVANÇADA EM QUASAR"
+emit "============================================"
+emit ""
+
+# === 1. HIGHER-ORDER FUNCTIONS - MAP, FILTER, REDUCE ===
+emit "📋 1. HIGHER-ORDER FUNCTIONS"
+emit "============================"
+
+galaxy FunctionalUtils:
+    # Implementação de map
+    orbit map(array, transform):
+        star result = []
+        star i = 0
+        void i < length(array):
+            star transformed = transform(array[i])
+            result = append(result, transformed)
+            i = i + 1
+        return result
+    
+    # Implementação de filter
+    orbit filter(array, predicate):
+        star result = []
+        star i = 0
+        void i < length(array):
+            nebula predicate(array[i]):
+                result = append(result, array[i])
+            i = i + 1
+        return result
+    
+    # Implementação de reduce
+    orbit reduce(array, reducer, initial):
+        star accumulator = initial
+        star i = 0
+        void i < length(array):
+            accumulator = reducer(accumulator, array[i])
+            i = i + 1
+        return accumulator
+    
+    # Implementação de forEach
+    orbit forEach(array, action):
+        star i = 0
+        void i < length(array):
+            action(array[i])
+            i = i + 1
+
+# Funções auxiliares para usar como callbacks
+galaxy MathFunctions:
+    orbit double(x):
+        return x * 2
+    
+    orbit isEven(x):
+        return x % 2 == 0
+    
+    orbit add(a, b):
+        return a + b
+    
+    orbit multiply(a, b):
+        return a * b
+
+galaxy StringFunctions:
+    orbit toUpper(str):
+        return upper(str)
+    
+    orbit addPrefix(str):
+        return ">> " + str
+
+# Testando Higher-Order Functions
+star utils = FunctionalUtils()
+star mathFn = MathFunctions()
+star strFn = StringFunctions()
+
+star numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+emit "Array original: " + str(numbers)
+
+# Map: transformar cada elemento
+star doubled = utils.map(numbers, (x) => mathFn.double(x))
+emit "Dobrados: " + str(doubled)
+
+# Filter: filtrar elementos
+star evens = utils.filter(numbers, (x) => mathFn.isEven(x))
+emit "Pares: " + str(evens)
+
+# Reduce: reduzir a um valor
+star sum = utils.reduce(numbers, (acc, x) => mathFn.add(acc, x), 0)
+emit "Soma total: " + str(sum)
+
+# ForEach: executar ação para cada elemento
+emit "Números multiplicados por 3:"
+utils.forEach(numbers, (x) => emit "  " + str(x * 3))
+
+emit ""
+
+# === 2. FUNCTION COMPOSITION ===
+emit "📋 2. FUNCTION COMPOSITION"
+emit "=========================="
+
+galaxy Composer:
+    orbit compose(f, g):
+        return (x) => f(g(x))
+    
+    orbit pipe(functions, input):
+        star result = input
+        star i = 0
+        void i < length(functions):
+            result = functions[i](result)
+            i = i + 1
+        return result
+
+galaxy NumberProcessors:
+    orbit addTen(x):
+        return x + 10
+    
+    orbit multiplyByTwo(x):
+        return x * 2
+    
+    orbit toString(x):
+        return str(x)
+
+# Testando Function Composition
+star composer = Composer()
+star processors = NumberProcessors()
+
+# Composição simples
+star addThenMultiply = composer.compose(
+    (x) => processors.multiplyByTwo(x),
+    (x) => processors.addTen(x)
+)
+
+star result1 = addThenMultiply(5)
+emit "5 -> addTen -> multiplyByTwo = " + str(result1)
+
+# Pipeline de funções
+star pipeline = [
+    (x) => processors.addTen(x),
+    (x) => processors.multiplyByTwo(x),
+    (x) => processors.toString(x)
+]
+
+star result2 = composer.pipe(pipeline, 5)
+emit "Pipeline 5 -> addTen -> multiplyByTwo -> toString = " + result2
+
+emit ""
+
+# === 3. CURRYING ===
+emit "📋 3. CURRYING"
+emit "============="
+
+galaxy CurryUtils:
+    # Currying manual - função que retorna função
+    orbit add():
+        return {
+            "partial": (a) => {
+                return {
+                    "complete": (b) => a + b
+                }
+            }
+        }
+    
+    orbit multiply():
+        return {
+            "partial": (a) => {
+                return {
+                    "complete": (b) => a * b
+                }
+            }
+        }
+
+# Testando Currying
+star curry = CurryUtils()
+
+star addFive = curry.add().partial(5)
+star result3 = addFive.complete(10)
+emit "Currying add(5)(10) = " + str(result3)
+
+star multiplyByThree = curry.multiply().partial(3)
+star result4 = multiplyByThree.complete(7)
+emit "Currying multiply(3)(7) = " + str(result4)
+
+emit ""
+
+# === 4. PARTIAL APPLICATION ===
+emit "📋 4. PARTIAL APPLICATION"
+emit "========================="
+
+galaxy PartialUtils:
+    orbit createAdder(baseValue):
+        return {
+            "add": (x) => baseValue + x
+        }
+    
+    orbit createMultiplier(factor):
+        return {
+            "multiply": (x) => factor * x
+        }
+    
+    orbit createFormatter(prefix):
+        return {
+            "format": (text) => prefix + ": " + text
+        }
+
+# Testando Partial Application
+star partial = PartialUtils()
+
+star addHundred = partial.createAdder(100)
+emit "Adicionar 100 a 25: " + str(addHundred.add(25))
+
+star multiplyByTen = partial.createMultiplier(10)
+emit "Multiplicar por 10 o valor 8: " + str(multiplyByTen.multiply(8))
+
+star errorFormatter = partial.createFormatter("ERRO")
+emit errorFormatter.format("Arquivo não encontrado")
+
+emit ""
+
+# === 5. MONADS (SIMPLIFICADOS) ===
+emit "📋 5. MONADS (Maybe/Optional)"
+emit "============================"
+
+galaxy Maybe:
+    orbit init(value):
+        self.value = value
+        self.hasValue = value != space
+    
+    orbit map(func):
+        nebula self.hasValue:
+            star newValue = func(self.value)
+            return Maybe(newValue)
+        comet:
+            return Maybe(space)
+    
+    orbit flatMap(func):
+        nebula self.hasValue:
+            return func(self.value)
+        comet:
+            return Maybe(space)
+    
+    orbit getOrElse(defaultValue):
+        nebula self.hasValue:
+            return self.value
+        comet:
+            return defaultValue
+    
+    orbit isPresent():
+        return self.hasValue
+
+galaxy SafeMath:
+    orbit safeDivide(a, b):
+        nebula b != 0:
+            return Maybe(a / b)
+        comet:
+            return Maybe(space)
+    
+    orbit safeRoot(x):
+        nebula x >= 0:
+            return Maybe(sqrt(x))
+        comet:
+            return Maybe(space)
+
+# Testando Monads
+star safeMath = SafeMath()
+
+# Operação segura bem-sucedida
+star result5 = safeMath.safeDivide(10, 2)
+    .map((x) => x * 2)
+    .map((x) => x + 1)
+
+emit "10 ÷ 2 → ×2 → +1 = " + str(result5.getOrElse("erro"))
+
+# Operação segura com erro
+star result6 = safeMath.safeDivide(10, 0)
+    .map((x) => x * 2)
+    .map((x) => x + 1)
+
+emit "10 ÷ 0 → ×2 → +1 = " + str(result6.getOrElse("erro"))
+
+emit ""
+
+# === 6. IMMUTABILITY HELPERS ===
+emit "📋 6. IMMUTABILITY HELPERS"
+emit "=========================="
+
+galaxy ImmutableUtils:
+    orbit copyArray(array):
+        star copy = []
+        star i = 0
+        void i < length(array):
+            copy = append(copy, array[i])
+            i = i + 1
+        return copy
+    
+    orbit addToArray(array, item):
+        star copy = self.copyArray(array)
+        return append(copy, item)
+    
+    orbit updateArrayItem(array, index, newValue):
+        star copy = self.copyArray(array)
+        nebula index >= 0 and index < length(copy):
+            copy[index] = newValue
+        return copy
+    
+    orbit removeFromArray(array, index):
+        star copy = []
+        star i = 0
+        void i < length(array):
+            nebula i != index:
+                copy = append(copy, array[i])
+            i = i + 1
+        return copy
+
+# Testando Immutability
+star immut = ImmutableUtils()
+star originalArray = [1, 2, 3, 4, 5]
+
+emit "Array original: " + str(originalArray)
+
+star withAdded = immut.addToArray(originalArray, 6)
+emit "Após adicionar 6: " + str(withAdded)
+emit "Original permanece: " + str(originalArray)
+
+star withUpdated = immut.updateArrayItem(originalArray, 2, 999)
+emit "Após atualizar índice 2: " + str(withUpdated)
+emit "Original permanece: " + str(originalArray)
+
+star withRemoved = immut.removeFromArray(originalArray, 1)
+emit "Após remover índice 1: " + str(withRemoved)
+emit "Original permanece: " + str(originalArray)
+
+emit ""
+
+# === 7. FUNCTIONAL DATA PROCESSING ===
+emit "📋 7. FUNCTIONAL DATA PROCESSING"
+emit "==============================="
+
+galaxy DataProcessor:
+    orbit processUsers(users):
+        star utils = FunctionalUtils()
+        
+        # Pipeline funcional de processamento
+        emit "🔄 Processando " + str(length(users)) + " usuários..."
+        
+        # 1. Filtrar apenas usuários ativos
+        star activeUsers = utils.filter(users, (user) => user["active"])
+        emit "  Usuários ativos: " + str(length(activeUsers))
+        
+        # 2. Mapear para extrair nomes e idades
+        star userData = utils.map(activeUsers, (user) => {
+            return {"name": user["name"], "age": user["age"]}
+        })
+        
+        # 3. Filtrar apenas adultos
+        star adults = utils.filter(userData, (user) => user["age"] >= 18)
+        emit "  Usuários adultos: " + str(length(adults))
+        
+        # 4. Mapear para strings formatadas
+        star formatted = utils.map(adults, (user) => 
+            user["name"] + " (" + str(user["age"]) + " anos)")
+        
+        # 5. Reduzir para estatísticas
+        star totalAge = utils.reduce(adults, (acc, user) => acc + user["age"], 0)
+        star avgAge = totalAge / length(adults)
+        
+        return {
+            "users": formatted,
+            "averageAge": avgAge,
+            "totalUsers": length(formatted)
+        }
+
+# Testando processamento funcional de dados
+star processor = DataProcessor()
+star usersData = [
+    {"name": "João", "age": 25, "active": energy},
+    {"name": "Maria", "age": 17, "active": energy},
+    {"name": "Pedro", "age": 30, "active": matter},
+    {"name": "Ana", "age": 22, "active": energy},
+    {"name": "Carlos", "age": 35, "active": energy}
+]
+
+star processedData = processor.processUsers(usersData)
+
+emit "👥 Usuários processados:"
+star i = 0
+void i < length(processedData["users"]):
+    emit "  • " + processedData["users"][i]
+    i = i + 1
+
+emit "📊 Idade média: " + str(processedData["averageAge"]) + " anos"
+emit "📈 Total de usuários válidos: " + str(processedData["totalUsers"])
+
+emit ""
+
+# === RELATÓRIO DE PROGRAMAÇÃO FUNCIONAL ===
+emit "🎯 RELATÓRIO DE PROGRAMAÇÃO FUNCIONAL"
+emit "====================================="
+emit ""
+emit "✅ CONCEITOS FUNCIONAIS IMPLEMENTADOS:"
+emit ""
+emit "🔹 HIGHER-ORDER FUNCTIONS:"
+emit "    • map, filter, reduce, forEach"
+emit "    • Funções como first-class citizens"
+emit "    • Callbacks e transformações"
+emit ""
+emit "🔹 FUNCTION COMPOSITION:"
+emit "    • Compose para combinar funções"
+emit "    • Pipeline para sequências de transformações"
+emit "    • Reutilização e modularidade"
+emit ""
+emit "🔹 CURRYING:"
+emit "    • Aplicação parcial de argumentos"
+emit "    • Funções especializadas"
+emit "    • Maior flexibilidade de uso"
+emit ""
+emit "🔹 PARTIAL APPLICATION:"
+emit "    • Criação de funções especializadas"
+emit "    • Configuração prévia de parâmetros"
+emit "    • Factory functions"
+emit ""
+emit "🔹 MONADS (MAYBE):"
+emit "    • Tratamento seguro de valores opcionais"
+emit "    • Composição de operações que podem falhar"
+emit "    • Evita null pointer exceptions"
+emit ""
+emit "🔹 IMMUTABILITY:"
+emit "    • Operações que não modificam dados originais"
+emit "    • Cópias e transformações seguras"
+emit "    • Prevenção de efeitos colaterais"
+emit ""
+emit "🔹 FUNCTIONAL DATA PROCESSING:"
+emit "    • Pipelines de transformação de dados"
+emit "    • Composição de operações complexas"
+emit "    • Código declarativo e legível"
+emit ""
+emit "💡 BENEFÍCIOS DA PROGRAMAÇÃO FUNCIONAL:"
+emit "  ✅ Código mais previsível e testável"
+emit "  ✅ Menor quantidade de bugs"
+emit "  ✅ Reutilização de código aprimorada"
+emit "  ✅ Facilita paralelização"
+emit "  ✅ Debugging mais simples"
+emit "  ✅ Código mais expressivo"
+emit ""
+emit "🌟 QUASAR - PROGRAMAÇÃO FUNCIONAL AVANÇADA IMPLEMENTADA!"

@@ -1,0 +1,11 @@
+# 🧪 Test Runner para meu-projeto-teste
+# Framework de testes em Quasar
+
+import tests/test_framework as TestFramework
+
+star runner = TestFramework.create()
+
+# Executar todos os testes
+runner.discover_tests("tests/")
+runner.run_all()
+runner.show_results()

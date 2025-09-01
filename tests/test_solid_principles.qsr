@@ -1,0 +1,335 @@
+# 🧪 TESTE DOS PRINCÍPIOS SOLID EM QUASAR
+# Implementação dos 5 princípios SOLID com exemplos práticos
+
+emit "🌌 PRINCÍPIOS SOLID EM QUASAR"
+emit "============================="
+emit ""
+
+# === S - SINGLE RESPONSIBILITY PRINCIPLE (SRP) ===
+emit "📋 S - SINGLE RESPONSIBILITY PRINCIPLE (SRP)"
+emit "=============================================="
+emit "Cada classe deve ter apenas uma razão para mudar."
+emit ""
+
+# ❌ VIOLAÇÃO DO SRP - Classe com múltiplas responsabilidades
+galaxy BadUser:
+    orbit init(name, email):
+        self.name = name
+        self.email = email
+    
+    # Responsabilidade 1: Gerenciar dados do usuário
+    orbit getName():
+        return self.name
+    
+    # Responsabilidade 2: Validar email (deveria estar separado)
+    orbit validateEmail():
+        return indexOf(self.email, "@") != -1
+    
+    # Responsabilidade 3: Salvar no banco (deveria estar separado)
+    orbit saveToDatabase():
+        emit "❌ Salvando " + self.name + " no banco (responsabilidade incorreta)"
+
+# ✅ APLICAÇÃO CORRETA DO SRP - Responsabilidades separadas
+galaxy User:
+    orbit init(name, email):
+        self.name = name
+        self.email = email
+    
+    orbit getName():
+        return self.name
+    
+    orbit getEmail():
+        return self.email
+
+galaxy EmailValidator:
+    orbit validate(email):
+        return indexOf(email, "@") != -1 and indexOf(email, ".") != -1
+
+galaxy UserRepository:
+    orbit save(user):
+        emit "✅ Salvando " + user.getName() + " no banco (responsabilidade correta)"
+
+# Testando SRP
+star user = User("João Silva", "joao@email.com")
+star validator = EmailValidator()
+star repository = UserRepository()
+
+emit "Usuario: " + user.getName()
+emit "Email válido: " + str(validator.validate(user.getEmail()))
+repository.save(user)
+emit ""
+
+# === O - OPEN/CLOSED PRINCIPLE (OCP) ===
+emit "📋 O - OPEN/CLOSED PRINCIPLE (OCP)"
+emit "=================================="
+emit "Classes devem estar abertas para extensão, fechadas para modificação."
+emit ""
+
+# ✅ Base abstrata seguindo OCP
+abstract galaxy Shape:
+    abstract orbit calculateArea()
+
+galaxy Rectangle(Shape):
+    orbit init(width, height):
+        self.width = width
+        self.height = height
+    
+    orbit calculateArea():
+        return self.width * self.height
+
+galaxy Circle(Shape):
+    orbit init(radius):
+        self.radius = radius
+    
+    orbit calculateArea():
+        star pi = 3.14159
+        return pi * self.radius * self.radius
+
+# Extensão sem modificar código existente
+galaxy Triangle(Shape):
+    orbit init(base, height):
+        self.base = base
+        self.height = height
+    
+    orbit calculateArea():
+        return (self.base * self.height) / 2
+
+galaxy AreaCalculator:
+    orbit calculateTotal(shapes):
+        star total = 0
+        star i = 0
+        void i < length(shapes):
+            total = total + shapes[i].calculateArea()
+            i = i + 1
+        return total
+
+# Testando OCP
+star shapes = [
+    Rectangle(10, 5),
+    Circle(7),
+    Triangle(8, 6)
+]
+
+star calculator = AreaCalculator()
+emit "Área total de todas as formas: " + str(calculator.calculateTotal(shapes))
+emit ""
+
+# === L - LISKOV SUBSTITUTION PRINCIPLE (LSP) ===
+emit "📋 L - LISKOV SUBSTITUTION PRINCIPLE (LSP)"
+emit "==========================================="
+emit "Objetos de uma superclasse devem ser substituíveis por objetos de qualquer subclasse."
+emit ""
+
+abstract galaxy Bird:
+    abstract orbit move()
+
+galaxy FlyingBird(Bird):
+    orbit move():
+        emit "🦅 Voando pelo céu"
+
+galaxy RunningBird(Bird):
+    orbit move():
+        emit "🐧 Correndo no chão"
+
+galaxy SwimmingBird(Bird):
+    orbit move():
+        emit "🦢 Nadando na água"
+
+# Função que trabalha com qualquer Bird (LSP respeitado)
+galaxy BirdHandler:
+    orbit makeBirdMove(bird):
+        bird.move()  # Funciona com qualquer subtipo
+
+# Testando LSP
+star birds = [
+    FlyingBird(),
+    RunningBird(), 
+    SwimmingBird()
+]
+
+star handler = BirdHandler()
+star i = 0
+void i < length(birds):
+    handler.makeBirdMove(birds[i])
+    i = i + 1
+emit ""
+
+# === I - INTERFACE SEGREGATION PRINCIPLE (ISP) ===
+emit "📋 I - INTERFACE SEGREGATION PRINCIPLE (ISP)"
+emit "============================================"
+emit "Nenhuma classe deve ser forçada a implementar métodos que não usa."
+emit ""
+
+# ✅ Interfaces pequenas e específicas (ISP correto)
+interface Readable:
+    orbit read()
+
+interface Writable:
+    orbit write(content)
+
+interface Executable:
+    orbit execute()
+
+# Classes implementam apenas o que precisam
+galaxy TextFile:
+    orbit init(name):
+        self.name = name
+        self.content = ""
+    
+    orbit read():
+        emit "📖 Lendo arquivo: " + self.name
+        return self.content
+    
+    orbit write(content):
+        emit "✏️ Escrevendo no arquivo: " + self.name
+        self.content = content
+
+galaxy ExecutableProgram:
+    orbit init(name):
+        self.name = name
+    
+    orbit execute():
+        emit "⚡ Executando programa: " + self.name
+
+# Testando ISP
+star textFile = TextFile("documento.txt")
+textFile.write("Conteúdo do arquivo")
+textFile.read()
+
+star program = ExecutableProgram("aplicativo.exe")
+program.execute()
+emit ""
+
+# === D - DEPENDENCY INVERSION PRINCIPLE (DIP) ===
+emit "📋 D - DEPENDENCY INVERSION PRINCIPLE (DIP)"
+emit "==========================================="
+emit "Dependa de abstrações, não de implementações concretas."
+emit ""
+
+# Interface para abstração
+interface Logger:
+    orbit log(message)
+
+# Implementações concretas
+galaxy FileLogger:
+    orbit log(message):
+        emit "📁 File Log: " + message
+
+galaxy ConsoleLogger:
+    orbit log(message):
+        emit "💻 Console Log: " + message
+
+galaxy DatabaseLogger:
+    orbit log(message):
+        emit "🗃️ Database Log: " + message
+
+# ✅ Classe de alto nível depende de abstração (DIP correto)
+galaxy OrderService:
+    orbit init(logger):
+        self.logger = logger  # Depende da abstração Logger
+    
+    orbit processOrder(orderNumber):
+        # Lógica de negócio
+        emit "📦 Processando pedido: " + str(orderNumber)
+        
+        # Log usando abstração
+        self.logger.log("Pedido " + str(orderNumber) + " processado com sucesso")
+
+# Testando DIP - Injeção de dependência
+star fileLogger = FileLogger()
+star consoleLogger = ConsoleLogger()
+star dbLogger = DatabaseLogger()
+
+star orderService1 = OrderService(fileLogger)
+star orderService2 = OrderService(consoleLogger)
+star orderService3 = OrderService(dbLogger)
+
+orderService1.processOrder(1001)
+orderService2.processOrder(1002)
+orderService3.processOrder(1003)
+emit ""
+
+# === EXEMPLO INTEGRADO SEGUINDO TODOS OS PRINCÍPIOS SOLID ===
+emit "📋 EXEMPLO INTEGRADO - TODOS OS PRINCÍPIOS SOLID"
+emit "==============================================="
+
+# SRP - Cada classe tem uma responsabilidade
+interface PaymentProcessor:
+    orbit processPayment(amount)
+
+galaxy CreditCardProcessor:
+    orbit processPayment(amount):
+        emit "💳 Processando pagamento de R$" + str(amount) + " no cartão"
+        return energy
+
+galaxy PayPalProcessor:
+    orbit processPayment(amount):
+        emit "🌐 Processando pagamento de R$" + str(amount) + " no PayPal"
+        return energy
+
+# OCP - Aberto para extensão, fechado para modificação
+galaxy PixProcessor:
+    orbit processPayment(amount):
+        emit "⚡ Processando pagamento de R$" + str(amount) + " no PIX"
+        return energy
+
+# DIP - Depende de abstrações
+galaxy PaymentService:
+    orbit init(processor, logger):
+        self.processor = processor
+        self.logger = logger
+    
+    orbit processPayment(amount):
+        star success = self.processor.processPayment(amount)
+        nebula success:
+            self.logger.log("Pagamento de R$" + str(amount) + " realizado com sucesso")
+        comet:
+            self.logger.log("Falha no pagamento de R$" + str(amount))
+
+# Testando integração SOLID
+star creditProcessor = CreditCardProcessor()
+star pixProcessor = PixProcessor()
+star logger = ConsoleLogger()
+
+star paymentService1 = PaymentService(creditProcessor, logger)
+star paymentService2 = PaymentService(pixProcessor, logger)
+
+paymentService1.processPayment(150.00)
+paymentService2.processPayment(75.50)
+
+emit ""
+
+# === RELATÓRIO DOS PRINCÍPIOS SOLID ===
+emit "🎯 RELATÓRIO DOS PRINCÍPIOS SOLID"
+emit "================================="
+emit ""
+emit "✅ PRINCÍPIOS IMPLEMENTADOS E TESTADOS:"
+emit ""
+emit "🔹 S - SINGLE RESPONSIBILITY:"
+emit "    • Cada classe tem apenas uma responsabilidade"
+emit "    • Separação clara entre User, EmailValidator, UserRepository"
+emit ""
+emit "🔹 O - OPEN/CLOSED:"
+emit "    • Classes abertas para extensão (novas formas)"
+emit "    • Fechadas para modificação (AreaCalculator não muda)"
+emit ""
+emit "🔹 L - LISKOV SUBSTITUTION:"
+emit "    • Subtipos podem substituir tipos base"
+emit "    • Todos os Birds funcionam com BirdHandler"
+emit ""
+emit "🔹 I - INTERFACE SEGREGATION:"
+emit "    • Interfaces pequenas e específicas"
+emit "    • Classes implementam apenas o que precisam"
+emit ""
+emit "🔹 D - DEPENDENCY INVERSION:"
+emit "    • Dependência de abstrações (Logger interface)"
+emit "    • Injeção de dependências funcionando"
+emit ""
+emit "💡 BENEFÍCIOS OBTIDOS:"
+emit "  ✅ Código mais modular e testável"
+emit "  ✅ Facilita manutenção e extensão"
+emit "  ✅ Reduz acoplamento entre classes"
+emit "  ✅ Aumenta coesão interna"
+emit "  ✅ Melhora reutilização de código"
+emit ""
+emit "🌟 QUASAR - PRINCÍPIOS SOLID IMPLEMENTADOS COM SUCESSO!"

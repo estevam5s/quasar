@@ -1,0 +1,135 @@
+# 🧪 Teste de Funcionalidades Básicas Quasar - Sem Erros
+# Verificação focada em funcionalidades que funcionam
+
+emit "🚀 TESTE DE FUNCIONALIDADES BÁSICAS QUASAR"
+emit "=========================================="
+emit ""
+
+# === TIPOS PRIMITIVOS ===
+emit "📋 1. TIPOS PRIMITIVOS"
+emit "====================="
+
+star texto = "Hello Quasar"
+star numero = 42
+star decimal = 3.14
+star verdadeiro = energy
+star falso = matter
+star nulo = space
+
+emit "String: " + texto
+emit "Inteiro: " + str(numero)
+emit "Decimal: " + str(decimal)
+emit "Boolean true: " + str(verdadeiro)
+emit "Boolean false: " + str(falso)
+emit "Null: " + str(nulo)
+emit "✅ Tipos primitivos funcionam"
+emit ""
+
+# === LISTAS/ARRAYS ===
+emit "📋 2. LISTAS/ARRAYS"
+emit "==================="
+
+star lista = [1, 2, 3, "quatro", energy]
+emit "Lista: " + str(lista)
+emit "Comprimento: " + str(length(lista))
+emit "Primeiro elemento: " + str(lista[0])
+emit "Último elemento: " + str(lista[4])
+
+# Adicionar elementos usando função global
+star nova_lista = append(lista, 6)
+emit "Após append(6): " + str(nova_lista)
+emit "✅ Listas funcionam"
+emit ""
+
+# === DICIONÁRIOS ===
+emit "📋 3. DICIONÁRIOS"
+emit "================="
+
+star pessoa = {
+    "nome": "João",
+    "idade": 30,
+    "ativo": energy
+}
+
+emit "Dicionário: " + str(pessoa)
+emit "Nome: " + pessoa["nome"]
+emit "Idade: " + str(pessoa["idade"])
+emit "✅ Dicionários funcionam"
+emit ""
+
+# === FUNÇÕES ===
+emit "📋 4. FUNÇÕES"
+emit "============="
+
+orbit somar(a, b):
+    return a + b
+
+orbit saudar(nome):
+    return "Olá, " + nome + "!"
+
+star resultado = somar(10, 20)
+star saudacao = saudar("Quasar")
+
+emit "Soma 10 + 20: " + str(resultado)
+emit "Saudação: " + saudacao
+emit "✅ Funções funcionam"
+emit ""
+
+# === CLASSES ===
+emit "📋 5. CLASSES (GALAXY)"
+emit "======================"
+
+galaxy Calculadora:
+    orbit init():
+        emit "Calculadora criada"
+    
+    orbit somar(a, b):
+        return a + b
+    
+    orbit multiplicar(a, b):
+        return a * b
+
+star calc = Calculadora()
+star soma = calc.somar(5, 3)
+star produto = calc.multiplicar(4, 7)
+
+emit "Soma: " + str(soma)
+emit "Produto: " + str(produto)
+emit "✅ Classes funcionam"
+emit ""
+
+# === LOOPS ===
+emit "📋 6. LOOPS E CONDICIONAIS"
+emit "=========================="
+
+# Loop while
+emit "Contagem de 1 a 5:"
+star i = 1
+void i <= 5:
+    emit "  " + str(i)
+    i = i + 1
+
+# Condicionais
+star numero_teste = 15
+nebula numero_teste > 10:
+    emit "Número " + str(numero_teste) + " é maior que 10"
+comet:
+    emit "Número " + str(numero_teste) + " é menor ou igual a 10"
+
+emit "✅ Loops e condicionais funcionam"
+emit ""
+
+# === MANIPULAÇÃO DE STRINGS ===
+emit "📋 7. MANIPULAÇÃO DE STRINGS"
+emit "============================"
+
+star frase = "Quasar Programming"
+emit "Frase: " + frase
+emit "Comprimento: " + str(length(frase))
+
+# Concatenação
+star nome = "Linguagem"
+star linguagem = nome + " " + frase
+emit "Concatenação: " + linguagem
+emit "✅ Strings básicas funcionam"
+emit ""

@@ -1,0 +1,341 @@
+# 🧪 TESTE DE DESIGN PATTERNS EM QUASAR
+# Implementação de padrões de design clássicos
+
+emit "🌌 DESIGN PATTERNS EM QUASAR"
+emit "=============================="
+emit ""
+
+# === 1. SINGLETON PATTERN ===
+emit "📋 1. SINGLETON PATTERN"
+emit "======================"
+
+galaxy ConfigManager:
+    orbit init():
+        self.settings = {"theme": "dark", "language": "pt-BR"}
+        emit "✅ ConfigManager criado (Singleton)"
+    
+    orbit getSetting(key):
+        nebula key in self.settings:
+            return self.settings[key]
+        return space
+    
+    orbit setSetting(key, value):
+        self.settings[key] = value
+        emit "⚙️ Configuração atualizada: " + key + " = " + str(value)
+
+# Variável global simulando singleton
+star globalConfigInstance = space
+
+galaxy ConfigSingleton:
+    orbit getInstance():
+        nebula globalConfigInstance == space:
+            globalConfigInstance = ConfigManager()
+        return globalConfigInstance
+
+star config1 = ConfigSingleton().getInstance()
+star config2 = ConfigSingleton().getInstance()
+
+config1.setSetting("theme", "light")
+emit "Config1 theme: " + str(config1.getSetting("theme"))
+emit "Config2 theme: " + str(config2.getSetting("theme"))
+
+emit ""
+
+# === 2. FACTORY PATTERN ===
+emit "📋 2. FACTORY PATTERN"
+emit "===================="
+
+abstract galaxy Document:
+    abstract orbit open()
+    abstract orbit save()
+    abstract orbit getType()
+
+galaxy TextDocument(Document):
+    orbit open():
+        emit "📄 Abrindo documento de texto"
+    
+    orbit save():
+        emit "💾 Salvando documento de texto"
+    
+    orbit getType():
+        return "TEXT"
+
+galaxy PDFDocument(Document):
+    orbit open():
+        emit "📋 Abrindo documento PDF"
+    
+    orbit save():
+        emit "💾 Salvando documento PDF"
+    
+    orbit getType():
+        return "PDF"
+
+galaxy DocumentFactory:
+    orbit createDocument(type):
+        nebula type == "TEXT":
+            return TextDocument()
+        nebula type == "PDF":
+            return PDFDocument()
+        comet:
+            emit "❌ Tipo de documento não suportado: " + type
+            return space
+
+star factory = DocumentFactory()
+star textDoc = factory.createDocument("TEXT")
+star pdfDoc = factory.createDocument("PDF")
+
+textDoc.open()
+textDoc.save()
+emit "Tipo: " + textDoc.getType()
+
+emit ""
+
+pdfDoc.open()
+pdfDoc.save()
+emit "Tipo: " + pdfDoc.getType()
+
+emit ""
+
+# === 3. OBSERVER PATTERN ===
+emit "📋 3. OBSERVER PATTERN"
+emit "====================="
+
+galaxy Subject:
+    orbit init():
+        self.observers = []
+        self.state = space
+    
+    orbit attach(observer):
+        self.observers = append(self.observers, observer)
+        emit "👀 Observer registrado"
+    
+    orbit detach(observer):
+        # Simulação de remoção (implementação básica)
+        emit "🚫 Observer removido"
+    
+    orbit notify():
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].update(self.state)
+            i = i + 1
+    
+    orbit setState(newState):
+        self.state = newState
+        emit "📊 Estado alterado para: " + str(newState)
+        self.notify()
+
+galaxy ConcreteObserver:
+    orbit init(name):
+        self.name = name
+    
+    orbit update(state):
+        emit "🔔 " + self.name + " notificado: " + str(state)
+
+star subject = Subject()
+star obs1 = ConcreteObserver("Observer1")
+star obs2 = ConcreteObserver("Observer2")
+
+subject.attach(obs1)
+subject.attach(obs2)
+
+subject.setState("Estado Inicial")
+subject.setState("Estado Atualizado")
+
+emit ""
+
+# === 4. STRATEGY PATTERN ===
+emit "📋 4. STRATEGY PATTERN"
+emit "====================="
+
+interface PaymentStrategy:
+    orbit pay(amount)
+
+galaxy CreditCardPayment:
+    orbit init(cardNumber):
+        self.cardNumber = cardNumber
+    
+    orbit pay(amount):
+        emit "💳 Pagamento de R$" + str(amount) + " via cartão " + self.cardNumber
+
+galaxy PayPalPayment:
+    orbit init(email):
+        self.email = email
+    
+    orbit pay(amount):
+        emit "🌐 Pagamento de R$" + str(amount) + " via PayPal " + self.email
+
+galaxy PixPayment:
+    orbit init(chave):
+        self.chave = chave
+    
+    orbit pay(amount):
+        emit "⚡ Pagamento de R$" + str(amount) + " via PIX " + self.chave
+
+galaxy PaymentProcessor:
+    orbit init():
+        self.strategy = space
+    
+    orbit setStrategy(strategy):
+        self.strategy = strategy
+        emit "💼 Estratégia de pagamento definida"
+    
+    orbit processPayment(amount):
+        nebula self.strategy != space:
+            self.strategy.pay(amount)
+        comet:
+            emit "❌ Nenhuma estratégia de pagamento definida"
+
+star processor = PaymentProcessor()
+
+star creditCard = CreditCardPayment("**** 1234")
+star paypal = PayPalPayment("user@email.com")
+star pix = PixPayment("123.456.789-01")
+
+processor.setStrategy(creditCard)
+processor.processPayment(150.00)
+
+processor.setStrategy(paypal)
+processor.processPayment(250.00)
+
+processor.setStrategy(pix)
+processor.processPayment(75.50)
+
+emit ""
+
+# === 5. DECORATOR PATTERN ===
+emit "📋 5. DECORATOR PATTERN"
+emit "======================="
+
+interface Coffee:
+    orbit getDescription()
+    orbit getCost()
+
+galaxy SimpleCoffee:
+    orbit getDescription():
+        return "Café simples"
+    
+    orbit getCost():
+        return 5.0
+
+galaxy CoffeeDecorator:
+    orbit init(coffee):
+        self.coffee = coffee
+    
+    orbit getDescription():
+        return self.coffee.getDescription()
+    
+    orbit getCost():
+        return self.coffee.getCost()
+
+galaxy MilkDecorator(CoffeeDecorator):
+    orbit getDescription():
+        return self.coffee.getDescription() + " com leite"
+    
+    orbit getCost():
+        return self.coffee.getCost() + 2.0
+
+galaxy SugarDecorator(CoffeeDecorator):
+    orbit getDescription():
+        return self.coffee.getDescription() + " com açúcar"
+    
+    orbit getCost():
+        return self.coffee.getCost() + 0.5
+
+star coffee = SimpleCoffee()
+emit "☕ " + coffee.getDescription() + " - R$" + str(coffee.getCost())
+
+star milkCoffee = MilkDecorator(coffee)
+emit "☕ " + milkCoffee.getDescription() + " - R$" + str(milkCoffee.getCost())
+
+star sweetMilkCoffee = SugarDecorator(milkCoffee)
+emit "☕ " + sweetMilkCoffee.getDescription() + " - R$" + str(sweetMilkCoffee.getCost())
+
+emit ""
+
+# === 6. COMMAND PATTERN ===
+emit "📋 6. COMMAND PATTERN"
+emit "====================;"
+
+interface Command:
+    orbit execute()
+    orbit undo()
+
+galaxy Light:
+    orbit init():
+        self.isOn = matter
+    
+    orbit turnOn():
+        self.isOn = energy
+        emit "💡 Luz ligada"
+    
+    orbit turnOff():
+        self.isOn = matter
+        emit "🌙 Luz desligada"
+
+galaxy LightOnCommand:
+    orbit init(light):
+        self.light = light
+    
+    orbit execute():
+        self.light.turnOn()
+    
+    orbit undo():
+        self.light.turnOff()
+
+galaxy LightOffCommand:
+    orbit init(light):
+        self.light = light
+    
+    orbit execute():
+        self.light.turnOff()
+    
+    orbit undo():
+        self.light.turnOn()
+
+galaxy RemoteControl:
+    orbit init():
+        self.commands = []
+    
+    orbit setCommand(command):
+        self.commands = append(self.commands, command)
+    
+    orbit pressButton():
+        nebula length(self.commands) > 0:
+            star lastCommand = self.commands[length(self.commands) - 1]
+            lastCommand.execute()
+
+star light = Light()
+star lightOn = LightOnCommand(light)
+star lightOff = LightOffCommand(light)
+
+star remote = RemoteControl()
+
+remote.setCommand(lightOn)
+remote.pressButton()
+
+remote.setCommand(lightOff)
+remote.pressButton()
+
+emit ""
+
+# === RELATÓRIO DE RESULTADOS ===
+emit "🎯 RELATÓRIO DE DESIGN PATTERNS"
+emit "==============================="
+emit ""
+emit "✅ PATTERNS IMPLEMENTADOS:"
+emit "  🔹 Singleton - Instância única global"
+emit "  🔹 Factory - Criação de objetos por tipo"
+emit "  🔹 Observer - Notificação de mudanças"
+emit "  🔹 Strategy - Algoritmos intercambiáveis"
+emit "  🔹 Decorator - Funcionalidades adicionais"
+emit "  🔹 Command - Encapsulamento de operações"
+emit ""
+emit "💡 CARACTERÍSTICAS DEMONSTRADAS:"
+emit "  🔹 Separação de responsabilidades"
+emit "  🔹 Baixo acoplamento"
+emit "  🔹 Alta coesão"
+emit "  🔹 Extensibilidade"
+emit "  🔹 Reutilização de código"
+emit "  🔹 Polimorfismo avançado"
+emit ""
+emit "🌟 QUASAR - DESIGN PATTERNS IMPLEMENTADOS COM SUCESSO!"

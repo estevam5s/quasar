@@ -1,0 +1,31 @@
+emit "Teste simples de programação reativa"
+
+galaxy SimpleObserver:
+    orbit init(name):
+        self.name = name
+    
+    orbit notify(data):
+        emit self.name + " recebeu: " + str(data)
+
+galaxy SimpleSubject:
+    orbit init():
+        self.observers = []
+    
+    orbit add(observer):
+        self.observers = append(self.observers, observer)
+        
+    orbit notifyAll(data):
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].notify(data)
+            i = i + 1
+
+star subject = SimpleSubject()
+star obs1 = SimpleObserver("Observer1")
+star obs2 = SimpleObserver("Observer2")
+
+subject.add(obs1)
+subject.add(obs2)
+subject.notifyAll("Mensagem teste")
+
+emit "✅ Programação reativa básica funcionando!"

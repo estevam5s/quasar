@@ -1,0 +1,26 @@
+# 📋 Sistema de Menu
+# Interface de usuário para aplicação console
+
+galaxy Menu:
+    orbit init():
+        self.options = [
+            "1. Opção 1",
+            "2. Opção 2", 
+            "3. Configurações",
+            "0. Sair"
+        ]
+    
+    orbit show():
+        emit "📋 MENU PRINCIPAL:"
+        star i = 0
+        void i < length(self.options):
+            emit self.options[i]
+            i = i + 1
+        emit ""
+    
+    orbit get_input():
+        star choice = absorb("Digite sua opção: ")
+        warp choice
+
+orbit create():
+    warp Menu()

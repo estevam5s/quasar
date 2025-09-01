@@ -1,0 +1,313 @@
+# 🧪 PROGRAMAÇÃO REATIVA BÁSICA EM QUASAR
+# Demonstração de conceitos reativos fundamentais
+
+emit "🌌 PROGRAMAÇÃO REATIVA EM QUASAR"
+emit "================================="
+emit ""
+
+# === 1. OBSERVER PATTERN REATIVO ===
+emit "📋 1. OBSERVER PATTERN REATIVO"
+emit "=============================="
+
+galaxy ReactiveSubject:
+    orbit init():
+        self.observers = []
+        self.value = space
+    
+    orbit subscribe(observer):
+        self.observers = append(self.observers, observer)
+        emit "👀 Observer registrado: " + observer.name
+    
+    orbit next(value):
+        self.value = value
+        emit "📡 Emitindo valor: " + str(value)
+        self.notifyObservers()
+    
+    orbit notifyObservers():
+        star i = 0
+        void i < length(self.observers):
+            self.observers[i].onNext(self.value)
+            i = i + 1
+
+galaxy ReactiveObserver:
+    orbit init(name):
+        self.name = name
+    
+    orbit onNext(value):
+        emit "🔔 " + self.name + " recebeu: " + str(value)
+
+# Testando Observer Pattern Reativo
+star subject = ReactiveSubject()
+star observer1 = ReactiveObserver("Observer1")
+star observer2 = ReactiveObserver("Observer2")
+
+subject.subscribe(observer1)
+subject.subscribe(observer2)
+subject.next("Primeira mensagem")
+subject.next("Segunda mensagem")
+
+emit ""
+
+# === 2. EVENT STREAM ===
+emit "📋 2. EVENT STREAM"
+emit "=================="
+
+galaxy EventStream:
+    orbit init():
+        self.events = []
+        self.listeners = []
+    
+    orbit emit(eventType, data):
+        star event = {"type": eventType, "data": data, "timestamp": now()}
+        self.events = append(self.events, event)
+        emit "📤 Evento emitido: " + eventType + " -> " + str(data)
+        self.notifyListeners(event)
+    
+    orbit subscribe(listener):
+        self.listeners = append(self.listeners, listener)
+    
+    orbit notifyListeners(event):
+        star i = 0
+        void i < length(self.listeners):
+            self.listeners[i].handleEvent(event)
+            i = i + 1
+
+galaxy EventListener:
+    orbit init(name):
+        self.name = name
+    
+    orbit handleEvent(event):
+        emit "📥 " + self.name + " processou: " + event["type"]
+
+# Testando Event Stream
+star eventStream = EventStream()
+star listener1 = EventListener("Listener1")
+star listener2 = EventListener("Listener2")
+
+eventStream.subscribe(listener1)
+eventStream.subscribe(listener2)
+
+eventStream.emit("user_login", {"userId": 123, "username": "joao"})
+eventStream.emit("page_view", {"page": "/dashboard", "userId": 123})
+eventStream.emit("button_click", {"button": "save", "userId": 123})
+
+emit ""
+
+# === 3. REACTIVE STATE ===
+emit "📋 3. REACTIVE STATE"
+emit "==================="
+
+galaxy ReactiveStore:
+    orbit init(initialState):
+        self.state = initialState
+        self.subscribers = []
+    
+    orbit subscribe(component):
+        self.subscribers = append(self.subscribers, component)
+        component.render(self.state)
+    
+    orbit setState(newState):
+        star oldState = self.state
+        self.state = newState
+        emit "🔄 Estado alterado: " + str(newState)
+        self.notifyComponents()
+    
+    orbit notifyComponents():
+        star i = 0
+        void i < length(self.subscribers):
+            self.subscribers[i].render(self.state)
+            i = i + 1
+
+galaxy ReactiveComponent:
+    orbit init(name):
+        self.name = name
+    
+    orbit render(state):
+        nebula state["loading"]:
+            emit "🎯 " + self.name + ": Carregando..."
+        nebula state["user"] != space:
+            emit "🎯 " + self.name + ": Usuário: " + state["user"]
+        comet:
+            emit "🎯 " + self.name + ": Nenhum usuário logado"
+
+# Testando Reactive State
+star store = ReactiveStore({"user": space, "loading": matter})
+star component1 = ReactiveComponent("Header")
+star component2 = ReactiveComponent("Sidebar")
+
+store.subscribe(component1)
+store.subscribe(component2)
+
+emit ""
+emit "Iniciando loading:"
+store.setState({"user": space, "loading": energy})
+
+emit ""
+emit "Login realizado:"
+store.setState({"user": "João Silva", "loading": matter})
+
+emit ""
+emit "Logout:"
+store.setState({"user": space, "loading": matter})
+
+emit ""
+
+# === 4. DATA FLOW REACTIVE ===
+emit "📋 4. DATA FLOW REACTIVE"
+emit "========================"
+
+galaxy DataProcessor:
+    orbit init():
+        self.processors = []
+    
+    orbit addStep(processor):
+        self.processors = append(self.processors, processor)
+    
+    orbit process(data):
+        star result = data
+        star i = 0
+        void i < length(self.processors):
+            result = self.processors[i].execute(result)
+            i = i + 1
+        return result
+
+galaxy FilterStep:
+    orbit execute(data):
+        star filtered = []
+        star i = 0
+        void i < length(data):
+            nebula data[i]["active"]:
+                filtered = append(filtered, data[i])
+            i = i + 1
+        emit "🔍 Filtrados: " + str(length(filtered)) + " de " + str(length(data)) + " itens"
+        return filtered
+
+galaxy TransformStep:
+    orbit execute(data):
+        star transformed = []
+        star i = 0
+        void i < length(data):
+            star item = data[i]
+            item["processed"] = energy
+            transformed = append(transformed, item)
+            i = i + 1
+        emit "🔄 Transformados: " + str(length(transformed)) + " itens"
+        return transformed
+
+# Testando Data Flow
+star processor = DataProcessor()
+processor.addStep(FilterStep())
+processor.addStep(TransformStep())
+
+star inputData = [
+    {"name": "Item1", "active": energy},
+    {"name": "Item2", "active": matter},
+    {"name": "Item3", "active": energy}
+]
+
+star result = processor.process(inputData)
+emit "Processamento concluído: " + str(length(result)) + " itens finais"
+
+emit ""
+
+# === 5. REACTIVE VALIDATION ===
+emit "📋 5. REACTIVE VALIDATION"
+emit "========================="
+
+galaxy FormValidator:
+    orbit init():
+        self.validators = []
+        self.errors = []
+    
+    orbit addRule(validator):
+        self.validators = append(self.validators, validator)
+    
+    orbit validate(data):
+        self.errors = []
+        star valid = energy
+        
+        star i = 0
+        void i < length(self.validators):
+            star validator = self.validators[i]
+            nebula not validator.check(data):
+                valid = matter
+                self.errors = append(self.errors, validator.message)
+            i = i + 1
+        
+        nebula valid:
+            emit "✅ Validação: Todos os dados válidos"
+        comet:
+            emit "❌ Validação: " + str(length(self.errors)) + " erros"
+            
+        return valid
+
+galaxy RequiredValidator:
+    orbit init(field):
+        self.field = field
+        self.message = "Campo " + field + " é obrigatório"
+    
+    orbit check(data):
+        return self.field in data and data[self.field] != space
+
+galaxy EmailFormatValidator:
+    orbit init():
+        self.message = "Email deve conter @ e ."
+    
+    orbit check(data):
+        nebula "email" in data:
+            star email = data["email"]
+            return indexOf(email, "@") != -1 and indexOf(email, ".") != -1
+        return matter
+
+# Testando Reactive Validation
+star validator = FormValidator()
+validator.addRule(RequiredValidator("name"))
+validator.addRule(RequiredValidator("email"))
+validator.addRule(EmailFormatValidator())
+
+star validData = {"name": "João", "email": "joao@email.com"}
+star invalidData = {"name": "João", "email": "email-invalido"}
+
+validator.validate(validData)
+validator.validate(invalidData)
+
+emit ""
+
+# === RELATÓRIO FINAL ===
+emit "🎯 RELATÓRIO DE PROGRAMAÇÃO REATIVA"
+emit "==================================="
+emit ""
+emit "✅ CONCEITOS IMPLEMENTADOS:"
+emit ""
+emit "🔹 OBSERVER PATTERN REATIVO:"
+emit "    • Subject/Observer com notificações automáticas"
+emit "    • Sistema de subscription e unsubscription"
+emit ""
+emit "🔹 EVENT STREAMS:"
+emit "    • Fluxo contínuo de eventos"
+emit "    • Múltiplos listeners por stream"
+emit "    • Timestamps automáticos"
+emit ""
+emit "🔹 REACTIVE STATE:"
+emit "    • Estado centralizado e reativo"
+emit "    • Componentes que respondem a mudanças"
+emit "    • Rendering automático"
+emit ""
+emit "🔹 DATA FLOW REACTIVE:"
+emit "    • Pipeline de processamento"
+emit "    • Composição de transformações"
+emit "    • Logging de cada etapa"
+emit ""
+emit "🔹 REACTIVE VALIDATION:"
+emit "    • Validadores composáveis"
+emit "    • Feedback imediato de erros"
+emit "    • Sistema extensível"
+emit ""
+emit "💡 BENEFÍCIOS:"
+emit "  ✅ Código mais responsivo"
+emit "  ✅ Baixo acoplamento"
+emit "  ✅ Fácil composição"
+emit "  ✅ Debugging simplificado"
+emit "  ✅ Manutenibilidade alta"
+emit ""
+emit "🌟 QUASAR - PROGRAMAÇÃO REATIVA BÁSICA IMPLEMENTADA!"

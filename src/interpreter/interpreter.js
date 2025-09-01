@@ -11,6 +11,7 @@ const {
     VariableDeclarationNode,
     FunctionDeclarationNode,
     ClassDeclarationNode,
+    InterfaceDeclarationNode,
     IfStatementNode,
     WhileStatementNode,
     ForStatementNode,
@@ -47,6 +48,7 @@ const {
     QuasarRuntimeError
 } = require('../runtime/runtime');
 const stdlib = require('../stdlib/stdlib');
+const { moduleLoader } = require('../modules/module_loader');
 
 class Interpreter {
     constructor() {
@@ -141,13 +143,27 @@ class Interpreter {
             methods.set(method.name.lexeme, func);
         }
 
-        const klass = new QuasarClass(node.name.lexeme, superclass, methods);
+        const klass = new QuasarClass(node.name.lexeme, superclass, methods, node.isAbstract);
 
         if (superclass !== null) {
             this.environment = this.environment.enclosing;
         }
 
         this.environment.assign(node.name, klass);
+        return null;
+    }
+
+    visitInterfaceDeclarationNode(node) {
+        // Store interface definition for later validation
+        const interfaceDefinition = {
+            name: node.name.lexeme,
+            methods: node.methods.map(m => ({
+                name: m.name.lexeme,
+                paramCount: m.params.length
+            }))
+        };
+        
+        this.environment.define(node.name.lexeme, interfaceDefinition);
         return null;
     }
 
@@ -325,7 +341,7 @@ class Interpreter {
             throw new QuasarRuntimeError("Can only call orbits (functions) and galaxies (classes)", node.callee);
         }
 
-        if (args.length !== callee.arity()) {
+        if (callee.arity() !== -1 && args.length !== callee.arity()) {
             throw new QuasarRuntimeError(`Expected ${callee.arity()} arguments but got ${args.length}`, node.callee);
         }
 
@@ -351,7 +367,21 @@ class Interpreter {
         } else {
             // Property access: obj.key
             if (object instanceof QuasarInstance) {
-                return object.get(node.property);
+                // Check if accessing via 'self' (internal access)
+                const isInternalAccess = node.object instanceof IdentifierNode && 
+                                        node.object.lexeme === 'self';
+                const callerContext = isInternalAccess ? object.klass : null;
+                
+                // For debugging - check if method is private and called internally
+                if (node.property && node.property.lexeme) {
+                    const method = object.klass.findMethod(node.property.lexeme);
+                    if (method && method.declaration && method.declaration.accessModifier === 'private' && isInternalAccess) {
+                        // Allow private method access when called via self
+                        return method.bind(object);
+                    }
+                }
+                
+                return object.get(node.property, callerContext);
             }
             if (object instanceof QuasarModule) {
                 return object.get(node.property);

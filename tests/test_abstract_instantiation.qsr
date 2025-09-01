@@ -1,0 +1,9 @@
+# Teste para verificar se classes abstratas não podem ser instanciadas
+
+abstract galaxy TestAbstract:
+    abstract orbit testMethod()
+
+emit "Tentando instanciar classe abstrata..."
+# Isso deve dar erro:
+star obj = TestAbstract()
+emit "Se chegou aqui, algo está errado!"

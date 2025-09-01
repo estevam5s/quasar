@@ -1,0 +1,43 @@
+# 🖥️ minha-app-console - Aplicação Console
+# Aplicação console com menus e comandos
+# Autor: Dev Teste
+
+emit "🚀 Iniciando minha-app-console..."
+emit "╔══════════════════════════════════════════════════════╗"
+emit "║            📟 APLICAÇÃO CONSOLE QUASAR             ║"
+emit "╚══════════════════════════════════════════════════════╝"
+emit ""
+
+# Menu principal
+star opcoes = [
+    "1. Opção 1",
+    "2. Opção 2", 
+    "3. Opção 3",
+    "0. Sair"
+]
+
+orbit mostrar_menu():
+    emit "📋 MENU PRINCIPAL"
+    emit "=================="
+    star i = 0
+    void i < length(opcoes):
+        emit opcoes[i]
+        i = i + 1
+    emit ""
+
+orbit executar_opcao(opcao):
+    nebula opcao == 1:
+        emit "✅ Executando Opção 1..."
+    nebula opcao == 2:
+        emit "✅ Executando Opção 2..."
+    nebula opcao == 3:
+        emit "✅ Executando Opção 3..."
+    comet:
+        emit "❌ Opção inválida!"
+
+# Simular menu (demo sem input real)
+mostrar_menu()
+emit "🎯 Demonstração: Executando opção 1..."
+executar_opcao(1)
+emit ""
+emit "🎉 Aplicação console finalizada com sucesso!"

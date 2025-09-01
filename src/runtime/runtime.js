@@ -85,11 +85,12 @@ class QuasarFunction extends QuasarCallable {
 }
 
 class QuasarClass extends QuasarCallable {
-    constructor(name, superclass, methods) {
+    constructor(name, superclass, methods, isAbstract = false) {
         super();
         this.name = name;
         this.superclass = superclass;
         this.methods = methods;
+        this.isAbstract = isAbstract;
     }
 
     arity() {
@@ -99,6 +100,10 @@ class QuasarClass extends QuasarCallable {
     }
 
     call(interpreter, args) {
+        if (this.isAbstract) {
+            throw new Error(`Cannot instantiate abstract class '${this.name}'.`);
+        }
+        
         const instance = new QuasarInstance(this);
         const initializer = this.findMethod('init');
         if (initializer !== null) {
@@ -130,7 +135,7 @@ class QuasarInstance {
         this.fields = new Map();
     }
 
-    get(name) {
+    get(name, callerContext = null) {
         const propName = typeof name === 'string' ? name : name.lexeme;
         
         if (this.fields.has(propName)) {
@@ -138,9 +143,32 @@ class QuasarInstance {
         }
 
         const method = this.klass.findMethod(propName);
-        if (method !== null) return method.bind(this);
+        if (method !== null) {
+            // Check access modifier
+            const accessModifier = method.declaration.accessModifier || 'public';
+            
+            if (accessModifier === 'private' && callerContext !== this.klass) {
+                throw new Error(`Cannot access private method '${propName}' from outside the class.`);
+            }
+            
+            if (accessModifier === 'protected' && callerContext !== this.klass && 
+                (!callerContext || !this.isSubclass(callerContext, this.klass))) {
+                throw new Error(`Cannot access protected method '${propName}' from outside class hierarchy.`);
+            }
+            
+            return method.bind(this);
+        }
 
         throw new Error(`Undefined property '${propName}'.`);
+    }
+    
+    isSubclass(potentialSubclass, baseClass) {
+        let current = potentialSubclass;
+        while (current) {
+            if (current === baseClass) return true;
+            current = current.superclass;
+        }
+        return false;
     }
 
     set(name, value) {
@@ -262,6 +290,94 @@ class QuasarDict {
     }
 }
 
+// Set (Coleção única)
+class QuasarSet {
+    constructor(elements = []) {
+        this.set = new Set();
+        if (elements && elements.length > 0) {
+            elements.forEach(element => this.set.add(element));
+        }
+    }
+
+    add(element) {
+        this.set.add(element);
+        return this; // Para permitir chaining
+    }
+
+    remove(element) {
+        return this.set.delete(element);
+    }
+
+    has(element) {
+        return this.set.has(element);
+    }
+
+    clear() {
+        this.set.clear();
+    }
+
+    size() {
+        return this.set.size;
+    }
+
+    toList() {
+        return new QuasarList(Array.from(this.set));
+    }
+
+    toArray() {
+        return Array.from(this.set);
+    }
+
+    union(other) {
+        if (!(other instanceof QuasarSet)) {
+            throw new Error("Union requires another Set");
+        }
+        const result = new QuasarSet();
+        this.set.forEach(item => result.add(item));
+        other.set.forEach(item => result.add(item));
+        return result;
+    }
+
+    intersection(other) {
+        if (!(other instanceof QuasarSet)) {
+            throw new Error("Intersection requires another Set");
+        }
+        const result = new QuasarSet();
+        this.set.forEach(item => {
+            if (other.has(item)) {
+                result.add(item);
+            }
+        });
+        return result;
+    }
+
+    difference(other) {
+        if (!(other instanceof QuasarSet)) {
+            throw new Error("Difference requires another Set");
+        }
+        const result = new QuasarSet();
+        this.set.forEach(item => {
+            if (!other.has(item)) {
+                result.add(item);
+            }
+        });
+        return result;
+    }
+
+    forEach(callback) {
+        this.set.forEach(callback);
+    }
+
+    toString() {
+        const items = Array.from(this.set).map(item => 
+            item === null ? 'space' : 
+            typeof item === 'string' ? `"${item}"` : 
+            item.toString()
+        );
+        return `Set{${items.join(', ')}}`;
+    }
+}
+
 // Exception classes
 class ReturnException extends Error {
     constructor(value) {
@@ -285,6 +401,7 @@ module.exports = {
     QuasarModule,
     QuasarList,
     QuasarDict,
+    QuasarSet,
     ReturnException,
     QuasarRuntimeError
 };
