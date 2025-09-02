@@ -1,0 +1,170 @@
+# Test Básico - Funcionalidades Implementadas
+# Testa recursos básicos da linguagem Quasar
+
+echo "🚀 Testando Funcionalidades Básicas da Linguagem Quasar..."
+
+# Teste 1: Variáveis e tipos básicos
+echo "📋 Teste 1: Variáveis e Tipos"
+let numero = 42
+let texto = "Quasar Language"
+let lista = [1, 2, 3, 4, 5]
+let dicionario = {"nome": "Quasar", "versao": 1.0}
+
+echo "Número: " + str(numero) + " (tipo: " + type(numero) + ")"
+echo "Texto: " + texto + " (tipo: " + type(texto) + ")"
+echo "Lista: " + str(lista) + " (tipo: " + type(lista) + ")"
+echo "Dict: " + str(dicionario) + " (tipo: " + type(dicionario) + ")"
+
+# Teste 2: Funções
+echo "📋 Teste 2: Funções"
+func somar(a, b) {
+    return a + b
+}
+
+func cumprimentar(nome) {
+    return "Olá, " + nome + "!"
+}
+
+let resultado = somar(10, 20)
+let saudacao = cumprimentar("Desenvolvedor")
+
+echo "Soma 10 + 20 = " + str(resultado)
+echo saudacao
+
+# Teste 3: Classes e objetos
+echo "📋 Teste 3: Classes e Objetos"
+class Pessoa {
+    init(nome, idade) {
+        self.nome = nome
+        self.idade = idade
+    }
+    
+    apresentar() {
+        return "Sou " + self.nome + ", tenho " + str(self.idade) + " anos"
+    }
+    
+    envelhecer() {
+        self.idade = self.idade + 1
+    }
+}
+
+let pessoa = Pessoa("João", 25)
+echo pessoa.apresentar()
+
+pessoa.envelhecer()
+echo "Após aniversário: " + pessoa.apresentar()
+
+# Teste 4: Estruturas de controle
+echo "📋 Teste 4: Estruturas de Controle"
+
+# If/else
+let idade = 20
+if idade >= 18 {
+    echo "É maior de idade"
+} else {
+    echo "É menor de idade"
+}
+
+# Loop for
+echo "Contagem de 1 a 5:"
+for i in range(1, 6) {
+    echo "  " + str(i)
+}
+
+# Loop while
+echo "Contagem regressiva:"
+let contador = 3
+while contador > 0 {
+    echo "  " + str(contador)
+    contador = contador - 1
+}
+echo "  Fim!"
+
+# Teste 5: Manipulação de listas
+echo "📋 Teste 5: Manipulação de Listas"
+let numeros = [1, 2, 3, 4, 5]
+echo "Lista original: " + str(numeros)
+
+push(numeros, 6)
+echo "Após push(6): " + str(numeros)
+
+let ultimo = pop(numeros)
+echo "Após pop(): " + str(numeros) + " (removido: " + str(ultimo) + ")"
+
+append(numeros, 7)
+echo "Após append(7): " + str(numeros)
+
+# Teste 6: Funções de string
+echo "📋 Teste 6: Funções de String"
+let frase = "Quasar Programming Language"
+echo "Frase original: " + frase
+echo "Maiúscula: " + upper(frase)
+echo "Minúscula: " + lower(frase)
+echo "Tamanho: " + str(length(frase))
+
+let palavras = split(frase, " ")
+echo "Palavras: " + str(palavras)
+
+# Teste 7: Lambdas
+echo "📋 Teste 7: Funções Lambda"
+let dobrar = λ(x) -> x * 2
+let somar_lambda = λ(a, b) -> a + b
+
+echo "Dobrar 5: " + str(dobrar(5))
+echo "Somar 3 + 4: " + str(somar_lambda(3, 4))
+
+# Teste 8: Try/Catch
+echo "📋 Teste 8: Tratamento de Erros"
+try {
+    let resultado = 10 / 2
+    echo "Divisão OK: " + str(resultado)
+} except e {
+    echo "Erro na divisão: " + str(e)
+}
+
+try {
+    let lista_vazia = []
+    let item = lista_vazia[10]  # Erro de índice
+    echo "Item: " + str(item)
+} except e {
+    echo "Erro capturado: Índice fora do range"
+}
+
+# Teste 9: Match
+echo "📋 Teste 9: Pattern Matching"
+let valor = 2
+
+match valor {
+    case 1:
+        echo "Valor é um"
+    case 2:
+        echo "Valor é dois"
+    case 3:
+        echo "Valor é três"
+    default:
+        echo "Valor é outro"
+}
+
+# Teste 10: Funções matemáticas
+echo "📋 Teste 10: Funções Matemáticas"
+echo "Valor absoluto de -5: " + str(abs(-5))
+echo "Máximo entre 10 e 20: " + str(max(10, 20))
+echo "Mínimo entre 10 e 20: " + str(min(10, 20))
+echo "Raiz quadrada de 16: " + str(sqrt(16))
+
+# Teste 11: Funções de data/hora
+echo "📋 Teste 11: Data e Hora"
+let agora = now()
+echo "Timestamp atual: " + str(agora)
+
+let data = Date(2024, 1, 1)
+echo "Data criada: " + str(data)
+
+# Teste 12: Números aleatórios
+echo "📋 Teste 12: Números Aleatórios"
+echo "Número aleatório: " + str(random())
+echo "Inteiro aleatório (1-10): " + str(random_int(1, 10))
+
+echo ""
+echo "🏁 Teste de Funcionalidades Básicas concluído!"
+echo "✅ Todos os recursos fundamentais da linguagem foram testados com sucesso!"

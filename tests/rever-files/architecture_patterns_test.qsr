@@ -1,0 +1,540 @@
+# Test - Boas Práticas de Arquitetura de Software
+# Testa SOLID, Clean Code, DDD, Padrões Arquiteturais
+
+echo "🏗️  Testando Boas Práticas de Arquitetura de Software..."
+
+# Teste 1: SOLID Principles
+echo "📋 Teste 1: SOLID Principles"
+
+# S - Single Responsibility Principle
+class UserValidator {
+    validate(user) {
+        let errors = []
+        if not user.name or length(user.name) < 2 {
+            append(errors, "Nome inválido")
+        }
+        if not user.email or find(user.email, "@") == -1 {
+            append(errors, "Email inválido")
+        }
+        return errors
+    }
+}
+
+class UserRepository {
+    save(user) {
+        echo "💾 Salvando usuário: " + user.name
+        return true
+    }
+    
+    findById(id) {
+        echo "🔍 Buscando usuário: " + str(id)
+        return {"id": id, "name": "User " + str(id)}
+    }
+}
+
+class UserService {
+    init(validator, repository) {
+        self.validator = validator
+        self.repository = repository
+    }
+    
+    createUser(userData) {
+        let errors = self.validator.validate(userData)
+        if length(errors) > 0 {
+            throw "Validation errors: " + str(errors)
+        }
+        return self.repository.save(userData)
+    }
+}
+
+echo "✅ SRP: Classes com responsabilidades únicas"
+
+# O - Open/Closed Principle  
+class Shape {
+    area() {
+        throw "Método deve ser implementado pela subclasse"
+    }
+}
+
+class Rectangle extends Shape {
+    init(width, height) {
+        self.width = width
+        self.height = height
+    }
+    
+    area() {
+        return self.width * self.height
+    }
+}
+
+class Circle extends Shape {
+    init(radius) {
+        self.radius = radius
+    }
+    
+    area() {
+        return 3.14159 * self.radius * self.radius
+    }
+}
+
+class AreaCalculator {
+    calculateTotal(shapes) {
+        let total = 0
+        for shape in shapes {
+            total = total + shape.area()
+        }
+        return total
+    }
+}
+
+let shapes = [Rectangle(5, 4), Circle(3)]
+let calculator = AreaCalculator()
+echo "✅ OCP: Total area = " + str(calculator.calculateTotal(shapes))
+
+# L - Liskov Substitution Principle
+class Bird {
+    fly() {
+        return "Flying"
+    }
+}
+
+class FlyingBird extends Bird {
+    fly() {
+        return "Flying high"
+    }
+}
+
+class Penguin extends Bird {
+    fly() {
+        throw "Penguins cannot fly"
+    }
+}
+
+# Melhor design
+class Animal {
+    move() {
+        return "Moving"
+    }
+}
+
+class FlyingAnimal extends Animal {
+    fly() {
+        return "Flying"
+    }
+    
+    move() {
+        return self.fly()
+    }
+}
+
+class SwimmingAnimal extends Animal {
+    swim() {
+        return "Swimming"
+    }
+    
+    move() {
+        return self.swim()
+    }
+}
+
+echo "✅ LSP: Substituição correta implementada"
+
+# I - Interface Segregation Principle (simulação)
+class Workable {
+    work() {
+        throw "Must implement work()"
+    }
+}
+
+class Eatable {
+    eat() {
+        throw "Must implement eat()"
+    }
+}
+
+class Human {
+    work() {
+        return "Working"
+    }
+    
+    eat() {
+        return "Eating"
+    }
+}
+
+class Robot {
+    work() {
+        return "Working"
+    }
+    
+    # Robot não implementa eat() - interface segregada
+}
+
+echo "✅ ISP: Interfaces segregadas corretamente"
+
+# D - Dependency Inversion Principle
+class EmailNotification {
+    send(message) {
+        echo "📧 Email enviado: " + message
+    }
+}
+
+class SMSNotification {
+    send(message) {
+        echo "📱 SMS enviado: " + message
+    }
+}
+
+class NotificationService {
+    init(notifier) {
+        self.notifier = notifier
+    }
+    
+    notify(message) {
+        self.notifier.send(message)
+    }
+}
+
+let emailService = NotificationService(EmailNotification())
+let smsService = NotificationService(SMSNotification())
+echo "✅ DIP: Dependências invertidas"
+
+# Teste 2: Clean Code Principles
+echo "📋 Teste 2: Clean Code Principles"
+
+# Nomes significativos
+func calculateMonthlyInterest(principal, rate, months) {
+    return principal * (rate / 100) * months
+}
+
+# Funções pequenas
+func isValidEmail(email) {
+    return find(email, "@") != -1 and find(email, ".") != -1
+}
+
+func formatUserDisplayName(firstName, lastName) {
+    return firstName + " " + lastName
+}
+
+# Comentários apenas quando necessário
+class BankAccount {
+    init(initialBalance) {
+        self.balance = initialBalance
+        self.transactions = []
+    }
+    
+    # Registra transação e atualiza saldo
+    deposit(amount) {
+        if amount <= 0 {
+            throw "Amount must be positive"
+        }
+        self.balance = self.balance + amount
+        append(self.transactions, {"type": "deposit", "amount": amount})
+    }
+    
+    withdraw(amount) {
+        if amount > self.balance {
+            throw "Insufficient funds"
+        }
+        self.balance = self.balance - amount
+        append(self.transactions, {"type": "withdrawal", "amount": amount})
+    }
+    
+    getBalance() {
+        return self.balance
+    }
+}
+
+let account = BankAccount(1000)
+account.deposit(500)
+account.withdraw(200)
+echo "✅ Clean Code: Saldo final = " + str(account.getBalance())
+
+# Teste 3: Domain-Driven Design (DDD)
+echo "📋 Teste 3: Domain-Driven Design (DDD)"
+
+# Value Objects
+class Money {
+    init(amount, currency) {
+        if amount < 0 {
+            throw "Amount cannot be negative"
+        }
+        self.amount = amount
+        self.currency = currency
+    }
+    
+    add(other) {
+        if self.currency != other.currency {
+            throw "Cannot add different currencies"
+        }
+        return Money(self.amount + other.amount, self.currency)
+    }
+    
+    equals(other) {
+        return self.amount == other.amount and self.currency == other.currency
+    }
+    
+    toString() {
+        return str(self.amount) + " " + self.currency
+    }
+}
+
+# Entities
+class Customer {
+    init(id, name, email) {
+        self.id = id
+        self.name = name
+        self.email = email
+        self.orders = []
+    }
+    
+    placeOrder(order) {
+        append(self.orders, order)
+        echo "📦 Pedido realizado por " + self.name
+    }
+    
+    getTotalSpent() {
+        let total = Money(0, "USD")
+        for order in self.orders {
+            total = total.add(order.getTotal())
+        }
+        return total
+    }
+}
+
+# Aggregates
+class Order {
+    init(id, customer) {
+        self.id = id
+        self.customer = customer
+        self.items = []
+        self.status = "pending"
+    }
+    
+    addItem(product, quantity, price) {
+        let item = {
+            "product": product,
+            "quantity": quantity, 
+            "price": price
+        }
+        append(self.items, item)
+    }
+    
+    getTotal() {
+        let total = Money(0, "USD")
+        for item in self.items {
+            let itemTotal = Money(item["price"].amount * item["quantity"], "USD")
+            total = total.add(itemTotal)
+        }
+        return total
+    }
+    
+    confirm() {
+        self.status = "confirmed"
+        echo "✅ Pedido " + str(self.id) + " confirmado"
+    }
+}
+
+# Domain Services
+class OrderService {
+    init(priceCalculator) {
+        self.priceCalculator = priceCalculator
+    }
+    
+    processOrder(order) {
+        let total = order.getTotal()
+        echo "💰 Total do pedido: " + total.toString()
+        order.confirm()
+        return order
+    }
+}
+
+# Testar DDD
+let customer = Customer(1, "João Silva", "joao@example.com")
+let order = Order(101, customer)
+order.addItem("Produto A", 2, Money(50, "USD"))
+order.addItem("Produto B", 1, Money(30, "USD"))
+
+let orderService = OrderService(null)
+orderService.processOrder(order)
+
+customer.placeOrder(order)
+echo "💳 Total gasto pelo cliente: " + customer.getTotalSpent().toString()
+
+# Teste 4: Design Patterns
+echo "📋 Teste 4: Design Patterns"
+
+# Observer Pattern
+class Subject {
+    init() {
+        self.observers = []
+    }
+    
+    attach(observer) {
+        append(self.observers, observer)
+    }
+    
+    detach(observer) {
+        let newObservers = []
+        for obs in self.observers {
+            if obs != observer {
+                append(newObservers, obs)
+            }
+        }
+        self.observers = newObservers
+    }
+    
+    notify(data) {
+        for observer in self.observers {
+            observer.update(data)
+        }
+    }
+}
+
+class EmailObserver {
+    update(data) {
+        echo "📧 Email Observer: " + str(data)
+    }
+}
+
+class LogObserver {
+    update(data) {
+        echo "📝 Log Observer: " + str(data)
+    }
+}
+
+let subject = Subject()
+subject.attach(EmailObserver())
+subject.attach(LogObserver())
+subject.notify("Novo evento ocorreu!")
+
+# Strategy Pattern
+class PaymentStrategy {
+    process(amount) {
+        throw "Must implement process()"
+    }
+}
+
+class CreditCardStrategy extends PaymentStrategy {
+    process(amount) {
+        echo "💳 Processando " + str(amount) + " via cartão de crédito"
+        return true
+    }
+}
+
+class PayPalStrategy extends PaymentStrategy {
+    process(amount) {
+        echo "🅿️  Processando " + str(amount) + " via PayPal"
+        return true
+    }
+}
+
+class PaymentProcessor {
+    init(strategy) {
+        self.strategy = strategy
+    }
+    
+    setStrategy(strategy) {
+        self.strategy = strategy
+    }
+    
+    processPayment(amount) {
+        return self.strategy.process(amount)
+    }
+}
+
+let processor = PaymentProcessor(CreditCardStrategy())
+processor.processPayment(100)
+
+processor.setStrategy(PayPalStrategy())
+processor.processPayment(200)
+
+echo "✅ Design Patterns: Observer e Strategy implementados"
+
+# Teste 5: Arquitetura Hexagonal (Ports and Adapters)
+echo "📋 Teste 5: Arquitetura Hexagonal"
+
+# Port (Interface)
+class UserRepositoryPort {
+    save(user) {
+        throw "Must implement save()"
+    }
+    
+    findById(id) {
+        throw "Must implement findById()"
+    }
+}
+
+# Adapter (Implementação)
+class DatabaseUserRepository extends UserRepositoryPort {
+    save(user) {
+        echo "🗄️  Salvando usuário no banco: " + user.name
+        return true
+    }
+    
+    findById(id) {
+        echo "🔍 Buscando usuário no banco: " + str(id)
+        return {"id": id, "name": "User " + str(id)}
+    }
+}
+
+class MemoryUserRepository extends UserRepositoryPort {
+    init() {
+        self.users = {}
+        self.nextId = 1
+    }
+    
+    save(user) {
+        user.id = self.nextId
+        self.users[str(self.nextId)] = user
+        self.nextId = self.nextId + 1
+        echo "💾 Salvando usuário na memória: " + user.name
+        return true
+    }
+    
+    findById(id) {
+        let key = str(id)
+        if key in self.users {
+            return self.users[key]
+        }
+        return null
+    }
+}
+
+# Domain Core
+class UserDomainService {
+    init(userRepository) {
+        self.userRepository = userRepository
+    }
+    
+    createUser(name, email) {
+        let user = {"name": name, "email": email}
+        self.userRepository.save(user)
+        return user
+    }
+    
+    getUser(id) {
+        return self.userRepository.findById(id)
+    }
+}
+
+# Testar com diferentes adapters
+let dbRepository = DatabaseUserRepository()
+let memoryRepository = MemoryUserRepository()
+
+let dbService = UserDomainService(dbRepository)
+let memoryService = UserDomainService(memoryRepository)
+
+dbService.createUser("User DB", "db@example.com")
+memoryService.createUser("User Memory", "mem@example.com")
+
+echo "✅ Arquitetura Hexagonal: Ports e Adapters implementados"
+
+echo ""
+echo "🏁 Teste de Arquitetura de Software concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ SOLID Principles (SRP, OCP, LSP, ISP, DIP)"
+echo "  ✓ Clean Code (nomes, funções, comentários)"
+echo "  ✓ Domain-Driven Design (Value Objects, Entities, Aggregates)"
+echo "  ✓ Design Patterns (Observer, Strategy)"
+echo "  ✓ Arquitetura Hexagonal (Ports and Adapters)"

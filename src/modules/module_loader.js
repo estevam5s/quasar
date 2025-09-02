@@ -32,7 +32,12 @@ class ModuleLoader {
             'json': './json/json_module.js',
             'logging': './logging/logging_module.js',
             'validation': './validation/validation_module.js',
-            'benchmark': './benchmark/benchmark_module.js'
+            'benchmark': './benchmark/benchmark_module.js',
+            // New advanced modules
+            'memory': './memory/memory_module.js',
+            'meta': './meta/meta_module.js',
+            'types': './types/types_module.js',
+            'async': './async/async_module.js'
         };
         
         for (const [name, relativePath] of Object.entries(builtinModules)) {

@@ -1,0 +1,193 @@
+# Test - Programação Concorrente e Paralela
+# Testa threads, async/await, promises
+
+echo "🔄 Testando Programação Concorrente e Paralela..."
+
+# Importar módulos necessários
+let bigdata = import("../src/modules/bigdata/bigdata_module.js")
+
+# Teste 1: Processamento Paralelo com parallelMap
+echo "📋 Teste 1: Processamento Paralelo (parallelMap)"
+let data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+let squareFunc = λ(x) -> x * x
+
+try {
+    let result = parallelMap(data, squareFunc)
+    echo "✅ parallelMap: " + str(result)
+except e {
+    echo "❌ Erro parallelMap: " + str(e)
+}
+
+# Teste 2: Ordenação Paralela
+echo "📋 Teste 2: Ordenação Paralela (parallelSort)"
+let unsortedData = [9, 3, 7, 1, 8, 2, 6, 4, 5, 10]
+
+try {
+    let sortedResult = parallelSort(unsortedData)
+    echo "✅ parallelSort: " + str(sortedResult)
+except e {
+    echo "❌ Erro parallelSort: " + str(e)
+}
+
+# Teste 3: Simulação de Async/Await com Timer
+echo "📋 Teste 3: Simulação Async/Await"
+
+func asyncTask(delay, taskName) {
+    echo "🚀 Iniciando tarefa: " + taskName
+    let start = now()
+    # Simulação de delay usando loop
+    let counter = 0
+    while counter < delay * 1000 {
+        counter = counter + 1
+    }
+    let end = now()
+    echo "✅ Tarefa concluída: " + taskName + " (tempo: " + str(end - start) + "ms)"
+    return "Resultado de " + taskName
+}
+
+# Executar múltiplas tarefas (simulando concorrência)
+echo "🔀 Executando tarefas concorrentes..."
+let results = []
+append(results, asyncTask(1, "Tarefa A"))
+append(results, asyncTask(2, "Tarefa B"))
+append(results, asyncTask(1, "Tarefa C"))
+
+echo "📊 Resultados das tarefas:"
+for result in results {
+    echo "  → " + str(result)
+}
+
+# Teste 4: Processamento de Stream de Dados
+echo "📋 Teste 4: Stream Processing"
+let streamData = range(1, 101)  # 1 a 100
+
+try {
+    let processor = createStreamProcessor()
+    let evenNumbers = []
+    
+    for num in streamData {
+        if num % 2 == 0 {
+            append(evenNumbers, num)
+        }
+    }
+    
+    echo "✅ Stream processado - Números pares encontrados: " + str(length(evenNumbers))
+    echo "📊 Primeiros 10 números pares: " + str(evenNumbers[0:10])
+except e {
+    echo "❌ Erro no stream processing: " + str(e)
+}
+
+# Teste 5: Worker Pool Simulation
+echo "📋 Teste 5: Simulação de Worker Pool"
+
+class WorkerPool {
+    init(poolSize) {
+        self.poolSize = poolSize
+        self.tasks = []
+        self.results = []
+    }
+    
+    addTask(task) {
+        append(self.tasks, task)
+    }
+    
+    execute() {
+        echo "🔧 Executando " + str(length(self.tasks)) + " tarefas com " + str(self.poolSize) + " workers"
+        
+        for i in range(0, length(self.tasks)) {
+            let task = self.tasks[i]
+            let result = task()
+            append(self.results, result)
+            echo "Worker " + str(i % self.poolSize + 1) + " processou tarefa " + str(i + 1)
+        }
+        
+        return self.results
+    }
+}
+
+# Criar worker pool
+let pool = WorkerPool(3)
+
+# Adicionar tarefas
+for i in range(1, 6) {
+    pool.addTask(λ() -> {
+        let computation = i * i * i  # Cubo do número
+        return "Tarefa " + str(i) + ": " + str(computation)
+    })
+}
+
+try {
+    let poolResults = pool.execute()
+    echo "✅ Worker Pool Results:"
+    for result in poolResults {
+        echo "  → " + str(result)
+    }
+except e {
+    echo "❌ Erro no Worker Pool: " + str(e)
+}
+
+# Teste 6: Promise-like Pattern
+echo "📋 Teste 6: Promise-like Pattern"
+
+class Promise {
+    init(executor) {
+        self.state = "pending"  # pending, resolved, rejected
+        self.value = null
+        self.error = null
+        
+        try {
+            executor(self.resolve, self.reject)
+        except e {
+            self.reject(e)
+        }
+    }
+    
+    resolve(value) {
+        if self.state == "pending" {
+            self.state = "resolved"
+            self.value = value
+        }
+    }
+    
+    reject(error) {
+        if self.state == "pending" {
+            self.state = "rejected"
+            self.error = error
+        }
+    }
+    
+    then(onResolve) {
+        if self.state == "resolved" {
+            return onResolve(self.value)
+        } elif self.state == "rejected" {
+            throw self.error
+        }
+    }
+}
+
+try {
+    let promise = Promise(λ(resolve, reject) -> {
+        let randomNum = random()
+        if randomNum > 0.5 {
+            resolve("Sucesso! Número: " + str(randomNum))
+        } else {
+            reject("Falha! Número muito baixo: " + str(randomNum))
+        }
+    })
+    
+    let result = promise.then(λ(value) -> {
+        echo "✅ Promise resolvida: " + str(value)
+        return value
+    })
+except e {
+    echo "❌ Promise rejeitada: " + str(e)
+}
+
+echo ""
+echo "🏁 Teste de Programação Concorrente e Paralela concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ Processamento paralelo (parallelMap/parallelSort)"
+echo "  ✓ Simulação de async/await"
+echo "  ✓ Stream processing"
+echo "  ✓ Worker pool pattern"
+echo "  ✓ Promise-like pattern"

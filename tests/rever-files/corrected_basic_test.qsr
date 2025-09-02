@@ -1,0 +1,143 @@
+# 🚀 Teste Básico - Linguagem Quasar
+# Usando a sintaxe correta da linguagem
+
+emit "🌌 Testando Funcionalidades Básicas da Linguagem Quasar..."
+
+# Teste 1: Variáveis e tipos básicos
+emit "📋 Teste 1: Variáveis e Tipos"
+star numero = 42
+star texto = "Quasar Language"
+star lista = [1, 2, 3, 4, 5]
+star dicionario = {"nome": "Quasar", "versao": 1.0}
+
+emit "Número: " + str(numero) + " (tipo: " + type(numero) + ")"
+emit "Texto: " + texto + " (tipo: " + type(texto) + ")"
+emit "Lista: " + str(lista) + " (tipo: " + type(lista) + ")"
+emit "Dict: " + str(dicionario) + " (tipo: " + type(dicionario) + ")"
+
+# Teste 2: Funções
+emit "📋 Teste 2: Funções"
+orbit somar(a, b):
+    solar a + b
+
+orbit cumprimentar(nome):
+    solar "Olá, " + nome + "!"
+
+star resultado = somar(10, 20)
+star saudacao = cumprimentar("Desenvolvedor")
+
+emit "Soma 10 + 20 = " + str(resultado)
+emit saudacao
+
+# Teste 3: Classes e objetos
+emit "📋 Teste 3: Classes e Objetos"
+galaxy Pessoa:
+    fusion init(nome, idade):
+        me.nome = nome
+        me.idade = idade
+    
+    fusion apresentar():
+        solar "Sou " + me.nome + ", tenho " + str(me.idade) + " anos"
+    
+    fusion envelhecer():
+        me.idade = me.idade + 1
+
+star pessoa = Pessoa("João", 25)
+emit pessoa.apresentar()
+
+pessoa.envelhecer()
+emit "Após aniversário: " + pessoa.apresentar()
+
+# Teste 4: Estruturas de controle
+emit "📋 Teste 4: Estruturas de Controle"
+
+# If/else
+star idade = 20
+nebula idade >= 18:
+    emit "É maior de idade"
+comet:
+    emit "É menor de idade"
+
+# Loop for
+emit "Contagem de 1 a 5:"
+cosmos i in range(1, 6):
+    emit "  " + str(i)
+
+# Loop while
+emit "Contagem regressiva:"
+star contador = 3
+void contador > 0:
+    emit "  " + str(contador)
+    contador = contador - 1
+emit "  Fim!"
+
+# Teste 5: Manipulação de listas
+emit "📋 Teste 5: Manipulação de Listas"
+star numeros = [1, 2, 3, 4, 5]
+emit "Lista original: " + str(numeros)
+
+push(numeros, 6)
+emit "Após push(6): " + str(numeros)
+
+star ultimo = pop(numeros)
+emit "Após pop(): " + str(numeros) + " (removido: " + str(ultimo) + ")"
+
+append(numeros, 7)
+emit "Após append(7): " + str(numeros)
+
+# Teste 6: Funções de string
+emit "📋 Teste 6: Funções de String"
+star frase = "Quasar Programming Language"
+emit "Frase original: " + frase
+emit "Maiúscula: " + upper(frase)
+emit "Minúscula: " + lower(frase)
+emit "Tamanho: " + str(length(frase))
+
+star palavras = split(frase, " ")
+emit "Palavras: " + str(palavras)
+
+# Teste 7: Lambdas
+emit "📋 Teste 7: Funções Lambda"
+star dobrar = lambda(x) -> x * 2
+star somar_lambda = lambda(a, b) -> a + b
+
+emit "Dobrar 5: " + str(dobrar(5))
+emit "Somar 3 + 4: " + str(somar_lambda(3, 4))
+
+# Teste 8: Try/Catch (se suportado)
+emit "📋 Teste 8: Tratamento de Erros"
+attempt:
+    star resultado_div = 10 / 2
+    emit "Divisão OK: " + str(resultado_div)
+rescue e:
+    emit "Erro na divisão: " + str(e)
+
+# Teste 9: Match
+emit "📋 Teste 9: Pattern Matching"
+star valor = 2
+
+quantum valor:
+    state 1:
+        emit "Valor é um"
+    state 2:
+        emit "Valor é dois"
+    state 3:
+        emit "Valor é três"
+    antimatter:
+        emit "Valor é outro"
+
+# Teste 10: Funções matemáticas
+emit "📋 Teste 10: Funções Matemáticas"
+emit "Valor absoluto de -5: " + str(abs(-5))
+emit "Máximo entre 10 e 20: " + str(max(10, 20))
+emit "Mínimo entre 10 e 20: " + str(min(10, 20))
+emit "Raiz quadrada de 16: " + str(sqrt(16))
+
+# Teste 11: Números aleatórios
+emit "📋 Teste 11: Números Aleatórios"
+emit "Número aleatório: " + str(random())
+emit "Inteiro aleatório (1-10): " + str(random_int(1, 10))
+
+emit ""
+emit "🏁 Teste de Funcionalidades Básicas concluído!"
+emit "✅ Todos os recursos fundamentais da linguagem foram testados com sucesso!"

@@ -1,0 +1,307 @@
+# Test - Sistema de Tipagem Dinâmica e Estática
+# Testa tipagem dinâmica, estática e inferência de tipos
+
+echo "📝 Testando Sistema de Tipagem..."
+
+# Teste 1: Tipagem Dinâmica Básica
+echo "📋 Teste 1: Tipagem Dinâmica Básica"
+
+let dynamicVar = 42
+echo "Variável dinâmica inicial: " + str(dynamicVar) + " (tipo: " + type(dynamicVar) + ")"
+
+dynamicVar = "Agora é string"
+echo "Variável após mudança: " + str(dynamicVar) + " (tipo: " + type(dynamicVar) + ")"
+
+dynamicVar = [1, 2, 3, 4]
+echo "Variável como lista: " + str(dynamicVar) + " (tipo: " + type(dynamicVar) + ")"
+
+dynamicVar = {"key": "value", "number": 123}
+echo "Variável como dict: " + str(dynamicVar) + " (tipo: " + type(dynamicVar) + ")"
+
+# Teste 2: Inferência de Tipos (Simulação)
+echo "📋 Teste 2: Inferência de Tipos"
+
+class TypeInferer {
+    init() {
+        self.typeMap = {}
+    }
+    
+    inferType(value) {
+        let inferredType = type(value)
+        
+        # Inferências mais específicas
+        if inferredType == "number" {
+            if value == int(value) {
+                return "integer"
+            } else {
+                return "float"
+            }
+        } elif inferredType == "string" {
+            if length(value) == 1 {
+                return "char"
+            } elif find(value, "@") != -1 {
+                return "email"
+            }
+        } elif inferredType == "list" {
+            if length(value) > 0 {
+                let firstType = self.inferType(value[0])
+                let isHomogeneous = true
+                
+                for item in value {
+                    if self.inferType(item) != firstType {
+                        isHomogeneous = false
+                        break
+                    }
+                }
+                
+                if isHomogeneous {
+                    return "list<" + firstType + ">"
+                } else {
+                    return "list<mixed>"
+                }
+            }
+        }
+        
+        return inferredType
+    }
+    
+    registerVariable(name, value) {
+        let inferredType = self.inferType(value)
+        self.typeMap[name] = inferredType
+        echo "📝 Variável '" + name + "' inferida como: " + inferredType
+        return inferredType
+    }
+    
+    checkTypeCompatibility(var1Type, var2Type) {
+        let compatible = false
+        
+        if var1Type == var2Type {
+            compatible = true
+        } elif (var1Type == "integer" and var2Type == "float") or (var1Type == "float" and var2Type == "integer") {
+            compatible = true
+        } elif var1Type == "number" or var2Type == "number" {
+            compatible = true
+        }
+        
+        return compatible
+    }
+}
+
+let inferer = TypeInferer()
+
+# Testar inferência
+inferer.registerVariable("age", 25)
+inferer.registerVariable("pi", 3.14159)
+inferer.registerVariable("name", "Quasar")
+inferer.registerVariable("initial", "Q")
+inferer.registerVariable("email", "user@example.com")
+inferer.registerVariable("numbers", [1, 2, 3, 4, 5])
+inferer.registerVariable("mixed", [1, "text", 3.14])
+
+# Teste 3: Type Checker (Simulação de Tipagem Estática)
+echo "📋 Teste 3: Type Checker"
+
+class TypeChecker {
+    init() {
+        self.strictMode = false
+        self.typeDefinitions = {}
+    }
+    
+    setStrictMode(enabled) {
+        self.strictMode = enabled
+        echo "🔒 Modo estrito: " + str(enabled)
+    }
+    
+    defineFunction(name, paramTypes, returnType) {
+        self.typeDefinitions[name] = {
+            "params": paramTypes,
+            "return": returnType
+        }
+        echo "📋 Função '" + name + "' definida com tipos: " + str(paramTypes) + " -> " + returnType
+    }
+    
+    checkFunctionCall(funcName, args) {
+        if funcName in self.typeDefinitions {
+            let definition = self.typeDefinitions[funcName]
+            let paramTypes = definition["params"]
+            
+            if length(args) != length(paramTypes) {
+                return "❌ Erro: Número incorreto de argumentos"
+            }
+            
+            for i in range(0, length(args)) {
+                let argType = type(args[i])
+                let expectedType = paramTypes[i]
+                
+                if argType != expectedType and self.strictMode {
+                    return "❌ Erro: Argumento " + str(i + 1) + " deveria ser '" + expectedType + "', mas é '" + argType + "'"
+                }
+            }
+            
+            return "✅ Chamada válida"
+        } else {
+            return "⚠️  Função não definida"
+        }
+    }
+}
+
+let checker = TypeChecker()
+
+# Definir algumas funções
+checker.defineFunction("add", ["number", "number"], "number")
+checker.defineFunction("concatenate", ["string", "string"], "string")
+checker.defineFunction("getLength", ["string"], "number")
+
+# Testar sem modo estrito
+echo "🔍 Testando sem modo estrito:"
+echo checker.checkFunctionCall("add", [5, 10])
+echo checker.checkFunctionCall("add", [5, "10"])  # Deveria passar sem modo estrito
+
+# Testar com modo estrito
+checker.setStrictMode(true)
+echo "🔍 Testando com modo estrito:"
+echo checker.checkFunctionCall("add", [5, 10])
+echo checker.checkFunctionCall("add", [5, "10"])  # Deveria falhar com modo estrito
+
+# Teste 4: Generic Types (Simulação)
+echo "📋 Teste 4: Generic Types"
+
+class GenericTypeSystem {
+    init() {
+        self.genericDefinitions = {}
+    }
+    
+    defineGenericClass(name, typeParameters) {
+        self.genericDefinitions[name] = {
+            "typeParams": typeParameters,
+            "instantiated": {}
+        }
+        echo "🧬 Classe genérica '" + name + "' definida com parâmetros: " + str(typeParameters)
+    }
+    
+    instantiateGeneric(className, typeArgs) {
+        if className in self.genericDefinitions {
+            let definition = self.genericDefinitions[className]
+            let instanceKey = className + "<" + join(typeArgs, ",") + ">"
+            
+            definition["instantiated"][instanceKey] = typeArgs
+            echo "🏗️  Instância genérica criada: " + instanceKey
+            return instanceKey
+        }
+        return null
+    }
+    
+    checkGenericConstraint(genericType, value) {
+        # Simulação de verificação de constraint
+        let valueType = type(value)
+        echo "🔍 Verificando " + valueType + " contra " + genericType
+        return true
+    }
+}
+
+let genericSystem = GenericTypeSystem()
+
+# Definir tipos genéricos
+genericSystem.defineGenericClass("List", ["T"])
+genericSystem.defineGenericClass("Dict", ["K", "V"])
+genericSystem.defineGenericClass("Optional", ["T"])
+
+# Instanciar tipos genéricos
+let stringList = genericSystem.instantiateGeneric("List", ["string"])
+let intDict = genericSystem.instantiateGeneric("Dict", ["string", "number"])
+let optionalInt = genericSystem.instantiateGeneric("Optional", ["number"])
+
+# Teste 5: Union Types e Nullable Types
+echo "📋 Teste 5: Union Types e Nullable Types"
+
+class UnionTypeSystem {
+    init() {
+        self.unionTypes = {}
+    }
+    
+    defineUnion(name, types) {
+        self.unionTypes[name] = types
+        echo "🔗 Union type '" + name + "' definido: " + str(types)
+    }
+    
+    checkUnionCompatibility(unionName, value) {
+        if unionName in self.unionTypes {
+            let allowedTypes = self.unionTypes[unionName]
+            let valueType = type(value)
+            
+            for allowedType in allowedTypes {
+                if valueType == allowedType {
+                    echo "✅ Valor compatível com union '" + unionName + "'"
+                    return true
+                }
+            }
+            
+            echo "❌ Valor não compatível com union '" + unionName + "'"
+            return false
+        }
+        return false
+    }
+    
+    createNullable(baseType) {
+        let nullableName = baseType + "?"
+        self.defineUnion(nullableName, [baseType, "null"])
+        return nullableName
+    }
+}
+
+let unionSystem = UnionTypeSystem()
+
+# Definir union types
+unionSystem.defineUnion("StringOrNumber", ["string", "number"])
+unionSystem.defineUnion("Status", ["string"])  # Enum-like
+
+# Criar nullable types
+let nullableString = unionSystem.createNullable("string")
+
+# Testar compatibilidade
+unionSystem.checkUnionCompatibility("StringOrNumber", "hello")
+unionSystem.checkUnionCompatibility("StringOrNumber", 42)
+unionSystem.checkUnionCompatibility("StringOrNumber", [1, 2, 3])
+
+# Teste 6: Type Guards
+echo "📋 Teste 6: Type Guards"
+
+func isString(value) {
+    return type(value) == "string"
+}
+
+func isNumber(value) {
+    return type(value) == "number"
+}
+
+func isList(value) {
+    return type(value) == "list"
+}
+
+func safeOperation(value) {
+    if isString(value) {
+        echo "🔤 Operação de string: " + upper(value)
+    } elif isNumber(value) {
+        echo "🔢 Operação numérica: " + str(value * 2)
+    } elif isList(value) {
+        echo "📝 Operação de lista: " + str(length(value)) + " elementos"
+    } else {
+        echo "❓ Tipo não suportado: " + type(value)
+    }
+}
+
+echo "🛡️  Testando type guards:"
+safeOperation("hello")
+safeOperation(42)
+safeOperation([1, 2, 3, 4])
+safeOperation({"key": "value"})
+
+echo ""
+echo "🏁 Teste de Sistema de Tipagem concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ Tipagem dinâmica"
+echo "  ✓ Inferência de tipos"
+echo "  ✓ Type checker estático"
+echo "  ✓ Generic types"
+echo "  ✓ Union types e nullable types"
+echo "  ✓ Type guards"

@@ -1,0 +1,393 @@
+# Test - Macros e Metaprogramação Avançada
+# Testa macros, templates, geração de código
+
+echo "⚡ Testando Macros e Metaprogramação Avançada..."
+
+# Teste 1: Simulação de Sistema de Macros
+echo "📋 Teste 1: Sistema de Macros"
+
+class MacroSystem {
+    init() {
+        self.macros = {}
+        self.expansionCount = 0
+    }
+    
+    defineMacro(name, parameters, body) {
+        self.macros[name] = {
+            "params": parameters,
+            "body": body,
+            "expansions": 0
+        }
+        echo "📝 Macro '" + name + "' definida com parâmetros: " + str(parameters)
+    }
+    
+    expandMacro(name, args) {
+        if name in self.macros {
+            let macro = self.macros[name]
+            macro["expansions"] = macro["expansions"] + 1
+            self.expansionCount = self.expansionCount + 1
+            
+            echo "⚡ Expandindo macro '" + name + "' (expansão #" + str(macro["expansions"]) + ")"
+            
+            # Simulação de substituição de parâmetros
+            let expandedCode = macro["body"]
+            for i in range(0, length(macro["params"])) {
+                if i < length(args) {
+                    let param = macro["params"][i]
+                    let arg = args[i]
+                    expandedCode = replace(expandedCode, param, str(arg))
+                }
+            }
+            
+            echo "📄 Código expandido: " + expandedCode
+            return expandedCode
+        } else {
+            throw "Macro '" + name + "' não encontrada"
+        }
+    }
+    
+    getMacroStats() {
+        return {
+            "totalMacros": length(self.macros),
+            "totalExpansions": self.expansionCount
+        }
+    }
+}
+
+let macroSystem = MacroSystem()
+
+# Definir algumas macros
+macroSystem.defineMacro("ASSERT", ["condition"], "if not (condition) { throw 'Assertion failed: condition' }")
+macroSystem.defineMacro("MAX", ["a", "b"], "(a > b ? a : b)")
+macroSystem.defineMacro("SWAP", ["x", "y"], "let temp = x; x = y; y = temp")
+
+# Expandir macros
+try {
+    macroSystem.expandMacro("ASSERT", ["x > 0"])
+    macroSystem.expandMacro("MAX", ["value1", "value2"])
+    macroSystem.expandMacro("SWAP", ["first", "second"])
+except e {
+    echo "❌ Erro na expansão de macro: " + str(e)
+}
+
+let stats = macroSystem.getMacroStats()
+echo "📊 Estatísticas de macros: " + str(stats)
+
+# Teste 2: Code Templates
+echo "📋 Teste 2: Code Templates"
+
+class CodeTemplate {
+    init(name, template) {
+        self.name = name
+        self.template = template
+        self.placeholders = []
+        
+        # Encontrar placeholders (formato: ${name})
+        let i = 0
+        while i < length(template) {
+            if i < length(template) - 2 {
+                if substring(template, i, i + 2) == "${" {
+                    let start = i + 2
+                    let end = start
+                    while end < length(template) and charAt(template, end) != "}" {
+                        end = end + 1
+                    }
+                    if end < length(template) {
+                        let placeholder = substring(template, start, end)
+                        append(self.placeholders, placeholder)
+                    }
+                    i = end
+                }
+            }
+            i = i + 1
+        }
+        
+        echo "📄 Template '" + name + "' criado com placeholders: " + str(self.placeholders)
+    }
+    
+    instantiate(values) {
+        let result = self.template
+        
+        for placeholder in self.placeholders {
+            if placeholder in values {
+                let placeholderPattern = "${" + placeholder + "}"
+                result = replace(result, placeholderPattern, str(values[placeholder]))
+            }
+        }
+        
+        echo "🏗️  Template instantiated:"
+        echo "  " + result
+        return result
+    }
+}
+
+# Criar templates
+let classTemplate = CodeTemplate(
+    "ClassTemplate",
+    "class ${className} { init(${params}) { ${initBody} } ${methods} }"
+)
+
+let functionTemplate = CodeTemplate(
+    "FunctionTemplate", 
+    "func ${funcName}(${parameters}) { ${body} return ${returnValue}; }"
+)
+
+# Instanciar templates
+classTemplate.instantiate({
+    "className": "User",
+    "params": "name, email",
+    "initBody": "self.name = name; self.email = email;",
+    "methods": "getName() { return self.name; }"
+})
+
+functionTemplate.instantiate({
+    "funcName": "calculateArea",
+    "parameters": "width, height",
+    "body": "let area = width * height;",
+    "returnValue": "area"
+})
+
+# Teste 3: AST Manipulation (Simulação)
+echo "📋 Teste 3: AST Manipulation"
+
+class ASTNode {
+    init(type, value, children) {
+        self.type = type
+        self.value = value
+        self.children = children or []
+    }
+    
+    addChild(child) {
+        append(self.children, child)
+    }
+    
+    toString() {
+        let result = self.type + "(" + str(self.value) + ")"
+        if length(self.children) > 0 {
+            result = result + " [" + str(length(self.children)) + " children]"
+        }
+        return result
+    }
+}
+
+class ASTManipulator {
+    init() {
+        self.transformations = []
+    }
+    
+    addTransformation(name, transformer) {
+        append(self.transformations, {"name": name, "transformer": transformer})
+        echo "🔧 Transformação '" + name + "' adicionada"
+    }
+    
+    transform(ast) {
+        echo "🌳 Transformando AST: " + ast.toString()
+        
+        let transformed = ast
+        for transformation in self.transformations {
+            echo "  ⚡ Aplicando: " + transformation["name"]
+            transformed = transformation["transformer"](transformed)
+        }
+        
+        echo "✅ AST transformada: " + transformed.toString()
+        return transformed
+    }
+    
+    optimizeConstants(node) {
+        # Simulação de otimização de constantes
+        if node.type == "BinaryOp" and node.value == "+" {
+            if length(node.children) >= 2 {
+                let left = node.children[0]
+                let right = node.children[1]
+                
+                if left.type == "Number" and right.type == "Number" {
+                    let result = ASTNode("Number", left.value + right.value, [])
+                    echo "    🎯 Constante otimizada: " + str(left.value) + "+" + str(right.value) + " = " + str(result.value)
+                    return result
+                }
+            }
+        }
+        return node
+    }
+}
+
+let manipulator = ASTManipulator()
+
+# Criar AST de exemplo: 2 + 3
+let ast = ASTNode("BinaryOp", "+", [
+    ASTNode("Number", 2, []),
+    ASTNode("Number", 3, [])
+])
+
+# Adicionar transformações
+manipulator.addTransformation("ConstantFolding", manipulator.optimizeConstants)
+
+# Transformar AST
+manipulator.transform(ast)
+
+# Teste 4: Metaprogramação com Reflection
+echo "📋 Teste 4: Metaprogramação com Reflection"
+
+class MetaProgrammer {
+    init() {
+        self.generatedClasses = {}
+    }
+    
+    generateClass(className, properties, methods) {
+        echo "🏭 Gerando classe '" + className + "' programaticamente"
+        
+        let classInfo = {
+            "name": className,
+            "properties": properties,
+            "methods": methods,
+            "generated": true
+        }
+        
+        self.generatedClasses[className] = classInfo
+        
+        echo "  Propriedades: " + str(properties)
+        echo "  Métodos: " + str(methods)
+        
+        return classInfo
+    }
+    
+    generateCRUDOperations(entityName, fields) {
+        echo "📊 Gerando operações CRUD para '" + entityName + "'"
+        
+        let operations = {
+            "create": "create" + entityName,
+            "read": "get" + entityName,
+            "update": "update" + entityName,
+            "delete": "delete" + entityName
+        }
+        
+        for operation in operations {
+            echo "  ✅ " + operations[operation] + "() gerado"
+        }
+        
+        return operations
+    }
+    
+    generateValidators(className, rules) {
+        echo "🔍 Gerando validators para '" + className + "'"
+        
+        let validators = {}
+        for field in rules {
+            let rule = rules[field]
+            validators[field] = "validate" + field
+            echo "  🛡️  " + validators[field] + "(): " + str(rule)
+        }
+        
+        return validators
+    }
+}
+
+let metaProgrammer = MetaProgrammer()
+
+# Gerar classe User
+metaProgrammer.generateClass("User", 
+    ["id", "name", "email", "createdAt"],
+    ["save", "load", "validate", "toJSON"]
+)
+
+# Gerar CRUD para User
+metaProgrammer.generateCRUDOperations("User", ["id", "name", "email"])
+
+# Gerar validators
+metaProgrammer.generateValidators("User", {
+    "email": "required|email",
+    "name": "required|min:2|max:50"
+})
+
+# Teste 5: Compile-time Code Generation
+echo "📋 Teste 5: Compile-time Code Generation"
+
+class CompileTimeGenerator {
+    init() {
+        self.generators = {}
+    }
+    
+    registerGenerator(name, generator) {
+        self.generators[name] = generator
+        echo "⚙️  Gerador '" + name + "' registrado"
+    }
+    
+    generate(generatorName, config) {
+        if generatorName in self.generators {
+            echo "🏗️  Executando gerador '" + generatorName + "'"
+            let generator = self.generators[generatorName]
+            return generator(config)
+        } else {
+            throw "Gerador '" + generatorName + "' não encontrado"
+        }
+    }
+    
+    generateEnum(config) {
+        let enumName = config["name"]
+        let values = config["values"]
+        
+        echo "📝 Gerando enum '" + enumName + "':"
+        
+        let enumCode = "class " + enumName + " {\n"
+        
+        for i in range(0, length(values)) {
+            let value = values[i]
+            enumCode = enumCode + "    static " + value + " = " + str(i) + "\n"
+        }
+        
+        enumCode = enumCode + "}"
+        
+        echo enumCode
+        return enumCode
+    }
+    
+    generateBuilder(config) {
+        let className = config["class"]
+        let fields = config["fields"]
+        
+        echo "🏗️  Gerando builder pattern para '" + className + "':"
+        
+        let builderCode = "class " + className + "Builder {\n"
+        builderCode = builderCode + "    init() { self.data = {} }\n"
+        
+        for field in fields {
+            builderCode = builderCode + "    " + field + "(value) { self.data['" + field + "'] = value; return self }\n"
+        }
+        
+        builderCode = builderCode + "    build() { return " + className + "(self.data) }\n"
+        builderCode = builderCode + "}"
+        
+        echo builderCode
+        return builderCode
+    }
+}
+
+let generator = CompileTimeGenerator()
+
+# Registrar geradores
+generator.registerGenerator("enum", generator.generateEnum)
+generator.registerGenerator("builder", generator.generateBuilder)
+
+# Gerar código
+try {
+    generator.generate("enum", {
+        "name": "Status",
+        "values": ["PENDING", "RUNNING", "COMPLETED", "FAILED"]
+    })
+    
+    generator.generate("builder", {
+        "class": "User", 
+        "fields": ["name", "email", "age"]
+    })
+except e {
+    echo "❌ Erro na geração: " + str(e)
+}
+
+echo ""
+echo "🏁 Teste de Macros e Metaprogramação Avançada concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ Sistema de macros"
+echo "  ✓ Code templates"
+echo "  ✓ AST manipulation"
+echo "  ✓ Metaprogramação com reflection"
+echo "  ✓ Compile-time code generation"

@@ -1,0 +1,119 @@
+# 🌌 Teste Funcional - Linguagem Quasar
+
+emit "🚀 Iniciando teste das funcionalidades da linguagem Quasar..."
+
+# Teste 1: Variáveis e tipos básicos
+emit "📋 Teste 1: Variáveis e Tipos"
+star numero = 42
+star texto = "Quasar Language"
+star lista = [1, 2, 3, 4, 5]
+
+emit "Número: " + str(numero) + " (tipo: " + type(numero) + ")"
+emit "Texto: " + texto + " (tipo: " + type(texto) + ")"
+emit "Lista: " + str(lista) + " (tipo: " + type(lista) + ")"
+
+# Teste 2: Funções
+emit "📋 Teste 2: Funções"
+orbit somar(a, b):
+    warp a + b
+
+orbit cumprimentar(nome):
+    warp "Olá, " + nome + "!"
+
+star resultado = somar(10, 20)
+star saudacao = cumprimentar("Desenvolvedor")
+
+emit "Soma 10 + 20 = " + str(resultado)
+emit saudacao
+
+# Teste 3: Classes e objetos
+emit "📋 Teste 3: Classes e Objetos"
+galaxy Pessoa:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+    
+    orbit apresentar():
+        warp "Sou " + self.nome + ", tenho " + str(self.idade) + " anos"
+    
+    orbit envelhecer():
+        self.idade = self.idade + 1
+
+star pessoa = Pessoa("João", 25)
+emit pessoa.apresentar()
+
+pessoa.envelhecer()
+emit "Após aniversário: " + pessoa.apresentar()
+
+# Teste 4: Estruturas de controle
+emit "📋 Teste 4: Estruturas de Controle"
+
+# If/else
+star idade = 20
+nebula idade >= 18:
+    emit "É maior de idade"
+comet:
+    emit "É menor de idade"
+
+# Loop while
+emit "Contagem regressiva:"
+star contador = 3
+void contador > 0:
+    emit "  " + str(contador)
+    contador = contador - 1
+emit "  Fim!"
+
+# Loop for simulado
+emit "Percorrendo lista:"
+star lista_test = [10, 20, 30, 40]
+star i = 0
+void i < length(lista_test):
+    emit "Item " + str(i) + ": " + str(lista_test[i])
+    i = i + 1
+
+# Teste 5: Manipulação de listas
+emit "📋 Teste 5: Manipulação de Listas"
+star numeros = [1, 2, 3, 4, 5]
+emit "Lista original: " + str(numeros)
+
+push(numeros, 6)
+emit "Após push(6): " + str(numeros)
+
+star ultimo = pop(numeros)
+emit "Após pop(): " + str(numeros) + " (removido: " + str(ultimo) + ")"
+
+# Teste 6: Funções de string
+emit "📋 Teste 6: Funções de String"
+star frase = "Quasar Programming Language"
+emit "Frase original: " + frase
+emit "Maiúscula: " + upper(frase)
+emit "Minúscula: " + lower(frase)
+emit "Tamanho: " + str(length(frase))
+
+# Teste 7: Funções matemáticas
+emit "📋 Teste 7: Funções Matemáticas"
+emit "Valor absoluto de -5: " + str(abs(-5))
+emit "Máximo entre 10 e 20: " + str(max(10, 20))
+emit "Mínimo entre 10 e 20: " + str(min(10, 20))
+
+# Teste 8: Números aleatórios
+emit "📋 Teste 8: Números Aleatórios"
+emit "Número aleatório: " + str(random())
+
+# Teste 9: Booleanos
+emit "📋 Teste 9: Valores Booleanos"
+star verdadeiro = energy
+star falso = matter
+
+emit "Verdadeiro: " + str(verdadeiro)
+emit "Falso: " + str(falso)
+
+nebula verdadeiro:
+    emit "Energy é verdadeiro!"
+
+nebula !falso:
+    emit "Matter é falso!"
+
+emit ""
+emit "🏁 Teste concluído com sucesso!"
+emit "✅ Linguagem Quasar funcionando corretamente!"

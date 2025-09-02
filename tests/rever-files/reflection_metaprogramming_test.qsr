@@ -1,0 +1,235 @@
+# Test - Reflexão e Metaprogramação
+# Testa reflexão, introspecção e metaprogramação
+
+echo "🔍 Testando Reflexão e Metaprogramação..."
+
+# Teste 1: Reflexão Básica - Tipos
+echo "📋 Teste 1: Reflexão de Tipos"
+
+let intValue = 42
+let stringValue = "Quasar"
+let listValue = [1, 2, 3]
+let dictValue = {"key": "value", "number": 123}
+
+echo "🔍 Tipos detectados:"
+echo "  int: " + type(intValue)
+echo "  string: " + type(stringValue)  
+echo "  list: " + type(listValue)
+echo "  dict: " + type(dictValue)
+
+# Teste 2: Introspecção de Objetos
+echo "📋 Teste 2: Introspecção de Objetos"
+
+class TestClass {
+    init(name, value) {
+        self.name = name
+        self.value = value
+        self.private = "private_data"
+    }
+    
+    method1() {
+        return "Method 1 called"
+    }
+    
+    method2(param) {
+        return "Method 2 called with: " + str(param)
+    }
+    
+    getValue() {
+        return self.value
+    }
+}
+
+let obj = TestClass("Test Object", 100)
+
+echo "🔍 Introspecção do objeto:"
+echo "  Tipo do objeto: " + type(obj)
+echo "  Nome: " + str(obj.name)
+echo "  Valor: " + str(obj.value)
+
+# Teste 3: Inspeção de Propriedades (Simulação)
+echo "📋 Teste 3: Inspeção de Propriedades"
+
+func inspectObject(obj) {
+    let properties = []
+    
+    # Simulação de inspeção - em uma implementação real, 
+    # isso seria feito através do runtime
+    if type(obj) == "instance" {
+        echo "🔍 Objeto do tipo: " + type(obj)
+        echo "  Propriedades conhecidas:"
+        
+        # Tentar acessar propriedades comuns
+        try {
+            echo "    name: " + str(obj.name)
+        except e {
+            echo "    name: <não disponível>"
+        }
+        
+        try {
+            echo "    value: " + str(obj.value)
+        except e {
+            echo "    value: <não disponível>"
+        }
+        
+        try {
+            echo "    private: " + str(obj.private)
+        except e {
+            echo "    private: <não disponível>"
+        }
+    }
+    
+    return "Inspeção concluída"
+}
+
+inspectObject(obj)
+
+# Teste 4: Meta-criação de Classes (Simulação)
+echo "📋 Teste 4: Meta-criação de Classes"
+
+func createClass(className, properties) {
+    echo "🏗️  Meta-criando classe: " + className
+    echo "  Propriedades definidas: " + str(properties)
+    
+    # Simulação - retorna um dicionário que representa a "classe"
+    let classTemplate = {
+        "name": className,
+        "properties": properties,
+        "type": "meta_class"
+    }
+    
+    return classTemplate
+}
+
+let MetaUser = createClass("User", ["id", "name", "email"])
+echo "✅ Meta-classe criada: " + str(MetaUser)
+
+# Teste 5: Execução Dinâmica (Simulação)
+echo "📋 Teste 5: Execução Dinâmica"
+
+func dynamicExecution(code, context) {
+    echo "⚡ Executando dinamicamente: " + code
+    
+    # Simulação de execução dinâmica
+    match code {
+        case "get_time":
+            return now()
+        case "random_number":
+            return random()
+        case "add_numbers":
+            return context["a"] + context["b"]
+        default:
+            return "Código não reconhecido"
+    }
+}
+
+try {
+    let timeResult = dynamicExecution("get_time", {})
+    echo "✅ Execução dinâmica (tempo): " + str(timeResult)
+    
+    let randomResult = dynamicExecution("random_number", {})
+    echo "✅ Execução dinâmica (random): " + str(randomResult)
+    
+    let mathResult = dynamicExecution("add_numbers", {"a": 5, "b": 3})
+    echo "✅ Execução dinâmica (math): " + str(mathResult)
+except e {
+    echo "❌ Erro na execução dinâmica: " + str(e)
+}
+
+# Teste 6: Reflexão de Funções
+echo "📋 Teste 6: Reflexão de Funções"
+
+func sampleFunction(a, b, c) {
+    return a + b + c
+}
+
+func inspectFunction(func) {
+    echo "🔍 Inspecionando função:"
+    echo "  Tipo: " + type(func)
+    # Em uma implementação real, poderíamos extrair informações como:
+    # - Número de parâmetros
+    # - Nomes dos parâmetros  
+    # - Código fonte
+    echo "  Status: Função válida"
+}
+
+inspectFunction(sampleFunction)
+
+# Teste 7: Decorator Pattern (Simulação de Metaprogramação)
+echo "📋 Teste 7: Decorator Pattern"
+
+func logDecorator(originalFunction) {
+    func decoratedFunction(args) {
+        echo "🪵 [LOG] Chamando função decorada com args: " + str(args)
+        let result = originalFunction(args[0], args[1])
+        echo "🪵 [LOG] Resultado: " + str(result)
+        return result
+    }
+    return decoratedFunction
+}
+
+func addNumbers(a, b) {
+    return a + b
+}
+
+let decoratedAdd = logDecorator(addNumbers)
+
+try {
+    let result = decoratedAdd([5, 7])
+    echo "✅ Decorator aplicado - Resultado: " + str(result)
+except e {
+    echo "❌ Erro no decorator: " + str(e)
+}
+
+# Teste 8: Property Access Interception (Simulação)
+echo "📋 Teste 8: Interceptação de Propriedades"
+
+class PropertyInterceptor {
+    init() {
+        self._data = {}
+        self._accessLog = []
+    }
+    
+    set(key, value) {
+        append(self._accessLog, "SET: " + key + " = " + str(value))
+        self._data[key] = value
+    }
+    
+    get(key) {
+        append(self._accessLog, "GET: " + key)
+        if key in self._data {
+            return self._data[key]
+        } else {
+            return null
+        }
+    }
+    
+    getAccessLog() {
+        return self._accessLog
+    }
+}
+
+let interceptor = PropertyInterceptor()
+interceptor.set("name", "Quasar")
+interceptor.set("version", "1.0")
+let name = interceptor.get("name")
+let version = interceptor.get("version")
+let notFound = interceptor.get("missing")
+
+echo "✅ Interceptação de propriedades:"
+echo "  Nome: " + str(name)
+echo "  Versão: " + str(version)
+echo "  Não encontrado: " + str(notFound)
+echo "  Log de acesso: " + str(interceptor.getAccessLog())
+
+echo ""
+echo "🏁 Teste de Reflexão e Metaprogramação concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ Reflexão de tipos"
+echo "  ✓ Introspecção de objetos"
+echo "  ✓ Inspeção de propriedades"
+echo "  ✓ Meta-criação de classes"
+echo "  ✓ Execução dinâmica"
+echo "  ✓ Reflexão de funções"
+echo "  ✓ Decorator pattern"
+echo "  ✓ Interceptação de propriedades"
