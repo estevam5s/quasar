@@ -1,25 +1,5 @@
 Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
 
-🔹 Funcional e Avançado:
-Imutabilidade opcional (como em Rust/Scala).
-Pattern Matching (tipo match do Rust ou switch avançado).
-Generics/Templates → classes e funções genéricas.
-Corrotinas/Async → suporte nativo a concorrência.
-Inferência de tipos (como em Python/TypeScript).
-Tipagem estática opcional (permitir dinâmico ou estático, como TypeScript).
-Sistema de módulos/package manager (tipo pip, npm).
-Interoperabilidade com outras linguagens (Python, C, JS).
-Suporte multiplataforma (compilar para WebAssembly, nativo, etc.).
-Melhorar o import e export
-
-Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
-
-Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
-
----
-
-Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
-
 📌 APIs e Integrações
 Introdução a APIs
 Criando uma API REST com Quasar
@@ -33,6 +13,7 @@ Criar API’s para a linguagem, deve ter tambem servidores para a linguagem (cri
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
 Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
+faca uma documentacao de forma bem completa sobre esse conteudo de Testes e Qualidade, faca de forma compeleta, do basico ate o avancado com titulo e sumario
 
 ---
 
@@ -50,6 +31,7 @@ Event-Driven Architecture
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
 Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
+faca uma documentacao de forma bem completa sobre esse conteudo de Testes e Qualidade, faca de forma compeleta, do basico ate o avancado com titulo e sumario
 
 ---
 
@@ -66,6 +48,7 @@ Configuração de ambientes (dev, staging, prod)
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
 Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
+faca uma documentacao de forma bem completa sobre esse conteudo de Testes e Qualidade, faca de forma compeleta, do basico ate o avancado com titulo e sumario
 
 ---
 
@@ -82,6 +65,7 @@ Serverless Functions com Quasar
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
 Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
+faca uma documentacao de forma bem completa sobre esse conteudo de Testes e Qualidade, faca de forma compeleta, do basico ate o avancado com titulo e sumario
 
 ---
 
@@ -101,3 +85,4 @@ Criar metodos de IA, Adicionar novas funcionalidades
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
 Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
+faca uma documentacao de forma bem completa sobre esse conteudo de Testes e Qualidade, faca de forma compeleta, do basico ate o avancado com titulo e sumario

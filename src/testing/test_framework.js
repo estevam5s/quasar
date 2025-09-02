@@ -366,6 +366,28 @@ class QuasarAssert {
         return this;
     }
 
+    toBeGreaterThan(expected) {
+        if (this.actual <= expected) {
+            throw new Error(`Expected ${this.formatValue(this.actual)} to be greater than ${this.formatValue(expected)}`);
+        }
+        return this;
+    }
+
+    toHaveProperty(propertyName) {
+        if (this.actual == null || typeof this.actual !== 'object') {
+            throw new Error(`Expected object to have property '${propertyName}', but got ${typeof this.actual}`);
+        }
+        if (!(propertyName in this.actual)) {
+            throw new Error(`Expected object to have property '${propertyName}'`);
+        }
+        return this;
+    }
+
+    get not() {
+        return new QuasarAssertNot(this.actual);
+    }
+
+
     toBeCloseTo(expected, precision = 2) {
         if (typeof this.actual !== 'number' || typeof expected !== 'number') {
             throw new Error('toBeCloseTo requires numbers');
@@ -405,6 +427,26 @@ class QuasarAssert {
         if (value === undefined) return 'undefined';
         if (typeof value === 'object') return JSON.stringify(value);
         return String(value);
+    }
+}
+
+class QuasarAssertNot extends QuasarAssert {
+    constructor(actual) {
+        super(actual);
+    }
+
+    toThrow() {
+        if (typeof this.actual !== 'function') {
+            throw new Error('toThrow requires a function');
+        }
+        
+        try {
+            this.actual();
+            // If we get here, the function did not throw, which is what we want
+            return this;
+        } catch (error) {
+            throw new Error('Expected function not to throw, but it threw: ' + error.message);
+        }
     }
 }
 

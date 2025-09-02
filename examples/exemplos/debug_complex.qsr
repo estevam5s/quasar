@@ -1,0 +1,10 @@
+galaxy TestClass:
+    orbit init(value):
+        self.value = value
+    
+    orbit getValue():
+        warp self.value
+
+star obj = TestClass(42)
+star result = obj.getValue()
+emit str(result)
