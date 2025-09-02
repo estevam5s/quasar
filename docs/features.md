@@ -55,22 +55,6 @@ Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implem
 
 Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
 
-📌 Testes e Qualidade
-Testes unitários
-Testes de integração
-Testes end-to-end
-Mocks e stubs
-Ferramentas de cobertura de testes
-Linters e formatadores
-
-Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
-
-Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
-
----
-
-Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
-
 📌 Ferramentas e Ecossistema
 Gerenciador de pacotes do Quasar
 Criação e publicação de bibliotecas/pacotes
