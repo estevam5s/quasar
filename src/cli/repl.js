@@ -6,9 +6,9 @@
  */
 
 const readline = require('readline');
-const Lexer = require('./src/lexer/lexer');
-const Parser = require('./src/parser/parser');
-const Interpreter = require('./src/interpreter/interpreter');
+const Lexer = require('../lexer/lexer');
+const Parser = require('../parser/parser');
+const Interpreter = require('../interpreter/interpreter');
 
 class QuasarREPL {
     constructor() {

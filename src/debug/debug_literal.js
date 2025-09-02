@@ -1,4 +1,4 @@
-const { LiteralNode } = require('./src/parser/ast');
+const { LiteralNode } = require('../parser/ast');
 
 console.log('Creating LiteralNode...');
 const node = new LiteralNode("test");

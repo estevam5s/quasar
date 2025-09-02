@@ -1,4 +1,4 @@
-const CodeCoverageCollector = require('./src/testing/coverage');
+const CodeCoverageCollector = require('../testing/coverage');
 
 try {
     const coverage = new CodeCoverageCollector();
