@@ -2,7 +2,6 @@
 
 ## ✅ Implementação Concluída
 
-
 O sistema de gerador de projetos Quasar foi implementado com sucesso, proporcionando uma ferramenta profissional e avançada para criar projetos de diversos tipos.
 
 ## 🚀 Funcionalidades Implementadas
