@@ -4,4 +4,6 @@
  * REPL Launcher - Executa o REPL Quasar
  */
 
-require('../src/cli/repl.js');
+const { startREPL } = require('../src/cli/repl_standalone');
+
+startREPL();

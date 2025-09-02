@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 
 /**
- * Quasar Language - Main CLI Entry Point
- * Ponto de entrada principal para a linguagem Quasar
+ * Quasar Language - Enhanced CLI Wrapper
+ * Wrapper inteligente que usa o index.js como interpretador principal
  */
 
+const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -45,24 +46,8 @@ function showHelp() {
     console.log('  node quasar.js test advanced');
     console.log('  node quasar.js debug coverage');
     console.log('');
-}
-
-function showVersion() {
-    console.log(QUASAR_LOGO);
-    console.log('\n📋 INFORMAÇÕES DA VERSÃO:');
-    console.log('=========================');
-    console.log('🌟 Quasar Language: v2.0.0 Advanced');
-    console.log('📅 Data: 2025-09-02');
-    console.log('🚀 Status: Produção');
+    console.log('💡 DICA: Para REPL direto, use: node index.js');
     console.log('');
-    console.log('✨ FUNCIONALIDADES AVANÇADAS:');
-    console.log('  ✅ Imutabilidade opcional');
-    console.log('  ✅ Pattern matching');
-    console.log('  ✅ Sistema de generics');
-    console.log('  ✅ Inferência de tipos');
-    console.log('  ✅ Interoperabilidade');
-    console.log('  ✅ Suporte multiplataforma');
-    console.log('  ✅ Sistema de módulos avançado');
 }
 
 function showFeatures() {
@@ -120,21 +105,22 @@ function showFeatures() {
     console.log('🏆 QUALIDADE: Production Ready');
 }
 
-function runQuasarFile(filename) {
-    if (!fs.existsSync(filename)) {
-        console.error(`❌ Arquivo não encontrado: ${filename}`);
-        process.exit(1);
-    }
+function executeIndexJs(args = []) {
+    const indexPath = path.join(__dirname, 'index.js');
     
-    console.log(`🚀 Executando programa Quasar: ${filename}`);
-    console.log('─'.repeat(50));
+    const child = spawn('node', [indexPath, ...args], {
+        stdio: 'inherit',
+        cwd: __dirname
+    });
     
-    try {
-        require('./index.js'); // Assumindo que index.js é o interpretador principal
-    } catch (error) {
-        console.error('❌ Erro ao executar programa:', error.message);
+    child.on('close', (code) => {
+        process.exit(code);
+    });
+    
+    child.on('error', (error) => {
+        console.error('❌ Erro ao executar index.js:', error.message);
         process.exit(1);
-    }
+    });
 }
 
 // Processar argumentos da linha de comando
@@ -154,11 +140,18 @@ switch (command) {
             console.log('Uso: node quasar.js run <arquivo.qsr>');
             process.exit(1);
         }
-        runQuasarFile(args[1]);
+        // Usar index.js para executar arquivo
+        executeIndexJs([args[1]]);
         break;
     
     case 'repl':
-        require('./scripts/repl.js');
+        // Usar index.js sem argumentos (inicia REPL)
+        executeIndexJs();
+        break;
+    
+    case 'version':
+        // Usar index.js com flag de versão
+        executeIndexJs(['--version']);
         break;
     
     case 'create-project':
@@ -189,10 +182,6 @@ switch (command) {
         require('./scripts/tools.js');
         break;
     
-    case 'version':
-        showVersion();
-        break;
-    
     case 'features':
         showFeatures();
         break;
@@ -206,5 +195,7 @@ switch (command) {
     default:
         console.error(`❌ Comando não reconhecido: ${command}`);
         console.log('Use "node quasar.js help" para ver comandos disponíveis');
+        console.log('💡 Para REPL direto: node index.js');
+        console.log('💡 Para executar arquivo: node index.js arquivo.qsr');
         process.exit(1);
 }

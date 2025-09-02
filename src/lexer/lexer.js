@@ -281,9 +281,80 @@ class Lexer {
     }
 
     string(quote) {
+        let value = '';
+        
         while (this.peek() !== quote && !this.isAtEnd()) {
-            if (this.peek() === '\n') this.line++;
-            this.advance();
+            if (this.peek() === '\\') {
+                // Handle escape sequences
+                this.advance(); // Consume backslash
+                
+                if (this.isAtEnd()) {
+                    throw new Error(`Unterminated string at line ${this.line}: unexpected end after backslash`);
+                }
+                
+                const escaped = this.peek();
+                this.advance(); // Consume escaped character
+                
+                switch (escaped) {
+                    case 'n': value += '\n'; break;
+                    case 't': value += '\t'; break;
+                    case 'r': value += '\r'; break;
+                    case '\\': value += '\\'; break;
+                    case '\'': value += '\''; break;
+                    case '"': value += '"'; break;
+                    case 'b': value += '\b'; break;
+                    case 'f': value += '\f'; break;
+                    case 'v': value += '\v'; break;
+                    case '0': value += '\0'; break;
+                    case 'a': value += '\x07'; break; // Bell character
+                    
+                    case 'x': {
+                        // Hexadecimal escape: \xNN
+                        const hex = this.source.substring(this.current, this.current + 2);
+                        if (hex.length !== 2 || !/^[0-9A-Fa-f]{2}$/.test(hex)) {
+                            throw new Error(`Invalid hexadecimal escape sequence \\x${hex} at line ${this.line}`);
+                        }
+                        this.current += 2; // Consume hex digits
+                        value += String.fromCharCode(parseInt(hex, 16));
+                        break;
+                    }
+                    
+                    case 'u': {
+                        // Unicode escape: \uNNNN
+                        const unicode = this.source.substring(this.current, this.current + 4);
+                        if (unicode.length !== 4 || !/^[0-9A-Fa-f]{4}$/.test(unicode)) {
+                            throw new Error(`Invalid unicode escape sequence \\u${unicode} at line ${this.line}`);
+                        }
+                        this.current += 4; // Consume unicode digits
+                        value += String.fromCharCode(parseInt(unicode, 16));
+                        break;
+                    }
+                    
+                    case 'U': {
+                        // Extended Unicode escape: \U00NNNNNN
+                        const extUnicode = this.source.substring(this.current, this.current + 8);
+                        if (extUnicode.length !== 8 || !/^[0-9A-Fa-f]{8}$/.test(extUnicode)) {
+                            throw new Error(`Invalid extended unicode escape sequence \\U${extUnicode} at line ${this.line}`);
+                        }
+                        this.current += 8; // Consume unicode digits
+                        const codePoint = parseInt(extUnicode, 16);
+                        if (codePoint > 0x10FFFF) {
+                            throw new Error(`Unicode code point \\U${extUnicode} is too large at line ${this.line}`);
+                        }
+                        value += String.fromCodePoint(codePoint);
+                        break;
+                    }
+                    
+                    default:
+                        // Unknown escape sequence, treat literally
+                        value += escaped;
+                        break;
+                }
+            } else {
+                if (this.peek() === '\n') this.line++;
+                value += this.peek();
+                this.advance();
+            }
         }
 
         if (this.isAtEnd()) {
@@ -293,8 +364,6 @@ class Lexer {
         // Closing quote
         this.advance();
 
-        // Trim quotes
-        const value = this.source.substring(this.start + 1, this.current - 1);
         this.addToken(TokenType.STRING, value);
     }
 
@@ -307,7 +376,32 @@ class Lexer {
             while (this.isDigit(this.peek())) this.advance();
         }
 
-        const value = parseFloat(this.source.substring(this.start, this.current));
+        // Look for scientific notation (e/E)
+        const nextChar = this.peek();
+        if (nextChar === 'e' || nextChar === 'E') {
+            this.advance(); // Consume 'e' or 'E'
+            
+            // Check for optional + or - sign
+            const sign = this.peek();
+            if (sign === '+' || sign === '-') {
+                this.advance(); // Consume sign
+            }
+            
+            // Must have digits after e/E
+            if (!this.isDigit(this.peek())) {
+                throw new Error(`Invalid scientific notation at line ${this.line}: missing exponent digits`);
+            }
+            
+            while (this.isDigit(this.peek())) this.advance();
+        }
+
+        const text = this.source.substring(this.start, this.current);
+        const value = parseFloat(text);
+        
+        if (isNaN(value)) {
+            throw new Error(`Invalid number format '${text}' at line ${this.line}`);
+        }
+        
         this.addToken(TokenType.NUMBER, value);
     }
 
