@@ -1,6 +1,7 @@
 # 🧪 TESTE SIMPLES DE ENCAPSULAMENTO
 # Verificar se os modificadores de acesso estão sendo processados
 
+
 emit "🌌 TESTE SIMPLES DE ENCAPSULAMENTO"
 emit "================================="
 emit ""

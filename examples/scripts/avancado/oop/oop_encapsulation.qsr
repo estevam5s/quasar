@@ -1,6 +1,7 @@
 # 🧪 TESTE DE ENCAPSULAMENTO EM QUASAR
 # Verificar modificadores de acesso (private, protected, public)
 
+
 emit "🌌 TESTE DE ENCAPSULAMENTO E MODIFICADORES DE ACESSO"
 emit "===================================================="
 emit ""
