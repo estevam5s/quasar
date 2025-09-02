@@ -1,14 +1,12 @@
 Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
 
-📌 APIs e Integrações
-Introdução a APIs
-Criando uma API REST com Quasar
-Consumo de APIs externas
-JSON, XML e YAML na prática
-Autenticação (JWT, OAuth2)
-WebSockets e comunicação em tempo real
-gRPC (opcional/avançado)
-Criar API’s para a linguagem, deve ter tambem servidores para a linguagem (criar nova biblioteca ou ferramenta). Deve criar exemplos e testar (deve adicionar na linguagem)
+📌 Ferramentas e Ecossistema
+Gerenciador de pacotes do Quasar
+Criação e publicação de bibliotecas/pacotes
+CLI da linguagem (Command Line Interface)
+Debugging avançado
+Benchmarking e profiling de código
+Configuração de ambientes (dev, staging, prod)
 
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
@@ -37,13 +35,15 @@ faca uma documentacao de forma bem completa sobre esse conteudo de Testes e Qual
 
 Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
 
-📌 Ferramentas e Ecossistema
-Gerenciador de pacotes do Quasar
-Criação e publicação de bibliotecas/pacotes
-CLI da linguagem (Command Line Interface)
-Debugging avançado
-Benchmarking e profiling de código
-Configuração de ambientes (dev, staging, prod)
+📌 APIs e Integrações
+Introdução a APIs
+Criando uma API REST com Quasar
+Consumo de APIs externas
+JSON, XML e YAML na prática
+Autenticação (JWT, OAuth2)
+WebSockets e comunicação em tempo real
+gRPC (opcional/avançado)
+Criar API’s para a linguagem, deve ter tambem servidores para a linguagem (criar nova biblioteca ou ferramenta). Deve criar exemplos e testar (deve adicionar na linguagem)
 
 Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
 
