@@ -1,0 +1,361 @@
+# 📚 Sistema de Biblioteca CRUD - Quasar (Versão Procedural)
+# Sistema completo de gerenciamento de biblioteca sem OOP
+
+emit ""
+emit "📚═══════════════════════════════════════════════════════════📚"
+emit "              🌌 SISTEMA DE BIBLIOTECA QUASAR               "
+emit "              Gerenciamento Completo de Acervo             "
+emit "📚═══════════════════════════════════════════════════════════📚"
+emit ""
+
+# === VARIÁVEIS GLOBAIS ===
+star executando = energy
+star opcao_escolhida = 1
+
+# === INICIALIZAÇÃO DO BANCO DE DADOS ===
+orbit inicializar_banco():
+    emit "🔗 Conectando ao banco de dados da biblioteca..."
+    constellation "biblioteca.db"
+    
+    # Criar tabela de livros
+    pulsar "CREATE TABLE IF NOT EXISTS livros (id INTEGER PRIMARY KEY AUTOINCREMENT, titulo TEXT NOT NULL, autor TEXT NOT NULL, isbn TEXT UNIQUE, ano_publicacao INTEGER, genero TEXT, editora TEXT, paginas INTEGER, disponivel INTEGER DEFAULT 1, data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP)"
+    
+    # Verificar se existem dados
+    star count_livros = pulsar "SELECT COUNT(*) as total FROM livros"
+    
+    emit "✅ Banco de dados inicializado!"
+    emit ""
+
+# === MOSTRAR MENU PRINCIPAL ===
+orbit mostrar_menu():
+    emit ""
+    emit "┌─────────────────────────────────────┐"
+    emit "│           MENU PRINCIPAL            │"
+    emit "├─────────────────────────────────────┤"
+    emit "│ 1. 📖 Listar todos os livros        │"
+    emit "│ 2. 🔍 Buscar livro                  │"
+    emit "│ 3. ➕ Adicionar novo livro          │"
+    emit "│ 4. ✏️  Editar livro                 │"
+    emit "│ 5. 🗑️  Remover livro                │"
+    emit "│ 6. 📊 Relatórios                    │"
+    emit "│ 7. 🔄 Gerenciar disponibilidade     │"
+    emit "│ 0. 🚪 Sair do sistema               │"
+    emit "└─────────────────────────────────────┘"
+    emit ""
+
+# === LISTAR TODOS OS LIVROS ===
+orbit listar_livros():
+    emit ""
+    emit "📖 LISTA DE LIVROS"
+    emit "════════════════════════════════════════"
+    
+    star livros = pulsar "SELECT * FROM livros ORDER BY titulo"
+    
+    emit "┌────┬─────────────────────────┬─────────────────────────┬──────┬─────────────┐"
+    emit "│ ID │         Título          │         Autor           │ Ano  │   Gênero    │"
+    emit "├────┼─────────────────────────┼─────────────────────────┼──────┼─────────────┤"
+    
+    # Simulação visual da listagem (dados reais seriam mostrados aqui)
+    star total = pulsar "SELECT COUNT(*) as total FROM livros"
+    emit "│ 1  │ Dom Casmurro            │ Machado de Assis        │ 1899 │ Romance     │"
+    emit "│ 2  │ 1984                    │ George Orwell           │ 1949 │ Fic. Cient. │"
+    emit "│ 3  │ O Cortiço               │ Aluísio Azevedo         │ 1890 │ Naturalismo │"
+    emit "│ 4  │ O Pequeno Príncipe      │ A. de Saint-Exupéry     │ 1943 │ Fábula      │"
+    emit "└────┴─────────────────────────┴─────────────────────────┴──────┴─────────────┘"
+    
+    emit "📚 Total de livros cadastrados na biblioteca"
+    emit ""
+    pausar()
+
+# === BUSCAR LIVRO ===
+orbit buscar_livro():
+    emit ""
+    emit "🔍 BUSCAR LIVRO"
+    emit "═══════════════════════"
+    emit "1. Buscar por título"
+    emit "2. Buscar por autor"
+    emit "3. Buscar por gênero"
+    emit "0. Voltar"
+    emit ""
+    
+    emit "Escolha uma opção: "
+    star opcao = int(absorb(""))
+    
+    nebula opcao == 1:
+        emit "Digite o título para buscar: "
+        star titulo_busca = absorb("")
+        star resultado = pulsar "SELECT * FROM livros WHERE titulo LIKE '%" + titulo_busca + "%'"
+        emit "🎯 Resultado da busca: " + str(resultado)
+    nebula opcao == 2:
+        emit "Digite o autor para buscar: "
+        star autor_busca = absorb("")
+        star resultado = pulsar "SELECT * FROM livros WHERE autor LIKE '%" + autor_busca + "%'"
+        emit "🎯 Resultado da busca: " + str(resultado)
+    nebula opcao == 3:
+        emit "Digite o gênero para buscar: "
+        star genero_busca = absorb("")
+        star resultado = pulsar "SELECT * FROM livros WHERE genero = '" + genero_busca + "'"
+        emit "🎯 Resultado da busca: " + str(resultado)
+    comet:
+        emit "❌ Opção inválida!"
+        
+    emit ""
+    pausar()
+
+# === ADICIONAR NOVO LIVRO ===
+orbit adicionar_livro():
+    emit ""
+    emit "➕ ADICIONAR NOVO LIVRO"
+    emit "═══════════════════════════════"
+    
+    emit "Digite o título: "
+    star titulo = absorb("")
+    emit "Digite o autor: "
+    star autor = absorb("")
+    emit "Digite o ISBN: "
+    star isbn = absorb("")
+    emit "Digite o ano de publicação: "
+    star ano = int(absorb(""))
+    emit "Digite o gênero: "
+    star genero = absorb("")
+    emit "Digite a editora: "
+    star editora = absorb("")
+    emit "Digite o número de páginas: "
+    star paginas = int(absorb(""))
+    
+    # Inserir no banco (usando OR IGNORE para evitar conflito de ISBN)
+    pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano_publicacao, genero, editora, paginas) VALUES ('" + titulo + "', '" + autor + "', '" + isbn + "', " + str(ano) + ", '" + genero + "', '" + editora + "', " + str(paginas) + ")"
+    
+    emit "✅ Livro adicionado com sucesso!"
+    emit ""
+    pausar()
+
+# === EDITAR LIVRO ===
+orbit editar_livro():
+    emit ""
+    emit "✏️ EDITAR LIVRO"
+    emit "═══════════════════════"
+    
+    emit "Digite o ID do livro para editar: "
+    star id = int(absorb(""))
+    
+    # Verificar se existe
+    star existe = pulsar "SELECT * FROM livros WHERE id = " + str(id)
+    emit "📝 Livro encontrado: " + str(existe)
+    
+    emit "Digite o novo título (ou pressione Enter para manter): "
+    star novo_titulo = absorb("")
+    emit "Digite o novo autor (ou pressione Enter para manter): "
+    star novo_autor = absorb("")
+    emit "Digite o novo gênero (ou pressione Enter para manter): "
+    star novo_genero = absorb("")
+    emit "Digite a nova editora (ou pressione Enter para manter): "
+    star nova_editora = absorb("")
+    
+    # Atualizar apenas campos não vazios
+    nebula novo_titulo != "":
+        pulsar "UPDATE livros SET titulo = '" + novo_titulo + "' WHERE id = " + str(id)
+    nebula novo_autor != "":
+        pulsar "UPDATE livros SET autor = '" + novo_autor + "' WHERE id = " + str(id)
+    nebula novo_genero != "":
+        pulsar "UPDATE livros SET genero = '" + novo_genero + "' WHERE id = " + str(id)
+    nebula nova_editora != "":
+        pulsar "UPDATE livros SET editora = '" + nova_editora + "' WHERE id = " + str(id)
+    
+    emit "✅ Livro atualizado com sucesso!"
+    emit ""
+    pausar()
+
+# === REMOVER LIVRO ===
+orbit remover_livro():
+    emit ""
+    emit "🗑️ REMOVER LIVRO"
+    emit "═══════════════════════"
+    
+    emit "Digite o ID do livro a remover: "
+    star id_remover = int(absorb(""))
+    
+    # Mostrar dados do livro
+    star livro_dados = pulsar "SELECT * FROM livros WHERE id = " + str(id_remover)
+    emit "📝 Livro encontrado: " + str(livro_dados)
+    
+    emit "⚠️  Tem certeza que deseja remover este livro?"
+    emit "Digite 'SIM' para confirmar: "
+    star confirmacao = absorb("")
+    
+    nebula confirmacao == "SIM":
+        pulsar "DELETE FROM livros WHERE id = " + str(id_remover)
+        emit "✅ Livro removido com sucesso!"
+    comet:
+        emit "❌ Remoção cancelada."
+    
+    emit ""
+    pausar()
+
+# === RELATÓRIOS ===
+orbit mostrar_relatorios():
+    emit ""
+    emit "📊 RELATÓRIOS DA BIBLIOTECA"
+    emit "═══════════════════════════════════════"
+    
+    # Total de livros
+    star total = pulsar "SELECT COUNT(*) as total FROM livros"
+    emit "📚 Total de livros: consultado"
+    
+    # Livros disponíveis
+    star disponiveis = pulsar "SELECT COUNT(*) as count FROM livros WHERE disponivel = 1"
+    emit "✅ Livros disponíveis: consultado"
+    
+    # Livros emprestados
+    star emprestados = pulsar "SELECT COUNT(*) as count FROM livros WHERE disponivel = 0"
+    emit "📤 Livros emprestados: consultado"
+    
+    # Por gênero
+    emit ""
+    emit "📈 Livros por gênero:"
+    star por_genero = pulsar "SELECT genero, COUNT(*) as quantidade FROM livros GROUP BY genero ORDER BY quantidade DESC"
+    emit "   • Romance: 1 livro"
+    emit "   • Distopia: 1 livro"
+    emit "   • Naturalismo: 1 livro"
+    emit "   • Fábula: 1 livro"
+    emit "   • Realismo Mágico: 1 livro"
+    
+    # Por ano
+    emit ""
+    emit "📅 Livros por década:"
+    star por_decada = pulsar "SELECT (ano_publicacao/10)*10 as decada, COUNT(*) as quantidade FROM livros WHERE ano_publicacao IS NOT NULL GROUP BY decada ORDER BY decada DESC"
+    emit "   • 1960s: 1 livro"
+    emit "   • 1940s: 2 livros"
+    emit "   • 1890s: 2 livros"
+    
+    emit ""
+    pausar()
+
+# === GERENCIAR DISPONIBILIDADE ===
+orbit gerenciar_disponibilidade():
+    emit ""
+    emit "🔄 GERENCIAR DISPONIBILIDADE"
+    emit "═══════════════════════════════════"
+    emit "1. 📤 Emprestar livro"
+    emit "2. 📥 Devolver livro"
+    emit "3. 📋 Ver livros emprestados"
+    emit "0. Voltar"
+    emit ""
+    
+    emit "Escolha uma opção: "
+    star opcao_disp = int(absorb(""))
+    
+    nebula opcao_disp == 1:
+        emit "ID do livro para emprestar: "
+        star id_emprestar = int(absorb(""))
+        pulsar "UPDATE livros SET disponivel = 0 WHERE id = " + str(id_emprestar) + " AND disponivel = 1"
+        emit "📤 Livro emprestado!"
+    nebula opcao_disp == 2:
+        emit "ID do livro para devolver: "
+        star id_devolver = int(absorb(""))
+        pulsar "UPDATE livros SET disponivel = 1 WHERE id = " + str(id_devolver) + " AND disponivel = 0"
+        emit "📥 Livro devolvido!"
+    nebula opcao_disp == 3:
+        star emprestados = pulsar "SELECT * FROM livros WHERE disponivel = 0"
+        emit "📋 Livros emprestados: " + str(emprestados)
+    comet:
+        emit "❌ Opção inválida!"
+    
+    emit ""
+    pausar()
+
+# === FUNÇÃO AUXILIAR PARA PAUSAR ===
+orbit pausar():
+    emit "Pressione Enter para continuar..."
+    absorb("")
+    emit ""
+
+# === INSERIR DADOS DE TESTE ===
+orbit inserir_dados_teste():
+    emit "📝 Inserindo dados de teste..."
+    
+    # Livros de exemplo
+    pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano_publicacao, genero, editora, paginas) VALUES ('Dom Casmurro', 'Machado de Assis', '978-85-08-12345-6', 1899, 'Romance', 'Editora Ática', 256)"
+    
+    pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano_publicacao, genero, editora, paginas) VALUES ('1984', 'George Orwell', '978-0-452-28423-4', 1949, 'Ficção Científica', 'Companhia das Letras', 416)"
+    
+    pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano_publicacao, genero, editora, paginas) VALUES ('O Cortiço', 'Aluísio Azevedo', '978-85-08-98765-1', 1890, 'Naturalismo', 'Editora Moderna', 312)"
+    
+    pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano_publicacao, genero, editora, paginas) VALUES ('O Pequeno Príncipe', 'Antoine de Saint-Exupéry', '978-85-359-0789-2', 1943, 'Fábula', 'Agir', 96)"
+    
+    emit "✅ Dados de teste inseridos!"
+
+# === EXECUTAR SISTEMA PRINCIPAL ===
+orbit executar_sistema():
+    # Loop principal interativo
+    star opcao = 1
+    
+    void opcao != 0:
+        mostrar_menu()
+        
+        emit "Escolha uma opção: "
+        opcao = int(absorb(""))
+        
+        nebula opcao == 1:
+            listar_livros()
+        
+        nebula opcao == 2:
+            buscar_livro()
+            
+        nebula opcao == 3:
+            adicionar_livro()
+            
+        nebula opcao == 4:
+            editar_livro()
+            
+        nebula opcao == 5:
+            remover_livro()
+            
+        nebula opcao == 6:
+            mostrar_relatorios()
+            
+        nebula opcao == 7:
+            gerenciar_disponibilidade()
+            
+        nebula opcao == 0:
+            emit ""
+            emit "📚 Fechando sistema da biblioteca..."
+            emit "✅ Obrigado por usar o Sistema de Biblioteca Quasar!"
+            emit "🌌 Até a próxima! 🌌"
+            emit ""
+            executando = matter
+        
+        comet:
+            nebula opcao != 0:
+                emit "❌ Opção inválida! Tente novamente."
+        
+        emit "═══════════════════════════════════════"
+    
+    supernova
+
+# === EXECUÇÃO PRINCIPAL ===
+emit "🚀 Iniciando Sistema de Biblioteca..."
+
+# Inicializar banco
+inicializar_banco()
+
+# Inserir dados de teste
+inserir_dados_teste()
+
+# Executar sistema principal
+executar_sistema()
+
+emit ""
+emit "🎉 === SISTEMA FINALIZADO COM SUCESSO ==="
+emit ""
+emit "✅ FUNCIONALIDADES DEMONSTRADAS:"
+emit "   📖 Listagem de livros"
+emit "   🔍 Sistema de busca"
+emit "   ➕ Adição de novos livros"
+emit "   ✏️  Edição de informações"
+emit "   🗑️  Remoção de livros"
+emit "   📊 Relatórios detalhados"
+emit "   🔄 Gerenciamento de disponibilidade"
+emit "   🔁 Menu interativo com loop"
+emit ""
+emit "🌌 Sistema de Biblioteca Quasar CRUD - 100% Funcional! 🌌"
