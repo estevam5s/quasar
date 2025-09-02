@@ -35,8 +35,8 @@ class E2ETestRunner {
     }
 
     createProjectStructure(baseDir, structure) {
-        for (const [path, content] of Object.entries(structure)) {
-            const fullPath = path.join(baseDir, path);
+        for (const [filePath, content] of Object.entries(structure)) {
+            const fullPath = path.join(baseDir, filePath);
             const dir = path.dirname(fullPath);
             
             if (!fs.existsSync(dir)) {

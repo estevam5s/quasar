@@ -1,0 +1,100 @@
+# Teste de Linting - Exemplos de problemas de qualidade de código
+
+# ❌ Problema: Nomes de variáveis em camelCase ao invés de snake_case
+star BadVariableName = 42
+star anotherBadName = "test"
+
+# ✅ Correto: snake_case
+star good_variable_name = 42
+star another_good_name = "test"
+
+# ❌ Problema: Nome de função em camelCase
+orbit calculateSomething():
+    warp 42
+
+# ✅ Correto: snake_case para função
+orbit calculate_something():
+    warp 42
+
+# ❌ Problema: Nome de classe não em PascalCase
+galaxy myClass:
+    orbit init():
+        self.value = 1
+
+# ✅ Correto: PascalCase para classe
+galaxy MyClass:
+    orbit init():
+        self.value = 1
+
+# ❌ Problema: Função muito complexa (muitas condições)
+orbit complex_function(x, y, z):
+    nebula x > 0:
+        nebula y > 0:
+            nebula z > 0:
+                nebula x > y:
+                    nebula y > z:
+                        nebula x > z:
+                            warp "very complex"
+                        comet:
+                            warp "still complex"
+                    comet:
+                        warp "complex"
+                comet:
+                    warp "less complex"
+            comet:
+                warp "simple"
+        comet:
+            warp "simple"
+    comet:
+        warp "simple"
+
+# ❌ Problema: Magic numbers
+orbit calculate_area(radius):
+    warp 3.14159 * radius * radius  # Magic number
+
+# ✅ Correto: Constante nomeada
+star PI = 3.14159
+orbit calculate_area_correct(radius):
+    warp PI * radius * radius
+
+# ❌ Problema: Uso de função perigosa
+# star result = eval("dangerous code")
+
+# ❌ Problema: Loops aninhados demais
+orbit nested_loops():
+    star i = 0
+    void i < 10:
+        star j = 0
+        void j < 10:
+            star k = 0
+            void k < 10:
+                emit str(i) + str(j) + str(k)
+                k = k + 1
+            j = j + 1
+        i = i + 1
+
+# ❌ Problema: Função muito longa (simulação)
+orbit very_long_function():
+    star step1 = 1
+    star step2 = 2
+    star step3 = 3
+    # ... imagine 50+ linhas aqui
+    star step50 = 50
+    warp step50
+
+# ✅ Correto: Tratamento de erros adequado
+orbit safe_divide(a, b):
+    nova:
+        nebula b == 0:
+            warp "Error: Division by zero"
+        comet:
+            warp a / b
+    eclipse error:
+        warp "Unexpected error: " + str(error)
+
+# ❌ Problema: Falta tratamento de erro em operação arriscada
+orbit risky_operation():
+    star file_content = read_file("important.txt")  # Sem try/catch
+    warp upper(file_content)
+
+emit "Teste de linting concluído - este arquivo deve gerar vários warnings/erros"
