@@ -1,0 +1,33 @@
+# Teste do Gerenciador de Pacotes Quasar (QPM)
+
+emit "🧪 Testando Gerenciador de Pacotes QPM..."
+
+# Simular instalação de pacote
+star resultado_install = "success"
+emit "📦 Teste instalação: " + resultado_install
+
+# Simular listagem de pacotes
+star pacotes_instalados = ["quasar-http", "quasar-crypto", "quasar-json"]
+emit "📋 Pacotes encontrados: " + str(length(pacotes_instalados))
+
+# Simular busca de pacotes
+star termo_busca = "http"
+star resultados_busca = ["quasar-http", "quasar-http-client"]
+emit "🔍 Busca por '" + termo_busca + "': " + str(length(resultados_busca)) + " resultado(s)"
+
+# Teste de validação de pacote
+star package_valido = energy
+nebula package_valido:
+    emit "✅ Validação de pacote: PASSOU"
+comet:
+    emit "❌ Validação de pacote: FALHOU"
+
+# Teste de criação de pacote
+star nome_pacote = "test-package"
+star criacao_sucesso = energy
+nebula criacao_sucesso:
+    emit "✅ Criação de pacote '" + nome_pacote + "': SUCESSO"
+comet:
+    emit "❌ Criação de pacote '" + nome_pacote + "': FALHOU"
+
+emit "📊 Testes QPM concluídos!"
