@@ -1,0 +1,65 @@
+# exemplo_sql_puro.qsr - Usando apenas SQL (Método Recomendado)
+emit "🚀 Database Quasar - Método SQL Puro (100% Funcional)"
+
+constellation "sql_puro.db"
+
+# Criar tabela
+pulsar "CREATE TABLE IF NOT EXISTS vendas (id INTEGER PRIMARY KEY AUTOINCREMENT, produto TEXT NOT NULL, quantidade INTEGER, preco REAL, data_venda DATE DEFAULT CURRENT_DATE)"
+
+emit "=== INSERINDO DADOS ==="
+pulsar "INSERT INTO vendas (produto, quantidade, preco) VALUES ('Notebook Dell', 2, 2500.00)"
+pulsar "INSERT INTO vendas (produto, quantidade, preco) VALUES ('Mouse Logitech', 5, 80.00)" 
+pulsar "INSERT INTO vendas (produto, quantidade, preco) VALUES ('Teclado Mecânico', 3, 350.00)"
+pulsar "INSERT INTO vendas (produto, quantidade, preco) VALUES ('Monitor LG', 1, 1200.00)"
+pulsar "INSERT INTO vendas (produto, quantidade, preco) VALUES ('Webcam HD', 4, 150.00)"
+
+emit "✅ 5 vendas inseridas!"
+
+emit "=== CONSULTANDO DADOS ==="
+star todas_vendas = pulsar "SELECT * FROM vendas ORDER BY preco DESC"
+emit "💰 Todas as vendas: " + str(todas_vendas)
+
+star vendas_altas = pulsar "SELECT produto, preco, quantidade FROM vendas WHERE preco > 500 ORDER BY preco DESC"
+emit "🔥 Vendas acima de R$ 500: " + str(vendas_altas)
+
+star total_por_produto = pulsar "SELECT produto, SUM(quantidade * preco) as faturamento FROM vendas GROUP BY produto ORDER BY faturamento DESC"
+emit "📊 Faturamento por produto: " + str(total_por_produto)
+
+emit "=== ESTATÍSTICAS ==="
+star stats = pulsar "SELECT COUNT(*) as total_vendas, SUM(quantidade) as itens_vendidos, SUM(quantidade * preco) as faturamento_total, AVG(preco) as preco_medio, MAX(preco) as mais_caro, MIN(preco) as mais_barato FROM vendas"
+emit "📈 Estatísticas gerais: " + str(stats)
+
+emit "=== ATUALIZANDO DADOS ==="
+pulsar "UPDATE vendas SET preco = 2400.00 WHERE produto = 'Notebook Dell'"
+pulsar "UPDATE vendas SET quantidade = 10 WHERE produto = 'Mouse Logitech'"
+
+emit "=== CONSULTA APÓS ATUALIZAÇÃO ==="
+star atualizados = pulsar "SELECT produto, quantidade, preco, (quantidade * preco) as total FROM vendas WHERE produto IN ('Notebook Dell', 'Mouse Logitech')"
+emit "🔄 Dados atualizados: " + str(atualizados)
+
+emit "=== REMOVENDO DADOS ==="
+# Adicionar venda temporária para testar delete
+pulsar "INSERT INTO vendas (produto, quantidade, preco) VALUES ('Produto Teste', 1, 1.00)"
+star antes_delete = pulsar "SELECT COUNT(*) as total FROM vendas"
+emit "📊 Antes do delete: " + str(antes_delete)
+
+# Remover venda teste
+pulsar "DELETE FROM vendas WHERE produto = 'Produto Teste'"
+star apos_delete = pulsar "SELECT COUNT(*) as total FROM vendas"
+emit "📊 Após delete: " + str(apos_delete)
+
+emit "=== QUERIES AVANÇADAS ==="
+# Top 3 produtos mais lucrativos
+star top3 = pulsar "SELECT produto, quantidade, preco, (quantidade * preco) as faturamento FROM vendas ORDER BY faturamento DESC LIMIT 3"
+emit "🏆 Top 3 mais lucrativos: " + str(top3)
+
+# Produtos com estoque médio
+star estoque_medio = pulsar "SELECT produto, quantidade, CASE WHEN quantidade <= 2 THEN 'Baixo' WHEN quantidade <= 4 THEN 'Médio' ELSE 'Alto' END as nivel_estoque FROM vendas ORDER BY quantidade"
+emit "📦 Análise de estoque: " + str(estoque_medio)
+
+# Resumo final
+star resumo = pulsar "SELECT COUNT(DISTINCT produto) as produtos_diferentes, SUM(quantidade * preco) as receita_total, AVG(quantidade * preco) as ticket_medio FROM vendas"
+emit "📋 Resumo final: " + str(resumo)
+
+supernova
+emit "🎉 Exemplo SQL puro concluído com sucesso!"

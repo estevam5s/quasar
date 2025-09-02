@@ -1,0 +1,48 @@
+# exemplo_crud_simples.qsr
+emit "🔄 CRUD Simples - Testado e Funcional"
+
+constellation "crud_novo.db"
+
+# === CREATE ===
+emit "🏗️ CREATE - Criando tabela..."
+pulsar "DROP TABLE IF EXISTS tarefas"
+pulsar "CREATE TABLE tarefas (id INTEGER PRIMARY KEY AUTOINCREMENT, titulo TEXT NOT NULL, descricao TEXT, prioridade INTEGER DEFAULT 1, concluida BOOLEAN DEFAULT 0, criada_em DATETIME DEFAULT CURRENT_TIMESTAMP)"
+emit "✅ Tabela criada!"
+
+# === INSERT ===
+emit "➕ INSERT - Inserindo dados..."
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Aprender Quasar', 'Estudar a linguagem cósmica', 3)"
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Criar projeto', 'Desenvolver aplicação completa', 2)"
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Documentar código', 'Escrever documentação detalhada', 1)"
+emit "✅ Tarefas inseridas!"
+
+# === READ ===
+emit "📖 READ - Consultando dados..."
+star todas_tarefas = pulsar "SELECT * FROM tarefas ORDER BY prioridade DESC"
+emit "📋 Todas as tarefas: " + str(todas_tarefas)
+
+star altas_prioridades = pulsar "SELECT titulo, prioridade FROM tarefas WHERE prioridade >= 2"
+emit "🔥 Alta prioridade: " + str(altas_prioridades)
+
+# === UPDATE ===
+emit "✏️ UPDATE - Atualizando dados..."
+pulsar "UPDATE tarefas SET concluida = 1 WHERE titulo = 'Aprender Quasar'"
+pulsar "UPDATE tarefas SET prioridade = 3, descricao = 'Criar projeto web completo' WHERE titulo = 'Criar projeto'"
+emit "✅ Tarefas atualizadas!"
+
+# === DELETE ===
+emit "🗑️ DELETE - Removendo dados..."
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Tarefa temporária', 'Para testar delete', 1)"
+pulsar "DELETE FROM tarefas WHERE titulo = 'Tarefa temporária'"
+emit "✅ Tarefa removida!"
+
+# === VERIFICAÇÃO FINAL ===
+emit "🔍 VERIFICAÇÃO FINAL..."
+star stats = pulsar "SELECT COUNT(*) as total, COUNT(CASE WHEN concluida = 1 THEN 1 END) as concluidas, COUNT(CASE WHEN concluida = 0 THEN 1 END) as pendentes FROM tarefas"
+emit "📊 Estatísticas: " + str(stats)
+
+star lista_final = pulsar "SELECT id, titulo, CASE WHEN concluida = 1 THEN '✅' ELSE '⏳' END as status, prioridade FROM tarefas ORDER BY prioridade DESC"
+emit "📝 Lista final: " + str(lista_final)
+
+supernova
+emit "🎉 CRUD Completo realizado com sucesso!"

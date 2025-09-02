@@ -1,0 +1,53 @@
+# exemplo_limpo.qsr - Exemplo Limpo e Testado
+emit "✨ Exemplo de Database Quasar - Limpo e Funcional"
+
+constellation "exemplo_limpo.db"
+
+# Limpar e criar tabela
+pulsar "DROP TABLE IF EXISTS itens"
+pulsar "CREATE TABLE itens (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, valor REAL, categoria TEXT, ativo BOOLEAN DEFAULT 1)"
+
+emit "=== INSERINDO COM SQL ==="
+pulsar "INSERT INTO itens (nome, valor, categoria) VALUES ('Item A', 10.50, 'Categoria 1')"
+pulsar "INSERT INTO itens (nome, valor, categoria) VALUES ('Item B', 25.00, 'Categoria 2')"
+pulsar "INSERT INTO itens (nome, valor, categoria) VALUES ('Item C', 15.75, 'Categoria 1')"
+
+emit "=== INSERINDO COM METEORITE ==="
+star item_d = {"nome": "Item D", "valor": 30.00, "categoria": "Categoria 3"}
+meteorite "itens", item_d
+
+star item_e = {"nome": "Item E", "valor": 12.25, "categoria": "Categoria 2"}
+meteorite "itens", item_e
+
+emit "✅ 5 itens inseridos!"
+
+emit "=== CONSULTANDO DADOS ==="
+star todos = pulsar "SELECT * FROM itens ORDER BY valor DESC"
+emit "💰 Todos por valor: " + str(todos)
+
+star categoria1 = pulsar "SELECT nome, valor FROM itens WHERE categoria = 'Categoria 1'"
+emit "📁 Categoria 1: " + str(categoria1)
+
+star stats = pulsar "SELECT COUNT(*) as total, AVG(valor) as media, MAX(valor) as maior FROM itens"
+emit "📊 Estatísticas: " + str(stats)
+
+emit "=== ATUALIZANDO DADOS ==="
+pulsar "UPDATE itens SET valor = 35.00 WHERE nome = 'Item D'"
+star novos_dados = {"categoria": "Categoria Especial"}
+star condicao = {"nome": "Item A"}
+comet_tail "itens", novos_dados, condicao
+
+emit "=== REMOVENDO ITEM ==="
+pulsar "INSERT INTO itens (nome, valor, categoria) VALUES ('Item Temp', 1.00, 'Temp')"
+star condicao_delete = {"categoria": "Temp"}
+nebula_dust "itens", condicao_delete
+
+emit "=== RESULTADO FINAL ==="
+star final = pulsar "SELECT nome, valor, categoria FROM itens ORDER BY categoria, nome"
+emit "📋 Itens finais: " + str(final)
+
+star count = pulsar "SELECT COUNT(*) as total FROM itens"
+emit "🔢 Total final: " + str(count)
+
+supernova
+emit "🎉 Exemplo concluído com sucesso!"

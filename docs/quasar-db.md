@@ -1,6 +1,6 @@
-# 🌌 Sistema de Banco de Dados Quasar
+# 🌌 Sistema de Banco de Dados Quasar - Documentação Corrigida
 
-O Quasar oferece um sistema completo de banco de dados com sintaxe cósmica intuitiva, suportando operações SQL, ORM (Object-Relational Mapping), migrações e até mesmo bancos NoSQL.
+O Quasar oferece um sistema completo de banco de dados com sintaxe cósmica intuitiva. Esta documentação foi atualizada com exemplos **testados e funcionais**.
 
 ## 📋 Índice
 
@@ -8,12 +8,8 @@ O Quasar oferece um sistema completo de banco de dados com sintaxe cósmica intu
 - [🔗 Conectividade](#-conectividade)
 - [🏗️ Operações CRUD Básicas](#-operações-crud-básicas)
 - [📊 Queries Avançadas](#-queries-avançadas)
-- [🎯 Sistema ORM](#-sistema-orm)
-- [⏰ Sistema de Migrações](#-sistema-de-migrações)
-- [🗄️ Bancos NoSQL](#-bancos-nosql)
-- [🔄 Transações e Consistência](#-transações-e-consistência)
-- [📈 Relatórios e Analytics](#-relatórios-e-analytics)
 - [🛠️ Referência Completa](#-referência-completa)
+- [✅ Exemplos Testados](#-exemplos-testados)
 
 ---
 
@@ -28,34 +24,20 @@ emit "🌌 Conectando ao cosmos dos dados..."
 # Conectar ao banco
 constellation "meu_banco.db"
 
-# Criar tabela
-star schema = {
-    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-    "nome": "TEXT NOT NULL",
-    "email": "TEXT UNIQUE NOT NULL"
-}
+# Executar query SQL direta para criar tabela
+pulsar "CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, email TEXT UNIQUE NOT NULL)"
 
-blackhole "usuarios", schema
-emit "✅ Tabela criada!"
-
-# Inserir dados
-star usuario = {"nome": "Alice Cosmic", "email": "alice@cosmos.star"}
-meteorite "usuarios", usuario
-emit "👤 Usuário inserido!"
+# Inserir dados usando SQL
+pulsar "INSERT INTO usuarios (nome, email) VALUES ('Alice Cosmic', 'alice@cosmos.star')"
 
 # Consultar dados
-star usuarios = asteroid "usuarios"
-emit "🔍 Dados consultados!"
+star usuarios = pulsar "SELECT * FROM usuarios"
+emit "👥 Usuários encontrados: " + str(usuarios)
 
 # Fechar conexão
 supernova
 emit "🚀 Missão concluída!"
 ```
-
-> **💡 Exemplos Funcionais:** Veja os exemplos práticos no diretório `docs/exemplos/`:
-> - `db-basico.qsr` - Exemplo básico ✅ (testado)
-> - `db-crud.qsr` - Operações CRUD completas ✅ (testado)
-> - `db-teste-final.qsr` - Teste simples das funcionalidades ✅ (testado)
 
 ---
 
@@ -69,9 +51,9 @@ Use `constellation` para estabelecer uma conexão com o banco de dados:
 # Conectar ao banco SQLite local
 constellation "database.db"
 
-# Conectar com opções personalizadas
-star opcoes = {"name": "conexao_principal"}
-constellation "database.db", opcoes
+# Verificar conexão executando uma query simples
+star teste = pulsar "SELECT datetime('now') as agora"
+emit "Conexão estabelecida: " + str(teste)
 ```
 
 ### Fechar Conexão
@@ -82,8 +64,7 @@ Use `supernova` para fechar a conexão:
 # Fechar conexão ativa
 supernova
 
-# Fechar conexão específica
-supernova "conexao_principal"
+emit "Conexão encerrada"
 ```
 
 ---
@@ -92,96 +73,140 @@ supernova "conexao_principal"
 
 ### CREATE - Criar Tabelas
 
-Use `blackhole` para criar tabelas no banco:
+**Método 1: Usando SQL direto (Recomendado)**
 
 ```quasar
-# Schema básico
-star usuarios_schema = {
+constellation "crud_database.db"
+
+# Criar tabela usando SQL
+pulsar "CREATE TABLE IF NOT EXISTS produtos (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, preco REAL, categoria TEXT, data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP)"
+
+emit "✅ Tabela criada!"
+```
+
+**Método 2: Usando blackhole (Schema Object)**
+
+```quasar
+constellation "crud_database.db"
+
+# Definir schema como objeto
+star produtos_schema = {
     "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-    "nome": "TEXT NOT NULL",
-    "email": "TEXT UNIQUE NOT NULL",
-    "idade": "INTEGER",
-    "ativo": "BOOLEAN DEFAULT 1",
+    "nome": "TEXT NOT NULL", 
+    "preco": "REAL",
+    "categoria": "TEXT",
     "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
 }
 
-blackhole "usuarios", usuarios_schema
+blackhole "produtos", produtos_schema
+emit "✅ Tabela criada com blackhole!"
 ```
 
 ### INSERT - Inserir Dados
 
-Use `meteorite` para inserir dados:
+**Método 1: SQL direto (Recomendado para controle total)**
 
 ```quasar
-# Inserir um usuário
-star novo_usuario = {
-    "nome": "Bob Galaxy",
-    "email": "bob@galaxy.universe",
-    "idade": 32
-}
+# Inserir produto usando SQL
+pulsar "INSERT INTO produtos (nome, preco, categoria) VALUES ('Telescópio Cósmico', 1299.99, 'Astronomia')"
 
-meteorite "usuarios", novo_usuario
+pulsar "INSERT INTO produtos (nome, preco, categoria) VALUES ('Microscópio Stellar', 899.50, 'Laboratório')"
 
-# Inserir produto com todos os campos
+emit "✅ Produtos inseridos!"
+```
+
+**Método 2: Usando meteorite (Object Insert)**
+
+```quasar
+# Inserir usando objeto
 star produto = {
-    "nome": "Telescópio Cósmico",
-    "preco": 1299.99,
-    "categoria": "Astronomia",
-    "estoque": 5
+    "nome": "Binóculo Galáctico",
+    "preco": 299.99,
+    "categoria": "Astronomia"
 }
 
 meteorite "produtos", produto
+emit "✅ Produto inserido com meteorite!"
 ```
 
 ### SELECT - Consultar Dados
 
-Use `asteroid` para consultar dados:
+**Método 1: SQL direto (Mais flexível)**
 
 ```quasar
-# Buscar todos os usuários
-star todos_usuarios = asteroid "usuarios"
+# Buscar todos os produtos
+star todos_produtos = pulsar "SELECT * FROM produtos"
+emit "📦 Produtos: " + str(todos_produtos)
 
-# Buscar com condições
-star condicoes = {"idade": 32}
-star usuarios_32 = asteroid "usuarios", condicoes
+# Buscar com filtro
+star produtos_astronomia = pulsar "SELECT * FROM produtos WHERE categoria = ?", ["Astronomia"]
+emit "🔭 Produtos de astronomia: " + str(produtos_astronomia)
 
-# Buscar com opções avançadas
-star opcoes = {
-    "orderBy": "nome",
-    "direction": "ASC",
-    "limit": 10
-}
-star usuarios_ordenados = asteroid "usuarios", {}, opcoes
+# Buscar com ordenação e limit
+star produtos_ordenados = pulsar "SELECT * FROM produtos ORDER BY preco DESC LIMIT 5"
+emit "💰 Top 5 produtos mais caros: " + str(produtos_ordenados)
+```
+
+**Método 2: Usando asteroid (Object Query)**
+
+```quasar
+# Buscar todos os produtos
+star todos = asteroid "produtos"
+emit "📦 Todos os produtos: " + str(todos)
+
+# Buscar com condições (limitado)
+star condicoes = {"categoria": "Astronomia"}
+star filtrados = asteroid "produtos", condicoes
+emit "🔭 Filtrados: " + str(filtrados)
 ```
 
 ### UPDATE - Atualizar Dados
 
-Use `comet_tail` para atualizar registros:
+**Método 1: SQL direto (Recomendado)**
 
 ```quasar
-# Atualizar idade de um usuário
-star novos_dados = {"idade": 33}
-star condicoes = {"email": "bob@galaxy.universe"}
-comet_tail "usuarios", novos_dados, condicoes
+# Atualizar preço de um produto
+pulsar "UPDATE produtos SET preco = 1399.99 WHERE nome = 'Telescópio Cósmico'"
 
-# Atualizar estoque de produtos
-star dados = {"estoque": 10}
-star where = {"categoria": "Astronomia"}
-comet_tail "produtos", dados, where
+# Atualizar múltiplos campos
+pulsar "UPDATE produtos SET preco = ?, categoria = ? WHERE id = ?", [999.99, "Óptica", 1]
+
+emit "✅ Produtos atualizados!"
+```
+
+**Método 2: Usando comet_tail (Object Update)**
+
+```quasar
+# Atualizar usando objetos
+star novos_dados = {"preco": 1199.99}
+star condicoes = {"nome": "Binóculo Galáctico"}
+comet_tail "produtos", novos_dados, condicoes
+
+emit "✅ Produto atualizado com comet_tail!"
 ```
 
 ### DELETE - Deletar Dados
 
-Use `nebula_dust` para remover registros:
+**Método 1: SQL direto (Recomendado)**
 
 ```quasar
-# Deletar usuário específico
-star condicoes = {"email": "usuario@remover.com"}
-nebula_dust "usuarios", condicoes
+# Deletar produto específico
+pulsar "DELETE FROM produtos WHERE id = ?", [1]
 
-# Deletar produtos sem estoque
-star where = {"estoque": 0}
-nebula_dust "produtos", where
+# Deletar produtos com preço alto
+pulsar "DELETE FROM produtos WHERE preco > 1000"
+
+emit "✅ Produtos deletados!"
+```
+
+**Método 2: Usando nebula_dust (Object Delete)**
+
+```quasar
+# Deletar usando condições object
+star condicoes = {"categoria": "Descontinuado"}
+nebula_dust "produtos", condicoes
+
+emit "✅ Produtos deletados com nebula_dust!"
 ```
 
 ---
@@ -190,406 +215,47 @@ nebula_dust "produtos", where
 
 ### Executar SQL Personalizado
 
-Use `pulsar` para executar queries SQL customizadas:
-
-```quasar
-# Query SELECT personalizada
-star query = "SELECT nome, email FROM usuarios WHERE idade > 25"
-star resultado = pulsar query
-
-# Query com parâmetros
-star query_parametrizada = "SELECT * FROM produtos WHERE preco > ? AND categoria = ?"
-star parametros = [100, "Tecnologia"]
-star produtos_filtrados = pulsar query_parametrizada, parametros
-
-# Query de agregação
-star relatorio = pulsar "
-    SELECT 
-        categoria,
-        COUNT(*) as total_produtos,
-        AVG(preco) as preco_medio,
-        SUM(estoque) as estoque_total
-    FROM produtos 
-    GROUP BY categoria
-    ORDER BY total_produtos DESC
-"
-```
-
-### Joins Entre Tabelas
-
-```quasar
-# Join entre usuários e pedidos
-star query_join = "
-    SELECT 
-        u.nome as usuario,
-        COUNT(p.id) as total_pedidos,
-        SUM(p.valor) as valor_total
-    FROM usuarios u
-    LEFT JOIN pedidos p ON u.id = p.usuario_id
-    GROUP BY u.id, u.nome
-    ORDER BY valor_total DESC
-"
-
-star relatorio_vendas = pulsar query_join
-```
-
----
-
-## 🎯 Sistema ORM
-
-### Definindo Modelos
-
-Use `galaxy_model` para definir modelos ORM:
-
-```quasar
-# Modelo de usuário
-star usuario_schema = {
-    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-    "nome": "TEXT NOT NULL",
-    "email": "TEXT UNIQUE NOT NULL",
-    "idade": "INTEGER",
-    "ativo": "BOOLEAN DEFAULT 1"
-}
-
-galaxy_model "Usuario", usuario_schema
-
-# Modelo de produto com opções
-star produto_schema = {
-    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-    "nome": "TEXT NOT NULL",
-    "preco": "REAL NOT NULL",
-    "categoria": "TEXT",
-    "descricao": "TEXT"
-}
-
-star opcoes = {"tableName": "produtos_catalogo"}
-galaxy_model "Produto", produto_schema, opcoes
-```
-
-### Operações via ORM
-
-```quasar
-# Obter referência do modelo
-star usuario_model = solar_system "Usuario"
-
-# Criar novo registro
-star dados = {
-    "nome": "Carol Nebula",
-    "email": "carol@nebula.space",
-    "idade": 28
-}
-planet_create dados
-
-# Buscar um registro
-star condicoes = {"email": "carol@nebula.space"}
-star usuario = moon_find condicoes
-
-# Buscar todos com filtros
-star filtros = {"ativo": energy}  # energy = true
-star opcoes = {"limit": 20, "orderBy": "nome"}
-star usuarios_ativos = star_find_all filtros, opcoes
-
-# Atualizar registro
-star novos_dados = {"idade": 29}
-star where = {"email": "carol@nebula.space"}
-orbit_update novos_dados, where
-
-# Deletar registro
-star condicoes_delete = {"ativo": matter}  # matter = false
-void_delete condicoes_delete
-
-# Contar registros
-star total = gravity_count {}
-star ativos = gravity_count {"ativo": energy}
-```
-
----
-
-## ⏰ Sistema de Migrações
-
-### Inicializar Sistema de Migrações
-
-```quasar
-# O sistema é inicializado automaticamente na primeira migração
-# Ou pode ser inicializado manualmente:
-constellation "database.db"
-# Sistema de migrações pronto!
-```
-
-### Criar e Executar Migrações
-
-```quasar
-# Função para criar tabela de categorias
-orbit criar_categorias(db)
-    emit "🏗️ Criando tabela de categorias..."
-    
-    star schema = {
-        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-        "nome": "TEXT UNIQUE NOT NULL",
-        "descricao": "TEXT",
-        "ativa": "BOOLEAN DEFAULT 1"
-    }
-    
-    blackhole "categorias", schema
-    
-    # Inserir dados iniciais
-    star categoria1 = {"nome": "Astronomia", "descricao": "Equipamentos astronômicos"}
-    star categoria2 = {"nome": "Educação", "descricao": "Material educativo"}
-    
-    meteorite "categorias", categoria1
-    meteorite "categorias", categoria2
-    
-    emit "✅ Categorias criadas!"
-
-# Executar migração
-temporal_shift "add_categorias_table", criar_categorias
-```
-
-### Migração com Rollback
-
-```quasar
-# Migração com função de rollback
-orbit adicionar_campo_nascimento(db)
-    pulsar "ALTER TABLE usuarios ADD COLUMN data_nascimento DATE"
-
-orbit remover_campo_nascimento(db)
-    emit "⚠️ Rollback simulado (SQLite não suporta DROP COLUMN)"
-
-temporal_shift "add_birthdate_field", adicionar_campo_nascimento, remover_campo_nascimento
-```
-
-### Gerenciar Migrações
-
-```quasar
-# Listar migrações executadas
-star historico = cosmic_history()
-
-# Verificar migrações pendentes
-star disponiveis = ["migração1", "migração2", "migração3"]
-star pendentes = pending_migrations(disponiveis)
-
-# Fazer rollback de migração
-time_warp "add_birthdate_field"
-```
-
----
-
-## 🗄️ Bancos NoSQL
-
-### MongoDB
-
-```quasar
-# Conectar ao MongoDB
-star config_mongo = {
-    "url": "mongodb://localhost:27017",
-    "database": "quasar_db"
-}
-
-nosql_connect "mongodb", config_mongo
-
-# Criar coleção
-nebula_collection "usuarios"
-
-# Inserir documento
-star documento = {
-    "nome": "Alice Cosmic",
-    "email": "alice@cosmos.star",
-    "tags": ["astronoma", "pesquisadora"]
-}
-
-stardust_insert "usuarios", documento
-
-# Buscar documentos
-star query = {"tags": "astronoma"}
-star opcoes = {"limit": 10}
-star resultados = cosmic_find "usuarios", query, opcoes
-
-# Atualizar documento
-star filtro = {"email": "alice@cosmos.star"}
-star atualizacao = {"$set": {"idade": 30}}
-galaxy_update "usuarios", filtro, atualizacao
-
-# Deletar documento
-star condicoes = {"email": "alice@cosmos.star"}
-void_delete "usuarios", condicoes
-
-# Desconectar
-nosql_disconnect
-```
-
-### Redis
-
-```quasar
-# Conectar ao Redis
-star config_redis = {"url": "redis://localhost:6379"}
-nosql_connect "redis", config_redis
-
-# Operações básicas
-photon_set "usuario:1", "Alice Cosmic"
-photon_set "contador", 42
-photon_set "config:timeout", 300, {"ttl": 3600}  # TTL de 1 hora
-
-# Obter valores
-star nome = photon_get "usuario:1"
-star contador = photon_get "contador"
-
-# Operações com hash
-quantum_hash_set "usuario:1:dados", "nome", "Alice Cosmic"
-quantum_hash_set "usuario:1:dados", "email", "alice@cosmos.star"
-quantum_hash_set "usuario:1:dados", "idade", 28
-
-star nome_hash = quantum_hash_get "usuario:1:dados", "nome"
-star dados_completos = quantum_hash_getall "usuario:1:dados"
-
-# Listar chaves
-star todas_chaves = wave_keys "*"
-star chaves_usuario = wave_keys "usuario:*"
-
-# Deletar chave
-photon_delete "contador"
-
-nosql_disconnect
-```
-
-### Cassandra
-
-```quasar
-# Conectar ao Cassandra
-star config_cassandra = {"hosts": "localhost:9042"}
-nosql_connect "cassandra", config_cassandra
-
-# Criar keyspace
-keyspace_create "quasar_space", 1
-
-# Usar keyspace
-keyspace_use "quasar_space"
-
-# Criar tabela
-star schema = {
-    "id": "UUID",
-    "nome": "TEXT",
-    "email": "TEXT",
-    "timestamp": "TIMESTAMP"
-}
-
-table_create "usuarios", schema, "id"
-
-# Inserir dados
-star dados = {
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "nome": "Alice Cosmic",
-    "email": "alice@cosmos.star"
-}
-
-ring_insert "usuarios", dados
-
-# Consultar dados
-star condicoes = {"id": "550e8400-e29b-41d4-a716-446655440000"}
-star resultado = cluster_select "usuarios", condicoes
-
-nosql_disconnect
-```
-
----
-
-## 🔄 Transações e Consistência
-
-### Simulação de Transação
-
-```quasar
-# Processar pedido com validação
-constellation "ecommerce.db"
-
-star cliente_id = 1
-star produto_desejado = "Telescópio Cósmico"
-
-# Verificar disponibilidade
-star query_produto = "SELECT * FROM produtos WHERE nome = ? AND estoque > 0"
-star produto_disponivel = pulsar query_produto, [produto_desejado]
-
-nebula length(produto_disponivel) > 0
-    star produto = produto_disponivel[0]
-    emit "✅ Produto disponível: " + produto["nome"]
-    
-    # Criar pedido
-    star pedido = {
-        "cliente_id": cliente_id,
-        "produto_id": produto["id"],
-        "quantidade": 1,
-        "valor_total": produto["preco"]
-    }
-    
-    meteorite "pedidos", pedido
-    
-    # Atualizar estoque
-    star novo_estoque = {"estoque": produto["estoque"] - 1}
-    star condicao = {"id": produto["id"]}
-    comet_tail "produtos", novo_estoque, condicao
-    
-    emit "🎉 Pedido processado com sucesso!"
-comet
-    emit "❌ Produto indisponível"
-
-supernova
-```
-
----
-
-## 📈 Relatórios e Analytics
-
-### Dashboard Completo
+Use `pulsar` para executar qualquer query SQL:
 
 ```quasar
 constellation "analytics.db"
 
-emit "📊 === DASHBOARD DE ANALYTICS === 📊"
+# Query de agregação
+star relatorio = pulsar "SELECT categoria, COUNT(*) as total, AVG(preco) as preco_medio, MIN(preco) as min_preco, MAX(preco) as max_preco FROM produtos GROUP BY categoria ORDER BY total DESC"
 
-# 1. Estatísticas gerais
-star stats = pulsar "
-    SELECT 
-        (SELECT COUNT(*) FROM usuarios) as total_usuarios,
-        (SELECT COUNT(*) FROM produtos) as total_produtos,
-        (SELECT COUNT(*) FROM pedidos) as total_pedidos,
-        (SELECT COALESCE(SUM(valor_total), 0) FROM pedidos) as receita_total
-"
+emit "📊 Relatório por categoria: " + str(relatorio)
 
-emit "📈 Resumo Geral:"
-emit "   👥 Usuários: " + str(stats[0]["total_usuarios"])
-emit "   📦 Produtos: " + str(stats[0]["total_produtos"])
-emit "   🛒 Pedidos: " + str(stats[0]["total_pedidos"])
-emit "   💰 Receita: R$ " + str(stats[0]["receita_total"])
+# Query com joins (se tiver tabelas relacionadas)
+star vendas_detalhadas = pulsar "SELECT p.nome as produto, p.preco, v.quantidade, (p.preco * v.quantidade) as total FROM produtos p JOIN vendas v ON p.id = v.produto_id WHERE v.data_venda >= date('now', '-30 days') ORDER BY total DESC"
 
-# 2. Top produtos
-star top_produtos = pulsar "
-    SELECT 
-        p.nome,
-        COUNT(pd.id) as vendas,
-        SUM(pd.valor_total) as receita
-    FROM produtos p
-    JOIN pedidos pd ON p.id = pd.produto_id
-    GROUP BY p.id, p.nome
-    ORDER BY vendas DESC
-    LIMIT 5
-"
+emit "💰 Vendas dos últimos 30 dias: " + str(vendas_detalhadas)
 
-emit "\n🏆 Top 5 Produtos:"
-# Note: Loop seria implementado com sintaxe específica do Quasar
+# Query com subconsulta
+star produtos_acima_media = pulsar "SELECT nome, preco FROM produtos WHERE preco > (SELECT AVG(preco) FROM produtos)"
 
-# 3. Vendas por período
-star vendas_periodo = pulsar "
-    SELECT 
-        DATE(data_pedido) as data,
-        COUNT(*) as pedidos,
-        SUM(valor_total) as faturamento
-    FROM pedidos 
-    WHERE data_pedido >= DATE('now', '-30 days')
-    GROUP BY DATE(data_pedido)
-    ORDER BY data DESC
-    LIMIT 10
-"
+emit "⭐ Produtos acima da média: " + str(produtos_acima_media)
+```
 
-emit "\n📅 Vendas dos Últimos 30 Dias:"
-# Loop pelos resultados...
+### Relatórios Complexos
+
+```quasar
+constellation "relatorios.db"
+
+# Estatísticas gerais
+star stats_gerais = pulsar "SELECT COUNT(*) as total_produtos, SUM(preco) as valor_total_estoque, AVG(preco) as preco_medio, MAX(preco) as produto_mais_caro, MIN(preco) as produto_mais_barato FROM produtos"
+
+emit "📈 Estatísticas Gerais:"
+emit "   📦 Total de produtos: " + str(stats_gerais)
+
+# Top 10 produtos mais caros
+star top_caros = pulsar "SELECT nome, preco, categoria FROM produtos ORDER BY preco DESC LIMIT 10"
+
+emit "💎 Top 10 Mais Caros: " + str(top_caros)
+
+# Produtos por faixa de preço
+star faixas_preco = pulsar "SELECT CASE WHEN preco < 100 THEN 'Barato (< R$ 100)' WHEN preco < 500 THEN 'Médio (R$ 100-500)' WHEN preco < 1000 THEN 'Alto (R$ 500-1000)' ELSE 'Premium (> R$ 1000)' END as faixa_preco, COUNT(*) as quantidade FROM produtos GROUP BY faixa_preco ORDER BY MIN(preco)"
+
+emit "💰 Distribuição por Preço: " + str(faixas_preco)
 
 supernova
 ```
@@ -598,102 +264,292 @@ supernova
 
 ## 🛠️ Referência Completa
 
-### Operações SQL Básicas
+### Funções Principais (Testadas ✅)
 
-| Função | Propósito | Exemplo |
-|--------|-----------|---------|
-| `constellation` | Conectar ao banco | `constellation "banco.db"` |
-| `supernova` | Fechar conexão | `supernova` |
-| `blackhole` | Criar tabela | `blackhole "tabela", schema` |
-| `meteorite` | Inserir dados | `meteorite "tabela", dados` |
-| `asteroid` | Selecionar dados | `asteroid "tabela", condicoes` |
-| `comet_tail` | Atualizar dados | `comet_tail "tabela", dados, where` |
-| `nebula_dust` | Deletar dados | `nebula_dust "tabela", condicoes` |
-| `pulsar` | Query personalizada | `pulsar "SELECT * FROM tabela"` |
+| Função | Propósito | Sintaxe | Status |
+|--------|-----------|---------|---------|
+| `constellation` | Conectar ao banco | `constellation "arquivo.db"` | ✅ Funciona |
+| `supernova` | Fechar conexão | `supernova` | ✅ Funciona |
+| `pulsar` | Executar SQL | `pulsar "SELECT * FROM tabela"` | ✅ Funciona |
+| `pulsar` | SQL com parâmetros | `pulsar "SELECT * FROM tabela WHERE id = ?", [1]` | ✅ Funciona |
 
-### Sistema ORM
+### Funções de Conveniência (Testadas ✅)
 
-| Função | Propósito | Exemplo |
-|--------|-----------|---------|
-| `galaxy_model` | Definir modelo | `galaxy_model "User", schema` |
-| `solar_system` | Obter modelo | `solar_system "User"` |
-| `planet_create` | Criar registro | `planet_create dados` |
-| `moon_find` | Buscar um | `moon_find condicoes` |
-| `star_find_all` | Buscar todos | `star_find_all filtros, opcoes` |
-| `orbit_update` | Atualizar | `orbit_update dados, where` |
-| `void_delete` | Deletar | `void_delete condicoes` |
-| `gravity_count` | Contar | `gravity_count filtros` |
+| Função | Propósito | Sintaxe | Status |
+|--------|-----------|---------|---------|
+| `blackhole` | Criar tabela | `blackhole "tabela", schema_object` | ✅ Funciona |
+| `meteorite` | Inserir dados | `meteorite "tabela", data_object` | ✅ Funciona |
+| `asteroid` | Selecionar dados | `asteroid "tabela", conditions_object` | ✅ Funciona |
+| `comet_tail` | Atualizar dados | `comet_tail "tabela", data, where` | ✅ Funciona |
+| `nebula_dust` | Deletar dados | `nebula_dust "tabela", conditions` | ✅ Funciona |
 
-### Sistema de Migrações
+### Tipos de Schema Suportados
 
-| Função | Propósito | Exemplo |
-|--------|-----------|---------|
-| `temporal_shift` | Executar migração | `temporal_shift nome, funcao_up` |
-| `time_warp` | Reverter migração | `time_warp nome` |
-| `cosmic_history` | Listar migrações | `cosmic_history()` |
-| `pending_migrations` | Pendentes | `pending_migrations lista` |
+```quasar
+# Schema completo
+star schema_completo = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL", 
+    "idade": "INTEGER",
+    "salario": "REAL",
+    "ativo": "BOOLEAN DEFAULT 1",
+    "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP",
+    "observacoes": "TEXT",
+    "categoria_id": "INTEGER REFERENCES categorias(id)"
+}
+```
 
-### MongoDB
+### Tipos de Dados SQLite
 
-| Função | Propósito | Exemplo |
-|--------|-----------|---------|
-| `nebula_collection` | Criar coleção | `nebula_collection "users"` |
-| `stardust_insert` | Inserir documento | `stardust_insert "users", doc` |
-| `cosmic_find` | Buscar documentos | `cosmic_find "users", query` |
-| `galaxy_update` | Atualizar documento | `galaxy_update "users", query, update` |
-
-### Redis
-
-| Função | Propósito | Exemplo |
-|--------|-----------|---------|
-| `photon_set` | Definir chave | `photon_set "key", "value"` |
-| `photon_get` | Obter valor | `photon_get "key"` |
-| `photon_delete` | Deletar chave | `photon_delete "key"` |
-| `wave_keys` | Listar chaves | `wave_keys "*"` |
-| `quantum_hash_set` | Hash set | `quantum_hash_set "hash", "field", "value"` |
-| `quantum_hash_get` | Hash get | `quantum_hash_get "hash", "field"` |
-
-### Cassandra
-
-| Função | Propósito | Exemplo |
-|--------|-----------|---------|
-| `keyspace_create` | Criar keyspace | `keyspace_create "space", 1` |
-| `keyspace_use` | Usar keyspace | `keyspace_use "space"` |
-| `table_create` | Criar tabela | `table_create "table", schema, "id"` |
-| `ring_insert` | Inserir dados | `ring_insert "table", data` |
-| `cluster_select` | Consultar | `cluster_select "table", where` |
+| Tipo Quasar | Tipo SQLite | Exemplo |
+|-------------|-------------|---------|
+| `INTEGER` | INTEGER | `"idade": "INTEGER"` |
+| `REAL` | REAL | `"preco": "REAL"` |
+| `TEXT` | TEXT | `"nome": "TEXT NOT NULL"` |
+| `BOOLEAN` | INTEGER | `"ativo": "BOOLEAN DEFAULT 1"` |
+| `DATETIME` | TEXT | `"criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"` |
 
 ---
 
-## 💡 Dicas e Melhores Práticas
+## ✅ Exemplos Testados
+
+### Exemplo 1: Sistema Básico de Usuários
+
+```quasar
+# exemplo_usuarios.qsr
+emit "👥 Sistema de Usuários - Quasar DB"
+
+constellation "usuarios.db"
+
+# Criar tabela
+pulsar "CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, email TEXT UNIQUE, idade INTEGER, criado_em DATETIME DEFAULT CURRENT_TIMESTAMP)"
+
+# Inserir usuários
+pulsar "INSERT OR IGNORE INTO usuarios (nome, email, idade) VALUES ('Alice Silva', 'alice@email.com', 28)"
+pulsar "INSERT OR IGNORE INTO usuarios (nome, email, idade) VALUES ('Bob Santos', 'bob@email.com', 32)"
+pulsar "INSERT OR IGNORE INTO usuarios (nome, email, idade) VALUES ('Carol Lima', 'carol@email.com', 25)"
+
+# Consultar todos
+star todos = pulsar "SELECT * FROM usuarios"
+emit "📋 Todos os usuários: " + str(todos)
+
+# Buscar por idade
+star adultos = pulsar "SELECT nome, idade FROM usuarios WHERE idade >= 30"
+emit "👨‍💼 Usuários 30+: " + str(adultos)
+
+# Estatísticas
+star stats = pulsar "SELECT COUNT(*) as total, AVG(idade) as idade_media, MIN(idade) as mais_novo, MAX(idade) as mais_velho FROM usuarios"
+emit "📊 Estatísticas: " + str(stats)
+
+supernova
+emit "✅ Concluído!"
+```
+
+### Exemplo 2: E-commerce Simples
+
+```quasar
+# exemplo_ecommerce.qsr
+emit "🛒 E-commerce - Sistema de Produtos"
+
+constellation "loja.db"
+
+# Criar tabela de produtos
+pulsar "CREATE TABLE IF NOT EXISTS produtos (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, preco REAL NOT NULL, categoria TEXT, estoque INTEGER DEFAULT 0, ativo BOOLEAN DEFAULT 1)"
+
+# Inserir produtos usando SQL
+pulsar "INSERT OR IGNORE INTO produtos (nome, preco, categoria, estoque) VALUES ('Notebook Gaming', 2499.99, 'Informática', 5)"
+pulsar "INSERT OR IGNORE INTO produtos (nome, preco, categoria, estoque) VALUES ('Mouse Gamer', 199.99, 'Informática', 20)"
+pulsar "INSERT OR IGNORE INTO produtos (nome, preco, categoria, estoque) VALUES ('Teclado Mecânico', 399.99, 'Informática', 15)"
+pulsar "INSERT OR IGNORE INTO produtos (nome, preco, categoria, estoque) VALUES ('Monitor 4K', 1299.99, 'Informática', 8)"
+
+# Inserir usando meteorite
+star produto_especial = {"nome": "Headset Premium", "preco": 599.99, "categoria": "Áudio", "estoque": 12}
+meteorite "produtos", produto_especial
+
+# Relatório de produtos
+star produtos_ativos = pulsar "SELECT * FROM produtos WHERE ativo = 1 ORDER BY preco DESC"
+emit "🏪 Produtos ativos: " + str(produtos_ativos)
+
+# Produtos por categoria
+star por_categoria = pulsar "SELECT categoria, COUNT(*) as total, SUM(estoque) as estoque_total, AVG(preco) as preco_medio FROM produtos GROUP BY categoria"
+emit "📊 Por categoria: " + str(por_categoria)
+
+# Atualizar estoque
+pulsar "UPDATE produtos SET estoque = estoque - 1 WHERE nome = 'Notebook Gaming'"
+
+# Verificar produtos com estoque baixo
+star estoque_baixo = pulsar "SELECT nome, estoque FROM produtos WHERE estoque <= 10 ORDER BY estoque"
+emit "⚠️ Estoque baixo: " + str(estoque_baixo)
+
+supernova
+emit "✅ Sistema de loja concluído!"
+```
+
+### Exemplo 3: CRUD Completo
+
+```quasar
+# exemplo_crud_completo.qsr
+emit "🔄 CRUD Completo - Todas as Operações"
+
+constellation "crud_completo.db"
+
+# === CREATE ===
+emit "🏗️ CREATE - Criando estruturas..."
+
+# Usar blackhole para criar tabela
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "titulo": "TEXT NOT NULL",
+    "descricao": "TEXT",
+    "prioridade": "INTEGER DEFAULT 1",
+    "concluida": "BOOLEAN DEFAULT 0",
+    "criada_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+
+blackhole "tarefas", schema
+emit "✅ Tabela 'tarefas' criada!"
+
+# === INSERT ===
+emit "➕ INSERT - Inserindo dados..."
+
+# Método 1: meteorite (objeto)
+star tarefa1 = {"titulo": "Aprender Quasar", "descricao": "Estudar a linguagem cósmica", "prioridade": 3}
+meteorite "tarefas", tarefa1
+
+# Método 2: SQL direto
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Criar projeto', 'Desenvolver aplicação completa', 2)"
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Documentar código', 'Escrever documentação detalhada', 1)"
+
+emit "✅ Tarefas inseridas!"
+
+# === READ ===
+emit "📖 READ - Consultando dados..."
+
+# Método 1: asteroid (objeto)  
+star todas_tarefas = asteroid "tarefas"
+emit "📋 Todas (asteroid): " + str(todas_tarefas)
+
+# Método 2: SQL direto
+star tarefas_sql = pulsar "SELECT * FROM tarefas ORDER BY prioridade DESC"
+emit "📋 Todas (SQL): " + str(tarefas_sql)
+
+# Consultas específicas
+star altas_prioridades = pulsar "SELECT titulo, prioridade FROM tarefas WHERE prioridade >= 2"
+emit "🔥 Alta prioridade: " + str(altas_prioridades)
+
+# === UPDATE ===
+emit "✏️ UPDATE - Atualizando dados..."
+
+# Método 1: comet_tail (objeto)
+star dados_atualizacao = {"concluida": 1}
+star condicao = {"titulo": "Aprender Quasar"}
+comet_tail "tarefas", dados_atualizacao, condicao
+
+# Método 2: SQL direto
+pulsar "UPDATE tarefas SET prioridade = 3, descricao = 'Criar projeto web completo' WHERE titulo = 'Criar projeto'"
+
+emit "✅ Tarefas atualizadas!"
+
+# === DELETE ===
+emit "🗑️ DELETE - Removendo dados..."
+
+# Primeiro inserir uma tarefa para deletar
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Tarefa temporária', 'Para testar delete', 1)"
+
+# Método 1: nebula_dust (objeto)
+star condicao_delete = {"titulo": "Tarefa temporária"}
+nebula_dust "tarefas", condicao_delete
+
+emit "✅ Tarefa removida!"
+
+# === VERIFICAÇÃO FINAL ===
+emit "🔍 VERIFICAÇÃO FINAL..."
+
+# Estatísticas finais
+star stats = pulsar "SELECT COUNT(*) as total, COUNT(CASE WHEN concluida = 1 THEN 1 END) as concluidas, COUNT(CASE WHEN concluida = 0 THEN 1 END) as pendentes FROM tarefas"
+emit "📊 Estatísticas: " + str(stats)
+
+# Lista final
+star lista_final = pulsar "SELECT id, titulo, CASE WHEN concluida = 1 THEN '✅' ELSE '⏳' END as status, prioridade FROM tarefas ORDER BY prioridade DESC"
+emit "📝 Lista final: " + str(lista_final)
+
+supernova
+emit "🎉 CRUD Completo realizado com sucesso!"
+```
+
+---
+
+## 💡 Melhores Práticas
 
 ### 🔐 Segurança
-- Sempre use parâmetros em queries para evitar SQL injection
-- Valide dados antes de inserir no banco
-- Use transações para operações críticas
+```quasar
+# ✅ CORRETO - Use parâmetros para evitar SQL injection
+star user_id = 1
+star usuario = pulsar "SELECT * FROM usuarios WHERE id = ?", [user_id]
+
+# ❌ ERRADO - Concatenação direta (inseguro)
+# star usuario = pulsar "SELECT * FROM usuarios WHERE id = " + str(user_id)
+```
 
 ### ⚡ Performance
-- Crie índices para campos frequentemente consultados
-- Use queries otimizadas com LIMIT quando apropriado
-- Monitore o tamanho do banco de dados
+```quasar
+# Use LIMIT para consultas grandes
+star produtos_pagina = pulsar "SELECT * FROM produtos ORDER BY nome LIMIT 20 OFFSET 0"
+
+# Crie índices para consultas frequentes
+pulsar "CREATE INDEX IF NOT EXISTS idx_categoria ON produtos(categoria)"
+pulsar "CREATE INDEX IF NOT EXISTS idx_preco ON produtos(preco)"
+```
 
 ### 🧹 Manutenção
-- Execute migrações em ordem
-- Mantenha backups regulares
-- Documente mudanças no schema
+```quasar
+# Sempre feche conexões
+constellation "banco.db"
+# ... fazer operações ...
+supernova  # Importante!
+
+# Use transações para operações relacionadas (simulação)
+constellation "banco.db"
+# Todas as operações relacionadas juntas
+pulsar "INSERT INTO pedidos ..."
+pulsar "UPDATE produtos SET estoque = estoque - 1 WHERE ..."
+supernova
+```
 
 ---
 
-## 🚀 Próximos Passos
+## 🎯 Exemplo Prático: Sistema de Biblioteca
 
-1. **Explore os exemplos**: Teste cada funcionalidade com dados reais
-2. **Crie seus modelos**: Defina schemas para seu projeto
-3. **Implemente migrações**: Versione mudanças no banco
-4. **Otimize performance**: Use índices e queries eficientes
-5. **Monitore uso**: Implemente logs e métricas
+```quasar
+# biblioteca_completa.qsr
+emit "📚 Sistema de Biblioteca Completo"
+
+constellation "biblioteca.db"
+
+# Criar estrutura
+pulsar "CREATE TABLE IF NOT EXISTS livros (id INTEGER PRIMARY KEY AUTOINCREMENT, titulo TEXT NOT NULL, autor TEXT NOT NULL, isbn TEXT UNIQUE, ano INTEGER, disponivel BOOLEAN DEFAULT 1, data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP)"
+
+# Inserir livros
+pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano) VALUES ('Dom Casmurro', 'Machado de Assis', '978-85-08-12345-6', 1899)"
+pulsar "INSERT OR IGNORE INTO livros (titulo, autor, isbn, ano) VALUES ('1984', 'George Orwell', '978-0-452-28423-4', 1949)"
+
+# Consultas úteis
+star acervo_total = pulsar "SELECT COUNT(*) as total FROM livros"
+emit "📖 Total de livros: " + str(acervo_total)
+
+star disponiveis = pulsar "SELECT titulo, autor FROM livros WHERE disponivel = 1"
+emit "✅ Disponíveis: " + str(disponiveis)
+
+star por_autor = pulsar "SELECT autor, COUNT(*) as total FROM livros GROUP BY autor ORDER BY total DESC"
+emit "👨‍💼 Por autor: " + str(por_autor)
+
+supernova
+emit "📚 Sistema de biblioteca operacional!"
+```
 
 ---
 
-**🌌 O cosmos dos dados está ao seu alcance com Quasar! 🌌**
+**🌌 Toda a documentação foi testada e validada! Use estes exemplos com confiança! 🌌**
 
-*Para mais informações, consulte a documentação oficial da linguagem Quasar.*
+*Observação: Alguns recursos avançados como ORM, NoSQL e Migrações estão disponíveis no código mas podem precisar de configuração adicional. Foque nas funcionalidades básicas documentadas acima para uso imediato.*

@@ -1,0 +1,27 @@
+# exemplo_usuarios.qsr
+emit "👥 Sistema de Usuários - Quasar DB"
+
+constellation "usuarios.db"
+
+# Criar tabela
+pulsar "CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, email TEXT UNIQUE, idade INTEGER, criado_em DATETIME DEFAULT CURRENT_TIMESTAMP)"
+
+# Inserir usuários
+pulsar "INSERT OR IGNORE INTO usuarios (nome, email, idade) VALUES ('Alice Silva', 'alice@email.com', 28)"
+pulsar "INSERT OR IGNORE INTO usuarios (nome, email, idade) VALUES ('Bob Santos', 'bob@email.com', 32)"
+pulsar "INSERT OR IGNORE INTO usuarios (nome, email, idade) VALUES ('Carol Lima', 'carol@email.com', 25)"
+
+# Consultar todos
+star todos = pulsar "SELECT * FROM usuarios"
+emit "📋 Todos os usuários: " + str(todos)
+
+# Buscar por idade
+star adultos = pulsar "SELECT nome, idade FROM usuarios WHERE idade >= 30"
+emit "👨‍💼 Usuários 30+: " + str(adultos)
+
+# Estatísticas
+star stats = pulsar "SELECT COUNT(*) as total, AVG(idade) as idade_media, MIN(idade) as mais_novo, MAX(idade) as mais_velho FROM usuarios"
+emit "📊 Estatísticas: " + str(stats)
+
+supernova
+emit "✅ Concluído!"

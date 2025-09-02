@@ -1,0 +1,87 @@
+# exemplo_crud_completo.qsr
+emit "🔄 CRUD Completo - Todas as Operações"
+
+constellation "crud_completo.db"
+
+# === CREATE ===
+emit "🏗️ CREATE - Criando estruturas..."
+
+# Usar blackhole para criar tabela
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "titulo": "TEXT NOT NULL",
+    "descricao": "TEXT",
+    "prioridade": "INTEGER DEFAULT 1",
+    "concluida": "BOOLEAN DEFAULT 0",
+    "criada_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+
+blackhole "tarefas", schema
+emit "✅ Tabela 'tarefas' criada!"
+
+# === INSERT ===
+emit "➕ INSERT - Inserindo dados..."
+
+# Método 1: meteorite (objeto)
+star tarefa1 = {"titulo": "Aprender Quasar", "descricao": "Estudar a linguagem cósmica", "prioridade": 3}
+meteorite "tarefas", tarefa1
+
+# Método 2: SQL direto
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Criar projeto', 'Desenvolver aplicação completa', 2)"
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Documentar código', 'Escrever documentação detalhada', 1)"
+
+emit "✅ Tarefas inseridas!"
+
+# === READ ===
+emit "📖 READ - Consultando dados..."
+
+# Método 1: asteroid (objeto)  
+star todas_tarefas = asteroid "tarefas"
+emit "📋 Todas (asteroid): " + str(todas_tarefas)
+
+# Método 2: SQL direto
+star tarefas_sql = pulsar "SELECT * FROM tarefas ORDER BY prioridade DESC"
+emit "📋 Todas (SQL): " + str(tarefas_sql)
+
+# Consultas específicas
+star altas_prioridades = pulsar "SELECT titulo, prioridade FROM tarefas WHERE prioridade >= 2"
+emit "🔥 Alta prioridade: " + str(altas_prioridades)
+
+# === UPDATE ===
+emit "✏️ UPDATE - Atualizando dados..."
+
+# Método 1: comet_tail (objeto)
+star dados_atualizacao = {"concluida": 1}
+star condicao = {"titulo": "Aprender Quasar"}
+comet_tail "tarefas", dados_atualizacao, condicao
+
+# Método 2: SQL direto
+pulsar "UPDATE tarefas SET prioridade = 3, descricao = 'Criar projeto web completo' WHERE titulo = 'Criar projeto'"
+
+emit "✅ Tarefas atualizadas!"
+
+# === DELETE ===
+emit "🗑️ DELETE - Removendo dados..."
+
+# Primeiro inserir uma tarefa para deletar
+pulsar "INSERT INTO tarefas (titulo, descricao, prioridade) VALUES ('Tarefa temporária', 'Para testar delete', 1)"
+
+# Método 1: nebula_dust (objeto)
+star condicao_delete = {"titulo": "Tarefa temporária"}
+nebula_dust "tarefas", condicao_delete
+
+emit "✅ Tarefa removida!"
+
+# === VERIFICAÇÃO FINAL ===
+emit "🔍 VERIFICAÇÃO FINAL..."
+
+# Estatísticas finais
+star stats = pulsar "SELECT COUNT(*) as total, COUNT(CASE WHEN concluida = 1 THEN 1 END) as concluidas, COUNT(CASE WHEN concluida = 0 THEN 1 END) as pendentes FROM tarefas"
+emit "📊 Estatísticas: " + str(stats)
+
+# Lista final
+star lista_final = pulsar "SELECT id, titulo, CASE WHEN concluida = 1 THEN '✅' ELSE '⏳' END as status, prioridade FROM tarefas ORDER BY prioridade DESC"
+emit "📝 Lista final: " + str(lista_final)
+
+supernova
+emit "🎉 CRUD Completo realizado com sucesso!"

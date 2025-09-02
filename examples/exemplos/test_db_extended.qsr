@@ -1,0 +1,46 @@
+# Test extended database functions
+emit "Testing extended database functions..."
+
+# Connect to database
+constellation "test_extended.db"
+
+# Test blackhole (create table)
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "name": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE"
+}
+
+blackhole "users", schema
+emit "Table created with blackhole"
+
+# Test meteorite (insert data)
+star user = {"name": "Alice", "email": "alice@test.com"}
+meteorite "users", user
+emit "Data inserted with meteorite"
+
+# Test asteroid (select data)
+star results = asteroid "users"
+emit "Selected with asteroid: " + str(results)
+
+# Test comet_tail (update data)
+star new_data = {"name": "Alice Updated"}
+star conditions = {"email": "alice@test.com"}
+comet_tail "users", new_data, conditions
+emit "Updated with comet_tail"
+
+# Test nebula_dust (delete data)
+# First, add another user to delete
+star user2 = {"name": "Bob", "email": "bob@test.com"}
+meteorite "users", user2
+nebula_dust "users", {"email": "bob@test.com"}
+emit "Deleted with nebula_dust"
+
+# Final check
+star final_results = asteroid "users"
+emit "Final results: " + str(final_results)
+
+# Close connection
+supernova
+
+emit "Extended test completed!"
