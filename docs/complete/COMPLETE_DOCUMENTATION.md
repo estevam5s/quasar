@@ -23,7 +23,6 @@
 ### 19. [Melhores Práticas](#19-melhores-práticas)
 ### 20. [Exemplos Avançados](#20-exemplos-avançados)
 
-
 ---
 
 ## 1. Introdução
