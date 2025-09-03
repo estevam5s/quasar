@@ -6,6 +6,7 @@
 const fs = require('fs');
 const Lexer = require('../lexer/lexer');
 const Parser = require('../parser/parser');
+const QuasarAutoIndenter = require('./quasar_auto_indenter');
 
 class QuasarFormatter {
     constructor(options = {}) {
@@ -26,6 +27,7 @@ class QuasarFormatter {
         
         this.currentIndentLevel = 0;
         this.output = [];
+        this.autoIndenter = new QuasarAutoIndenter(options);
     }
 
     formatFile(filepath) {
@@ -42,7 +44,10 @@ class QuasarFormatter {
         this.currentIndentLevel = 0;
 
         try {
-            const lexer = new Lexer(code);
+            // Primeiro aplica indentação automática
+            const autoIndented = this.autoIndenter.indent(code);
+            
+            const lexer = new Lexer(autoIndented);
             const tokens = lexer.scanTokens();
             const parser = new Parser(tokens);
             const ast = parser.parse();
@@ -57,9 +62,9 @@ class QuasarFormatter {
             return formatted;
             
         } catch (error) {
-            // If parsing fails, do basic formatting
-            console.warn('Parsing failed, applying basic formatting:', error.message);
-            return this.basicFormat(code);
+            // If parsing fails, use auto indenter as fallback
+            console.warn('Parsing failed, applying auto-indentation:', error.message);
+            return this.autoIndenter.indent(code);
         }
     }
 

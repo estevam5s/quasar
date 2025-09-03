@@ -1,0 +1,885 @@
+{
+  "timestamp": "2025-09-03T01:00:44.747Z",
+  "summary": {
+    "total": 34,
+    "passed": 29,
+    "failed": 5,
+    "successRate": 85.29411764705883,
+    "details": [
+      {
+        "name": "Palavras-chave de controle",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Declarações (star, orbit, galaxy)",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Literais (strings, números, booleanos)",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Comentários",
+        "passed": false,
+        "details": ""
+      },
+      {
+        "name": "Operadores",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Trocar entre temas",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Listar temas disponíveis",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Gerar preview de tema",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Adicionar tema customizado",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Gerar HTML válido",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Classes CSS corretas",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Escape de HTML",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Gerar extensão VS Code",
+        "passed": {
+          "cosmic": {
+            "name": "Quasar Cosmic",
+            "type": "dark",
+            "colors": {
+              "editor.background": "#0a0e27",
+              "editor.foreground": "#e4e8ff",
+              "editor.lineHighlightBackground": "#1a1e37",
+              "editor.selectionBackground": "#2a2e47",
+              "sideBar.background": "#070b20",
+              "activityBar.background": "#050816"
+            },
+            "tokenColors": [
+              {
+                "scope": [
+                  "keyword.control.quasar"
+                ],
+                "settings": {
+                  "foreground": "#c586c0",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.declaration.quasar"
+                ],
+                "settings": {
+                  "foreground": "#4ec9b0",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.function.quasar"
+                ],
+                "settings": {
+                  "foreground": "#dcdcaa",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.exception.quasar"
+                ],
+                "settings": {
+                  "foreground": "#f44747",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.import.quasar"
+                ],
+                "settings": {
+                  "foreground": "#4fc1ff",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.database.quasar"
+                ],
+                "settings": {
+                  "foreground": "#569cd6",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "string.quoted.double.quasar",
+                  "string.quoted.single.quasar"
+                ],
+                "settings": {
+                  "foreground": "#ce9178"
+                }
+              },
+              {
+                "scope": [
+                  "constant.numeric.quasar"
+                ],
+                "settings": {
+                  "foreground": "#b5cea8"
+                }
+              },
+              {
+                "scope": [
+                  "constant.language.quasar"
+                ],
+                "settings": {
+                  "foreground": "#569cd6"
+                }
+              },
+              {
+                "scope": [
+                  "comment.line.number-sign.quasar"
+                ],
+                "settings": {
+                  "foreground": "#6a9955",
+                  "fontStyle": "italic"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.operator.quasar"
+                ],
+                "settings": {
+                  "foreground": "#d4d4d4"
+                }
+              }
+            ]
+          },
+          "galaxy": {
+            "name": "Quasar Galaxy",
+            "type": "dark",
+            "colors": {
+              "editor.background": "#0f0f23",
+              "editor.foreground": "#e5e7eb",
+              "editor.lineHighlightBackground": "#1f1f33",
+              "editor.selectionBackground": "#2f2f43",
+              "sideBar.background": "#0a0a1a",
+              "activityBar.background": "#050510"
+            },
+            "tokenColors": [
+              {
+                "scope": [
+                  "keyword.control.quasar"
+                ],
+                "settings": {
+                  "foreground": "#9333ea",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.declaration.quasar"
+                ],
+                "settings": {
+                  "foreground": "#06b6d4",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.function.quasar"
+                ],
+                "settings": {
+                  "foreground": "#fbbf24",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "string.quoted.double.quasar",
+                  "string.quoted.single.quasar"
+                ],
+                "settings": {
+                  "foreground": "#34d399"
+                }
+              },
+              {
+                "scope": [
+                  "constant.numeric.quasar"
+                ],
+                "settings": {
+                  "foreground": "#60a5fa"
+                }
+              }
+            ]
+          },
+          "neon": {
+            "name": "Quasar Neon",
+            "type": "dark",
+            "colors": {
+              "editor.background": "#0d1117",
+              "editor.foreground": "#00ff41",
+              "editor.lineHighlightBackground": "#1d2127",
+              "editor.selectionBackground": "#2d3137",
+              "sideBar.background": "#050a0f",
+              "activityBar.background": "#020507"
+            },
+            "tokenColors": [
+              {
+                "scope": [
+                  "keyword.control.quasar"
+                ],
+                "settings": {
+                  "foreground": "#ff0080",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.declaration.quasar"
+                ],
+                "settings": {
+                  "foreground": "#00ffff",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "keyword.function.quasar"
+                ],
+                "settings": {
+                  "foreground": "#ffff00",
+                  "fontStyle": "bold"
+                }
+              },
+              {
+                "scope": [
+                  "string.quoted.double.quasar",
+                  "string.quoted.single.quasar"
+                ],
+                "settings": {
+                  "foreground": "#00ff41"
+                }
+              },
+              {
+                "scope": [
+                  "constant.numeric.quasar"
+                ],
+                "settings": {
+                  "foreground": "#00bfff"
+                }
+              }
+            ]
+          }
+        },
+        "details": ""
+      },
+      {
+        "name": "Gerar suporte Sublime Text",
+        "passed": {
+          "name": "Quasar Cosmic",
+          "globals": {
+            "background": "#0a0e27",
+            "foreground": "#e4e8ff",
+            "caret": "#ffffff",
+            "selection": "#2a2e47",
+            "line_highlight": "#1a1e37"
+          },
+          "rules": [
+            {
+              "scope": "keyword.control.quasar",
+              "foreground": "#c586c0",
+              "font_style": "bold"
+            },
+            {
+              "scope": "keyword.declaration.quasar",
+              "foreground": "#4ec9b0",
+              "font_style": "bold"
+            },
+            {
+              "scope": "keyword.function.quasar",
+              "foreground": "#dcdcaa",
+              "font_style": "bold"
+            },
+            {
+              "scope": "string.quoted.double.quasar, string.quoted.single.quasar",
+              "foreground": "#ce9178"
+            },
+            {
+              "scope": "constant.numeric.quasar",
+              "foreground": "#b5cea8"
+            },
+            {
+              "scope": "comment.line.quasar",
+              "foreground": "#6a9955",
+              "font_style": "italic"
+            }
+          ]
+        },
+        "details": ""
+      },
+      {
+        "name": "Gerar suporte Vim",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Gerar modo Emacs",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Palavras-chave corretas",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Criar tema customizado",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Exportar tema para JSON",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Importar tema de JSON",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Gerar CSS para tema",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Conversão de cores",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Performance highlighting (1000 linhas)",
+        "passed": true,
+        "details": " | Tempo: 18ms"
+      },
+      {
+        "name": "Performance HTML output",
+        "passed": true,
+        "details": " | Tempo: 18ms"
+      },
+      {
+        "name": "Performance troca de temas",
+        "passed": true,
+        "details": " | Tempo: 3ms para 100 trocas"
+      },
+      {
+        "name": "Código vazio",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Só comentários",
+        "passed": false,
+        "details": ""
+      },
+      {
+        "name": "Caracteres especiais",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Strings com escape",
+        "passed": false,
+        "details": ""
+      },
+      {
+        "name": "Código mal formado",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Tema inexistente",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Sistema de usuários",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "API REST",
+        "passed": false,
+        "details": ""
+      },
+      {
+        "name": "Data Science",
+        "passed": false,
+        "details": ""
+      }
+    ]
+  },
+  "testDetails": [
+    {
+      "name": "Palavras-chave de controle",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Declarações (star, orbit, galaxy)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Literais (strings, números, booleanos)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Comentários",
+      "passed": false,
+      "details": ""
+    },
+    {
+      "name": "Operadores",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Trocar entre temas",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Listar temas disponíveis",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Gerar preview de tema",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Adicionar tema customizado",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Gerar HTML válido",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Classes CSS corretas",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Escape de HTML",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Gerar extensão VS Code",
+      "passed": {
+        "cosmic": {
+          "name": "Quasar Cosmic",
+          "type": "dark",
+          "colors": {
+            "editor.background": "#0a0e27",
+            "editor.foreground": "#e4e8ff",
+            "editor.lineHighlightBackground": "#1a1e37",
+            "editor.selectionBackground": "#2a2e47",
+            "sideBar.background": "#070b20",
+            "activityBar.background": "#050816"
+          },
+          "tokenColors": [
+            {
+              "scope": [
+                "keyword.control.quasar"
+              ],
+              "settings": {
+                "foreground": "#c586c0",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.declaration.quasar"
+              ],
+              "settings": {
+                "foreground": "#4ec9b0",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.function.quasar"
+              ],
+              "settings": {
+                "foreground": "#dcdcaa",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.exception.quasar"
+              ],
+              "settings": {
+                "foreground": "#f44747",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.import.quasar"
+              ],
+              "settings": {
+                "foreground": "#4fc1ff",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.database.quasar"
+              ],
+              "settings": {
+                "foreground": "#569cd6",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "string.quoted.double.quasar",
+                "string.quoted.single.quasar"
+              ],
+              "settings": {
+                "foreground": "#ce9178"
+              }
+            },
+            {
+              "scope": [
+                "constant.numeric.quasar"
+              ],
+              "settings": {
+                "foreground": "#b5cea8"
+              }
+            },
+            {
+              "scope": [
+                "constant.language.quasar"
+              ],
+              "settings": {
+                "foreground": "#569cd6"
+              }
+            },
+            {
+              "scope": [
+                "comment.line.number-sign.quasar"
+              ],
+              "settings": {
+                "foreground": "#6a9955",
+                "fontStyle": "italic"
+              }
+            },
+            {
+              "scope": [
+                "keyword.operator.quasar"
+              ],
+              "settings": {
+                "foreground": "#d4d4d4"
+              }
+            }
+          ]
+        },
+        "galaxy": {
+          "name": "Quasar Galaxy",
+          "type": "dark",
+          "colors": {
+            "editor.background": "#0f0f23",
+            "editor.foreground": "#e5e7eb",
+            "editor.lineHighlightBackground": "#1f1f33",
+            "editor.selectionBackground": "#2f2f43",
+            "sideBar.background": "#0a0a1a",
+            "activityBar.background": "#050510"
+          },
+          "tokenColors": [
+            {
+              "scope": [
+                "keyword.control.quasar"
+              ],
+              "settings": {
+                "foreground": "#9333ea",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.declaration.quasar"
+              ],
+              "settings": {
+                "foreground": "#06b6d4",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.function.quasar"
+              ],
+              "settings": {
+                "foreground": "#fbbf24",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "string.quoted.double.quasar",
+                "string.quoted.single.quasar"
+              ],
+              "settings": {
+                "foreground": "#34d399"
+              }
+            },
+            {
+              "scope": [
+                "constant.numeric.quasar"
+              ],
+              "settings": {
+                "foreground": "#60a5fa"
+              }
+            }
+          ]
+        },
+        "neon": {
+          "name": "Quasar Neon",
+          "type": "dark",
+          "colors": {
+            "editor.background": "#0d1117",
+            "editor.foreground": "#00ff41",
+            "editor.lineHighlightBackground": "#1d2127",
+            "editor.selectionBackground": "#2d3137",
+            "sideBar.background": "#050a0f",
+            "activityBar.background": "#020507"
+          },
+          "tokenColors": [
+            {
+              "scope": [
+                "keyword.control.quasar"
+              ],
+              "settings": {
+                "foreground": "#ff0080",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.declaration.quasar"
+              ],
+              "settings": {
+                "foreground": "#00ffff",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "keyword.function.quasar"
+              ],
+              "settings": {
+                "foreground": "#ffff00",
+                "fontStyle": "bold"
+              }
+            },
+            {
+              "scope": [
+                "string.quoted.double.quasar",
+                "string.quoted.single.quasar"
+              ],
+              "settings": {
+                "foreground": "#00ff41"
+              }
+            },
+            {
+              "scope": [
+                "constant.numeric.quasar"
+              ],
+              "settings": {
+                "foreground": "#00bfff"
+              }
+            }
+          ]
+        }
+      },
+      "details": ""
+    },
+    {
+      "name": "Gerar suporte Sublime Text",
+      "passed": {
+        "name": "Quasar Cosmic",
+        "globals": {
+          "background": "#0a0e27",
+          "foreground": "#e4e8ff",
+          "caret": "#ffffff",
+          "selection": "#2a2e47",
+          "line_highlight": "#1a1e37"
+        },
+        "rules": [
+          {
+            "scope": "keyword.control.quasar",
+            "foreground": "#c586c0",
+            "font_style": "bold"
+          },
+          {
+            "scope": "keyword.declaration.quasar",
+            "foreground": "#4ec9b0",
+            "font_style": "bold"
+          },
+          {
+            "scope": "keyword.function.quasar",
+            "foreground": "#dcdcaa",
+            "font_style": "bold"
+          },
+          {
+            "scope": "string.quoted.double.quasar, string.quoted.single.quasar",
+            "foreground": "#ce9178"
+          },
+          {
+            "scope": "constant.numeric.quasar",
+            "foreground": "#b5cea8"
+          },
+          {
+            "scope": "comment.line.quasar",
+            "foreground": "#6a9955",
+            "font_style": "italic"
+          }
+        ]
+      },
+      "details": ""
+    },
+    {
+      "name": "Gerar suporte Vim",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Gerar modo Emacs",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Palavras-chave corretas",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Criar tema customizado",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Exportar tema para JSON",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Importar tema de JSON",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Gerar CSS para tema",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Conversão de cores",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Performance highlighting (1000 linhas)",
+      "passed": true,
+      "details": " | Tempo: 18ms"
+    },
+    {
+      "name": "Performance HTML output",
+      "passed": true,
+      "details": " | Tempo: 18ms"
+    },
+    {
+      "name": "Performance troca de temas",
+      "passed": true,
+      "details": " | Tempo: 3ms para 100 trocas"
+    },
+    {
+      "name": "Código vazio",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Só comentários",
+      "passed": false,
+      "details": ""
+    },
+    {
+      "name": "Caracteres especiais",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Strings com escape",
+      "passed": false,
+      "details": ""
+    },
+    {
+      "name": "Código mal formado",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Tema inexistente",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Sistema de usuários",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "API REST",
+      "passed": false,
+      "details": ""
+    },
+    {
+      "name": "Data Science",
+      "passed": false,
+      "details": ""
+    }
+  ]
+}
