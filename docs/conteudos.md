@@ -18,12 +18,18 @@ A linguagem **Quasar** é uma linguagem moderna, simples e poderosa, projetada p
 
 ---
 
+(Feito)
+Com base nos conteudos abaixo:
+
 ## 📌 Paradigmas de Programação
 - Procedural  
 - Funcional (map, filter, reduce, imutabilidade, pure functions)  
 - Orientado a Objetos  
 - Reativo e Orientado a Eventos  
 - Concorrência e Paralelismo (threads, goroutines, async/await, promises)  
+
+Deve criar varios arquivos com exemplos dos conteudos acima. Caso ocorra erro, verificar se tal conteudo ja esta presente na linguagem, caso nao tenha, deve implementar urgentemente, caso tenha, so analise a estrutura da linguagem e corriga o erro.
+Deve adicionar os exemplos no diretorio: testar-linguagem/Paradigmas de Programação
 
 ---
 
