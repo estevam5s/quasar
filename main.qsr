@@ -1,17 +1,2 @@
-# Números
-star inteiro = 42
-star decimal = 3.14159
-star negativo = -17
-star cientifico = 1.5e10
-
-# Strings
-star simples = 'Olá'
-star aspas_duplas = "Mundo"
-star multilinha = "Linha 1
-Linha 2
-Linha 3"
-
-# Booleanos e nulo
-star verdadeiro = energy    # verdadeiro
-star falso = matter         # falso
-star nada = space           # nulo
+star resultado = [1, 2] + [3, 4]  # [1, 2, 3, 4]
+emit resultado
