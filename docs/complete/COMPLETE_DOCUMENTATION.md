@@ -25,7 +25,6 @@
 
 ---
 
-
 ## 1. Introdução
 
 ### O que é Quasar?
