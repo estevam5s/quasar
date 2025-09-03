@@ -18,7 +18,7 @@ A linguagem **Quasar** é uma linguagem moderna, simples e poderosa, projetada p
 
 ---
 
-(Feito)
+(Em andamento)
 Com base nos conteudos abaixo:
 
 ## 📌 Paradigmas de Programação
