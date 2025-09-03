@@ -1,2 +1,0 @@
-Olá, Quasar!
-Este é um teste de I/O.

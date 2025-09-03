@@ -1,9 +1,0 @@
-import math
-
-star mensagem = "Hello, Cosmos!"
-
-orbit saudar(nome):
-    emit "Olá, " + nome + "!"
-
-saudar("Quasar")
-emit mensagem
