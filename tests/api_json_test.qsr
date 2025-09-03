@@ -1,0 +1,128 @@
+# Teste completo da API JSON - Quasar Language
+
+import json
+
+# === TESTE BÁSICO DE JSON ===
+emit "=== TESTE JSON BÁSICO ==="
+
+# Teste de parse JSON
+star jsonString = '{"nome": "João", "idade": 30, "ativo": true}'
+star parsed = jsonParse(jsonString)
+emit "Parsed object:"
+emit parsed
+
+# Teste de stringify JSON
+star obj = {"nome": "Maria", "idade": 25, "hobbies": ["leitura", "natação"]}
+star stringified = jsonStringify(obj)
+emit "Stringified JSON:"
+emit stringified
+
+# Teste de stringify com indentação
+star prettyJson = jsonStringify(obj, 2)
+emit "Pretty JSON:"
+emit prettyJson
+
+# === TESTE DE VALIDAÇÃO JSON ===
+emit "\n=== TESTE VALIDAÇÃO JSON ==="
+
+star validJson = '{"válido": true}'
+star invalidJson = '{"inválido": true'
+emit "JSON válido:", jsonValidate(validJson)
+emit "JSON inválido:", jsonValidate(invalidJson)
+
+# === TESTE DE QUERY JSON ===
+emit "\n=== TESTE QUERY JSON ==="
+
+star complexObj = {
+    "user": {
+        "name": "João",
+        "profile": {
+            "age": 30,
+            "preferences": ["tech", "music"]
+        }
+    },
+    "settings": {
+        "theme": "dark",
+        "notifications": true
+    }
+}
+
+# Queries usando paths
+star userName = jsonQuery(complexObj, "user.name")
+star userAge = jsonQuery(complexObj, "user.profile.age")
+star firstPref = jsonQuery(complexObj, "user.profile.preferences.0")
+
+emit "User name:", userName
+emit "User age:", userAge
+emit "First preference:", firstPref
+
+# === TESTE DE MERGE JSON ===
+emit "\n=== TESTE MERGE JSON ==="
+
+star obj1 = {
+    "name": "João",
+    "settings": {"theme": "light", "lang": "pt"}
+}
+
+star obj2 = {
+    "age": 30,
+    "settings": {"theme": "dark", "notifications": true}
+}
+
+star merged = jsonMerge(obj1, obj2)
+emit "Merged object:"
+emit jsonStringify(merged, 2)
+
+# === TESTE DE ARRAYS JSON ===
+emit "\n=== TESTE ARRAYS JSON ==="
+
+star arrayJson = '[1, 2, {"nested": [3, 4, 5]}, "string"]'
+star parsedArray = jsonParse(arrayJson)
+emit "Parsed array:", parsedArray
+
+# Acessar elementos do array
+star firstElement = jsonQuery(parsedArray, "0")
+star nestedArray = jsonQuery(parsedArray, "2.nested")
+emit "First element:", firstElement
+emit "Nested array:", nestedArray
+
+# === TESTE DE ERRO HANDLING ===
+emit "\n=== TESTE ERROR HANDLING ==="
+
+nova:
+    star invalidParse = jsonParse("invalid json")
+eclipse error:
+    emit "Capturou erro de parse:", error
+
+nova:
+    star invalidQuery = jsonQuery(space, "some.path")
+    emit "Query em null:", invalidQuery
+eclipse error:
+    emit "Erro em query:", error
+
+# === TESTE DE TIPOS ESPECIAIS ===
+emit "\n=== TESTE TIPOS ESPECIAIS ==="
+
+star specialTypes = {
+    "null_value": space,
+    "boolean_true": energy,
+    "boolean_false": matter,
+    "number_int": 42,
+    "number_float": 3.14,
+    "string_empty": "",
+    "array_empty": [],
+    "object_empty": {}
+}
+
+star specialJson = jsonStringify(specialTypes, 2)
+emit "Special types JSON:"
+emit specialJson
+
+# Re-parse para verificar preservação de tipos
+star reparsed = jsonParse(specialJson)
+emit "Reparsed tipos especiais:"
+emit "null:", jsonQuery(reparsed, "null_value")
+emit "boolean true:", jsonQuery(reparsed, "boolean_true")
+emit "boolean false:", jsonQuery(reparsed, "boolean_false")
+
+emit "\n=== TESTE JSON CONCLUÍDO ==="
