@@ -119,10 +119,17 @@ class Quasar {
                 return;
             }
 
+            // Check if input is a system command
+            if (this.isSystemCommand(input)) {
+                this.executeSystemCommand(input);
+                rl.prompt();
+                return;
+            }
+
             try {
                 this.run(input);
             } catch (error) {
-                console.error(`Error: ${error.message}`);
+                this.displayQuasarError(error);
             }
             
             this.hadError = false;
@@ -205,6 +212,14 @@ class Quasar {
         console.log('  Date Functions:     now(), formatDate(), addDays(), getYear()');
         console.log('  Character Functions: isAlpha(), isDigit(), charCode(), isUpper()');
         console.log('  Set Functions:      set_add(), set_union(), set_intersection()');
+        console.log('  File I/O Functions: read_file(), write_file(), file_exists(), list_dir()');
+        console.log('');
+        console.log('💻 SYSTEM COMMANDS:');
+        console.log('  echo "code" > file.qsr    # Create file with content');
+        console.log('  cat file.qsr             # Display file content');
+        console.log('  ls                       # List files');
+        console.log('  git status               # Git commands work directly');
+        console.log('  npm run test             # Execute system commands');
         console.log('');
         console.log('💡 EXAMPLES:');
         console.log('  star name = "Quasar"');
@@ -260,6 +275,85 @@ class Quasar {
         console.log('');
         console.log('🌌 Welcome to cosmic programming with Quasar!');
         console.log('');
+    }
+
+    isSystemCommand(input) {
+        // Check for common system commands and shell operators
+        const systemCommands = [
+            'echo', 'cat', 'ls', 'pwd', 'cd', 'mkdir', 'touch', 'cp', 'mv', 'rm', 'rmdir',
+            'grep', 'find', 'head', 'tail', 'sort', 'uniq', 'wc', 'chmod', 'chown',
+            'ps', 'kill', 'killall', 'top', 'df', 'du', 'free', 'uptime', 'whoami',
+            'date', 'cal', 'curl', 'wget', 'git', 'npm', 'node', 'python', 'python3',
+            'java', 'javac', 'gcc', 'g++', 'make', 'cmake', 'docker', 'pip', 'pip3'
+        ];
+        
+        // Check for redirection operators
+        if (input.includes(' > ') || input.includes(' >> ') || input.includes(' < ') || 
+            input.includes(' | ') || input.includes(' && ') || input.includes(' || ')) {
+            return true;
+        }
+        
+        // Check if first word is a system command
+        const firstWord = input.split(/\s+/)[0];
+        return systemCommands.includes(firstWord);
+    }
+
+    executeSystemCommand(input) {
+        const { exec } = require('child_process');
+        
+        // Execute the system command
+        exec(input, { maxBuffer: 1024 * 1024 }, (error, stdout, stderr) => {
+            if (error) {
+                // Provide more helpful error messages
+                if (error.code === 'ENOENT') {
+                    console.error(`❌ Command not found: '${input.split(' ')[0]}'`);
+                } else if (error.code === 'EACCES') {
+                    console.error(`❌ Permission denied for command: '${input}'`);
+                } else {
+                    console.error(`❌ Command failed: ${error.message.split('\n')[0]}`);
+                }
+                return;
+            }
+            
+            if (stderr && !stdout) {
+                console.error(`⚠️  ${stderr.trim()}`);
+                return;
+            }
+            
+            if (stdout) {
+                console.log(stdout.trim());
+            }
+            
+            if (stderr && stdout) {
+                console.log(`⚠️  ${stderr.trim()}`);
+            }
+        });
+    }
+
+    displayQuasarError(error) {
+        const message = error.message;
+        
+        // Categorize common errors and provide helpful suggestions
+        if (message.includes('Undefined variable')) {
+            const varName = message.match(/'([^']+)'/)?.[1];
+            console.error(`❌ Undefined variable: '${varName}'`);
+            console.error(`💡 Did you forget to declare it with 'star'? e.g., 'star ${varName} = value'`);
+        } else if (message.includes('Unexpected token')) {
+            console.error(`❌ Syntax error: ${message}`);
+            console.error(`💡 Check for missing semicolons, parentheses, or quotes`);
+        } else if (message.includes('Cannot call')) {
+            console.error(`❌ Function call error: ${message}`);
+            console.error(`💡 Check function name and arguments. Use 'help' to see available functions`);
+        } else if (message.includes('requires a')) {
+            console.error(`❌ Type error: ${message}`);
+            console.error(`💡 Check the types of your arguments. Use 'type()' function to verify`);
+        } else if (message.includes('file') || message.includes('File')) {
+            console.error(`❌ File error: ${message}`);
+            console.error(`💡 Check file path and permissions. Use 'file_exists()' to verify`);
+        } else {
+            console.error(`❌ Error: ${message}`);
+            console.error(`💡 Use 'help' for syntax reference or check your code for typos`);
+        }
     }
 
     run(source) {

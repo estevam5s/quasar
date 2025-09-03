@@ -680,7 +680,7 @@ const CosmicCleanCodeValidator = galaxy('CosmicCleanCodeValidator')
 
         return responsibilityResults;
     })
-    .galaxy('galaxy_extract_functions', function(code) {
+    .cosmic('galaxy_extract_functions', function(code) {
         const functions = [];
         const functionRegex = /function\s+(\w+)\s*\([^)]*\)\s*{([^}]*)}/g;
         let match;
@@ -734,7 +734,7 @@ const CosmicCleanCodeValidator = galaxy('CosmicCleanCodeValidator')
         });
         return distribution;
     })
-    .galaxy('galaxy_find_common_issues', function() {
+    .cosmic('galaxy_find_common_issues', function() {
         const issueMap = new Map();
         
         this.validationResults.forEach(result => {
