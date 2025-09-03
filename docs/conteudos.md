@@ -28,7 +28,7 @@ Com base nos conteudos abaixo:
 - Reativo e Orientado a Eventos  
 - Concorrência e Paralelismo (threads, goroutines, async/await, promises)  
 
-Deve criar varios arquivos com exemplos dos conteudos acima. Caso ocorra erro, verificar se tal conteudo ja esta presente na linguagem, caso nao tenha, deve implementar urgentemente, caso tenha, so analise a estrutura da linguagem e corriga o erro.
+Deve criar varios arquivos com exemplos dos conteudos acima. Caso ocorra erro, verificar se tal conteudo ja esta presente na linguagem, caso nao tenha, deve implementar urgentemente, caso tenha, so analise a estrutura da linguagem e corriga o erro. So que utilize palavras reservadas da linguagem
 Deve adicionar os exemplos no diretorio: testar-linguagem/Paradigmas de Programação
 
 ---
