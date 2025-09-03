@@ -1,0 +1,31 @@
+emit "📁 TESTE DE I/O DE ARQUIVOS"
+
+emit "Teste 1: Escrita de arquivo"
+star conteudo = "Este é um teste de escrita!\nSegunda linha do arquivo.\nTerceira linha com dados especiais."
+star resultado = write_file("teste_saida.txt", conteudo)
+emit "Resultado da escrita: " + resultado
+
+emit "Teste 2: Verificação de existência"
+star existe = file_exists("teste_saida.txt")
+emit "Arquivo existe: " + str(existe)
+
+emit "Teste 3: Leitura de arquivo"
+star dados_lidos = read_file("teste_saida.txt")
+emit "Conteúdo lido:"
+emit dados_lidos
+
+emit "Teste 4: Informações do arquivo"
+star info = get_file_info("teste_saida.txt")
+emit "Nome do arquivo: " + info.name
+emit "Tamanho: " + str(info.size) + " bytes"
+
+emit "Teste 5: Diretório atual"
+star dir_atual = get_cwd()
+emit "Diretório atual: " + dir_atual
+
+emit "Teste 6: Listar arquivos .txt"
+star arquivos_txt = find_files(".", ".txt")
+emit "Arquivos .txt encontrados:"
+emit "Total de arquivos: " + str(length(arquivos_txt))
+
+emit "✅ Teste de I/O concluído!"

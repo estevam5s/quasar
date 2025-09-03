@@ -1,0 +1,113 @@
+// ========== TESTE DE CONCORRÊNCIA E MULTITHREADING ==========
+// Test: Async/Await, Promises, Thread Pool
+
+emit("⚡ INICIANDO TESTES DE CONCORRÊNCIA")
+emit("=" * 50)
+
+// Teste 1: Criação de Promise básica
+emit("📋 Teste 1: Promise Básica")
+star promise1 = createPromise((resolve, reject) => {
+    emit("Promise executando...")
+    resolve("Promise resolvida com sucesso!")
+})
+
+// Teste 2: Sleep (Promise com delay)
+emit("\n📋 Teste 2: Sleep/Delay")
+star sleepPromise = sleep(1000)
+emit("Aguardando 1 segundo...")
+
+// Teste 3: Execução Assíncrona
+emit("\n📋 Teste 3: Execução Assíncrona")
+star asyncTask = async(() => {
+    emit("Tarefa assíncrona iniciada")
+    star result = sleep(500)
+    emit("Tarefa assíncrona concluída")
+    return "Resultado assíncrono"
+})
+
+// Teste 4: Thread Pool - Task Submission
+emit("\n📋 Teste 4: Thread Pool")
+star task1 = submitTask(() => {
+    emit("Task 1 executando...")
+    return "Resultado da Task 1"
+})
+
+star task2 = submitTask(() => {
+    emit("Task 2 executando...")
+    return "Resultado da Task 2"
+})
+
+star task3 = submitTask(() => {
+    emit("Task 3 executando...")
+    return "Resultado da Task 3"
+})
+
+// Teste 5: Thread Pool Stats
+emit("\n📋 Teste 5: Estatísticas do Thread Pool")
+star poolStats = threadPoolStats()
+emit("Tamanho do pool: " + str(poolStats.size))
+emit("Threads ocupadas: " + str(poolStats.busy))
+emit("Threads ociosas: " + str(poolStats.idle))
+emit("Tasks pendentes: " + str(poolStats.pending))
+
+// Teste 6: Promise.all - Execução Paralela
+emit("\n📋 Teste 6: Promise.all - Execução Paralela")
+star parallelTasks = [
+    submitTask(() => "Resultado A"),
+    submitTask(() => "Resultado B"),
+    submitTask(() => "Resultado C")
+]
+
+star allResults = all(parallelTasks)
+emit("Todas as tasks paralelas submetidas")
+
+// Teste 7: Promise.race - Primeira que completa
+emit("\n📋 Teste 7: Promise.race - Primeira que Completa")
+star raceTasks = [
+    sleep(1000).then(() => "Task Lenta"),
+    sleep(300).then(() => "Task Rápida"),
+    sleep(800).then(() => "Task Média")
+]
+
+star raceResult = race(raceTasks)
+emit("Race de tasks iniciada")
+
+// Teste 8: Parallel Map
+emit("\n📋 Teste 8: Parallel Map")
+star numbers = [1, 2, 3, 4, 5]
+star doubleFunction = (x) => x * 2
+
+star parallelResults = parallelMap(numbers, doubleFunction)
+emit("Parallel map executado para array: " + str(numbers))
+
+// Teste 9: Coroutines
+emit("\n📋 Teste 9: Coroutines")
+star generatorFn = (value) => {
+    emit("Coroutine recebeu: " + str(value))
+    return "Processado: " + str(value)
+}
+
+star coroutine = createCoroutine(generatorFn)
+star coroutineResult = coroutine.next("teste")
+emit("Resultado da coroutine: " + str(coroutineResult))
+
+// Teste 10: Múltiplas operações concorrentes
+emit("\n📋 Teste 10: Múltiplas Operações Concorrentes")
+star concurrentOps = []
+
+void i = 0
+void i < 3:
+    star op = submitTask(() => {
+        star delay = random_int(100, 500)
+        sleep(delay)
+        return "Operação " + str(i) + " completada em " + str(delay) + "ms"
+    })
+    append(concurrentOps, op)
+    star i = i + 1
+
+emit("Submetidas " + str(length(concurrentOps)) + " operações concorrentes")
+
+// Aguardar um pouco para as operações assíncronas
+sleep(2000)
+
+emit("\n✅ TESTES DE CONCORRÊNCIA CONCLUÍDOS")

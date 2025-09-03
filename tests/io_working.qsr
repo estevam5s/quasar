@@ -1,0 +1,25 @@
+emit "📁 TESTE FUNCIONAL DE I/O"
+
+emit "1. Testando escrita de arquivo..."
+star conteudo = "Olá, Quasar!\nEste é um teste de I/O."
+star resultado_escrita = write_file("arquivo_teste.txt", conteudo)
+emit resultado_escrita
+
+emit "2. Testando verificação de arquivo..."
+star arquivo_existe = file_exists("arquivo_teste.txt")
+emit "Arquivo existe: " + str(arquivo_existe)
+
+emit "3. Testando leitura de arquivo..."
+star conteudo_lido = read_file("arquivo_teste.txt")
+emit "Conteúdo lido do arquivo:"
+emit conteudo_lido
+
+emit "4. Testando diretório atual..."
+star diretorio = get_cwd()
+emit "Diretório atual: " + diretorio
+
+emit "5. Testando listagem de diretório..."
+star lista_arquivos = list_dir(".")
+emit "Número de itens no diretório: " + str(length(lista_arquivos))
+
+emit "✅ Testes de I/O funcionando corretamente!"

@@ -1,5 +1,3 @@
-documentacao docs/ADVANCED_FEATURES.md
-
 # Em math_utils.qsr
 orbit quadrado(x): warp x * x
 

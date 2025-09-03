@@ -1,0 +1,26 @@
+# Teste de Comentários em Quasar
+
+# Comentário de linha única
+star teste = "funcionando"
+
+# Outro comentário
+star numero = 42
+
+# Testando comentários inline
+star resultado = 10 + 20  # Soma simples
+
+/*
+  Comentário de múltiplas linhas
+  Esta deveria ser uma funcionalidade
+  suportada pela linguagem
+*/
+
+star multi_test = "após comentário múltiplas linhas"
+
+# Função com comentários
+orbit calcular(x):  # Parâmetro x
+    # Comentário dentro da função
+    warp x * 2     # Retorna x multiplicado por 2
+
+# Teste final
+emit "Teste de comentários concluído"

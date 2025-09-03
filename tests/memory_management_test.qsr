@@ -1,0 +1,69 @@
+// ========== TESTE DE GERENCIAMENTO DE MEMÓRIA ==========
+// Test: Alocação de Memória e Coleta de Lixo
+
+emit("🧠 INICIANDO TESTES DE GERENCIAMENTO DE MEMÓRIA")
+emit("=" * 50)
+
+// Teste 1: Alocação básica de memória
+emit("📋 Teste 1: Alocação Básica de Memória")
+star block1 = allocate(1024, "Dados de teste")
+emit("Bloco alocado - ID: " + str(block1.id) + ", Tamanho: " + str(block1.size))
+
+// Teste 2: Múltiplas alocações
+emit("\n📋 Teste 2: Múltiplas Alocações")
+star blocks = []
+void i = 0
+void i < 5:
+    star block = allocate(512 * (i + 1), "Bloco " + str(i))
+    append(blocks, block)
+    emit("Bloco " + str(i) + " alocado - ID: " + str(block.id))
+    star i = i + 1
+
+// Teste 3: Estatísticas de memória
+emit("\n📋 Teste 3: Estatísticas de Memória")
+star memStats = memoryStats()
+emit("Total de blocos: " + str(memStats.quasar.totalBlocks))
+emit("Memória alocada: " + str(memStats.quasar.totalAllocated) + " bytes")
+emit("Uso de memória: " + str(memStats.quasar.memoryUsage * 100) + "%")
+emit("RSS do processo: " + str(memStats.process.rss) + " MB")
+emit("Heap usado: " + str(memStats.process.heapUsed) + " MB")
+
+// Teste 4: Liberação de memória
+emit("\n📋 Teste 4: Liberação de Memória")
+deallocate(block1.id)
+emit("Bloco liberado - ID: " + str(block1.id))
+
+// Teste 5: Coleta de lixo
+emit("\n📋 Teste 5: Coleta de Lixo")
+star collected = gc()
+emit("Objetos coletados pelo GC: " + str(collected))
+
+// Teste 6: Estatísticas após GC
+emit("\n📋 Teste 6: Estatísticas Após GC")
+star memStats2 = memoryStats()
+emit("Total de blocos após GC: " + str(memStats2.quasar.totalBlocks))
+emit("Memória alocada após GC: " + str(memStats2.quasar.totalAllocated) + " bytes")
+
+// Teste 7: Object Pool
+emit("\n📋 Teste 7: Object Pool")
+star factory = () => ({ data: "objeto pooled", timestamp: Date() })
+star pool = createPool(factory, 5)
+
+star obj1 = pool.acquire()
+star obj2 = pool.acquire()
+emit("Objetos obtidos do pool")
+emit("Stats do pool: " + str(pool.stats()))
+
+pool.release(obj1)
+pool.release(obj2)
+emit("Objetos retornados ao pool")
+emit("Stats do pool após release: " + str(pool.stats()))
+
+// Teste 8: Stack Trace
+emit("\n📋 Teste 8: Stack Trace")
+star stackDepth = getStackDepth()
+star stackTrace = getStackTrace()
+emit("Profundidade atual da pilha: " + str(stackDepth))
+emit("Stack trace: " + str(stackTrace))
+
+emit("\n✅ TESTES DE GERENCIAMENTO DE MEMÓRIA CONCLUÍDOS")

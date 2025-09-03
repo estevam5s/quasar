@@ -1,0 +1,203 @@
+// ========== TESTE DE SISTEMA DE MÓDULOS ==========
+// Test: Module System, Namespaces, Imports/Exports
+
+emit("📦 INICIANDO TESTES DO SISTEMA DE MÓDULOS")
+emit("=" * 50)
+
+// Teste 1: Módulos Built-in - Math
+emit("📋 Teste 1: Módulo Math")
+star mathResult1 = abs(-42)
+star mathResult2 = max(10, 25)
+star mathResult3 = min(15, 8)
+star mathResult4 = sqrt(16)
+star mathResult5 = log(2.718281828)
+
+emit("abs(-42) = " + str(mathResult1))
+emit("max(10, 25) = " + str(mathResult2))
+emit("min(15, 8) = " + str(mathResult3))
+emit("sqrt(16) = " + str(mathResult4))
+emit("log(e) ≈ " + str(mathResult5))
+
+// Teste 2: Módulos Built-in - String
+emit("\n📋 Teste 2: Módulo String")
+star text = "Quasar Programming Language"
+star upperText = upper(text)
+star lowerText = lower(text)
+star splitText = split(text, " ")
+star trimText = trim("  " + text + "  ")
+
+emit("Original: " + text)
+emit("Upper: " + upperText)
+emit("Lower: " + lowerText)
+emit("Split: " + str(splitText))
+emit("Trim: '" + trimText + "'")
+
+// Teste 3: Módulos Built-in - List
+emit("\n📋 Teste 3: Módulo List")
+star numbers = [5, 2, 8, 1, 9, 3]
+star sortedNumbers = sort(numbers)
+star reversedNumbers = reverse(numbers)
+star listLength = length(numbers)
+
+emit("Original: " + str(numbers))
+emit("Sorted: " + str(sortedNumbers))
+emit("Reversed: " + str(reversedNumbers))
+emit("Length: " + str(listLength))
+
+push(numbers, 99)
+star poppedValue = pop(numbers)
+emit("Após push(99) e pop(): " + str(numbers))
+emit("Valor removido: " + str(poppedValue))
+
+// Teste 4: Módulos Built-in - Date/Time
+emit("\n📋 Teste 4: Módulo Date/Time")
+star currentTime = now()
+star currentDate = Date()
+star year = getYear(currentDate)
+star month = getMonth(currentDate)
+star day = getDay(currentDate)
+star formattedDate = formatDate(currentDate, "DD/MM/YYYY")
+
+emit("Timestamp atual: " + str(currentTime))
+emit("Ano: " + str(year))
+emit("Mês: " + str(month))
+emit("Dia: " + str(day))
+emit("Data formatada: " + formattedDate)
+
+// Teste 5: Módulos Built-in - Set
+emit("\n📋 Teste 5: Módulo Set")
+star set1 = Set(1, 2, 3, 4)
+star set2 = Set(3, 4, 5, 6)
+
+set_add(set1, 5)
+emit("Set1 após adicionar 5: " + str(set1))
+
+star hasElement = set_has(set1, 3)
+emit("Set1 contém 3: " + str(hasElement))
+
+star unionSet = set_union(set1, set2)
+star intersectionSet = set_intersection(set1, set2)
+star differenceSet = set_difference(set1, set2)
+
+emit("União: " + str(unionSet))
+emit("Interseção: " + str(intersectionSet))
+emit("Diferença: " + str(differenceSet))
+
+// Teste 6: Módulos Built-in - Random
+emit("\n📋 Teste 6: Módulo Random")
+star randomFloat = random()
+star randomInt = random_int(1, 100)
+
+emit("Random float: " + str(randomFloat))
+emit("Random int (1-100): " + str(randomInt))
+
+// Gerar alguns números aleatórios
+star randomNumbers = []
+void i = 0
+void i < 5:
+    star randNum = random_int(1, 50)
+    append(randomNumbers, randNum)
+    star i = i + 1
+
+emit("5 números aleatórios: " + str(randomNumbers))
+
+// Teste 7: Módulos Built-in - Character
+emit("\n📋 Teste 7: Módulo Character")
+star char = "A"
+star charCodeValue = charCode(char)
+star isAlphaResult = isAlpha(char)
+star isDigitResult = isDigit(char)
+star isUpperResult = isUpper(char)
+
+emit("Caractere: " + char)
+emit("Código ASCII: " + str(charCodeValue))
+emit("É alfabético: " + str(isAlphaResult))
+emit("É dígito: " + str(isDigitResult))
+emit("É maiúsculo: " + str(isUpperResult))
+
+star digitChar = "5"
+star digitCheck = isDigit(digitChar)
+star alphaCheck = isAlpha(digitChar)
+
+emit("\nCaractere: " + digitChar)
+emit("É dígito: " + str(digitCheck))
+emit("É alfabético: " + str(alphaCheck))
+
+// Teste 8: Type System
+emit("\n📋 Teste 8: Sistema de Tipos")
+star number = 42
+star text = "string"
+star boolean = energy
+star nullValue = space
+star list = [1, 2, 3]
+star dict = {"key": "value"}
+
+emit("type(42) = " + type(number))
+emit("type('string') = " + type(text))
+emit("type(energy) = " + type(boolean))
+emit("type(space) = " + type(nullValue))
+emit("type([1,2,3]) = " + type(list))
+emit("type({key: value}) = " + type(dict))
+
+// Teste 9: Conversões de Tipo
+emit("\n📋 Teste 9: Conversões de Tipo")
+star stringNumber = "123"
+star floatNumber = "45.67"
+
+star intValue = int(stringNumber)
+star floatValue = float(floatNumber)
+star stringValue = str(intValue)
+
+emit("int('123') = " + str(intValue) + " (tipo: " + type(intValue) + ")")
+emit("float('45.67') = " + str(floatValue) + " (tipo: " + type(floatValue) + ")")
+emit("str(123) = " + stringValue + " (tipo: " + type(stringValue) + ")")
+
+// Teste 10: Utilidades Avançadas
+emit("\n📋 Teste 10: Utilidades Avançadas")
+star range5 = range(5)
+emit("range(5) = " + str(range5))
+
+star searchText = "The quick brown fox jumps over the lazy dog"
+star foundIndex = find(searchText, "fox")
+star notFoundIndex = find(searchText, "cat")
+
+emit("find('fox') na frase = " + str(foundIndex))
+emit("find('cat') na frase = " + str(notFoundIndex))
+
+star words = ["apple", "banana", "cherry"]
+star joinedWords = join(words, " - ")
+emit("join com ' - ': " + joinedWords)
+
+star replacedText = replace(searchText, "fox", "cat")
+emit("replace 'fox' -> 'cat': " + replacedText)
+
+// Teste 11: Funções de String Avançadas
+emit("\n📋 Teste 11: Funções de String Avançadas")
+star testString = "  Hello World  "
+star trimmedString = trim(testString)
+star substringResult = substring(testString, 2, 7)
+star charAtResult = charAt(testString, 4)
+star indexOfResult = indexOf(testString, "World")
+
+emit("Original: '" + testString + "'")
+emit("Trimmed: '" + trimmedString + "'")
+emit("Substring(2,7): '" + substringResult + "'")
+emit("charAt(4): '" + charAtResult + "'")
+emit("indexOf('World'): " + str(indexOfResult))
+
+star startsWithResult = startsWith(trimmedString, "Hello")
+star endsWithResult = endsWith(trimmedString, "World")
+
+emit("startsWith('Hello'): " + str(startsWithResult))
+emit("endsWith('World'): " + str(endsWithResult))
+
+// Teste 12: Padding
+star shortString = "42"
+star paddedStart = padStart(shortString, 5, "0")
+star paddedEnd = padEnd(shortString, 5, "*")
+
+emit("Original: '" + shortString + "'")
+emit("padStart(5, '0'): '" + paddedStart + "'")
+emit("padEnd(5, '*'): '" + paddedEnd + "'")
+
+emit("\n✅ TESTES DO SISTEMA DE MÓDULOS CONCLUÍDOS")

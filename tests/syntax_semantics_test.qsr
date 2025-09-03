@@ -1,0 +1,149 @@
+# Teste de Sintaxe e Semântica - Quasar Language
+
+# 1. Sintaxe de declaração de variáveis
+star nome = "Quasar"
+star idade = 25
+star ativo = energy  # true
+star inativo = matter # false
+star vazio = space   # null
+
+# 2. Sintaxe de identificadores
+star _underscore = "válido"
+star camelCase = "válido"
+star PascalCase = "válido"
+star snake_case = "válido"
+star CONSTANTE = "válido"
+star com_acento = "válido"
+
+# 3. Sintaxe de strings
+star string_simples = "Hello World"
+star string_dupla = 'Hello World'
+star string_escape = "Line 1\nLine 2\tTabbed"
+star string_unicode = "Unicode: \u0041 \U00000042"
+star string_hex = "Hex: \x41\x42"
+
+# 4. Sintaxe de números
+star inteiro = 42
+star decimal = 3.14
+star cientifico = 1.23e-4
+star cientifico_positivo = 1.5E+10
+star zero = 0
+star negativo = -123
+
+# 5. Sintaxe de listas
+star lista_vazia = []
+star lista_numeros = [1, 2, 3, 4, 5]
+star lista_mista = [1, "text", energy, space]
+star lista_aninhada = [[1, 2], [3, 4], [5, 6]]
+
+# 6. Sintaxe de dicionários
+star dict_vazio = {}
+star dict_simples = {"chave": "valor", "numero": 42}
+star dict_complexo = {
+    "nome": "Quasar",
+    "versao": 1.0,
+    "recursos": ["lexer", "parser", "interpreter"]
+}
+
+# 7. Sintaxe de operadores
+star soma = 10 + 5
+star subtracao = 10 - 5
+star multiplicacao = 10 * 5
+star divisao = 10 / 5
+star modulo = 10 % 3
+star potencia = 2 ** 3
+star comparacao = 10 == 10
+star diferente = 10 != 5
+star maior = 10 > 5
+star menor = 5 < 10
+star maior_igual = 10 >= 10
+star menor_igual = 5 <= 10
+
+# 8. Sintaxe de operadores lógicos
+star e_logico = energy and matter
+star ou_logico = energy or matter
+star nao_logico = not energy
+
+# 9. Sintaxe de atribuição composta
+star x = 10
+x += 5    # x = x + 5
+x -= 3    # x = x - 3
+
+# 10. Sintaxe de função básica
+orbit saudacao():
+    emit "Olá mundo!"
+
+# 11. Sintaxe de função com parâmetros
+orbit somar(a, b):
+    warp a + b
+
+# 12. Sintaxe de função com múltiplos parâmetros
+orbit calcular(x, y, z):
+    star resultado = x * y + z
+    warp resultado
+
+# 13. Sintaxe de controle de fluxo - if/else
+nebula idade >= 18:
+    emit "Maior de idade"
+comet:
+    emit "Menor de idade"
+
+# 14. Sintaxe de controle de fluxo - if/elif/else
+nebula idade < 13:
+    emit "Criança"
+comet nebula idade < 18:
+    emit "Adolescente"
+comet:
+    emit "Adulto"
+
+# 15. Sintaxe de loop while
+star contador = 0
+void contador < 5:
+    emit contador
+    contador += 1
+
+# 16. Sintaxe de loop for
+spin i in [1, 2, 3, 4, 5]:
+    emit i
+
+# 17. Sintaxe de loop foreach
+foreach item in lista_numeros:
+    emit item * 2
+
+# 18. Sintaxe de match/case
+match idade:
+    case 0:
+        emit "Bebê"
+    case 1:
+        emit "Um ano"
+    default:
+        emit "Mais de um ano"
+
+# 19. Sintaxe de lambda
+star quadrado = (x) => x * x
+star resultado_lambda = quadrado(5)
+
+# 20. Sintaxe de acesso a membros
+star pessoa = {"nome": "João", "idade": 30}
+star nome_pessoa = pessoa["nome"]
+star idade_pessoa = pessoa.idade
+
+# 21. Sintaxe de indexação de lista
+star primeiro = lista_numeros[0]
+star ultimo = lista_numeros[-1]
+
+# 22. Sintaxe de chamada de função
+star resultado_soma = somar(10, 20)
+saudacao()
+
+# 23. Sintaxe de expressão condicional inline
+star status = "adult" nebula idade >= 18 comet "minor"
+
+# 24. Sintaxe de compreensão de lista
+star quadrados = [x * x spin x in [1, 2, 3, 4, 5]]
+
+# 25. Sintaxe de operador in
+star tem_dois = 2 in lista_numeros
+star tem_chave = "nome" in pessoa
+
+emit "Teste de sintaxe e semântica concluído!"
