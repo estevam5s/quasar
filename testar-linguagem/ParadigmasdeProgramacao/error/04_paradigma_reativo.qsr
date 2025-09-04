@@ -1,0 +1,480 @@
+# Paradigma Reativo - Quasar Language
+# Programação orientada a eventos, observables, streams de dados
+
+quantum reactive
+quantum async
+
+# === PARADIGMA REATIVO ===
+emit "=== PARADIGMA REATIVO ==="
+
+# === OBSERVABLES BÁSICOS ===
+
+emit "\n--- Observables Básicos ---"
+
+# Criar observable simples
+star observable_numeros = createObservable()
+
+# Subscrever ao observable
+star subscription1 = observable_numeros.subscribe(orbit(valor):
+    emit "Observer 1 recebeu: " + valor
+)
+
+star subscription2 = observable_numeros.subscribe(orbit(valor):
+    emit "Observer 2 recebeu valor x2: " + (valor * 2)
+)
+
+# Emitir valores
+emit "Emitindo valores..."
+observable_numeros.emit(10)
+observable_numeros.emit(20)
+observable_numeros.emit(30)
+
+# === OPERADORES DE TRANSFORMAÇÃO ===
+
+emit "\n--- Operadores de Transformação ---"
+
+# Criar observable de números
+star fonte_numeros = createObservable()
+
+# Aplicar transformações
+star numeros_dobrados = fonte_numeros.map(orbit(x): warp x * 2)
+star numeros_pares = numeros_dobrados.filter(orbit(x): warp x % 2 == 0)
+star soma_acumulada = numeros_pares.reduce(orbit(acc, x): warp acc + x, 0)
+
+# Subscrever aos resultados
+numeros_dobrados.subscribe(orbit(valor):
+    emit "Dobrado: " + valor
+)
+
+numeros_pares.subscribe(orbit(valor):
+    emit "Par: " + valor
+)
+
+soma_acumulada.subscribe(orbit(soma):
+    emit "Soma acumulada: " + soma
+)
+
+# Emitir dados
+emit "\nEmitindo sequência de números..."
+spin numero in [1, 2, 3, 4, 5, 6]:
+    fonte_numeros.emit(numero)
+
+# === SUBJECT (OBSERVABLE + OBSERVER) ===
+
+emit "\n--- Subject Pattern ---"
+
+star subject_eventos = createSubject()
+
+# Múltiplos observers
+subject_eventos.subscribe(orbit(evento):
+    emit "Log sistema: " + evento
+)
+
+subject_eventos.subscribe(orbit(evento):
+    emit "Email notificação: " + evento
+)
+
+subject_eventos.subscribe(orbit(evento):
+    emit "Dashboard atualizado: " + evento
+)
+
+# Emitir eventos
+subject_eventos.next("Usuário logou")
+subject_eventos.next("Pedido criado")
+subject_eventos.next("Pagamento processado")
+
+# === BEHAVIOR SUBJECT ===
+
+emit "\n--- Behavior Subject ---"
+
+# Subject com valor inicial
+star estado_usuario = createBehaviorSubject({
+    "nome": "Anônimo",
+    "logado": matter,
+    "score": 0
+})
+
+# Observer que sempre recebe o último valor
+estado_usuario.subscribe(orbit(estado):
+    emit "Estado do usuário: " + estado
+)
+
+# Atualizar estado
+estado_usuario.next({"nome": "João", "logado": energy, "score": 100})
+estado_usuario.next({"nome": "João", "logado": energy, "score": 250})
+
+# === EVENT STREAMS ===
+
+emit "\n--- Event Streams ---"
+
+star event_stream = createEventStream()
+
+# Criar observables para eventos específicos  
+star clicks = event_stream.fromEvent("click")
+star scrolls = event_stream.fromEvent("scroll")
+star submits = event_stream.fromEvent("submit")
+
+# Subscrever a eventos
+clicks.subscribe(orbit(data):
+    emit "Click detectado: " + data
+)
+
+scrolls.throttle(100).subscribe(orbit(data):  # Throttle para não sobrecarregar
+    emit "Scroll (throttled): " + data
+)
+
+submits.subscribe(orbit(data):
+    emit "Formulário submetido: " + data
+)
+
+# Simular eventos
+event_stream.broadcast("click", {"x": 150, "y": 200})
+event_stream.broadcast("scroll", {"position": 500})
+event_stream.broadcast("submit", {"form": "login", "user": "maria"})
+
+# === REACTIVE STATE MANAGEMENT ===
+
+emit "\n--- Reactive State Management ---"
+
+star app_state = createReactiveState({
+    "user": space,
+    "theme": "light",
+    "notifications": [],
+    "counter": 0
+})
+
+# Observers para mudanças específicas
+star user_watcher = app_state.watch("user")
+star theme_watcher = app_state.watch("theme")
+star counter_watcher = app_state.watch("counter")
+
+user_watcher.subscribe(orbit(user):
+    emit "Usuário mudou para: " + user
+)
+
+theme_watcher.subscribe(orbit(theme):
+    emit "Tema mudou para: " + theme
+)
+
+counter_watcher.subscribe(orbit(counter):
+    emit "Counter atualizado: " + counter
+)
+
+# Atualizar estado
+app_state.setState({"user": {"name": "Alice", "role": "admin"}})
+app_state.setState({"theme": "dark"})
+app_state.setState({"counter": 5})
+
+# === COMBINAÇÃO DE OBSERVABLES ===
+
+emit "\n--- Combinando Observables ---"
+
+star temp_sensor = createObservable()
+star humidity_sensor = createObservable()
+star pressure_sensor = createObservable()
+
+# Combinar múltiplos sensores
+star combined_sensors = combineLatest([temp_sensor, humidity_sensor, pressure_sensor])
+
+combined_sensors.subscribe(orbit(readings):
+    star temp = readings[0]
+    star humidity = readings[1]
+    star pressure = readings[2]
+    
+    emit "Leituras combinadas:"
+    emit "- Temperatura: " + temp + "°C"
+    emit "- Umidade: " + humidity + "%"
+    emit "- Pressão: " + pressure + " hPa"
+    
+    # Alertas baseados nas condições
+    nebula temp > 35:
+        emit "⚠️ ALERTA: Temperatura alta!"
+    
+    nebula humidity < 30:
+        emit "⚠️ ALERTA: Umidade baixa!"
+)
+
+# Simular leituras dos sensores
+temp_sensor.emit(25)
+humidity_sensor.emit(60)
+pressure_sensor.emit(1013)
+
+temp_sensor.emit(40)  # Deve gerar alerta
+humidity_sensor.emit(25)  # Deve gerar alerta
+
+# === INTERVAL E TIMER OBSERVABLES ===
+
+emit "\n--- Interval Observables ---"
+
+# Observable que emite a cada segundo
+star timer_observable = interval(1000)
+
+star timer_subscription = timer_observable.subscribe(orbit(count):
+    emit "Timer: " + count + " segundo(s)"
+    
+    # Parar após 5 segundos
+    nebula count >= 4:
+        timer_observable.stop()
+        emit "Timer parado!"
+)
+
+# === OBSERVABLES DE DADOS ===
+
+emit "\n--- Observable de Array ---"
+
+star array_data = [10, 20, 30, 40, 50]
+star array_observable = fromArray(array_data)
+
+array_observable.subscribe(orbit(item):
+    emit "Item do array: " + item
+)
+
+# === ERROR HANDLING REATIVO ===
+
+emit "\n--- Error Handling ---"
+
+star observable_com_erro = createObservable()
+
+observable_com_erro.subscribe({
+    "next": orbit(valor):
+        nebula valor < 0:
+            throw new Error("Valor negativo não permitido!")
+        emit "Valor válido: " + valor
+    ,
+    "error": orbit(erro):
+        emit "❌ Erro capturado: " + erro.message
+    ,
+    "complete": orbit():
+        emit "✅ Observable completado"
+})
+
+# Emitir valores, incluindo um que causará erro
+observable_com_erro.emit(10)
+observable_com_erro.emit(20)
+observable_com_erro.emit(-5)  # Vai causar erro
+observable_com_erro.emit(30)  # Este pode não ser processado
+
+# === DEBOUNCE E THROTTLE ===
+
+emit "\n--- Debounce e Throttle ---"
+
+star search_input = createSubject()
+
+# Debounce para pesquisa (esperar 300ms após última digitação)
+star debounced_search = search_input.debounce(300)
+
+debounced_search.subscribe(orbit(query):
+    emit "🔍 Pesquisando por: " + query
+    # Simular chamada à API
+    emit "📊 Resultados encontrados para: " + query
+)
+
+# Simular digitação rápida
+emit "\nSimulando digitação rápida:"
+search_input.next("q")
+search_input.next("qu")  
+search_input.next("qua")
+search_input.next("quas")
+search_input.next("quasar")  # Apenas esta pesquisa será executada
+
+# Throttle para scroll events
+star scroll_events = createSubject()
+star throttled_scroll = scroll_events.throttle(100)
+
+throttled_scroll.subscribe(orbit(position):
+    emit "📜 Scroll processado na posição: " + position
+)
+
+# Simular múltiplos scroll events
+spin pos in [100, 150, 200, 250, 300]:
+    scroll_events.next(pos)
+
+# === SISTEMA DE NOTIFICAÇÕES REATIVO ===
+
+emit "\n--- Sistema de Notificações ---"
+
+galaxy NotificationSystem:
+    orbit __init__(self):
+        self.notifications = createSubject()
+        self.setup_handlers()
+    
+    orbit setup_handlers(self):
+        # Different types of notifications
+        star error_notifications = self.notifications.filter(orbit(notif):
+            warp notif.type == "error"
+        )
+        
+        star success_notifications = self.notifications.filter(orbit(notif):
+            warp notif.type == "success"
+        )
+        
+        star warning_notifications = self.notifications.filter(orbit(notif):
+            warp notif.type == "warning"
+        )
+        
+        error_notifications.subscribe(orbit(notif):
+            emit "❌ ERROR: " + notif.message
+        )
+        
+        success_notifications.subscribe(orbit(notif):
+            emit "✅ SUCCESS: " + notif.message
+        )
+        
+        warning_notifications.subscribe(orbit(notif):
+            emit "⚠️ WARNING: " + notif.message
+        )
+    
+    orbit send_notification(self, type, message):
+        self.notifications.next({"type": type, "message": message})
+
+# Teste do sistema de notificações
+star notification_system = NotificationSystem()
+
+notification_system.send_notification("success", "Usuário criado com sucesso!")
+notification_system.send_notification("error", "Falha na conexão com o banco de dados")
+notification_system.send_notification("warning", "Memória está ficando baixa")
+
+# === CHAT REATIVO ===
+
+emit "\n--- Sistema de Chat Reativo ---"
+
+galaxy ChatRoom:
+    orbit __init__(self, name):
+        self.name = name
+        self.messages = createSubject()
+        self.users = createBehaviorSubject([])
+        self.typing_indicators = createSubject()
+    
+    orbit join_user(self, user):
+        star current_users = self.users.value
+        current_users.append(user)
+        self.users.next(current_users)
+        
+        self.messages.next({
+            "type": "system",
+            "message": user + " entrou na sala",
+            "timestamp": Date.now()
+        })
+    
+    orbit send_message(self, user, message):
+        self.messages.next({
+            "type": "user",
+            "user": user,
+            "message": message,
+            "timestamp": Date.now()
+        })
+    
+    orbit user_typing(self, user):
+        self.typing_indicators.next(user + " está digitando...")
+
+# Criar sala de chat
+star chat_room = ChatRoom("Quasar Developers")
+
+# Subscrever a mensagens
+chat_room.messages.subscribe(orbit(msg):
+    nebula msg.type == "system":
+        emit "🏠 " + msg.message
+    comet:
+        emit "💬 " + msg.user + ": " + msg.message
+)
+
+# Subscrever a usuários online
+chat_room.users.subscribe(orbit(users):
+    emit "👥 Usuários online: " + users.length
+)
+
+# Simular atividade no chat
+chat_room.join_user("Alice")
+chat_room.join_user("Bob")
+chat_room.send_message("Alice", "Olá pessoal!")
+chat_room.send_message("Bob", "Oi Alice! Como está?")
+chat_room.send_message("Alice", "Estou testando o paradigma reativo!")
+
+# === MONITORAMENTO DE PERFORMANCE REATIVO ===
+
+emit "\n--- Monitoramento de Performance ---"
+
+galaxy PerformanceMonitor:
+    orbit __init__(self):
+        self.metrics = createSubject()
+        self.alerts = createSubject()
+        self.setup_monitoring()
+    
+    orbit setup_monitoring(self):
+        # Filtrar métricas críticas
+        star critical_metrics = self.metrics.filter(orbit(metric):
+            warp metric.value > metric.threshold
+        )
+        
+        # Converter para alertas
+        star performance_alerts = critical_metrics.map(orbit(metric):
+            warp {
+                "type": "performance",
+                "metric": metric.name,
+                "value": metric.value,
+                "threshold": metric.threshold,
+                "severity": "high"
+            }
+        )
+        
+        # Subscrever a alertas
+        performance_alerts.subscribe(orbit(alert):
+            emit "🚨 ALERTA DE PERFORMANCE:"
+            emit "   Métrica: " + alert.metric
+            emit "   Valor: " + alert.value
+            emit "   Limite: " + alert.threshold
+        )
+    
+    orbit report_metric(self, name, value, threshold):
+        self.metrics.next({
+            "name": name,
+            "value": value,
+            "threshold": threshold,
+            "timestamp": Date.now()
+        })
+
+# Teste do monitor
+star monitor = PerformanceMonitor()
+
+monitor.report_metric("CPU Usage", 45, 80)  # OK
+monitor.report_metric("Memory Usage", 85, 80)  # Alerta
+monitor.report_metric("Response Time", 1200, 1000)  # Alerta
+
+# === RELATÓRIO FINAL ===
+
+emit "\n=== CARACTERÍSTICAS DO PARADIGMA REATIVO ==="
+
+star caracteristicas_reativas = [
+    "✓ Observables e Observers pattern",
+    "✓ Streams de dados assíncronos",
+    "✓ Operadores funcionais (map, filter, reduce)",
+    "✓ Event-driven architecture",
+    "✓ Backpressure handling",
+    "✓ Error handling robusto",
+    "✓ Composição de streams",
+    "✓ Debounce e throttle",
+    "✓ Hot vs Cold observables",
+    "✓ Subject patterns",
+    "✓ Reactive state management",
+    "✓ Time-based operations"
+]
+
+spin caracteristica in caracteristicas_reativas:
+    emit caracteristica
+
+emit "\n=== VANTAGENS DO PARADIGMA REATIVO ==="
+
+star vantagens = [
+    "• Responsividade - sistema reage rapidamente",
+    "• Resiliência - tolerância a falhas",
+    "• Elasticidade - escala conforme necessário", 
+    "• Message-driven - comunicação assíncrona",
+    "• Composição elegante de operações assíncronas",
+    "• Gerenciamento automático de recursos",
+    "• Facilita programação concorrente"
+]
+
+spin vantagem in vantagens:
+    emit vantagem
+
+emit "\n=== EXEMPLO REATIVO CONCLUÍDO ==="

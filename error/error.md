@@ -8,45 +8,6 @@ node index.js main.qsr
 
 ---
 
-# Numbers
-star integer = 42
-star decimal = 3.14159
-star negative = -17
-star scientific = 1.5e10
-
-# Strings
-star simple = 'Hello'
-star double_quotes = "World"
-star multiline = "Line 1
-Line 2
-Line 3"
-
-# Booleans
-star is_true = energy    # true
-star is_false = matter   # false
-star nothing = space     # null
-
-node index.js test_corrections.qsr
-Error: Undefined variable 'e10'.
-[Error] Undefined variable 'e10'.
-
----
-
-# Sets (using standard library)
-star unique_numbers = create_set([1, 2, 2, 3, 3, 4])
-unique_numbers = set_add(unique_numbers, 5)
-emit set_contains(unique_numbers, 3)  # energy
-
-# Tuples (immutable lists)
-star coordinates = tuple(10, 20, 30)
-emit tuple_get(coordinates, 0)  # 10
-
-node index.js test_corrections.qsr
-Error: Undefined variable 'create_set'.
-[Error] Undefined variable 'create_set'.
-
----
-
 star temperature = 25
 
 nebula temperature > 30:

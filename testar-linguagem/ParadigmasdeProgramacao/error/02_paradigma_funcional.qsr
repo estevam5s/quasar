@@ -1,0 +1,350 @@
+# Paradigma Funcional - Quasar Language
+# Programação com funções puras, imutabilidade e higher-order functions
+
+quantum functional
+quantum immutable
+
+# === PARADIGMA FUNCIONAL ===
+emit "=== PARADIGMA FUNCIONAL ==="
+
+# === FUNÇÕES PURAS (SEM EFEITOS COLATERAIS) ===
+
+# Função pura - sempre retorna o mesmo resultado para os mesmos argumentos
+orbit quadrado_puro(x):
+    warp x * x
+
+orbit somar_puro(a, b):
+    warp a + b
+
+orbit multiplicar_puro(a, b):
+    warp a * b
+
+# Função pura que não modifica dados externos
+orbit calcular_area_circulo(raio):
+    star PI = 3.14159
+    warp PI * quadrado_puro(raio)
+
+# === IMUTABILIDADE ===
+
+emit "\n--- Imutabilidade ---"
+
+# Criar estruturas imutáveis
+star lista_original = immutable([1, 2, 3, 4, 5])
+star mapa_original = immutable_map("nome", "João", "idade", 30, "cidade", "São Paulo")
+
+emit "Lista imutável original: " + lista_original.value
+emit "Mapa imutável original: " + mapa_original.toObject()
+
+# Transformações que retornam novas estruturas
+star lista_dobrada = lista_original.map(orbit(x): warp x * 2)
+star lista_filtrada = lista_original.filter(orbit(x): warp x > 2)
+
+emit "Lista dobrada (nova): " + lista_dobrada.value
+emit "Lista filtrada (nova): " + lista_filtrada.value
+emit "Lista original (inalterada): " + lista_original.value
+
+# === MAP, FILTER, REDUCE ===
+
+emit "\n--- Higher-Order Functions ---"
+
+star numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# MAP - transformar cada elemento
+star quadrados = map(numeros, orbit(x): warp x * x)
+star cubos = map(numeros, orbit(x): warp x * x * x)
+
+emit "Números: " + numeros
+emit "Quadrados: " + quadrados
+emit "Cubos: " + cubos
+
+# FILTER - filtrar elementos
+star pares = filter(numeros, orbit(x): warp x % 2 == 0)
+star maiores_que_5 = filter(numeros, orbit(x): warp x > 5)
+
+emit "Números pares: " + pares
+emit "Maiores que 5: " + maiores_que_5
+
+# REDUCE - reduzir a um único valor
+star soma_total = reduce(numeros, orbit(acc, x): warp acc + x, 0)
+star produto_total = reduce(numeros, orbit(acc, x): warp acc * x, 1)
+
+emit "Soma total: " + soma_total
+emit "Produto total: " + produto_total
+
+# === COMPOSIÇÃO DE FUNÇÕES ===
+
+emit "\n--- Composição de Funções ---"
+
+# Funções básicas
+orbit adicionar_um(x):
+    warp x + 1
+
+orbit multiplicar_por_dois(x):
+    warp x * 2
+
+orbit elevar_ao_quadrado(x):
+    warp x * x
+
+# Composição usando pipe (da esquerda para direita)
+star pipeline = pipe(adicionar_um, multiplicar_por_dois, elevar_ao_quadrado)
+
+star resultado_pipeline = pipeline(3)  # (3+1) * 2 = 8, 8² = 64
+emit "Pipeline (3): (3+1)*2² = " + resultado_pipeline
+
+# Composição usando compose (da direita para esquerda)  
+star composicao = compose(elevar_ao_quadrado, multiplicar_por_dois, adicionar_um)
+
+star resultado_composicao = composicao(3)  # mesmo resultado
+emit "Composição (3): " + resultado_composicao
+
+# === CURRYING ===
+
+emit "\n--- Currying ---"
+
+# Função que soma três números
+orbit somar_tres(a, b, c):
+    warp a + b + c
+
+# Versão curried
+star somar_curried = curry(somar_tres)
+
+# Usar currying para criar funções especializadas
+star somar_10 = somar_curried(10)
+star somar_10_e_5 = somar_10(5)
+
+star resultado_curried = somar_10_e_5(3)  # 10 + 5 + 3 = 18
+emit "Resultado curried (10+5+3): " + resultado_curried
+
+# === PARTIAL APPLICATION ===
+
+emit "\n--- Partial Application ---"
+
+orbit calcular_desconto(preco, desconto_percentual, taxa_adicional):
+    star desconto = preco * (desconto_percentual / 100)
+    star preco_com_desconto = preco - desconto
+    star taxa = preco_com_desconto * (taxa_adicional / 100)
+    warp preco_com_desconto + taxa
+
+# Criar função parcial para desconto de 10%
+star desconto_10_porcento = partial(calcular_desconto, 10)
+
+# Criar função parcial para desconto de 10% e taxa de 5%
+star desconto_10_taxa_5 = partial(calcular_desconto, 10, 5)
+
+star preco_final1 = desconto_10_porcento(100, 5)  # preço=100, desconto=10%, taxa=5%
+star preco_final2 = desconto_10_taxa_5(150)       # preço=150, desconto=10%, taxa=5%
+
+emit "Preço com desconto parcial 1: " + preco_final1
+emit "Preço com desconto parcial 2: " + preco_final2
+
+# === FUNÇÕES DE ALTA ORDEM PERSONALIZADAS ===
+
+emit "\n--- Funções de Alta Ordem ---"
+
+# Função que aplica uma operação em um array
+orbit aplicar_operacao(lista, operacao):
+    warp map(lista, operacao)
+
+# Função que cria operações matemáticas
+orbit criar_operacao_matematica(operador):
+    nebula operador == "+":
+        warp orbit(x): warp x + 10
+    comet nebula operador == "*":
+        warp orbit(x): warp x * 2
+    comet nebula operador == "^":
+        warp orbit(x): warp x * x
+    comet:
+        warp orbit(x): warp x
+
+star dados = [1, 2, 3, 4, 5]
+
+star adicionar_10 = criar_operacao_matematica("+")
+star multiplicar_2 = criar_operacao_matematica("*")
+star elevar_quadrado = criar_operacao_matematica("^")
+
+star resultado_adicao = aplicar_operacao(dados, adicionar_10)
+star resultado_multiplicacao = aplicar_operacao(dados, multiplicar_2)
+star resultado_potencia = aplicar_operacao(dados, elevar_quadrado)
+
+emit "Dados originais: " + dados
+emit "Adicionando 10: " + resultado_adicao
+emit "Multiplicando por 2: " + resultado_multiplicacao
+emit "Elevando ao quadrado: " + resultado_potencia
+
+# === RECURSÃO FUNCIONAL ===
+
+emit "\n--- Recursão Funcional ---"
+
+# Fibonacci recursivo (funcional)
+orbit fibonacci_funcional(n):
+    nebula n <= 1:
+        warp n
+    comet:
+        warp fibonacci_funcional(n - 1) + fibonacci_funcional(n - 2)
+
+# Fatorial recursivo
+orbit fatorial_funcional(n):
+    nebula n <= 1:
+        warp 1
+    comet:
+        warp n * fatorial_funcional(n - 1)
+
+# Soma de lista recursiva
+orbit somar_lista_recursiva(lista):
+    nebula lista.length == 0:
+        warp 0
+    nebula lista.length == 1:
+        warp lista[0]
+    comet:
+        warp lista[0] + somar_lista_recursiva(lista.slice(1))
+
+emit "Fibonacci(8): " + fibonacci_funcional(8)
+emit "Fatorial(6): " + fatorial_funcional(6)
+emit "Soma recursiva [1,2,3,4,5]: " + somar_lista_recursiva([1,2,3,4,5])
+
+# === PROCESSAMENTO DE DADOS FUNCIONAL ===
+
+emit "\n--- Processamento de Dados ---"
+
+star vendas = [
+    {"produto": "Notebook", "preco": 2500, "categoria": "Eletrônicos"},
+    {"produto": "Livro", "preco": 50, "categoria": "Educação"},
+    {"produto": "Smartphone", "preco": 1200, "categoria": "Eletrônicos"},
+    {"produto": "Curso", "preco": 300, "categoria": "Educação"},
+    {"produto": "Tablet", "preco": 800, "categoria": "Eletrônicos"}
+]
+
+# Filtrar eletrônicos caros (> 1000)
+star eletronicos_caros = filter(vendas, orbit(item):
+    warp item["categoria"] == "Eletrônicos" and item["preco"] > 1000
+)
+
+# Mapear apenas os nomes dos produtos
+star nomes_produtos = map(vendas, orbit(item): warp item["produto"])
+
+# Calcular total de vendas
+star total_vendas = reduce(vendas, orbit(acc, item): 
+    warp acc + item["preco"], 0
+)
+
+emit "Eletrônicos caros: " + eletronicos_caros
+emit "Nomes dos produtos: " + nomes_produtos  
+emit "Total de vendas: " + total_vendas
+
+# === LAZY EVALUATION ===
+
+emit "\n--- Lazy Evaluation ---"
+
+# Criar computação lazy
+star computacao_pesada = lazy(orbit():
+    emit "Executando computação pesada..."
+    star resultado = 0
+    spin i in range(1000):
+        resultado += i
+    warp resultado
+)
+
+emit "Computação lazy criada (não executada ainda)"
+
+# Forçar avaliação
+star valor_computado = computacao_pesada.force()
+emit "Valor computado: " + valor_computado
+
+# Segunda chamada usa valor em cache
+star valor_cached = computacao_pesada.force()
+emit "Valor cached: " + valor_cached
+
+# === MEMOIZAÇÃO ===
+
+emit "\n--- Memoização ---"
+
+# Função fibonacci com memoização
+star fibonacci_memo = memoize(orbit(n):
+    emit "Calculando fibonacci de " + n
+    nebula n <= 1:
+        warp n
+    comet:
+        warp fibonacci_memo(n - 1) + fibonacci_memo(n - 2)
+)
+
+emit "Fibonacci memoizado:"
+emit "fib(5) = " + fibonacci_memo(5)
+emit "fib(6) = " + fibonacci_memo(6)  # Reutiliza cálculos anteriores
+
+# === PIPELINE DE TRANSFORMAÇÕES ===
+
+emit "\n--- Pipeline de Transformações ---"
+
+star dados_raw = [
+    " João Silva ",
+    " maria santos ",  
+    " PEDRO OLIVEIRA ",
+    " ana costa "
+]
+
+# Pipeline funcional de limpeza e formatação
+star pipeline_formatacao = pipe(
+    # Trim whitespace
+    orbit(lista): warp map(lista, orbit(nome): warp nome.strip()),
+    
+    # Capitalize
+    orbit(lista): warp map(lista, orbit(nome): warp nome.title()),
+    
+    # Filtrar nomes com mais de 5 caracteres
+    orbit(lista): warp filter(lista, orbit(nome): warp nome.length > 5),
+    
+    # Adicionar prefixo "Sr./Sra."
+    orbit(lista): warp map(lista, orbit(nome): warp "Sr./Sra. " + nome)
+)
+
+star nomes_formatados = pipeline_formatacao(dados_raw)
+emit "Dados raw: " + dados_raw
+emit "Nomes formatados: " + nomes_formatados
+
+# === FUNCTORS E MONADS (SIMULAÇÃO) ===
+
+emit "\n--- Maybe Monad ---"
+
+# Função que pode falhar
+orbit dividir_seguro(a, b):
+    nebula b == 0:
+        warp maybe(space)  # Maybe Nothing
+    comet:
+        warp maybe(a / b)  # Maybe Just
+
+star resultado_divisao1 = dividir_seguro(10, 2)
+star resultado_divisao2 = dividir_seguro(10, 0)
+
+emit "10 / 2 = " + resultado_divisao1.getOrElse("Erro")
+emit "10 / 0 = " + resultado_divisao2.getOrElse("Erro de divisão")
+
+# Encadear operações com Maybe
+star calculo_complexo = maybe(10)
+    .map(orbit(x): warp x * 2)      # 20
+    .map(orbit(x): warp x + 5)      # 25  
+    .map(orbit(x): warp x / 5)      # 5
+
+emit "Cálculo complexo: " + calculo_complexo.getOrElse("Erro")
+
+# === RELATÓRIO FINAL ===
+
+emit "\n=== CARACTERÍSTICAS DO PARADIGMA FUNCIONAL ==="
+
+star caracteristicas_funcionais = [
+    "✓ Funções como cidadãos de primeira classe",
+    "✓ Imutabilidade de dados",
+    "✓ Ausência de efeitos colaterais (funções puras)",
+    "✓ Higher-order functions (map, filter, reduce)",
+    "✓ Composição e pipeline de funções",
+    "✓ Currying e partial application", 
+    "✓ Recursão ao invés de loops",
+    "✓ Lazy evaluation",
+    "✓ Memoização automática",
+    "✓ Pattern matching",
+    "✓ Monads e functors"
+]
+
+spin caracteristica in caracteristicas_funcionais:
+    emit caracteristica
+
+emit "\n=== EXEMPLO FUNCIONAL CONCLUÍDO ==="
