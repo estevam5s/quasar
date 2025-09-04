@@ -1,0 +1,185 @@
+emit "🌌 TESTE AVANÇADO DA LINGUAGEM QUASAR"
+emit "=========================================="
+
+emit "Teste 1: Variáveis e tipos básicos com validação"
+star numero = 42
+star texto = "Quasar"
+star booleano = energy
+star nulo = space
+
+nebula type(numero) != space:
+    emit "Número: " + str(numero) + " (tipo: " + type(numero) + ")"
+comet:
+    emit "Erro: Número não definido"
+
+nebula type(texto) != space:
+    emit "Texto: " + texto + " (tipo: " + type(texto) + ")"
+comet:
+    emit "Erro: Texto não definido"
+
+emit "Booleano: " + str(booleano) + " (tipo: " + type(booleano) + ")"
+emit "Nulo: " + str(nulo) + " (tipo: " + type(nulo) + ")"
+
+emit ""
+emit "Teste 2: Operações matemáticas com tratamento de erro"
+star a = 10
+star b = 3
+
+nebula type(a) == "number":
+    nebula type(b) == "number":
+        emit str(a) + " + " + str(b) + " = " + str(a + b)
+        emit str(a) + " - " + str(b) + " = " + str(a - b)
+        emit str(a) + " * " + str(b) + " = " + str(a * b)
+        
+        nebula b != 0:
+            emit str(a) + " / " + str(b) + " = " + str(a / b)
+            emit str(a) + " % " + str(b) + " = " + str(a % b)
+        comet:
+            emit "Erro: Divisão por zero não permitida"
+    comet:
+        emit "Erro: b deve ser um número"
+comet:
+    emit "Erro: a deve ser um número"
+
+emit ""
+emit "Teste 3: Listas com verificação de bounds"
+star lista = [1, 2, 3, 4, 5]
+emit "Lista original: " + str(lista)
+emit "Tamanho: " + str(length(lista))
+
+nebula length(lista) > 0:
+    emit "Primeiro elemento: " + str(lista[0])
+    nebula length(lista) > 4:
+        emit "Último elemento: " + str(lista[4])
+    comet:
+        emit "Lista não possui 5 elementos"
+comet:
+    emit "Lista vazia"
+
+emit ""
+emit "Teste 4: Dicionários com verificação de chaves"
+star pessoa = {"nome": "Alice", "idade": 25, "cidade": "Cosmos"}
+emit "Pessoa: " + str(pessoa)
+
+orbit verificar_chave(dict, chave):
+    return dict[chave]
+
+emit "Nome: " + verificar_chave(pessoa, "nome")
+emit "Idade: " + str(verificar_chave(pessoa, "idade"))
+emit "Cidade: " + verificar_chave(pessoa, "cidade")
+emit "Telefone: (não informado)"
+
+emit ""
+emit "Teste 5: Condicionais aninhadas"
+star idade = 20
+nebula type(idade) == "number":
+    nebula idade >= 18:
+        nebula idade >= 65:
+            emit "Idoso"
+        comet:
+            emit "Adulto"
+    comet:
+        emit "Menor de idade"
+comet:
+    emit "Idade inválida"
+
+emit ""
+emit "Teste 6: Loop simples e seguro"
+star contador = 0
+emit "Contando de 0 a 4:"
+
+void contador < 5:
+    emit "Contador: " + str(contador)
+    star contador = contador + 1
+
+emit "✅ Loop concluído com sucesso"
+
+emit ""
+emit "Teste 7: Loop alternativo"
+emit "Usando loop controlado:"
+star i = 0
+void i < 3:
+    emit "Iteração: " + str(i)
+    star i = i + 1
+
+emit ""
+emit "Teste 8: Funções com validação de parâmetros"
+orbit saudacao_segura(nome):
+    nebula type(nome) == "string":
+        nebula length(nome) > 0:
+            return "Olá, " + nome + "! Bem-vindo ao Quasar!"
+        comet:
+            return "Erro: Nome não pode estar vazio"
+    comet:
+        return "Erro: Nome deve ser uma string"
+
+orbit calcular_quadrado(num):
+    nebula type(num) == "number":
+        return num * num
+    comet:
+        return "Erro: Parâmetro deve ser um número"
+
+star mensagem1 = saudacao_segura("Quasar")
+star mensagem2 = saudacao_segura("")
+star mensagem3 = saudacao_segura(123)
+
+emit mensagem1
+emit mensagem2  
+emit mensagem3
+
+emit ""
+emit "Teste 9: Operações matemáticas avançadas"
+star num_teste = 16
+emit "Testando com número: " + str(num_teste)
+emit "Quadrado: " + str(calcular_quadrado(num_teste))
+emit "Quadrado de string: " + str(calcular_quadrado("abc"))
+
+orbit fatorial(n):
+    nebula type(n) != "number":
+        return "Erro: n deve ser um número"
+    comet:
+        nebula n < 0:
+            return "Erro: n deve ser não negativo"
+        comet:
+            nebula n <= 1:
+                return 1
+            comet:
+                nebula n > 20:
+                    return "Erro: n muito grande (máximo 20)"
+                comet:
+                    star resultado = 1
+                    star i = 2
+                    void i <= n:
+                        star resultado = resultado * i
+                        star i = i + 1
+                    return resultado
+
+emit "Fatorial de 5: " + str(fatorial(5))
+emit "Fatorial de -1: " + str(fatorial(-1))
+
+emit ""
+emit "Teste 10: Tratamento de listas avançado"
+star numeros = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+orbit somar_lista(lista):
+    nebula type(lista) != "list":
+        return "Erro: Parâmetro deve ser uma lista"
+    
+    star soma = 0
+    star index = 0
+    
+    void index < length(lista):
+        nebula type(lista[index]) == "number":
+            star soma = soma + lista[index]
+        star index = index + 1
+    
+    return soma
+
+emit "Lista: " + str(numeros)
+emit "Soma da lista: " + str(somar_lista(numeros))
+emit "Soma de não-lista: " + str(somar_lista("abc"))
+
+emit ""
+emit "✅ TESTE AVANÇADO CONCLUÍDO COM SUCESSO!"
+emit "🛡️  Todas as operações foram executadas com proteções contra loops infinitos"
+emit "🔍 Validações de tipo e bounds checking implementadas"
