@@ -4,15 +4,15 @@
   <h1>🌌 Linguagem de Programação Quasar</h1>
   <h3><em>"Programar deve ser como explorar o universo"</em></h3>
   
-  [![Release](https://img.shields.io/github/v/release/your-username/quasar-lang?style=for-the-badge&color=gold)](https://github.com/your-username/quasar-lang/releases)
+  [![Release](https://img.shields.io/github/v/release/your-username/quasar?style=for-the-badge&color=gold)](https://github.com/QuasarLang/quasar.git/releases)
   [![License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
-  [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg?style=for-the-badge)](https://github.com/your-username/quasar-lang/releases)
+  [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg?style=for-the-badge)](https://github.com/QuasarLang/quasar.git/releases)
   
   <br>
   
-  [![Stars](https://img.shields.io/github/stars/your-username/quasar-lang?style=social)](https://github.com/your-username/quasar-lang/stargazers)
-  [![Forks](https://img.shields.io/github/forks/your-username/quasar-lang?style=social)](https://github.com/your-username/quasar-lang/network/members)
-  [![Issues](https://img.shields.io/github/issues/your-username/quasar-lang?style=social)](https://github.com/your-username/quasar-lang/issues)
+  [![Stars](https://img.shields.io/github/stars/QuasarLang/quasar?style=social)](https://github.com/QuasarLang/quasar)
+  [![Forks](https://img.shields.io/github/forks/QuasarLang/quasar?style=social)](https://github.com/QuasarLang/quasar/network/members)
+  [![Issues](https://img.shields.io/github/issues/QuasarLang/quasar?style=social)](https://github.com/QuasarLang/quasar/issues)
 
 </div>
 
@@ -104,8 +104,8 @@ enterprise.lancar()
 
 ```bash
 # Clone o repositório
-git clone https://github.com/your-username/quasar-lang.git
-cd quasar-lang
+git clone https://github.com/QuasarLang/quasar.git
+cd quasar
 
 # Instale as dependências
 npm install
@@ -1097,8 +1097,8 @@ star dict = {"chave": "valor", "numero": 42}
 ### Começando
 ```bash
 # Clone o repositório
-git clone https://github.com/your-username/quasar-lang.git
-cd quasar-lang
+git clone https://github.com/QuasarLang/quasar.git
+cd quasar
 
 # Instale as dependências
 npm install
@@ -1118,7 +1118,7 @@ node index.js teste.qsr
 
 ### Estrutura do Projeto
 ```
-quasar-lang/
+quasar/
 ├── src/                    # Código fonte do interpretador
 │   ├── lexer/             # Tokenização
 │   ├── parser/            # Análise sintática  
