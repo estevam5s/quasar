@@ -29,14 +29,70 @@ blackhole "pedidos", pedidos_schema
 # POPULAR COM DADOS DE TESTE
 emit "📝 Inserindo dados de teste..."
 
-# Usuários
-star usuario1 = {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "cidade": "São Paulo"}
-star usuario2 = {"nome": "Bob Galaxy", "email": "bob@galaxy.universe", "cidade": "Rio de Janeiro"}
-star usuario3 = {"nome": "Carol Nebula", "email": "carol@nebula.space", "cidade": "São Paulo"}
+# Verificar e limpar dados existentes para evitar conflitos UNIQUE
+emit "🧹 Verificando dados existentes..."
+star usuarios_existentes = asteroid "usuarios"
+star pedidos_existentes = asteroid "pedidos"
 
-meteorite "usuarios", usuario1
-meteorite "usuarios", usuario2 
-meteorite "usuarios", usuario3
+nebula length(usuarios_existentes) > 0 or length(pedidos_existentes) > 0:
+    emit "⚠️ Dados existentes encontrados. Limpando para evitar conflitos..."
+    
+    # Limpar pedidos primeiro (devido a foreign key)
+    star clean_pedidos_query = "DELETE FROM pedidos"
+    pulsar clean_pedidos_query
+    
+    # Limpar usuários
+    star clean_usuarios_query = "DELETE FROM usuarios"
+    pulsar clean_usuarios_query
+    
+    # Reset auto increment
+    star reset_usuarios = "DELETE FROM sqlite_sequence WHERE name='usuarios'"
+    star reset_pedidos = "DELETE FROM sqlite_sequence WHERE name='pedidos'"
+    pulsar reset_usuarios
+    pulsar reset_pedidos
+    
+    emit "✅ Dados limpos com sucesso!"
+
+# Sistema avançado de inserção com verificação de duplicatas
+emit "🚀 Iniciando inserção inteligente de dados..."
+
+# Função avançada para inserir usuário com verificação
+star usuarios_para_inserir = [
+    {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "cidade": "São Paulo"},
+    {"nome": "Bob Galaxy", "email": "bob@galaxy.universe", "cidade": "Rio de Janeiro"}, 
+    {"nome": "Carol Nebula", "email": "carol@nebula.space", "cidade": "São Paulo"},
+    {"nome": "David Stellar", "email": "david@stellar.space", "cidade": "Brasília"},
+    {"nome": "Eva Quantum", "email": "eva@quantum.universe", "cidade": "São Paulo"}
+]
+
+star usuarios_inseridos = 0
+star i = 0
+
+void i < length(usuarios_para_inserir):
+    star usuario_atual = usuarios_para_inserir[i]
+    
+    # Verificar se email já existe
+    star check_email_query = "SELECT COUNT(*) as count FROM usuarios WHERE email = ?"
+    star parametros_check = [usuario_atual["email"]]
+    star resultado_check = pulsar check_email_query, parametros_check
+    
+    nebula length(resultado_check) > 0 and resultado_check[0]["count"] == 0:
+        # Email não existe, pode inserir
+        star insert_query = "INSERT INTO usuarios (nome, email, cidade) VALUES (?, ?, ?)"
+        star parametros_insert = [usuario_atual["nome"], usuario_atual["email"], usuario_atual["cidade"]]
+        pulsar insert_query, parametros_insert
+        
+        usuarios_inseridos = usuarios_inseridos + 1
+        emit "   ✨ Usuário inserido: " + usuario_atual["nome"] + " (" + usuario_atual["email"] + ")"
+    comet:
+        emit "   ⚠️ Email já existe: " + usuario_atual["email"] + " - Pulando..."
+    
+    i = i + 1
+
+emit "👥 Total de usuários inseridos: " + str(usuarios_inseridos)
+
+# Obter IDs dos usuários para os pedidos
+star usuarios_cadastrados = asteroid "usuarios"
 
 # Pedidos
 star pedido1 = {"usuario_id": 1, "produto": "Telescópio", "valor": 1299.99}

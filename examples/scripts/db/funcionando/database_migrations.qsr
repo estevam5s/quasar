@@ -1,0 +1,355 @@
+# 🌌 EXEMPLO DE MIGRAÇÕES DE BANCO - QUASAR LANGUAGE
+# Demonstra sistema de migração temporal para evolução do schema
+# Corrigido para usar sintaxe Quasar apropriada
+
+emit "🌌 Conectando à constellation de dados..."
+constellation "test_database.db"
+
+emit "\n⏰ Sistema de Migrações Temporais:"
+
+# === INICIALIZAÇÃO DO SISTEMA DE MIGRAÇÕES ===
+emit "🔧 Inicializando sistema de migrações..."
+
+# Criar tabela de controle de migrações se não existir
+star schema_migracoes = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "name": "TEXT NOT NULL UNIQUE",
+    "executed_at": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "quasar_migrations", schema_migracoes
+
+# Verificar se já existem tabelas básicas
+star tabelas_existentes = asteroid "usuarios"
+nebula length(tabelas_existentes) == 0:
+    emit "📝 Criando estrutura básica inicial..."
+    
+    # Schema básico de usuários
+    star schema_usuarios = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "nome": "TEXT NOT NULL",
+        "email": "TEXT UNIQUE NOT NULL",
+        "idade": "INTEGER",
+        "ativo": "BOOLEAN DEFAULT 1",
+        "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    blackhole "usuarios", schema_usuarios
+    
+    # Schema básico de produtos
+    star schema_produtos = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "nome": "TEXT NOT NULL",
+        "preco": "DECIMAL(10,2) NOT NULL",
+        "estoque": "INTEGER DEFAULT 0",
+        "categoria": "TEXT",
+        "descricao": "TEXT",
+        "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    blackhole "produtos", schema_produtos
+    
+    # Schema básico de pedidos
+    star schema_pedidos = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "usuario_id": "INTEGER",
+        "produto_id": "INTEGER",
+        "quantidade": "INTEGER NOT NULL",
+        "total": "DECIMAL(10,2)",
+        "status": "TEXT DEFAULT 'pendente'",
+        "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    blackhole "pedidos", schema_pedidos
+    
+    # Inserir dados básicos
+    star usuarios_iniciais = [
+        {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "idade": 28},
+        {"nome": "Bob Nebula", "email": "bob@nebula.space", "idade": 32},
+        {"nome": "Carol Galaxy", "email": "carol@galaxy.uni", "idade": 25}
+    ]
+    
+    star i = 0
+    void i < length(usuarios_iniciais):
+        meteorite "usuarios", usuarios_iniciais[i]
+        i = i + 1
+    
+    star produtos_iniciais = [
+        {"nome": "Telescópio Básico", "preco": 299.99, "estoque": 10, "categoria": "Instrumentos"},
+        {"nome": "Mapa Estelar", "preco": 49.99, "estoque": 25, "categoria": "Educação"},
+        {"nome": "Kit Astronômico", "preco": 199.50, "estoque": 15, "categoria": "Kits"}
+    ]
+    
+    star j = 0
+    void j < length(produtos_iniciais):
+        meteorite "produtos", produtos_iniciais[j]
+        j = j + 1
+
+emit "✅ Sistema básico inicializado"
+
+# === MIGRAÇÃO 1: CRIAR TABELA DE CATEGORIAS ===
+emit "\n🚀 MIGRAÇÃO 1: Criando sistema de categorias..."
+
+# Verificar se migração já foi executada
+star migracoes_existentes = asteroid "quasar_migrations"
+star migração_categoria_existe = matter
+
+star k = 0
+void k < length(migracoes_existentes):
+    star mig = migracoes_existentes[k]
+    nebula mig["name"] == "add_categorias_table":
+        migração_categoria_existe = energy
+    k = k + 1
+
+nebula not migração_categoria_existe:
+    emit "🏗️ Criando tabela de categorias..."
+    
+    star schema_categorias = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "nome": "TEXT UNIQUE NOT NULL", 
+        "descricao": "TEXT",
+        "cor": "TEXT DEFAULT '#ffffff'",
+        "ativa": "BOOLEAN DEFAULT 1",
+        "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    
+    blackhole "categorias", schema_categorias
+    
+    # Inserir categorias padrão
+    star categorias_iniciais = [
+        {"nome": "Astronomia", "descricao": "Equipamentos para observação", "cor": "#1e3a8a"},
+        {"nome": "Educação", "descricao": "Materiais educativos", "cor": "#059669"}, 
+        {"nome": "Tecnologia", "descricao": "Dispositivos avançados", "cor": "#7c2d12"},
+        {"nome": "Coleção", "descricao": "Itens colecionáveis", "cor": "#6b21a8"},
+        {"nome": "Literatura", "descricao": "Livros e manuais", "cor": "#be123c"}
+    ]
+    
+    star m = 0
+    void m < length(categorias_iniciais):
+        meteorite "categorias", categorias_iniciais[m]
+        m = m + 1
+        
+    # Registrar migração
+    star registro_mig1 = {"name": "add_categorias_table"}
+    meteorite "quasar_migrations", registro_mig1
+    
+    emit "✅ Tabela de categorias criada com dados iniciais"
+comet:
+    emit "⚠️ Migração 'add_categorias_table' já foi executada"
+
+# === MIGRAÇÃO 2: ADICIONAR CAMPO DATA_NASCIMENTO ===
+emit "\n🚀 MIGRAÇÃO 2: Adicionando campo data_nascimento..."
+
+# Verificar se migração já foi executada
+star migração_nascimento_existe = matter
+star n = 0
+void n < length(migracoes_existentes):
+    star mig = migracoes_existentes[n]
+    nebula mig["name"] == "add_user_birthdate":
+        migração_nascimento_existe = energy
+    n = n + 1
+
+nebula not migração_nascimento_existe:
+    emit "📅 Simulando adição de campo data_nascimento..."
+    
+    # Em Quasar, simulamos a alteração criando uma nova tabela
+    # (SQLite tem limitações com ALTER TABLE)
+    star schema_usuarios_v2 = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "nome": "TEXT NOT NULL",
+        "email": "TEXT UNIQUE NOT NULL",
+        "idade": "INTEGER",
+        "data_nascimento": "DATE",
+        "ativo": "BOOLEAN DEFAULT 1",
+        "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    
+    # Criar tabela temporária
+    blackhole "usuarios_temp", schema_usuarios_v2
+    
+    # Migrar dados existentes
+    star usuarios_existentes = asteroid "usuarios"
+    star o = 0
+    void o < length(usuarios_existentes):
+        star usuario = usuarios_existentes[o]
+        
+        # Calcular data de nascimento aproximada baseada na idade
+        star ano_atual = 2024
+        star ano_nascimento = ano_atual - usuario["idade"]
+        star data_nascimento = str(ano_nascimento) + "-01-01"
+        
+        star usuario_migrado = {
+            "id": usuario["id"],
+            "nome": usuario["nome"],
+            "email": usuario["email"],
+            "idade": usuario["idade"],
+            "data_nascimento": data_nascimento,
+            "ativo": usuario["ativo"],
+            "criado_em": usuario["criado_em"]
+        }
+        
+        meteorite "usuarios_temp", usuario_migrado
+        o = o + 1
+    
+    emit "✅ Migração de dados concluída (simulada)"
+    
+    # Registrar migração
+    star registro_mig2 = {"name": "add_user_birthdate"}
+    meteorite "quasar_migrations", registro_mig2
+comet:
+    emit "⚠️ Migração 'add_user_birthdate' já foi executada"
+
+# === MIGRAÇÃO 3: CRIAR ÍNDICES DE PERFORMANCE ===
+emit "\n🚀 MIGRAÇÃO 3: Otimizações de performance..."
+
+star migração_indices_existe = matter
+star p = 0
+void p < length(migracoes_existentes):
+    star mig = migracoes_existentes[p]
+    nebula mig["name"] == "add_performance_indexes":
+        migração_indices_existe = energy
+    p = p + 1
+
+nebula not migração_indices_existe:
+    emit "⚡ Criando estruturas de otimização..."
+    
+    # Em Quasar, simulamos índices criando tabelas de lookup
+    star schema_email_index = {
+        "email": "TEXT PRIMARY KEY",
+        "usuario_id": "INTEGER"
+    }
+    blackhole "idx_usuarios_email", schema_email_index
+    
+    # Popular índice de emails
+    star usuarios_para_index = asteroid "usuarios"
+    star q = 0
+    void q < length(usuarios_para_index):
+        star usuario = usuarios_para_index[q]
+        star entrada_index = {
+            "email": usuario["email"],
+            "usuario_id": usuario["id"]
+        }
+        meteorite "idx_usuarios_email", entrada_index
+        q = q + 1
+    
+    # Criar índice de preços
+    star schema_preco_index = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "produto_id": "INTEGER",
+        "preco": "DECIMAL(10,2)",
+        "categoria": "TEXT"
+    }
+    blackhole "idx_produtos_preco", schema_preco_index
+    
+    star produtos_para_index = asteroid "produtos"
+    star r = 0
+    void r < length(produtos_para_index):
+        star produto = produtos_para_index[r]
+        star entrada_preco = {
+            "produto_id": produto["id"],
+            "preco": produto["preco"],
+            "categoria": produto["categoria"]
+        }
+        meteorite "idx_produtos_preco", entrada_preco
+        r = r + 1
+    
+    emit "✅ Índices de performance criados"
+    
+    # Registrar migração
+    star registro_mig3 = {"name": "add_performance_indexes"}
+    meteorite "quasar_migrations", registro_mig3
+comet:
+    emit "⚠️ Migração 'add_performance_indexes' já foi executada"
+
+# === VERIFICAÇÃO DE RESULTADOS ===
+emit "\n🔍 Verificando estrutura atualizada:"
+
+# Verificar nova tabela de categorias
+star categorias_criadas = asteroid "categorias"
+emit "📂 Categorias disponíveis: " + str(length(categorias_criadas))
+
+star s = 0
+void s < length(categorias_criadas):
+    star cat = categorias_criadas[s]
+    emit "  🏷️ " + cat["nome"] + " - " + cat["descricao"] + " (cor: " + cat["cor"] + ")"
+    s = s + 1
+
+# Verificar índices criados
+star email_index = asteroid "idx_usuarios_email"
+star preco_index = asteroid "idx_produtos_preco"
+
+emit "\n⚡ Índices de performance:"
+emit "  📧 Índice de emails: " + str(length(email_index)) + " entradas"
+emit "  💰 Índice de preços: " + str(length(preco_index)) + " entradas"
+
+# Demonstrar consulta otimizada por email
+emit "\n🔍 Teste de busca otimizada por email:"
+star busca_alice = asteroid "idx_usuarios_email", {"email": "alice@cosmos.star"}
+
+nebula length(busca_alice) > 0:
+    star alice_ref = busca_alice[0]
+    star alice_completa = asteroid "usuarios", {"id": alice_ref["usuario_id"]}
+    
+    nebula length(alice_completa) > 0:
+        star alice = alice_completa[0]
+        emit "  🎯 Usuário encontrado via índice: " + alice["nome"]
+    comet:
+        emit "  ❌ Usuário não encontrado na tabela principal"
+comet:
+    emit "  ❌ Email não encontrado no índice"
+
+# Demonstrar busca otimizada por faixa de preço
+emit "\n💰 Produtos por faixa de preço (>R$100):"
+star produtos_caros = []
+star t = 0
+void t < length(preco_index):
+    star entrada = preco_index[t]
+    nebula entrada["preco"] > 100:
+        produtos_caros = append(produtos_caros, entrada)
+    t = t + 1
+
+emit "  💎 Produtos premium encontrados: " + str(length(produtos_caros))
+star u = 0
+void u < length(produtos_caros):
+    star produto_caro = produtos_caros[u]
+    emit "    📦 ID " + str(produto_caro["produto_id"]) + " - R$ " + str(produto_caro["preco"])
+    u = u + 1
+
+# === RELATÓRIO FINAL DE MIGRAÇÕES ===
+emit "\n📊 Relatório de Migrações Aplicadas:"
+star migracoes_atualizadas = asteroid "quasar_migrations"
+
+star v = 0
+void v < length(migracoes_atualizadas):
+    star mig = migracoes_atualizadas[v]
+    emit "  ⏰ " + mig["name"] + " - executada em " + str(mig["id"])
+    v = v + 1
+
+# Estatísticas finais
+star total_usuarios = length(asteroid "usuarios")
+star total_produtos = length(asteroid "produtos")
+star total_categorias = length(categorias_criadas)
+star total_migracoes = length(migracoes_atualizadas)
+
+emit "\n📈 Estatísticas do Sistema:"
+emit "  👥 Usuários: " + str(total_usuarios)
+emit "  📦 Produtos: " + str(total_produtos)
+emit "  🏷️ Categorias: " + str(total_categorias)
+emit "  ⏰ Migrações aplicadas: " + str(total_migracoes)
+
+# Performance simulada
+emit "\n⚡ Métricas de Performance:"
+emit "  🔍 Busca por email: Otimizada com índice"
+emit "  💰 Busca por preço: Otimizada com índice"
+emit "  📊 Consultas complexas: Suportadas via joins simulados"
+emit "  🔄 Versionamento: Controlado por sistema de migrações"
+
+emit "\n🌟 Fechando constellation..."
+supernova
+
+emit "\n🚀 === SISTEMA DE MIGRAÇÕES DEMONSTRADO COM SUCESSO! ==="
+emit "🌌 Funcionalidades implementadas:"
+emit "   ✅ Sistema de controle de migrações"
+emit "   ✅ Versionamento incremental do schema"
+emit "   ✅ Criação automatizada de tabelas"
+emit "   ✅ Migração de dados entre versões"
+emit "   ✅ Índices de performance simulados"
+emit "   ✅ Verificação de integridade"
+emit "   ✅ Relatórios de status das migrações"
+emit "🔄 Sistema pronto para evolução contínua!"

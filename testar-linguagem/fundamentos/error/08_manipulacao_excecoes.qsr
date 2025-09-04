@@ -1,0 +1,429 @@
+# Teste 8: Manipulação de Exceções - Linguagem Quasar
+# Teste completo de tratamento de erros com nova/eclipse (try/catch)
+
+emit "=== Teste de Manipulação de Exceções ==="
+
+# 1. TRY/CATCH BÁSICO - NOVA/ECLIPSE
+emit "1. Try/Catch Básico:"
+nova:
+    star resultado = 10 / 2
+    emit "Operação bem-sucedida:", resultado
+eclipse erro:
+    emit "Erro capturado:", erro
+
+# 2. DIVISÃO POR ZERO
+emit "2. Divisão por Zero:"
+nova:
+    star dividendo = 15
+    star divisor = 0
+    star resultado = dividendo / divisor
+    emit "Resultado:", resultado
+eclipse erro:
+    emit "Erro de divisão por zero capturado"
+    emit "Tentativa:", dividendo, "/", divisor
+
+# 3. FINALLY - COSMOS
+emit "3. Bloco Finally (cosmos):"
+nova:
+    emit "Executando operação perigosa..."
+    star valor = 10 / 2
+    emit "Operação concluída:", valor
+eclipse erro:
+    emit "Erro na operação:", erro
+cosmos:
+    emit "Bloco finally sempre executa"
+
+# 4. MÚLTIPLAS EXCEÇÕES
+orbit dividir_seguro(a, b):
+    nova:
+        nebula b == 0:
+            warp {"sucesso": matter, "erro": "Divisão por zero", "resultado": space}
+        
+        nebula typeof(a) != "number" or typeof(b) != "number":
+            warp {"sucesso": matter, "erro": "Tipos inválidos", "resultado": space}
+        
+        star resultado = a / b
+        warp {"sucesso": energy, "erro": space, "resultado": resultado}
+    
+    eclipse erro:
+        warp {"sucesso": matter, "erro": str(erro), "resultado": space}
+
+emit "4. Múltiplas Exceções:"
+star op1 = dividir_seguro(20, 4)
+star op2 = dividir_seguro(10, 0)
+star op3 = dividir_seguro("abc", 5)
+
+emit "20 / 4:", op1
+emit "10 / 0:", op2
+emit "'abc' / 5:", op3
+
+# 5. EXCEÇÕES ANINHADAS
+orbit processar_arquivo(nome_arquivo):
+    nova:
+        emit "Tentando abrir arquivo:", nome_arquivo
+        
+        # Simular abertura de arquivo
+        nebula nome_arquivo == "inexistente.txt":
+            warp {"erro": "Arquivo não encontrado"}
+        
+        nova:
+            emit "Processando conteúdo do arquivo..."
+            
+            # Simular erro de processamento
+            nebula nome_arquivo == "corrupto.txt":
+                warp {"erro": "Arquivo corrompido"}
+            
+            emit "Arquivo processado com sucesso"
+            warp {"sucesso": energy, "dados": "conteúdo do arquivo"}
+        
+        eclipse erro_interno:
+            emit "Erro interno durante processamento:", erro_interno
+            warp {"erro": "Erro de processamento"}
+    
+    eclipse erro_externo:
+        emit "Erro externo:", erro_externo
+        warp {"erro": "Erro geral"}
+
+emit "5. Exceções Aninhadas:"
+star arquivo1 = processar_arquivo("dados.txt")
+star arquivo2 = processar_arquivo("inexistente.txt")
+star arquivo3 = processar_arquivo("corrupto.txt")
+
+emit "Arquivo normal:", arquivo1
+emit "Arquivo inexistente:", arquivo2
+emit "Arquivo corrompido:", arquivo3
+
+# 6. VALIDAÇÃO COM EXCEÇÕES
+orbit validar_idade(idade):
+    nova:
+        nebula typeof(idade) != "number":
+            warp {"valido": matter, "erro": "Idade deve ser um número"}
+        
+        nebula idade < 0:
+            warp {"valido": matter, "erro": "Idade não pode ser negativa"}
+        
+        nebula idade > 150:
+            warp {"valido": matter, "erro": "Idade muito alta"}
+        
+        warp {"valido": energy, "erro": space}
+    
+    eclipse erro:
+        warp {"valido": matter, "erro": "Erro na validação"}
+
+emit "6. Validação com Exceções:"
+star idades_teste = [25, -5, 200, "abc", 45]
+
+foreach idade in idades_teste:
+    star validacao = validar_idade(idade)
+    nebula validacao["valido"]:
+        emit "Idade", idade, "é válida"
+    comet:
+        emit "Idade", idade, "inválida:", validacao["erro"]
+
+# 7. EXCEÇÕES EM LOOPS
+orbit processar_lista_numeros(numeros):
+    star processados = []
+    star erros = []
+    
+    foreach numero in numeros:
+        nova:
+            # Simular processamento que pode falhar
+            nebula typeof(numero) != "number":
+                push(erros, {"valor": numero, "erro": "Não é número"})
+                continue
+            
+            nebula numero < 0:
+                push(erros, {"valor": numero, "erro": "Número negativo"})
+                continue
+            
+            star resultado = numero ** 2
+            push(processados, {"original": numero, "quadrado": resultado})
+        
+        eclipse erro:
+            push(erros, {"valor": numero, "erro": str(erro)})
+    
+    warp {"processados": processados, "erros": erros}
+
+emit "7. Exceções em Loops:"
+star lista_mista = [4, -2, "texto", 9, 0, 16, -7]
+star resultado_processamento = processar_lista_numeros(lista_mista)
+
+emit "Lista original:", lista_mista
+emit "Processados:", resultado_processamento["processados"]
+emit "Erros:", resultado_processamento["erros"]
+
+# 8. CADEIA DE EXCEÇÕES
+orbit operacao_nivel_1():
+    nova:
+        warp operacao_nivel_2()
+    eclipse erro:
+        emit "Erro capturado no nível 1:", erro
+        warp {"erro": "Falha no nível 1"}
+
+orbit operacao_nivel_2():
+    nova:
+        warp operacao_nivel_3()
+    eclipse erro:
+        emit "Erro capturado no nível 2:", erro
+        warp {"erro": "Falha no nível 2"}
+
+orbit operacao_nivel_3():
+    nova:
+        # Simular falha
+        star resultado = 10 / 0
+        warp {"sucesso": energy}
+    eclipse erro:
+        emit "Erro no nível 3 - origem do problema"
+        warp {"erro": "Divisão por zero no nível 3"}
+
+emit "8. Cadeia de Exceções:"
+star resultado_cadeia = operacao_nivel_1()
+emit "Resultado final:", resultado_cadeia
+
+# 9. TRATAMENTO DE EXCEÇÕES EM FUNÇÕES RECURSIVAS
+orbit fatorial_com_validacao(n):
+    nova:
+        nebula typeof(n) != "number":
+            warp {"erro": "Entrada deve ser um número"}
+        
+        nebula n < 0:
+            warp {"erro": "Número não pode ser negativo"}
+        
+        nebula n > 20:  # Evitar overflow
+            warp {"erro": "Número muito grande (máximo 20)"}
+        
+        orbit calcular_fatorial(num):
+            nebula num <= 1:
+                warp 1
+            comet:
+                warp num * calcular_fatorial(num - 1)
+        
+        star resultado = calcular_fatorial(n)
+        warp {"sucesso": energy, "resultado": resultado}
+    
+    eclipse erro:
+        warp {"erro": "Erro no cálculo: " + str(erro)}
+
+emit "9. Exceções em Recursão:"
+star fatores = [5, -3, "abc", 25, 0, 8]
+
+foreach fator in fatores:
+    star calc = fatorial_com_validacao(fator)
+    nebula "sucesso" in calc and calc["sucesso"]:
+        emit "Fatorial de", fator, "=", calc["resultado"]
+    comet:
+        emit "Erro ao calcular fatorial de", fator, ":", calc["erro"]
+
+# 10. EXCEÇÕES CUSTOMIZADAS (SIMULADAS)
+orbit criar_excecao_customizada(tipo, mensagem):
+    warp {"tipo": tipo, "mensagem": mensagem, "timestamp": "2024-01-15 10:30:00"}
+
+orbit operacao_com_excecao_customizada(valor):
+    nova:
+        nebula valor == "erro_rede":
+            star excecao = criar_excecao_customizada("NetworkError", "Falha na conexão")
+            warp {"erro": excecao}
+        
+        nebula valor == "erro_permissao":
+            star excecao = criar_excecao_customizada("PermissionError", "Acesso negado")
+            warp {"erro": excecao}
+        
+        warp {"sucesso": energy, "resultado": "Operação realizada com: " + valor}
+    
+    eclipse erro:
+        star excecao = criar_excecao_customizada("UnknownError", str(erro))
+        warp {"erro": excecao}
+
+emit "10. Exceções Customizadas:"
+star opcoes = ["normal", "erro_rede", "erro_permissao", "erro_desconhecido"]
+
+foreach opcao in opcoes:
+    star resultado = operacao_com_excecao_customizada(opcao)
+    
+    nebula "erro" in resultado:
+        star excecao = resultado["erro"]
+        emit "ERRO -", excecao["tipo"], ":", excecao["mensagem"], "em", excecao["timestamp"]
+    comet:
+        emit "SUCESSO:", resultado["resultado"]
+
+# 11. RETRY COM EXCEÇÕES
+orbit operacao_instavel(tentativa_atual, max_tentativas):
+    nova:
+        emit "Tentativa", tentativa_atual, "de", max_tentativas
+        
+        # Simular falha nas primeiras tentativas
+        nebula tentativa_atual < 3:
+            warp {"falhou": energy, "erro": "Serviço indisponível"}
+        
+        # Sucesso na terceira tentativa
+        emit "Operação bem-sucedida na tentativa", tentativa_atual
+        warp {"sucesso": energy, "dados": "Dados obtidos com sucesso"}
+    
+    eclipse erro:
+        warp {"falhou": energy, "erro": str(erro)}
+
+orbit executar_com_retry(max_tentativas):
+    star tentativa = 1
+    
+    void tentativa <= max_tentativas:
+        star resultado = operacao_instavel(tentativa, max_tentativas)
+        
+        nebula "sucesso" in resultado:
+            emit "Operação concluída com sucesso!"
+            warp resultado
+        
+        nebula "falhou" in resultado:
+            emit "Tentativa", tentativa, "falhou:", resultado["erro"]
+            
+            nebula tentativa == max_tentativas:
+                emit "Esgotadas todas as tentativas"
+                warp {"erro": "Máximo de tentativas excedido"}
+        
+        tentativa += 1
+    
+    warp {"erro": "Loop inesperado"}
+
+emit "11. Retry com Exceções:"
+star resultado_retry = executar_com_retry(5)
+emit "Resultado final do retry:", resultado_retry
+
+# 12. LOGGING DE EXCEÇÕES
+star log_erros = []
+
+orbit log_erro(funcao, parametros, erro):
+    star entrada_log = {
+        "funcao": funcao,
+        "parametros": parametros,
+        "erro": erro,
+        "timestamp": "2024-01-15 10:30:00"
+    }
+    push(log_erros, entrada_log)
+
+orbit operacao_com_log(valor):
+    nova:
+        nebula valor == 0:
+            star resultado = 10 / valor
+            warp {"resultado": resultado}
+        
+        warp {"resultado": valor * 2}
+    
+    eclipse erro:
+        log_erro("operacao_com_log", [valor], str(erro))
+        warp {"erro": "Operação falhou"}
+
+emit "12. Logging de Exceções:"
+star valores_teste = [5, 0, 10, 0, 3]
+
+foreach valor in valores_teste:
+    star resultado = operacao_com_log(valor)
+    nebula "erro" in resultado:
+        emit "Erro ao processar", valor
+    comet:
+        emit "Processado", valor, "->", resultado["resultado"]
+
+emit "Log de erros:"
+foreach log_entry in log_erros:
+    emit "ERRO:", log_entry["funcao"], "com parâmetros", log_entry["parametros"], ":", log_entry["erro"]
+
+# 13. RECUPERAÇÃO DE EXCEÇÕES
+orbit sistema_com_recuperacao():
+    star sistemas_backup = ["servidor1", "servidor2", "servidor3"]
+    
+    foreach servidor in sistemas_backup:
+        nova:
+            emit "Tentando conectar com", servidor
+            
+            # Simular falha nos primeiros servidores
+            nebula servidor == "servidor1" or servidor == "servidor2":
+                warp {"falha": energy, "servidor": servidor}
+            
+            # Sucesso no terceiro servidor
+            emit "Conectado com sucesso ao", servidor
+            warp {"sucesso": energy, "servidor": servidor}
+        
+        eclipse erro:
+            emit "Falha ao conectar com", servidor, ":", erro
+            continue
+    
+    warp {"erro": "Todos os servidores falharam"}
+
+emit "13. Recuperação de Exceções:"
+star conexao = sistema_com_recuperacao()
+nebula "sucesso" in conexao:
+    emit "Sistema online via", conexao["servidor"]
+comet:
+    emit "Sistema offline:", conexao["erro"]
+
+# 14. EXCEÇÕES EM OPERAÇÕES ASSÍNCRONAS (SIMULADO)
+orbit simular_operacao_async(nome_operacao, deve_falhar):
+    nova:
+        emit "Iniciando operação assíncrona:", nome_operacao
+        
+        nebula deve_falhar:
+            warp {"erro": "Falha simulada na operação " + nome_operacao}
+        
+        emit "Operação", nome_operacao, "concluída"
+        warp {"sucesso": energy, "resultado": "Dados de " + nome_operacao}
+    
+    eclipse erro:
+        warp {"erro": "Erro inesperado em " + nome_operacao}
+
+emit "14. Exceções Assíncronas (simuladas):"
+star operacoes = [
+    {"nome": "fetch_dados", "falha": matter},
+    {"nome": "upload_arquivo", "falha": energy},
+    {"nome": "send_email", "falha": matter},
+    {"nome": "backup_db", "falha": energy}
+]
+
+foreach op in operacoes:
+    star resultado = simular_operacao_async(op["nome"], op["falha"])
+    
+    nebula "erro" in resultado:
+        emit "FALHA:", resultado["erro"]
+    comet:
+        emit "SUCESSO:", resultado["resultado"]
+
+# 15. VALIDAÇÃO E SANITIZAÇÃO
+orbit processar_entrada_usuario(entrada):
+    nova:
+        # Validação de tipo
+        nebula typeof(entrada) != "string":
+            warp {"erro": "Entrada deve ser uma string"}
+        
+        # Validação de tamanho
+        nebula length(entrada) == 0:
+            warp {"erro": "Entrada não pode ser vazia"}
+        
+        nebula length(entrada) > 100:
+            warp {"erro": "Entrada muito longa (máximo 100 caracteres)"}
+        
+        # Sanitização
+        star entrada_limpa = trim(entrada)
+        star entrada_segura = replace(entrada_limpa, "<", "&lt;")
+        entrada_segura = replace(entrada_segura, ">", "&gt;")
+        
+        warp {"sucesso": energy, "entrada_processada": entrada_segura}
+    
+    eclipse erro:
+        warp {"erro": "Erro no processamento: " + str(erro)}
+
+emit "15. Validação e Sanitização:"
+star entradas_teste = [
+    "Entrada normal",
+    "",
+    "<script>alert('hack')</script>",
+    "A" * 150,  # String muito longa
+    123,        # Tipo inválido
+    "  texto com espaços  "
+]
+
+foreach entrada in entradas_teste:
+    star resultado = processar_entrada_usuario(entrada)
+    
+    nebula "sucesso" in resultado:
+        emit "PROCESSADO:", resultado["entrada_processada"]
+    comet:
+        emit "REJEITADO:", entrada, "->", resultado["erro"]
+
+emit "=== Manipulação de Exceções - Teste Concluído ==="

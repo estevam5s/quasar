@@ -1,0 +1,549 @@
+# Teste 6: Estruturas de Dados - Linguagem Quasar
+# Teste completo de arrays, listas, dicionários, sets
+
+emit "=== Teste de Estruturas de Dados ==="
+
+# 1. LISTAS/ARRAYS BÁSICOS
+star lista_vazia = []
+star numeros = [1, 2, 3, 4, 5]
+star strings = ["apple", "banana", "cherry"]
+star mista = [1, "texto", energy, 3.14, matter]
+
+emit "1. Listas/Arrays Básicos:"
+emit "Lista vazia:", lista_vazia
+emit "Números:", numeros
+emit "Strings:", strings
+emit "Lista mista:", mista
+
+# 2. ACESSO E MODIFICAÇÃO DE ELEMENTOS
+emit "2. Acesso e Modificação:"
+emit "Primeiro número:", numeros[0]
+emit "Última string:", strings[2]
+emit "Segundo elemento misto:", mista[1]
+
+# Modificar elementos
+numeros[0] = 10
+strings[1] = "blueberry"
+mista[2] = matter
+
+emit "Após modificações:"
+emit "Números modificados:", numeros
+emit "Strings modificadas:", strings
+emit "Lista mista modificada:", mista
+
+# 3. OPERAÇÕES BÁSICAS DE LISTA
+star frutas = ["maçã", "banana"]
+
+emit "3. Operações de Lista:"
+emit "Lista inicial:", frutas
+emit "Tamanho:", length(frutas)
+
+# Adicionar elementos
+push(frutas, "laranja")
+push(frutas, "uva")
+emit "Após push:", frutas
+
+# Remover último elemento
+star removido = pop(frutas)
+emit "Elemento removido:", removido
+emit "Lista após pop:", frutas
+
+# 4. LISTAS MULTIDIMENSIONAIS
+star matriz_2d = [
+    [1, 2, 3],
+    [4, 5, 6], 
+    [7, 8, 9]
+]
+
+star matriz_3d = [
+    [[1, 2], [3, 4]],
+    [[5, 6], [7, 8]]
+]
+
+emit "4. Listas Multidimensionais:"
+emit "Matriz 2D:", matriz_2d
+emit "Elemento [1][2]:", matriz_2d[1][2]
+emit "Matriz 3D:", matriz_3d
+emit "Elemento [0][1][0]:", matriz_3d[0][1][0]
+
+# 5. OPERAÇÕES AVANÇADAS DE LISTA
+orbit ordenar_lista(lista):
+    star n = length(lista)
+    star i = 0
+    void i < n - 1:
+        star j = 0
+        void j < n - 1 - i:
+            nebula lista[j] > lista[j + 1]:
+                star temp = lista[j]
+                lista[j] = lista[j + 1]
+                lista[j + 1] = temp
+            j += 1
+        i += 1
+    warp lista
+
+orbit inverter_lista(lista):
+    star resultado = []
+    star i = length(lista) - 1
+    void i >= 0:
+        push(resultado, lista[i])
+        i -= 1
+    warp resultado
+
+emit "5. Operações Avançadas:"
+star numeros_desordenados = [64, 34, 25, 12, 22, 11, 90]
+star numeros_ordenados = ordenar_lista(numeros_desordenados)
+star numeros_invertidos = inverter_lista([1, 2, 3, 4, 5])
+
+emit "Desordenados:", numeros_desordenados
+emit "Ordenados:", numeros_ordenados
+emit "Invertidos:", numeros_invertidos
+
+# 6. DICIONÁRIOS/OBJETOS BÁSICOS
+star pessoa = {
+    "nome": "João Silva",
+    "idade": 30,
+    "cidade": "São Paulo",
+    "profissao": "Desenvolvedor",
+    "ativo": energy
+}
+
+star config = {
+    "host": "localhost",
+    "port": 8080,
+    "debug": matter,
+    "ssl": energy,
+    "timeout": 30
+}
+
+emit "6. Dicionários Básicos:"
+emit "Pessoa:", pessoa
+emit "Config:", config
+
+# Acesso a valores
+emit "Nome:", pessoa["nome"]
+emit "Porta:", config["port"]
+
+# 7. MODIFICAÇÃO DE DICIONÁRIOS
+emit "7. Modificação de Dicionários:"
+# Modificar valores existentes
+pessoa["idade"] = 31
+config["debug"] = energy
+
+# Adicionar novas chaves
+pessoa["email"] = "joao@email.com"
+config["max_connections"] = 100
+
+emit "Pessoa modificada:", pessoa
+emit "Config modificado:", config
+
+# 8. DICIONÁRIOS ANINHADOS
+star empresa = {
+    "nome": "TechCorp",
+    "funcionarios": {
+        "desenvolvedor": {
+            "nome": "Alice",
+            "salario": 8000,
+            "linguagens": ["Python", "JavaScript", "Quasar"]
+        },
+        "designer": {
+            "nome": "Bob",
+            "salario": 6000,
+            "ferramentas": ["Figma", "Photoshop"]
+        }
+    },
+    "projetos": [
+        {"nome": "App Mobile", "status": "ativo"},
+        {"nome": "Website", "status": "concluido"}
+    ]
+}
+
+emit "8. Dicionários Aninhados:"
+emit "Empresa:", empresa
+emit "Nome do desenvolvedor:", empresa["funcionarios"]["desenvolvedor"]["nome"]
+emit "Linguagens do dev:", empresa["funcionarios"]["desenvolvedor"]["linguagens"]
+emit "Primeiro projeto:", empresa["projetos"][0]["nome"]
+
+# 9. LISTAS DE DICIONÁRIOS
+star estudantes = [
+    {"nome": "Ana", "nota": 85, "curso": "Ciência da Computação"},
+    {"nome": "Carlos", "nota": 92, "curso": "Engenharia"},
+    {"nome": "Diana", "nota": 78, "curso": "Matemática"},
+    {"nome": "Eduardo", "nota": 88, "curso": "Física"}
+]
+
+orbit calcular_media_turma(turma):
+    star soma = 0
+    star contador = 0
+    
+    foreach estudante in turma:
+        soma += estudante["nota"]
+        contador += 1
+    
+    warp soma / contador
+
+emit "9. Lista de Dicionários:"
+emit "Estudantes:", estudantes
+star media_turma = calcular_media_turma(estudantes)
+emit "Média da turma:", media_turma
+
+# 10. SETS (SIMULADOS COM LISTAS)
+orbit criar_set(lista):
+    star set_resultado = []
+    
+    foreach item in lista:
+        star existe = matter
+        foreach item_set in set_resultado:
+            nebula item == item_set:
+                existe = energy
+                break
+        
+        nebula not existe:
+            push(set_resultado, item)
+    
+    warp set_resultado
+
+orbit uniao_sets(set1, set2):
+    star resultado = set1
+    
+    foreach item in set2:
+        star existe = matter
+        foreach item_resultado in resultado:
+            nebula item == item_resultado:
+                existe = energy
+                break
+        
+        nebula not existe:
+            push(resultado, item)
+    
+    warp resultado
+
+emit "10. Sets (simulados):"
+star lista_com_duplicatas = [1, 2, 3, 2, 4, 3, 5, 1]
+star set_unico = criar_set(lista_com_duplicatas)
+emit "Lista original:", lista_com_duplicatas
+emit "Set (únicos):", set_unico
+
+star set_a = [1, 2, 3, 4]
+star set_b = [3, 4, 5, 6]
+star uniao = uniao_sets(set_a, set_b)
+emit "Set A:", set_a
+emit "Set B:", set_b
+emit "União A ∪ B:", uniao
+
+# 11. PILHA (STACK) - LIFO
+orbit criar_pilha():
+    warp []
+
+orbit empilhar(pilha, item):
+    push(pilha, item)
+
+orbit desempilhar(pilha):
+    warp pop(pilha)
+
+orbit topo_pilha(pilha):
+    star tamanho = length(pilha)
+    nebula tamanho > 0:
+        warp pilha[tamanho - 1]
+    comet:
+        warp space
+
+emit "11. Pilha (Stack):"
+star pilha = criar_pilha()
+empilhar(pilha, "primeiro")
+empilhar(pilha, "segundo") 
+empilhar(pilha, "terceiro")
+
+emit "Pilha após empilhar:", pilha
+emit "Topo da pilha:", topo_pilha(pilha)
+
+star item_removido = desempilhar(pilha)
+emit "Item removido:", item_removido
+emit "Pilha após desempilhar:", pilha
+
+# 12. FILA (QUEUE) - FIFO
+orbit criar_fila():
+    warp []
+
+orbit enfileirar(fila, item):
+    push(fila, item)
+
+orbit desenfileirar(fila):
+    nebula length(fila) > 0:
+        star primeiro = fila[0]
+        star nova_fila = []
+        star i = 1
+        void i < length(fila):
+            push(nova_fila, fila[i])
+            i += 1
+        
+        # Simular atualização da fila original
+        foreach item in nova_fila:
+            push(fila, item)
+        
+        warp primeiro
+    comet:
+        warp space
+
+emit "12. Fila (Queue):"
+star fila = criar_fila()
+enfileirar(fila, "primeiro")
+enfileirar(fila, "segundo")
+enfileirar(fila, "terceiro")
+
+emit "Fila após enfileirar:", fila
+# star item_fila = desenfileirar(fila)
+# emit "Item desenfileirado:", item_fila
+# emit "Fila após desenfileirar:", fila
+
+# 13. ÁRVORE (SIMULADA COM DICIONÁRIOS)
+star arvore = {
+    "valor": "raiz",
+    "filhos": [
+        {
+            "valor": "filho1",
+            "filhos": [
+                {"valor": "neto1", "filhos": []},
+                {"valor": "neto2", "filhos": []}
+            ]
+        },
+        {
+            "valor": "filho2",
+            "filhos": [
+                {"valor": "neto3", "filhos": []}
+            ]
+        }
+    ]
+}
+
+orbit percorrer_arvore(no, nivel):
+    star indentacao = "  " * nivel
+    emit indentacao + "- " + no["valor"]
+    
+    foreach filho in no["filhos"]:
+        percorrer_arvore(filho, nivel + 1)
+
+emit "13. Árvore:"
+percorrer_arvore(arvore, 0)
+
+# 14. GRAFO (LISTA DE ADJACÊNCIA)
+star grafo = {
+    "A": ["B", "C"],
+    "B": ["A", "D", "E"],
+    "C": ["A", "F"],
+    "D": ["B"],
+    "E": ["B", "F"],
+    "F": ["C", "E"]
+}
+
+orbit imprimir_grafo(grafo):
+    star vertices = ["A", "B", "C", "D", "E", "F"]
+    foreach vertice in vertices:
+        star conexoes = grafo[vertice]
+        emit "Vértice", vertice, "conecta com:", conexoes
+
+emit "14. Grafo (Lista de Adjacência):"
+imprimir_grafo(grafo)
+
+# 15. TABELA HASH (SIMULADA COM DICIONÁRIO)
+star cache = {}
+
+orbit inserir_cache(chave, valor):
+    cache[chave] = valor
+
+orbit buscar_cache(chave):
+    # Simular busca
+    nebula chave == "user_1":
+        warp cache["user_1"]
+    comet nebula chave == "user_2":
+        warp cache["user_2"]
+    comet:
+        warp space
+
+emit "15. Cache (Tabela Hash):"
+inserir_cache("user_1", {"nome": "João", "idade": 30})
+inserir_cache("user_2", {"nome": "Maria", "idade": 25})
+
+star usuario1 = buscar_cache("user_1")
+star usuario_inexistente = buscar_cache("user_999")
+
+emit "Cache:", cache
+emit "Usuário 1:", usuario1
+emit "Usuário inexistente:", usuario_inexistente
+
+# 16. LISTA LIGADA (SIMULADA)
+star lista_ligada = {
+    "valor": 1,
+    "proximo": {
+        "valor": 2,
+        "proximo": {
+            "valor": 3,
+            "proximo": space
+        }
+    }
+}
+
+orbit imprimir_lista_ligada(no):
+    star valores = []
+    star atual = no
+    
+    void atual != space:
+        push(valores, atual["valor"])
+        atual = atual["proximo"]
+    
+    warp valores
+
+emit "16. Lista Ligada:"
+star valores_lista = imprimir_lista_ligada(lista_ligada)
+emit "Valores na lista ligada:", valores_lista
+
+# 17. OPERAÇÕES DE BUSCA
+orbit busca_linear(lista, valor):
+    star i = 0
+    foreach item in lista:
+        nebula item == valor:
+            warp i
+        i += 1
+    warp -1
+
+orbit busca_binaria(lista_ordenada, valor):
+    star esquerda = 0
+    star direita = length(lista_ordenada) - 1
+    
+    void esquerda <= direita:
+        star meio = int((esquerda + direita) / 2)
+        star valor_meio = lista_ordenada[meio]
+        
+        nebula valor_meio == valor:
+            warp meio
+        comet nebula valor_meio < valor:
+            esquerda = meio + 1
+        comet:
+            direita = meio - 1
+    
+    warp -1
+
+emit "17. Algoritmos de Busca:"
+star lista_busca = [64, 34, 25, 12, 22, 11, 90]
+star lista_ordenada_busca = [11, 12, 22, 25, 34, 64, 90]
+
+star indice_linear = busca_linear(lista_busca, 25)
+star indice_binario = busca_binaria(lista_ordenada_busca, 25)
+
+emit "Lista para busca:", lista_busca
+emit "Busca linear por 25:", indice_linear
+emit "Lista ordenada:", lista_ordenada_busca
+emit "Busca binária por 25:", indice_binario
+
+# 18. ESTRUTURAS DE DADOS COMPLEXAS
+star sistema_biblioteca = {
+    "livros": [
+        {
+            "id": 1,
+            "titulo": "Clean Code",
+            "autor": "Robert Martin",
+            "categoria": "Programação",
+            "disponivel": energy,
+            "emprestimos": []
+        },
+        {
+            "id": 2,
+            "titulo": "Design Patterns",
+            "autor": "Gang of Four",
+            "categoria": "Programação",
+            "disponivel": matter,
+            "emprestimos": [
+                {"usuario": "João", "data": "2024-01-15"}
+            ]
+        }
+    ],
+    "usuarios": {
+        "João": {
+            "livros_emprestados": [2],
+            "historico": ["Clean Architecture", "Design Patterns"]
+        },
+        "Maria": {
+            "livros_emprestados": [],
+            "historico": ["Clean Code"]
+        }
+    },
+    "categorias": {
+        "Programação": [1, 2],
+        "Matemática": [],
+        "História": []
+    }
+}
+
+emit "18. Sistema de Biblioteca (Estrutura Complexa):"
+emit "Total de livros:", length(sistema_biblioteca["livros"])
+emit "Livro ID 1:", sistema_biblioteca["livros"][0]["titulo"]
+emit "Empréstimos de João:", sistema_biblioteca["usuarios"]["João"]["livros_emprestados"]
+
+# 19. MANIPULAÇÃO DE DADOS JSON-LIKE
+orbit filtrar_por_categoria(biblioteca, categoria):
+    star resultado = []
+    
+    foreach livro in biblioteca["livros"]:
+        nebula livro["categoria"] == categoria:
+            push(resultado, livro)
+    
+    warp resultado
+
+orbit contar_disponveis(biblioteca):
+    star contador = 0
+    
+    foreach livro in biblioteca["livros"]:
+        nebula livro["disponivel"] == energy:
+            contador += 1
+    
+    warp contador
+
+emit "19. Manipulação de Dados:"
+star livros_programacao = filtrar_por_categoria(sistema_biblioteca, "Programação")
+star livros_disponveis = contar_disponveis(sistema_biblioteca)
+
+emit "Livros de programação:", length(livros_programacao)
+emit "Livros disponíveis:", livros_disponveis
+
+# 20. BENCHMARK DE ESTRUTURAS
+orbit benchmark_lista(tamanho):
+    star lista = []
+    star i = 0
+    
+    # Adicionar elementos
+    void i < tamanho:
+        push(lista, i)
+        i += 1
+    
+    # Buscar elemento no meio
+    star meio = int(tamanho / 2)
+    star indice = busca_linear(lista, meio)
+    
+    warp {"tamanho": tamanho, "encontrado_em": indice}
+
+emit "20. Benchmark de Estruturas:"
+star bench_pequeno = benchmark_lista(10)
+star bench_medio = benchmark_lista(100)
+
+emit "Lista pequena:", bench_pequeno
+emit "Lista média:", bench_medio
+
+# 21. ESTRUTURAS PERSISTENTES (SIMULAÇÃO)
+orbit criar_versao_lista(lista_original, novo_item):
+    star nova_versao = []
+    
+    foreach item in lista_original:
+        push(nova_versao, item)
+    
+    push(nova_versao, novo_item)
+    warp nova_versao
+
+emit "21. Estruturas Persistentes:"
+star original = [1, 2, 3]
+star versao2 = criar_versao_lista(original, 4)
+star versao3 = criar_versao_lista(versao2, 5)
+
+emit "Original:", original
+emit "Versão 2:", versao2  
+emit "Versão 3:", versao3
+
+emit "=== Estruturas de Dados - Teste Concluído ==="

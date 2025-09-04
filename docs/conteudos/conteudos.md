@@ -4,6 +4,9 @@ A linguagem **Quasar** é uma linguagem moderna, simples e poderosa, projetada p
 
 ---
 
+(Em andamento)
+Verifique se tem todos os conteudos abaixo e crie arquivos separados para testar:
+
 ## 📌 Sintaxe e Fundamentos
 1. **Sintaxe e Semântica** – regras para escrever e interpretar código.  
 2. **Tipos de Dados e Variáveis** – números, texto, booleanos, null, etc.  
@@ -14,7 +17,12 @@ A linguagem **Quasar** é uma linguagem moderna, simples e poderosa, projetada p
 7. **Programação Orientada a Objetos (OOP)** – classes, herança, polimorfismo e encapsulamento.  
 8. **Manipulação de Exceções** – tratamento de erros com try/catch.  
 9. **Entrada e Saída (I/O)** – arquivos, rede e interação com usuário.  
-10. **Modularidade** – módulos, pacotes e namespaces.  
+10. **Modularidade** – módulos, pacotes e namespaces.
+
+Caso nao tenha, implementa na estrutura da linguagem, deve testar a fundo e verificar se tenho erro, se tem, melhorar.
+Deve melhorar o diretorio src, que seria a estrutura da linguagem Quasar, implementar novas funcionalidades
+faca uma documentacao de forma bem completa sobre esse conteudo, faca de forma compeleta, do basico ate o avancado com titulo e sumario
+Deve utilizar as palavras reservadas da linguagem Quasar dentro da estrutura da linguagem Quasar
 
 ---
 

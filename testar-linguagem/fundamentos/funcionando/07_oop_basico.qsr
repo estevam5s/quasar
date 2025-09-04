@@ -1,0 +1,89 @@
+# Teste 7: OOP Básico - Linguagem Quasar
+# Testa classes, herança e polimorfismo
+
+emit "=== Teste de Programação Orientada a Objetos ==="
+
+# Classe básica
+galaxy Pessoa:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+    
+    orbit apresentar():
+        emit "Olá, eu sou " + self.nome + " e tenho " + str(self.idade) + " anos"
+    
+    orbit aniversario():
+        self.idade = self.idade + 1
+        emit self.nome + " fez aniversário! Agora tem " + str(self.idade) + " anos"
+
+emit "Testando classe Pessoa:"
+star pessoa1 = Pessoa("João", 25)
+star pessoa2 = Pessoa("Maria", 30)
+
+pessoa1.apresentar()
+pessoa2.apresentar()
+pessoa1.aniversario()
+
+# Classe com métodos práticos
+galaxy Conta:
+    orbit init(titular, saldo):
+        self.titular = titular
+        self.saldo = saldo
+    
+    orbit depositar(valor):
+        self.saldo = self.saldo + valor
+        emit "Depósito de " + str(valor) + " realizado. Saldo: " + str(self.saldo)
+    
+    orbit sacar(valor):
+        nebula valor <= self.saldo:
+            self.saldo = self.saldo - valor
+            emit "Saque de " + str(valor) + " realizado. Saldo: " + str(self.saldo)
+        comet:
+            emit "Saldo insuficiente para saque de " + str(valor)
+
+emit "Testando classe Conta:"
+star conta = Conta("Alice", 1000)
+conta.depositar(500)
+conta.sacar(200)
+conta.sacar(2000)
+
+# Herança básica
+galaxy Animal:
+    orbit init(nome, especie):
+        self.nome = nome
+        self.especie = especie
+    
+    orbit fazer_som():
+        emit self.nome + " faz algum som..."
+
+galaxy Cachorro(Animal):
+    orbit init(nome):
+        super.init(nome, "Cachorro")
+    
+    orbit fazer_som():
+        emit self.nome + " faz: Au au!"
+
+galaxy Gato(Animal):
+    orbit init(nome):
+        super.init(nome, "Gato")
+    
+    orbit fazer_som():
+        emit self.nome + " faz: Miau!"
+
+emit "Testando herança:"
+star dog = Cachorro("Rex")
+star cat = Gato("Mimi")
+
+dog.fazer_som()
+cat.fazer_som()
+
+# Polimorfismo
+orbit fazer_animais_emitirem_som(animais):
+    foreach animal in animais:
+        animal.fazer_som()
+
+emit "Testando polimorfismo:"
+star animais = [dog, cat]
+fazer_animais_emitirem_som(animais)
+
+emit "Teste de OOP básico concluído"

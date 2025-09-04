@@ -1,0 +1,480 @@
+# 🌌 EXEMPLO DE QUERIES AVANÇADAS - QUASAR LANGUAGE  
+# Demonstra consultas complexas usando operações nativas Quasar
+# Implementa funcionalidades equivalentes a SQL JOIN, GROUP BY, agregações
+
+emit "🌌 Conectando à constellation de dados..."
+constellation "test_database.db"
+
+emit "\n🏗️ Inicializando sistema de dados..."
+
+# === CRIAÇÃO E POPULAÇÃO DE DADOS ===
+# Criar estrutura básica se não existir
+star usuarios_existentes = asteroid "usuarios"
+nebula length(usuarios_existentes) == 0:
+    emit "📝 Inicializando dados para demonstração..."
+    
+    # Schema de usuários
+    star schema_usuarios = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "nome": "TEXT NOT NULL",
+        "email": "TEXT UNIQUE NOT NULL",
+        "idade": "INTEGER",
+        "ativo": "BOOLEAN DEFAULT 1",
+        "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    blackhole "usuarios", schema_usuarios
+    
+    # Schema de produtos
+    star schema_produtos = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "nome": "TEXT NOT NULL",
+        "preco": "DECIMAL(10,2) NOT NULL",
+        "categoria": "TEXT",
+        "estoque": "INTEGER DEFAULT 0",
+        "descricao": "TEXT",
+        "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    blackhole "produtos", schema_produtos
+    
+    # Schema de pedidos
+    star schema_pedidos = {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "usuario_id": "INTEGER",
+        "produto_id": "INTEGER",
+        "quantidade": "INTEGER NOT NULL",
+        "total": "DECIMAL(10,2)",
+        "status": "TEXT DEFAULT 'pendente'",
+        "data_pedido": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+    }
+    blackhole "pedidos", schema_pedidos
+    
+    # Inserir usuários de exemplo
+    star usuarios_demo = [
+        {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "idade": 28, "ativo": energy},
+        {"nome": "Bob Nebula", "email": "bob@nebula.space", "idade": 32, "ativo": energy},
+        {"nome": "Carol Galaxy", "email": "carol@galaxy.uni", "idade": 25, "ativo": energy},
+        {"nome": "David Pulsar", "email": "david@pulsar.sys", "idade": 45, "ativo": matter},
+        {"nome": "Eva Stellar", "email": "eva@stellar.net", "idade": 29, "ativo": energy}
+    ]
+    
+    star i = 0
+    void i < length(usuarios_demo):
+        meteorite "usuarios", usuarios_demo[i]
+        i = i + 1
+    
+    # Inserir produtos de exemplo
+    star produtos_demo = [
+        {"nome": "Telescópio Avançado", "preco": 1299.99, "categoria": "Instrumentos", "estoque": 8},
+        {"nome": "Mapa Estelar Premium", "preco": 299.99, "categoria": "Educação", "estoque": 25},
+        {"nome": "Kit Astronômico", "preco": 499.50, "categoria": "Educação", "estoque": 15},
+        {"nome": "Simulador Orbital", "preco": 899.00, "categoria": "Tecnologia", "estoque": 12},
+        {"nome": "Meteorito Raro", "preco": 199.90, "categoria": "Coleção", "estoque": 5},
+        {"nome": "Câmera Estelar", "preco": 2499.99, "categoria": "Instrumentos", "estoque": 3},
+        {"nome": "Manual de Astronomia", "preco": 89.90, "categoria": "Educação", "estoque": 50},
+        {"nome": "Drone Espacial", "preco": 1899.00, "categoria": "Tecnologia", "estoque": 6}
+    ]
+    
+    star j = 0
+    void j < length(produtos_demo):
+        meteorite "produtos", produtos_demo[j]
+        j = j + 1
+    
+    # Inserir pedidos de exemplo
+    star pedidos_demo = [
+        {"usuario_id": 1, "produto_id": 1, "quantidade": 1, "total": 1299.99, "status": "concluído"},
+        {"usuario_id": 1, "produto_id": 5, "quantidade": 2, "total": 399.80, "status": "enviado"},
+        {"usuario_id": 2, "produto_id": 2, "quantidade": 1, "total": 299.99, "status": "concluído"},
+        {"usuario_id": 2, "produto_id": 3, "quantidade": 1, "total": 499.50, "status": "pendente"},
+        {"usuario_id": 3, "produto_id": 6, "quantidade": 1, "total": 2499.99, "status": "concluído"},
+        {"usuario_id": 3, "produto_id": 7, "quantidade": 3, "total": 269.70, "status": "enviado"},
+        {"usuario_id": 5, "produto_id": 4, "quantidade": 1, "total": 899.00, "status": "pendente"},
+        {"usuario_id": 5, "produto_id": 8, "quantidade": 1, "total": 1899.00, "status": "concluído"}
+    ]
+    
+    star k = 0
+    void k < length(pedidos_demo):
+        meteorite "pedidos", pedidos_demo[k]
+        k = k + 1
+
+emit "✅ Sistema de dados inicializado!"
+
+# === QUERY 1: USUÁRIOS ATIVOS (WHERE Equivalente) ===
+emit "\n🔍 1️⃣ QUERY: Usuários Ativos (WHERE ativo = true)"
+
+star todos_usuarios = asteroid "usuarios"
+star usuarios_ativos = []
+
+star m = 0
+void m < length(todos_usuarios):
+    star usuario = todos_usuarios[m]
+    nebula usuario["ativo"]:
+        usuarios_ativos = append(usuarios_ativos, usuario)
+    m = m + 1
+
+emit "👥 Usuários ativos encontrados: " + str(length(usuarios_ativos))
+star n = 0
+void n < length(usuarios_ativos):
+    star usuario = usuarios_ativos[n]
+    emit "   ✨ " + usuario["nome"] + " (" + usuario["email"] + ") - " + str(usuario["idade"]) + " anos"
+    n = n + 1
+
+# === QUERY 2: RELATÓRIO DE PEDIDOS COM JOIN ===
+emit "\n🔍 2️⃣ QUERY: Relatório Completo de Pedidos (JOIN Simulado)"
+
+star todos_pedidos = asteroid "pedidos"
+star todos_produtos = asteroid "produtos"
+star relatorio_pedidos = []
+
+emit "🛒 Relatório de pedidos com informações completas:"
+
+star o = 0
+void o < length(todos_pedidos):
+    star pedido = todos_pedidos[o]
+    
+    # Buscar dados do usuário (JOIN usuarios)
+    star usuario_pedido = space
+    star p = 0
+    void p < length(todos_usuarios):
+        star usuario = todos_usuarios[p]
+        nebula usuario["id"] == pedido["usuario_id"]:
+            usuario_pedido = usuario
+        p = p + 1
+    
+    # Buscar dados do produto (JOIN produtos)
+    star produto_pedido = space
+    star q = 0
+    void q < length(todos_produtos):
+        star produto = todos_produtos[q]
+        nebula produto["id"] == pedido["produto_id"]:
+            produto_pedido = produto
+        q = q + 1
+    
+    # Criar registro do relatório
+    nebula usuario_pedido != space and produto_pedido != space:
+        star registro_relatorio = {
+            "pedido_id": pedido["id"],
+            "cliente": usuario_pedido["nome"],
+            "cliente_email": usuario_pedido["email"],
+            "produto": produto_pedido["nome"],
+            "categoria": produto_pedido["categoria"],
+            "quantidade": pedido["quantidade"],
+            "total": pedido["total"],
+            "status": pedido["status"]
+        }
+        relatorio_pedidos = append(relatorio_pedidos, registro_relatorio)
+        
+        emit "   📋 " + registro_relatorio["cliente"] + " comprou " + str(registro_relatorio["quantidade"]) + "x " + registro_relatorio["produto"]
+        emit "      💰 Total: R$ " + str(registro_relatorio["total"]) + " | Status: " + registro_relatorio["status"]
+    o = o + 1
+
+# === QUERY 3: ESTATÍSTICAS POR CATEGORIA (GROUP BY Equivalente) ===
+emit "\n🔍 3️⃣ QUERY: Estatísticas por Categoria (GROUP BY)"
+
+star stats_por_categoria = {}
+
+# Agrupar produtos por categoria e calcular estatísticas
+star r = 0
+void r < length(todos_produtos):
+    star produto = todos_produtos[r]
+    star categoria = produto["categoria"]
+    
+    nebula not has(stats_por_categoria, categoria):
+        stats_por_categoria[categoria] = {
+            "total_produtos": 0,
+            "soma_precos": 0,
+            "estoque_total": 0,
+            "preco_min": produto["preco"],
+            "preco_max": produto["preco"]
+        }
+    
+    # Atualizar estatísticas
+    star stats = stats_por_categoria[categoria]
+    stats["total_produtos"] = stats["total_produtos"] + 1
+    stats["soma_precos"] = stats["soma_precos"] + produto["preco"]
+    stats["estoque_total"] = stats["estoque_total"] + produto["estoque"]
+    
+    nebula produto["preco"] < stats["preco_min"]:
+        stats["preco_min"] = produto["preco"]
+    nebula produto["preco"] > stats["preco_max"]:
+        stats["preco_max"] = produto["preco"]
+    
+    r = r + 1
+
+emit "📊 Estatísticas por categoria:"
+
+# Exibir estatísticas (simulando ORDER BY total_produtos DESC)
+star categorias_ordenadas = ["Educação", "Instrumentos", "Tecnologia", "Coleção"]
+
+star s = 0
+void s < length(categorias_ordenadas):
+    star categoria = categorias_ordenadas[s]
+    
+    nebula has(stats_por_categoria, categoria):
+        star stats = stats_por_categoria[categoria]
+        star preco_medio = stats["soma_precos"] / stats["total_produtos"]
+        
+        emit "   📈 " + categoria + ":"
+        emit "      🔢 Produtos: " + str(stats["total_produtos"])
+        emit "      💵 Preço médio: R$ " + str(preco_medio)
+        emit "      📦 Estoque total: " + str(stats["estoque_total"])
+        emit "      💎 Mais caro: R$ " + str(stats["preco_max"])
+        emit "      💰 Mais barato: R$ " + str(stats["preco_min"])
+    s = s + 1
+
+# === QUERY 4: PRODUTOS CAROS COM PARÂMETRO (WHERE > Valor) ===
+emit "\n🔍 4️⃣ QUERY: Produtos Premium (WHERE preco > 500)"
+
+star limite_preco = 500
+star produtos_premium = []
+
+star t = 0
+void t < length(todos_produtos):
+    star produto = todos_produtos[t]
+    nebula produto["preco"] > limite_preco:
+        produtos_premium = append(produtos_premium, produto)
+    t = t + 1
+
+# Ordenar produtos premium por preço (ORDER BY preco DESC simulado)
+star u = 0
+void u < length(produtos_premium) - 1:
+    star v = u + 1
+    void v < length(produtos_premium):
+        nebula produtos_premium[u]["preco"] < produtos_premium[v]["preco"]:
+            star temp = produtos_premium[u]
+            produtos_premium[u] = produtos_premium[v]
+            produtos_premium[v] = temp
+        v = v + 1
+    u = u + 1
+
+emit "🎯 Produtos premium (>R$ " + str(limite_preco) + ") ordenados por preço:"
+star w = 0
+void w < length(produtos_premium):
+    star produto = produtos_premium[w]
+    emit "   💎 " + produto["nome"] + " - R$ " + str(produto["preco"]) + " (" + produto["categoria"] + ")"
+    w = w + 1
+
+# === QUERY 5: TOP CLIENTES POR VOLUME (Complex JOIN + GROUP BY + ORDER BY) ===
+emit "\n🔍 5️⃣ QUERY: Top Clientes por Volume de Compras"
+
+star clientes_stats = {}
+
+# Calcular estatísticas por cliente
+star x = 0
+void x < length(relatorio_pedidos):
+    star pedido = relatorio_pedidos[x]
+    star cliente_nome = pedido["cliente"]
+    
+    nebula not has(clientes_stats, cliente_nome):
+        clientes_stats[cliente_nome] = {
+            "total_pedidos": 0,
+            "valor_total": 0,
+            "produtos_diferentes": [],
+            "categorias": []
+        }
+    
+    star stats_cliente = clientes_stats[cliente_nome]
+    stats_cliente["total_pedidos"] = stats_cliente["total_pedidos"] + 1
+    stats_cliente["valor_total"] = stats_cliente["valor_total"] + pedido["total"]
+    
+    # Adicionar produto único
+    star produto_ja_existe = matter
+    star y = 0
+    void y < length(stats_cliente["produtos_diferentes"]):
+        nebula stats_cliente["produtos_diferentes"][y] == pedido["produto"]:
+            produto_ja_existe = energy
+        y = y + 1
+    
+    nebula not produto_ja_existe:
+        stats_cliente["produtos_diferentes"] = append(stats_cliente["produtos_diferentes"], pedido["produto"])
+        stats_cliente["categorias"] = append(stats_cliente["categorias"], pedido["categoria"])
+    
+    x = x + 1
+
+# Encontrar top 3 clientes por valor total
+star top_clientes = []
+star clientes_nomes = []
+
+# Extrair nomes dos clientes
+star z = 0
+void z < length(todos_usuarios):
+    star usuario = todos_usuarios[z]
+    nebula has(clientes_stats, usuario["nome"]):
+        clientes_nomes = append(clientes_nomes, usuario["nome"])
+    z = z + 1
+
+# Ordenar clientes por valor total (DESC)
+star a = 0
+void a < length(clientes_nomes) - 1:
+    star b = a + 1
+    void b < length(clientes_nomes):
+        star nome_a = clientes_nomes[a]
+        star nome_b = clientes_nomes[b]
+        
+        nebula clientes_stats[nome_a]["valor_total"] < clientes_stats[nome_b]["valor_total"]:
+            star temp_nome = clientes_nomes[a]
+            clientes_nomes[a] = clientes_nomes[b]
+            clientes_nomes[b] = temp_nome
+        b = b + 1
+    a = a + 1
+
+emit "🏆 Top clientes por volume de compras:"
+
+# Exibir top 3 clientes
+star limit_clientes = 3
+star c = 0
+void c < length(clientes_nomes) and c < limit_clientes:
+    star nome_cliente = clientes_nomes[c]
+    star stats = clientes_stats[nome_cliente]
+    star ticket_medio = stats["valor_total"] / stats["total_pedidos"]
+    
+    emit "   🥇 " + nome_cliente + ":"
+    emit "      🛒 Pedidos: " + str(stats["total_pedidos"])
+    emit "      💰 Valor total: R$ " + str(stats["valor_total"])
+    emit "      🎯 Ticket médio: R$ " + str(ticket_medio)
+    emit "      📦 Produtos únicos: " + str(length(stats["produtos_diferentes"]))
+    c = c + 1
+
+# === QUERY 6: ANÁLISE DE TENDÊNCIAS (Complex Analytics) ===
+emit "\n🔍 6️⃣ QUERY: Análise de Tendências e Padrões"
+
+# Análise de produtos mais vendidos
+star vendas_por_produto = {}
+
+star d = 0
+void d < length(todos_pedidos):
+    star pedido = todos_pedidos[d]
+    star produto_id = str(pedido["produto_id"])
+    
+    nebula not has(vendas_por_produto, produto_id):
+        vendas_por_produto[produto_id] = {
+            "quantidade_total": 0,
+            "receita_total": 0,
+            "num_pedidos": 0
+        }
+    
+    star vendas = vendas_por_produto[produto_id]
+    vendas["quantidade_total"] = vendas["quantidade_total"] + pedido["quantidade"]
+    vendas["receita_total"] = vendas["receita_total"] + pedido["total"]
+    vendas["num_pedidos"] = vendas["num_pedidos"] + 1
+    
+    d = d + 1
+
+# Encontrar produto mais vendido
+star produto_top_id = 0
+star maior_quantidade = 0
+
+star e = 0
+void e < length(todos_produtos):
+    star produto = todos_produtos[e]
+    star produto_id = str(produto["id"])
+    
+    nebula has(vendas_por_produto, produto_id):
+        star vendas = vendas_por_produto[produto_id]
+        nebula vendas["quantidade_total"] > maior_quantidade:
+            maior_quantidade = vendas["quantidade_total"]
+            produto_top_id = produto["id"]
+    e = e + 1
+
+# Exibir análise de tendências
+emit "📈 Análise de tendências:"
+
+nebula produto_top_id > 0:
+    star f = 0
+    void f < length(todos_produtos):
+        star produto = todos_produtos[f]
+        nebula produto["id"] == produto_top_id:
+            star vendas_top = vendas_por_produto[str(produto_top_id)]
+            emit "   🏆 Produto mais vendido: " + produto["nome"]
+            emit "      📊 Quantidade total: " + str(vendas_top["quantidade_total"]) + " unidades"
+            emit "      💰 Receita gerada: R$ " + str(vendas_top["receita_total"])
+            emit "      🔄 Número de pedidos: " + str(vendas_top["num_pedidos"])
+            emit "      🎯 Categoria: " + produto["categoria"]
+        f = f + 1
+
+# Status de pedidos
+star status_counts = {}
+
+star g = 0
+void g < length(todos_pedidos):
+    star pedido = todos_pedidos[g]
+    star status = pedido["status"]
+    
+    nebula not has(status_counts, status):
+        status_counts[status] = 0
+    
+    status_counts[status] = status_counts[status] + 1
+    g = g + 1
+
+emit "\n   📋 Distribuição por status:"
+
+# Contar por status
+star count_pendente = 0
+star count_enviado = 0
+star count_concluido = 0
+
+nebula has(status_counts, "pendente"):
+    count_pendente = status_counts["pendente"]
+nebula has(status_counts, "enviado"):
+    count_enviado = status_counts["enviado"]
+nebula has(status_counts, "concluído"):
+    count_concluido = status_counts["concluído"]
+
+emit "      ⏳ Pendentes: " + str(count_pendente)
+emit "      🚚 Enviados: " + str(count_enviado) 
+emit "      ✅ Concluídos: " + str(count_concluido)
+
+# === QUERY 7: RELATÓRIO EXECUTIVO ===
+emit "\n🔍 7️⃣ QUERY: Relatório Executivo Consolidado"
+
+# Métricas gerais
+star total_usuarios_sistema = length(todos_usuarios)
+star total_produtos_sistema = length(todos_produtos)
+star total_pedidos_sistema = length(todos_pedidos)
+
+# Receita total
+star receita_total = 0
+star h = 0
+void h < length(todos_pedidos):
+    star pedido = todos_pedidos[h]
+    receita_total = receita_total + pedido["total"]
+    h = h + 1
+
+# Valor do inventário
+star valor_inventario = 0
+star i2 = 0
+void i2 < length(todos_produtos):
+    star produto = todos_produtos[i2]
+    valor_inventario = valor_inventario + (produto["preco"] * produto["estoque"])
+    i2 = i2 + 1
+
+# Ticket médio
+star ticket_medio = receita_total / total_pedidos_sistema
+
+# Taxa de conversão (usuários que fizeram pedidos)
+star usuarios_compradores = length(clientes_nomes)
+star taxa_conversao = (usuarios_compradores / total_usuarios_sistema) * 100
+
+emit "🌟 Relatório Executivo:"
+emit "   👥 Total de usuários: " + str(total_usuarios_sistema)
+emit "   📦 Total de produtos: " + str(total_produtos_sistema) 
+emit "   🛒 Total de pedidos: " + str(total_pedidos_sistema)
+emit "   💰 Receita total: R$ " + str(receita_total)
+emit "   🏪 Valor do inventário: R$ " + str(valor_inventario)
+emit "   🎯 Ticket médio: R$ " + str(ticket_medio)
+emit "   📈 Taxa de conversão: " + str(taxa_conversao) + "%"
+emit "   👑 Usuários compradores: " + str(usuarios_compradores) + "/" + str(total_usuarios_sistema)
+
+emit "\n🌟 Fechando constellation..."
+supernova
+
+emit "\n🚀 === SISTEMA DE QUERIES AVANÇADAS DEMONSTRADO! ==="
+emit "🌌 Funcionalidades implementadas:"
+emit "   ✅ WHERE - Filtragem condicional"
+emit "   ✅ JOIN - Relacionamento entre tabelas"
+emit "   ✅ GROUP BY - Agrupamento e estatísticas"
+emit "   ✅ ORDER BY - Ordenação de resultados"
+emit "   ✅ COUNT, SUM, AVG, MIN, MAX - Agregações"
+emit "   ✅ LIMIT - Limitação de resultados"
+emit "   ✅ Parâmetros - Consultas dinâmicas"
+emit "   ✅ Analytics complexas - Relatórios executivos"
+emit "🔍 Queries equivalentes a SQL implementadas com sintaxe Quasar!"

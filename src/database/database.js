@@ -138,27 +138,48 @@ class QuasarDatabase {
 
     // BLACKHOLE - Criar tabela
     blackhole(tableName, schema) {
-        const query = this.queryBuilder.createTable(tableName, schema);
+        // Convert QuasarDict to plain object if needed
+        let schemaObj = schema;
+        if (schema && typeof schema.toObject === 'function') {
+            schemaObj = schema.toObject();
+        }
+        
+        const query = this.queryBuilder.createTable(tableName, schemaObj);
         return this.pulsar_sync(query);
     }
 
     // METEORITE - Inserir dados
     meteorite(tableName, data) {
-        const query = this.queryBuilder.insert(tableName, data);
-        const values = Object.values(data);
+        // Convert QuasarDict to plain object if needed
+        let dataObj = data;
+        if (data && typeof data.toObject === 'function') {
+            dataObj = data.toObject();
+        }
+        
+        const query = this.queryBuilder.insert(tableName, dataObj);
+        const values = Object.values(dataObj);
         return this.pulsar_sync(query, values);
     }
 
     // ASTEROID - Selecionar dados
     asteroid(tableName, conditions = {}, options = {}) {
-        const query = this.queryBuilder.select(tableName, conditions, options);
-        const values = Object.values(conditions);
+        // Convert QuasarDict to plain object if needed
+        let conditionsObj = conditions;
+        if (conditions && typeof conditions.toObject === 'function') {
+            conditionsObj = conditions.toObject();
+        }
+        
+        const query = this.queryBuilder.select(tableName, conditionsObj, options);
+        const values = Object.values(conditionsObj);
         const result = this.pulsar_sync(query, values);
         
         // Convert to QuasarList with QuasarDict items for Quasar language compatibility
         try {
             const { QuasarList, QuasarDict } = require('../runtime/runtime');
-            const convertedResult = result.map(row => new QuasarDict(row));
+            const convertedResult = result.map(row => {
+                const pairs = Object.entries(row).map(([key, value]) => ({ key, value }));
+                return new QuasarDict(pairs);
+            });
             return new QuasarList(convertedResult);
         } catch (e) {
             // Fallback if runtime not available
@@ -168,15 +189,32 @@ class QuasarDatabase {
 
     // COMET_TAIL - Atualizar dados
     comet_tail(tableName, data, conditions) {
-        const query = this.queryBuilder.update(tableName, data, conditions);
-        const values = [...Object.values(data), ...Object.values(conditions)];
+        // Convert QuasarDict to plain object if needed
+        let dataObj = data;
+        if (data && typeof data.toObject === 'function') {
+            dataObj = data.toObject();
+        }
+        
+        let conditionsObj = conditions;
+        if (conditions && typeof conditions.toObject === 'function') {
+            conditionsObj = conditions.toObject();
+        }
+        
+        const query = this.queryBuilder.update(tableName, dataObj, conditionsObj);
+        const values = [...Object.values(dataObj), ...Object.values(conditionsObj)];
         return this.pulsar_sync(query, values);
     }
 
     // NEBULA_DUST - Deletar dados
     nebula_dust(tableName, conditions) {
-        const query = this.queryBuilder.delete(tableName, conditions);
-        const values = Object.values(conditions);
+        // Convert QuasarDict to plain object if needed
+        let conditionsObj = conditions;
+        if (conditions && typeof conditions.toObject === 'function') {
+            conditionsObj = conditions.toObject();
+        }
+        
+        const query = this.queryBuilder.delete(tableName, conditionsObj);
+        const values = Object.values(conditionsObj);
         return this.pulsar_sync(query, values);
     }
 

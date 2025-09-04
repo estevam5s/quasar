@@ -1,0 +1,183 @@
+# Teste 10: Módulos Básico - Linguagem Quasar
+# Testa importação e modularidade básica
+
+emit "=== Teste de Modularidade Básica ==="
+
+# Simulação de sistema de módulos
+star modulos_disponiveis = {}
+
+# Criar um módulo simulado
+orbit criar_modulo(nome, funcoes):
+    star modulo = {"nome": nome, "funcoes": funcoes}
+    modulos_disponiveis[nome] = modulo
+    emit "Módulo " + nome + " criado"
+    warp modulo
+
+# Carregar módulo
+orbit carregar_modulo(nome):
+    nebula nome in modulos_disponiveis:
+        star modulo = modulos_disponiveis[nome]
+        emit "Módulo " + nome + " carregado"
+        warp modulo
+    comet:
+        emit "Módulo " + nome + " não encontrado"
+        warp space
+
+emit "Teste 1: Criação de módulos"
+
+# Criar módulo matemático
+orbit math_somar(a, b):
+    warp a + b
+
+orbit math_multiplicar(a, b):
+    warp a * b
+
+orbit math_elevar(base, exp):
+    warp base ** exp
+
+star funcoes_math = {
+    "somar": math_somar,
+    "multiplicar": math_multiplicar,
+    "elevar": math_elevar
+}
+
+star math_mod = criar_modulo("math", funcoes_math)
+
+# Criar módulo de strings
+orbit string_maiuscula(texto):
+    warp upper(texto)
+
+orbit string_tamanho(texto):
+    warp length(texto)
+
+orbit string_inverter(texto):
+    star resultado = ""
+    star i = length(texto) - 1
+    void i >= 0:
+        resultado = resultado + charAt(texto, i)
+        i = i - 1
+    warp resultado
+
+star funcoes_string = {
+    "maiuscula": string_maiuscula,
+    "tamanho": string_tamanho,
+    "inverter": string_inverter
+}
+
+star string_mod = criar_modulo("string_utils", funcoes_string)
+
+emit "Teste 2: Uso de módulos"
+
+# Usar módulo math
+star soma = math_mod["funcoes"]["somar"](10, 5)
+star produto = math_mod["funcoes"]["multiplicar"](4, 7)
+star potencia = math_mod["funcoes"]["elevar"](2, 3)
+
+emit "Math - Soma: " + str(soma)
+emit "Math - Produto: " + str(produto)  
+emit "Math - Potência: " + str(potencia)
+
+# Usar módulo string
+star texto_original = "Quasar"
+star texto_maiusculo = string_mod["funcoes"]["maiuscula"](texto_original)
+star tamanho_texto = string_mod["funcoes"]["tamanho"](texto_original)
+star texto_invertido = string_mod["funcoes"]["inverter"](texto_original)
+
+emit "String - Original: " + texto_original
+emit "String - Maiúscula: " + texto_maiusculo
+emit "String - Tamanho: " + str(tamanho_texto)
+emit "String - Invertido: " + texto_invertido
+
+# Simulação de namespace
+star namespace_utils = {
+    "constantes": {"PI": 3.14159, "E": 2.71828},
+    "funcoes": {
+        "area_circulo": orbit(raio): warp 3.14159 * raio * raio,
+        "circunferencia": orbit(raio): warp 2 * 3.14159 * raio
+    }
+}
+
+emit "Teste 3: Namespaces"
+star raio = 5
+star area = namespace_utils["funcoes"]["area_circulo"](raio)
+star circunf = namespace_utils["funcoes"]["circunferencia"](raio)
+star pi = namespace_utils["constantes"]["PI"]
+
+emit "Raio: " + str(raio)
+emit "Área: " + str(area)
+emit "Circunferência: " + str(circunf)
+emit "PI: " + str(pi)
+
+# Sistema de configuração modular
+star config_sistema = {
+    "database": {"host": "localhost", "port": 5432},
+    "server": {"host": "0.0.0.0", "port": 8080},
+    "cache": {"enabled": energy, "ttl": 300}
+}
+
+orbit obter_config(secao, chave):
+    nebula secao in config_sistema:
+        star secao_config = config_sistema[secao]
+        nebula chave in secao_config:
+            warp secao_config[chave]
+    warp space
+
+emit "Teste 4: Sistema de configuração"
+star db_host = obter_config("database", "host")
+star server_port = obter_config("server", "port")
+star cache_enabled = obter_config("cache", "enabled")
+
+emit "DB Host: " + str(db_host)
+emit "Server Port: " + str(server_port)  
+emit "Cache Enabled: " + str(cache_enabled)
+
+# Simulação de pacotes
+star pacotes_instalados = {}
+
+orbit instalar_pacote(nome, versao):
+    star pacote = {"nome": nome, "versao": versao, "instalado": energy}
+    pacotes_instalados[nome] = pacote
+    emit "Pacote instalado: " + nome + " v" + versao
+
+orbit listar_pacotes():
+    emit "Pacotes instalados:"
+    foreach nome in ["http_client", "json_parser", "crypto"]:
+        nebula nome in pacotes_instalados:
+            star pacote = pacotes_instalados[nome]
+            emit "- " + pacote["nome"] + " v" + pacote["versao"]
+
+emit "Teste 5: Sistema de pacotes"
+instalar_pacote("http_client", "2.1.0")
+instalar_pacote("json_parser", "1.0.0")
+instalar_pacote("crypto", "1.5.0")
+listar_pacotes()
+
+# Função de alta ordem modular
+orbit criar_processador(operacao):
+    orbit processar_lista(lista):
+        star resultado = []
+        foreach item in lista:
+            star processado = operacao(item)
+            push(resultado, processado)
+        warp resultado
+    warp processar_lista
+
+orbit dobrar_numero(x):
+    warp x * 2
+
+orbit elevar_quadrado(x):
+    warp x * x
+
+emit "Teste 6: Processadores modulares"
+star processador_dobrar = criar_processador(dobrar_numero)
+star processador_quadrado = criar_processador(elevar_quadrado)
+
+star numeros_teste = [1, 2, 3, 4, 5]
+star dobrados = processador_dobrar(numeros_teste)
+star quadrados = processador_quadrado(numeros_teste)
+
+emit "Originais: " + str(length(numeros_teste)) + " números"
+emit "Dobrados: " + str(length(dobrados)) + " números"
+emit "Quadrados: " + str(length(quadrados)) + " números"
+
+emit "Teste de modularidade básica concluído"

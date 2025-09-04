@@ -1,0 +1,233 @@
+# 🌌 EXEMPLO COMPLETO DE BANCO DE DADOS - QUASAR LANGUAGE
+# Demonstra operações avançadas com SQLite usando sintaxe cósmica
+# Inclui criação de tabelas, inserção de dados e consultas
+
+# === INICIALIZAÇÃO DO SISTEMA ===
+emit "🌌 Conectando à constellation de dados..."
+constellation "test_database.db"
+
+# === CRIAÇÃO DAS TABELAS (BLACKHOLE) ===
+emit "🕳️ Criando estrutura de tabelas..."
+
+# Criar tabela de usuários
+star schema_usuarios = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL",
+    "idade": "INTEGER",
+    "ativo": "BOOLEAN DEFAULT 1",
+    "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "usuarios", schema_usuarios
+
+# Criar tabela de produtos
+star schema_produtos = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "preco": "DECIMAL(10,2) NOT NULL",
+    "estoque": "INTEGER DEFAULT 0",
+    "categoria": "TEXT",
+    "descricao": "TEXT",
+    "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "produtos", schema_produtos
+
+# Criar tabela de pedidos (relacionamento)
+star schema_pedidos = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "usuario_id": "INTEGER",
+    "produto_id": "INTEGER",
+    "quantidade": "INTEGER NOT NULL",
+    "total": "DECIMAL(10,2)",
+    "status": "TEXT DEFAULT 'pendente'",
+    "criado_em": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "pedidos", schema_pedidos
+
+emit "✅ Tabelas criadas com sucesso!"
+
+# === INSERÇÃO DE DADOS INICIAIS ===
+emit "\n🌟 Populando banco com dados iniciais..."
+
+# Inserir usuários de exemplo
+star usuarios_exemplo = [
+    {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "idade": 28},
+    {"nome": "Bob Nebula", "email": "bob@nebula.space", "idade": 32},
+    {"nome": "Carol Galaxy", "email": "carol@galaxy.uni", "idade": 25},
+    {"nome": "David Pulsar", "email": "david@pulsar.sys", "idade": 45},
+    {"nome": "Eva Stellar", "email": "eva@stellar.net", "idade": 29}
+]
+
+star k = 0
+void k < length(usuarios_exemplo):
+    meteorite "usuarios", usuarios_exemplo[k]
+    k = k + 1
+
+# Inserir produtos de exemplo
+star produtos_exemplo = [
+    {"nome": "Mapa Estelar", "preco": 299.99, "estoque": 15, "categoria": "Navegação", "descricao": "Mapa completo das constelações"},
+    {"nome": "Telescópio Quântico", "preco": 1499.50, "estoque": 5, "categoria": "Instrumentos", "descricao": "Observação de alta precisão"},
+    {"nome": "Combustível Cósmico", "preco": 89.90, "estoque": 100, "categoria": "Energia", "descricao": "Combustível para viagens espaciais"},
+    {"nome": "Traje Espacial", "preco": 2999.00, "estoque": 8, "categoria": "Equipamentos", "descricao": "Proteção completa no espaço"},
+    {"nome": "Comunicador Galáctico", "preco": 599.99, "estoque": 25, "categoria": "Comunicação", "descricao": "Comunicação intergaláctica"}
+]
+
+star m = 0
+void m < length(produtos_exemplo):
+    meteorite "produtos", produtos_exemplo[m]
+    m = m + 1
+
+# Inserir alguns pedidos de exemplo
+star pedidos_exemplo = [
+    {"usuario_id": 1, "produto_id": 1, "quantidade": 2, "total": 599.98, "status": "concluído"},
+    {"usuario_id": 2, "produto_id": 3, "quantidade": 5, "total": 449.50, "status": "pendente"},
+    {"usuario_id": 3, "produto_id": 2, "quantidade": 1, "total": 1499.50, "status": "enviado"}
+]
+
+star n = 0
+void n < length(pedidos_exemplo):
+    meteorite "pedidos", pedidos_exemplo[n]
+    n = n + 1
+
+emit "✅ Dados iniciais inseridos com sucesso!"
+
+# === CONSULTAS E OPERAÇÕES ===
+emit "\n📊 === RELATÓRIO DE USUÁRIOS ==="
+star usuarios = asteroid "usuarios"
+
+star i = 0
+void i < length(usuarios):
+    star usuario = usuarios[i]
+    emit "👤 ID: " + str(usuario["id"]) + " | " + usuario["nome"] + " (" + str(usuario["idade"]) + " anos) - " + usuario["email"]
+    i = i + 1
+
+emit "\n🛍️ === CATÁLOGO DE PRODUTOS ==="
+star produtos = asteroid "produtos"
+
+star j = 0
+void j < length(produtos):
+    star produto = produtos[j]
+    star status_estoque = ""
+    nebula produto["estoque"] > 20:
+        status_estoque = "✅ Em estoque"
+    nebula produto["estoque"] > 5:
+        status_estoque = "⚠️ Estoque baixo"
+    comet:
+        status_estoque = "❌ Poucos itens"
+    
+    emit "📦 " + produto["nome"] + " | R$ " + str(produto["preco"]) + " | Estoque: " + str(produto["estoque"]) + " " + status_estoque
+    emit "   📝 " + produto["descricao"]
+    j = j + 1
+
+# === OPERAÇÕES AVANÇADAS ===
+emit "\n💫 === INSERINDO NOVO USUÁRIO ==="
+star novo_usuario = {
+    "nome": "Luna Galáctica",
+    "email": "luna@cosmos.star", 
+    "idade": 27
+}
+
+meteorite "usuarios", novo_usuario
+emit "✅ Usuário 'Luna Galáctica' inserido com sucesso!"
+
+# Verificar se foi inserido
+star usuarios_atualizados = asteroid "usuarios"
+emit "📊 Total de usuários: " + str(length(usuarios_atualizados))
+
+emit "\n🔍 === BUSCAS ESPECÍFICAS ==="
+# Buscar usuário por nome
+star busca_alice = {"nome": "Alice Cosmic"}
+star alice = asteroid "usuarios", busca_alice
+
+nebula length(alice) > 0:
+    star alice_data = alice[0]
+    emit "🎯 Usuário encontrado:"
+    emit "   👤 Nome: " + alice_data["nome"]
+    emit "   📧 Email: " + alice_data["email"]
+    emit "   🎂 Idade: " + str(alice_data["idade"]) + " anos"
+    emit "   🆔 ID: " + str(alice_data["id"])
+comet:
+    emit "❌ Usuário 'Alice Cosmic' não encontrado"
+
+# Buscar produtos por categoria
+star busca_navegacao = {"categoria": "Navegação"}
+star produtos_navegacao = asteroid "produtos", busca_navegacao
+emit "\n🧭 Produtos de Navegação encontrados: " + str(length(produtos_navegacao))
+
+star p = 0
+void p < length(produtos_navegacao):
+    star prod_nav = produtos_navegacao[p]
+    emit "   📦 " + prod_nav["nome"] + " - R$ " + str(prod_nav["preco"])
+    p = p + 1
+
+emit "\n📝 === ATUALIZAÇÕES DE DADOS ==="
+# Atualizar estoque do Mapa Estelar
+star novos_dados_mapa = {"estoque": 25, "preco": 279.99}
+star condicoes_mapa = {"nome": "Mapa Estelar"}
+comet_tail "produtos", novos_dados_mapa, condicoes_mapa
+emit "✅ Mapa Estelar: estoque e preço atualizados!"
+
+# Atualizar status de um pedido
+star dados_pedido = {"status": "entregue"}
+star condicoes_pedido = {"id": 1}
+comet_tail "pedidos", dados_pedido, condicoes_pedido
+emit "✅ Status do pedido #1 atualizado para 'entregue'"
+
+emit "\n📊 === RELATÓRIO FINAL ==="
+# Estatísticas do sistema
+star total_usuarios = asteroid "usuarios"
+star total_produtos = asteroid "produtos" 
+star total_pedidos = asteroid "pedidos"
+
+emit "📈 Estatísticas do Sistema:"
+emit "   👥 Total de usuários: " + str(length(total_usuarios))
+emit "   📦 Total de produtos: " + str(length(total_produtos))
+emit "   🛒 Total de pedidos: " + str(length(total_pedidos))
+
+# Calcular valor total em estoque
+star valor_total_estoque = 0
+star q = 0
+void q < length(total_produtos):
+    star produto = total_produtos[q]
+    valor_total_estoque = valor_total_estoque + (produto["preco"] * produto["estoque"])
+    q = q + 1
+
+emit "   💰 Valor total em estoque: R$ " + str(valor_total_estoque)
+
+# Listar pedidos por status
+star pedidos_pendentes = asteroid "pedidos", {"status": "pendente"}
+star pedidos_concluidos = asteroid "pedidos", {"status": "concluído"}
+star pedidos_enviados = asteroid "pedidos", {"status": "enviado"}
+star pedidos_entregues = asteroid "pedidos", {"status": "entregue"}
+
+emit "\n📋 Status dos Pedidos:"
+emit "   ⏳ Pendentes: " + str(length(pedidos_pendentes))
+emit "   ✅ Concluídos: " + str(length(pedidos_concluidos))
+emit "   🚚 Enviados: " + str(length(pedidos_enviados))
+emit "   📦 Entregues: " + str(length(pedidos_entregues))
+
+# === OPERAÇÕES DE LIMPEZA (OPCIONAL) ===
+emit "\n🧹 === LIMPEZA DE DADOS (DEMO) ==="
+# Remover produtos com estoque zero (se existirem)
+star condicao_estoque_zero = {"estoque": 0}
+star produtos_sem_estoque = asteroid "produtos", condicao_estoque_zero
+
+nebula length(produtos_sem_estoque) > 0:
+    nebula_dust "produtos", condicao_estoque_zero
+    emit "🗑️ Removidos " + str(length(produtos_sem_estoque)) + " produtos sem estoque"
+comet:
+    emit "✅ Nenhum produto com estoque zero encontrado"
+
+emit "\n🌟 Fechando conexão com a constellation..."
+supernova
+
+emit "\n🚀 === EXEMPLO COMPLETO DE BANCO DE DADOS CONCLUÍDO! ==="
+emit "💫 Operações realizadas:"
+emit "   ✅ Criação de tabelas (blackhole)"
+emit "   ✅ Inserção de dados (meteorite)"
+emit "   ✅ Consultas simples e com filtros (asteroid)"
+emit "   ✅ Atualizações de dados (comet_tail)"
+emit "   ✅ Exclusão condicional (nebula_dust)"
+emit "   ✅ Relacionamentos entre tabelas"
+emit "   ✅ Relatórios e estatísticas"
+emit "🌌 Sistema de banco de dados Quasar funcionando perfeitamente!"

@@ -1,0 +1,513 @@
+# Teste 7: Programação Orientada a Objetos (OOP) - Linguagem Quasar
+# Teste completo de classes, herança, polimorfismo e encapsulamento
+
+emit "=== Teste de Programação Orientada a Objetos ==="
+
+# 1. CLASSE BÁSICA - GALAXY
+galaxy Pessoa:
+    orbit __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+        self.ativo = energy
+    
+    orbit apresentar(self):
+        emit "Olá, eu sou", self.nome, "e tenho", self.idade, "anos"
+    
+    orbit aniversario(self):
+        self.idade += 1
+        emit self.nome, "fez aniversário! Agora tem", self.idade, "anos"
+
+emit "1. Classe Básica:"
+star pessoa1 = Pessoa("João", 25)
+star pessoa2 = Pessoa("Maria", 30)
+
+pessoa1.apresentar()
+pessoa2.apresentar()
+pessoa1.aniversario()
+
+# 2. ATRIBUTOS E MÉTODOS
+galaxy Conta:
+    orbit __init__(self, titular, saldo_inicial):
+        self.titular = titular
+        self.saldo = saldo_inicial
+        self.historico = []
+    
+    orbit depositar(self, valor):
+        self.saldo += valor
+        star operacao = "Depósito: +" + str(valor)
+        push(self.historico, operacao)
+        emit "Depósito de", valor, "realizado. Saldo:", self.saldo
+    
+    orbit sacar(self, valor):
+        nebula valor <= self.saldo:
+            self.saldo -= valor
+            star operacao = "Saque: -" + str(valor)
+            push(self.historico, operacao)
+            emit "Saque de", valor, "realizado. Saldo:", self.saldo
+        comet:
+            emit "Saldo insuficiente para saque de", valor
+    
+    orbit consultar_saldo(self):
+        emit "Saldo atual de", self.titular + ":", self.saldo
+        warp self.saldo
+    
+    orbit extrato(self):
+        emit "=== Extrato de", self.titular, "==="
+        foreach operacao in self.historico:
+            emit operacao
+        emit "Saldo atual:", self.saldo
+
+emit "2. Atributos e Métodos:"
+star conta1 = Conta("Alice", 1000)
+conta1.consultar_saldo()
+conta1.depositar(500)
+conta1.sacar(200)
+conta1.sacar(2000)  # Deve falhar
+conta1.extrato()
+
+# 3. HERANÇA - CLASSES FILHAS
+galaxy Animal:
+    orbit __init__(self, nome, especie):
+        self.nome = nome
+        self.especie = especie
+        self.energia = 100
+    
+    orbit comer(self):
+        self.energia += 20
+        nebula self.energia > 100:
+            self.energia = 100
+        emit self.nome, "comeu e agora tem", self.energia, "de energia"
+    
+    orbit dormir(self):
+        self.energia = 100
+        emit self.nome, "dormiu e recuperou toda energia"
+    
+    orbit fazer_som(self):
+        emit self.nome, "faz algum som..."
+
+galaxy Cachorro(Animal):
+    orbit __init__(self, nome, raca):
+        super().__init__(nome, "Cachorro")
+        self.raca = raca
+    
+    orbit fazer_som(self):
+        emit self.nome, "faz: Au au!"
+    
+    orbit buscar_objeto(self, objeto):
+        nebula self.energia >= 20:
+            self.energia -= 20
+            emit self.nome, "buscou o", objeto, "! Energia:", self.energia
+        comet:
+            emit self.nome, "está muito cansado para buscar"
+
+galaxy Gato(Animal):
+    orbit __init__(self, nome, cor):
+        super().__init__(nome, "Gato")
+        self.cor = cor
+        self.vidas = 9
+    
+    orbit fazer_som(self):
+        emit self.nome, "faz: Miau!"
+    
+    orbit subir_arvore(self):
+        nebula self.energia >= 15:
+            self.energia -= 15
+            emit self.nome, "subiu na árvore! Energia:", self.energia
+        comet:
+            emit self.nome, "está muito cansado para subir"
+
+emit "3. Herança:"
+star dog = Cachorro("Rex", "Golden Retriever")
+star cat = Gato("Mimi", "Branco")
+
+dog.apresentar()  # Método herdado
+cat.apresentar()  # Método herdado
+
+dog.fazer_som()   # Método sobrescrito
+cat.fazer_som()   # Método sobrescrito
+
+dog.buscar_objeto("bola")
+cat.subir_arvore()
+
+dog.comer()       # Método herdado
+cat.dormir()      # Método herdado
+
+# 4. POLIMORFISMO
+orbit fazer_animals_somarem(animais):
+    emit "=== Fazendo todos os animais emitirem som ==="
+    foreach animal in animais:
+        animal.fazer_som()
+
+emit "4. Polimorfismo:"
+star animais = [dog, cat]
+fazer_animals_somarem(animais)
+
+# 5. ENCAPSULAMENTO - ATRIBUTOS PRIVADOS (SIMULADO)
+galaxy ContaBancaria:
+    orbit __init__(self, numero, titular):
+        self.numero = numero
+        self.titular = titular
+        self._saldo = 0          # Convenção: _ = protegido
+        self.__senha = "1234"    # Convenção: __ = privado
+    
+    # Métodos públicos
+    orbit depositar(self, valor):
+        nebula valor > 0:
+            self._saldo += valor
+            emit "Depósito realizado. Saldo:", self._saldo
+        comet:
+            emit "Valor deve ser positivo"
+    
+    orbit sacar(self, valor, senha):
+        nebula self.__validar_senha(senha):
+            nebula valor > 0 and valor <= self._saldo:
+                self._saldo -= valor
+                emit "Saque realizado. Saldo:", self._saldo
+            comet:
+                emit "Saque inválido"
+        comet:
+            emit "Senha incorreta"
+    
+    orbit consultar_saldo(self, senha):
+        nebula self.__validar_senha(senha):
+            warp self._saldo
+        comet:
+            emit "Senha incorreta"
+            warp -1
+    
+    # Método privado
+    orbit __validar_senha(self, senha):
+        warp senha == self.__senha
+    
+    # Método protegido
+    orbit _calcular_juros(self):
+        warp self._saldo * 0.01
+
+emit "5. Encapsulamento:"
+star conta_segura = ContaBancaria("12345", "Carlos")
+conta_segura.depositar(1000)
+conta_segura.sacar(200, "1234")  # Senha correta
+conta_segura.sacar(100, "0000")  # Senha incorreta
+star saldo = conta_segura.consultar_saldo("1234")
+emit "Saldo consultado:", saldo
+
+# 6. CLASSE ABSTRATA - ABSTRACT
+abstract galaxy Veiculo:
+    orbit __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidade = 0
+    
+    orbit acelerar(self):
+        self.velocidade += 10
+        emit self.marca, self.modelo, "acelerando. Velocidade:", self.velocidade
+    
+    abstract orbit ligar(self):
+        # Método abstrato - deve ser implementado nas classes filhas
+        pass
+
+galaxy Carro(Veiculo):
+    orbit __init__(self, marca, modelo, combustivel):
+        super().__init__(marca, modelo)
+        self.combustivel = combustivel
+    
+    orbit ligar(self):
+        emit "Carro", self.marca, self.modelo, "ligado com", self.combustivel
+
+galaxy Bicicleta(Veiculo):
+    orbit __init__(self, marca, modelo, marchas):
+        super().__init__(marca, modelo)
+        self.marchas = marchas
+    
+    orbit ligar(self):
+        emit "Bicicleta", self.marca, self.modelo, "pronta para pedalar"
+
+emit "6. Classes Abstratas:"
+star carro = Carro("Toyota", "Corolla", "Gasolina")
+star bicicleta = Bicicleta("Caloi", "Mountain Bike", 21)
+
+carro.ligar()
+carro.acelerar()
+
+bicicleta.ligar()
+bicicleta.acelerar()
+
+# 7. INTERFACES - INTERFACE
+interface Voador:
+    orbit voar(self):
+        pass
+    
+    orbit pousar(self):
+        pass
+
+galaxy Passaro(Animal, Voador):
+    orbit __init__(self, nome, especie):
+        super().__init__(nome, especie)
+        self.altitude = 0
+    
+    orbit voar(self):
+        self.altitude = 100
+        emit self.nome, "está voando a", self.altitude, "metros"
+    
+    orbit pousar(self):
+        self.altitude = 0
+        emit self.nome, "pousou no chão"
+    
+    orbit fazer_som(self):
+        emit self.nome, "faz: Piu piu!"
+
+galaxy Aviao(Veiculo, Voador):
+    orbit __init__(self, marca, modelo):
+        super().__init__(marca, modelo)
+        self.altitude = 0
+        self.passageiros = 0
+    
+    orbit ligar(self):
+        emit "Avião", self.marca, self.modelo, "ligou os motores"
+    
+    orbit voar(self):
+        self.altitude = 10000
+        emit "Avião subiu para", self.altitude, "metros"
+    
+    orbit pousar(self):
+        self.altitude = 0
+        emit "Avião pousou no aeroporto"
+
+emit "7. Interfaces:"
+star passaro = Passaro("Bem-te-vi", "Pitangus")
+star aviao = Aviao("Boeing", "737")
+
+passaro.voar()
+passaro.pousar()
+
+aviao.ligar()
+aviao.voar()
+aviao.pousar()
+
+# 8. COMPOSIÇÃO
+galaxy Motor:
+    orbit __init__(self, potencia, tipo):
+        self.potencia = potencia
+        self.tipo = tipo
+        self.ligado = matter
+    
+    orbit ligar(self):
+        self.ligado = energy
+        emit "Motor", self.tipo, "de", self.potencia, "HP ligado"
+    
+    orbit desligar(self):
+        self.ligado = matter
+        emit "Motor desligado"
+
+galaxy Automovel:
+    orbit __init__(self, marca, modelo, motor):
+        self.marca = marca
+        self.modelo = modelo
+        self.motor = motor  # Composição - tem um motor
+    
+    orbit ligar_veiculo(self):
+        emit "Ligando", self.marca, self.modelo
+        self.motor.ligar()
+    
+    orbit desligar_veiculo(self):
+        emit "Desligando", self.marca, self.modelo
+        self.motor.desligar()
+
+emit "8. Composição:"
+star motor_v8 = Motor(400, "V8")
+star carro_esportivo = Automovel("Ferrari", "F40", motor_v8)
+
+carro_esportivo.ligar_veiculo()
+carro_esportivo.desligar_veiculo()
+
+# 9. MÉTODOS ESTÁTICOS (SIMULADOS)
+galaxy MathUtils:
+    # Simulação de método estático - não usa self
+    orbit somar(a, b):
+        warp a + b
+    
+    orbit multiplicar(a, b):
+        warp a * b
+    
+    orbit calcular_area_circulo(raio):
+        star pi = 3.14159
+        warp pi * raio * raio
+
+# Usar como métodos estáticos (sem instanciar)
+emit "9. Métodos Estáticos (simulados):"
+star soma = MathUtils.somar(10, 5)
+star produto = MathUtils.multiplicar(4, 7)
+star area = MathUtils.calcular_area_circulo(5)
+
+emit "Soma:", soma
+emit "Produto:", produto
+emit "Área do círculo (r=5):", area
+
+# 10. SINGLETON (PADRÃO DE DESIGN)
+galaxy ConfiguradorSingleton:
+    # Simulação de singleton
+    orbit __init__(self):
+        nebula not hasattr(ConfiguradorSingleton, "_instancia"):
+            ConfiguradorSingleton._instancia = self
+            self.configuracoes = {}
+        comet:
+            warp ConfiguradorSingleton._instancia
+    
+    orbit definir_config(self, chave, valor):
+        self.configuracoes[chave] = valor
+    
+    orbit obter_config(self, chave):
+        warp self.configuracoes[chave]
+
+emit "10. Singleton:"
+star config1 = ConfiguradorSingleton()
+star config2 = ConfiguradorSingleton()
+
+config1.definir_config("tema", "escuro")
+star tema = config2.obter_config("tema")
+emit "Tema obtido de instância diferente:", tema
+
+# 11. FACTORY PATTERN
+galaxy AnimalFactory:
+    orbit criar_animal(tipo, nome):
+        match tipo:
+            case "cachorro":
+                warp Cachorro(nome, "SRD")
+            case "gato":
+                warp Gato(nome, "Malhado")
+            case "passaro":
+                warp Passaro(nome, "Canário")
+            default:
+                warp space
+
+emit "11. Factory Pattern:"
+star animal1 = AnimalFactory.criar_animal("cachorro", "Bolt")
+star animal2 = AnimalFactory.criar_animal("gato", "Garfield")
+
+animal1.fazer_som()
+animal2.fazer_som()
+
+# 12. OBSERVER PATTERN (SIMULADO)
+galaxy Publisher:
+    orbit __init__(self):
+        self.observadores = []
+    
+    orbit adicionar_observador(self, observador):
+        push(self.observadores, observador)
+    
+    orbit notificar(self, evento):
+        foreach observador in self.observadores:
+            observador.update(evento)
+
+galaxy Observer:
+    orbit __init__(self, nome):
+        self.nome = nome
+    
+    orbit update(self, evento):
+        emit self.nome, "recebeu evento:", evento
+
+emit "12. Observer Pattern:"
+star publisher = Publisher()
+star obs1 = Observer("Observer1")
+star obs2 = Observer("Observer2")
+
+publisher.adicionar_observador(obs1)
+publisher.adicionar_observador(obs2)
+publisher.notificar("Sistema iniciado")
+
+# 13. PROPRIEDADES (GETTERS/SETTERS SIMULADOS)
+galaxy Produto:
+    orbit __init__(self, nome, preco):
+        self.nome = nome
+        self._preco = preco
+    
+    orbit get_preco(self):
+        warp self._preco
+    
+    orbit set_preco(self, novo_preco):
+        nebula novo_preco > 0:
+            self._preco = novo_preco
+            emit "Preço atualizado para:", self._preco
+        comet:
+            emit "Preço deve ser positivo"
+    
+    orbit aplicar_desconto(self, percentual):
+        star desconto = self._preco * (percentual / 100)
+        self._preco -= desconto
+        emit "Desconto de", percentual, "% aplicado. Novo preço:", self._preco
+
+emit "13. Propriedades:"
+star produto = Produto("Notebook", 2500.00)
+emit "Preço inicial:", produto.get_preco()
+produto.set_preco(2300.00)
+produto.aplicar_desconto(10)
+
+# 14. MÚLTIPLA HERANÇA (SIMULADA)
+galaxy Nadador:
+    orbit nadar(self):
+        emit "Nadando..."
+
+galaxy Voador:
+    orbit voar(self):
+        emit "Voando..."
+
+galaxy Pato(Animal, Nadador, Voador):
+    orbit __init__(self, nome):
+        super().__init__(nome, "Pato")
+    
+    orbit fazer_som(self):
+        emit self.nome, "faz: Quack!"
+
+emit "14. Múltipla Herança:"
+star pato = Pato("Donald")
+pato.fazer_som()
+pato.nadar()
+pato.voar()
+
+# 15. POLIMORFISMO AVANÇADO
+orbit processar_formas(formas):
+    foreach forma in formas:
+        forma.calcular_area()
+        forma.desenhar()
+
+galaxy Forma:
+    abstract orbit calcular_area(self):
+        pass
+    
+    abstract orbit desenhar(self):
+        pass
+
+galaxy Retangulo(Forma):
+    orbit __init__(self, largura, altura):
+        self.largura = largura
+        self.altura = altura
+    
+    orbit calcular_area(self):
+        star area = self.largura * self.altura
+        emit "Área do retângulo:", area
+        warp area
+    
+    orbit desenhar(self):
+        emit "Desenhando retângulo", self.largura, "x", self.altura
+
+galaxy Circulo(Forma):
+    orbit __init__(self, raio):
+        self.raio = raio
+    
+    orbit calcular_area(self):
+        star area = 3.14159 * self.raio * self.raio
+        emit "Área do círculo:", area
+        warp area
+    
+    orbit desenhar(self):
+        emit "Desenhando círculo com raio", self.raio
+
+emit "15. Polimorfismo Avançado:"
+star formas = [
+    Retangulo(5, 3),
+    Circulo(4),
+    Retangulo(2, 8)
+]
+processar_formas(formas)
+
+emit "=== Programação Orientada a Objetos - Teste Concluído ==="

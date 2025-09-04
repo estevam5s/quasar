@@ -298,6 +298,15 @@ class QuasarDict {
             .map(([k, v]) => `${k}: ${v === null ? 'space' : v.toString()}`);
         return `{${pairs.join(', ')}}`;
     }
+
+    // Convert QuasarDict to plain JavaScript object
+    toObject() {
+        const obj = {};
+        for (const [key, value] of this.map.entries()) {
+            obj[key] = value;
+        }
+        return obj;
+    }
 }
 
 // Set (Coleção única)

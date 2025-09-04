@@ -1,0 +1,11 @@
+Houve erro ao executar o codigo do arquivo abaixo:
+
+node index.js examples/scripts/db/error/db-queries.qsr
+🌌 === EXEMPLO QUERIES AVANÇADAS === 🌌
+🏗️ Criando estrutura do banco...
+📝 Inserindo dados de teste...
+Error: SQLITE_CONSTRAINT: UNIQUE constraint failed: usuarios.email
+[Error] SQLITE_CONSTRAINT: UNIQUE constraint failed: usuarios.email
+
+Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.
+Caso tenha, apenas melhorar codigo do arquivo

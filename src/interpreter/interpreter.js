@@ -79,9 +79,6 @@ class Interpreter {
         for (const [name, func] of stdlib) {
             this.globals.define(name, func);
         }
-        
-        // Define global variables
-        this.globals.define('date', new Date());
     }
 
     setCurrentScript(scriptPath) {

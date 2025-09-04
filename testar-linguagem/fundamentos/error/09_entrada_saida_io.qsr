@@ -1,0 +1,521 @@
+# Teste 9: Entrada e Saída (I/O) - Linguagem Quasar
+# Teste completo de arquivos, rede e interação com usuário
+
+emit "=== Teste de Entrada e Saída (I/O) ==="
+
+# 1. SAÍDA BÁSICA - EMIT
+emit "1. Saída Básica:"
+emit "Olá, Mundo!"
+emit "Número:", 42
+emit "Boolean:", energy
+emit "Lista:", [1, 2, 3]
+
+# Saída formatada
+star nome = "Quasar"
+star versao = 1.0
+emit "Linguagem:", nome, "versão", versao
+
+# 2. SAÍDA COM DIFERENTES TIPOS
+emit "2. Saída com Diferentes Tipos:"
+star inteiro = 100
+star decimal = 3.14159
+star texto = "linguagem"
+star lista = ["a", "b", "c"]
+star dicionario = {"chave": "valor", "numero": 42}
+
+emit "Inteiro:", inteiro
+emit "Decimal:", decimal
+emit "Texto:", texto
+emit "Lista:", lista
+emit "Dicionário:", dicionario
+
+# 3. FORMATAÇÃO DE STRINGS (INTERPOLAÇÃO)
+emit "3. Formatação de Strings:"
+star usuario = "Alice"
+star idade = 28
+star pontos = 1500
+
+star mensagem1 = "Usuário {usuario} tem {idade} anos"
+star mensagem2 = "Pontuação: {pontos} pontos"
+star mensagem3 = "Operação: {5 + 3} = {5 + 3}"
+
+emit mensagem1
+emit mensagem2
+emit mensagem3
+
+# 4. ENTRADA DE DADOS (SIMULADA)
+# Em um ambiente real, seria input() ou similar
+orbit simular_entrada(prompt, valor_simulado):
+    emit prompt
+    emit ">> (simulando entrada):", valor_simulado
+    warp valor_simulado
+
+emit "4. Entrada de Dados (simulada):"
+star nome_usuario = simular_entrada("Digite seu nome: ", "João")
+star idade_usuario = simular_entrada("Digite sua idade: ", "25")
+
+emit "Dados coletados:"
+emit "Nome:", nome_usuario
+emit "Idade:", idade_usuario
+
+# 5. VALIDAÇÃO DE ENTRADA
+orbit coletar_idade():
+    star tentativas = 0
+    star max_tentativas = 3
+    
+    void tentativas < max_tentativas:
+        tentativas += 1
+        
+        # Simular diferentes entradas
+        star entrada = ""
+        match tentativas:
+            case 1:
+                entrada = "abc"  # Inválida
+            case 2:
+                entrada = "-5"   # Inválida
+            case 3:
+                entrada = "25"   # Válida
+        
+        emit "Tentativa", tentativas, "- entrada:", entrada
+        
+        # Validar entrada
+        nova:
+            star idade = int(entrada)
+            
+            nebula idade < 0 or idade > 150:
+                emit "Idade deve estar entre 0 e 150 anos"
+                continue
+            
+            emit "Idade válida coletada:", idade
+            warp idade
+        
+        eclipse erro:
+            emit "Entrada inválida - digite um número"
+    
+    emit "Máximo de tentativas excedido"
+    warp space
+
+emit "5. Validação de Entrada:"
+star idade_coletada = coletar_idade()
+emit "Resultado final:", idade_coletada
+
+# 6. MANIPULAÇÃO DE ARQUIVOS (SIMULADA)
+# Simulação das operações de arquivo
+star sistema_arquivos = {}
+
+orbit escrever_arquivo(nome_arquivo, conteudo):
+    sistema_arquivos[nome_arquivo] = conteudo
+    emit "Arquivo", nome_arquivo, "criado/atualizado"
+
+orbit ler_arquivo(nome_arquivo):
+    nebula nome_arquivo in sistema_arquivos:
+        warp sistema_arquivos[nome_arquivo]
+    comet:
+        warp space
+
+orbit arquivo_existe(nome_arquivo):
+    warp nome_arquivo in sistema_arquivos
+
+orbit listar_arquivos():
+    star arquivos = []
+    # Simular listagem de arquivos
+    foreach chave in ["dados.txt", "config.txt", "log.txt"]:
+        nebula chave in sistema_arquivos:
+            push(arquivos, chave)
+    warp arquivos
+
+emit "6. Manipulação de Arquivos:"
+
+# Escrever arquivo
+star conteudo = "Este é o conteúdo do arquivo\nSegunda linha\nTerceira linha"
+escrever_arquivo("dados.txt", conteudo)
+
+# Ler arquivo
+star conteudo_lido = ler_arquivo("dados.txt")
+emit "Conteúdo lido:"
+emit conteudo_lido
+
+# Verificar existência
+emit "Arquivo existe?", arquivo_existe("dados.txt")
+emit "Arquivo inexistente?", arquivo_existe("inexistente.txt")
+
+# 7. LEITURA E ESCRITA DE JSON (SIMULADA)
+orbit json_stringify(objeto):
+    # Simulação simples de JSON stringify
+    match typeof(objeto):
+        case "string":
+            warp '"' + objeto + '"'
+        case "number":
+            warp str(objeto)
+        case "boolean":
+            warp "true" if objeto == energy else "false"
+        case "list":
+            star items = []
+            foreach item in objeto:
+                push(items, json_stringify(item))
+            warp "[" + join(items, ",") + "]"
+        case "dict":
+            warp '{"simulado":"objeto"}'  # Simplificado
+        default:
+            warp "null"
+
+orbit json_parse(json_string):
+    # Simulação simples de JSON parse
+    nebula json_string == "null":
+        warp space
+    comet nebula json_string == "true":
+        warp energy
+    comet nebula json_string == "false":
+        warp matter
+    comet:
+        warp json_string  # Simplificado
+
+emit "7. Manipulação JSON:"
+star dados = {
+    "nome": "Sistema Quasar",
+    "versao": 1.0,
+    "ativo": energy,
+    "modulos": ["core", "io", "math"]
+}
+
+star json_texto = json_stringify(dados)
+emit "JSON serializado:", json_texto
+
+# Salvar JSON em arquivo
+escrever_arquivo("config.json", json_texto)
+
+# Ler e parsear JSON
+star json_lido = ler_arquivo("config.json")
+emit "JSON lido do arquivo:", json_lido
+
+# 8. LOG SYSTEM
+star logs = []
+
+orbit log(nivel, mensagem):
+    star timestamp = "2024-01-15 10:30:00"  # Simulado
+    star entrada_log = {
+        "timestamp": timestamp,
+        "nivel": nivel,
+        "mensagem": mensagem
+    }
+    
+    push(logs, entrada_log)
+    emit "[" + timestamp + "] " + nivel + ": " + mensagem
+
+orbit salvar_logs():
+    star conteudo_log = ""
+    
+    foreach log_entry in logs:
+        star linha = "[" + log_entry["timestamp"] + "] " + log_entry["nivel"] + ": " + log_entry["mensagem"] + "\n"
+        conteudo_log += linha
+    
+    escrever_arquivo("sistema.log", conteudo_log)
+    emit "Logs salvos em sistema.log"
+
+emit "8. Sistema de Log:"
+log("INFO", "Sistema iniciado")
+log("DEBUG", "Carregando configurações")
+log("WARN", "Configuração não encontrada, usando padrão")
+log("ERROR", "Falha na conexão com banco")
+log("INFO", "Tentando reconectar...")
+log("INFO", "Reconectado com sucesso")
+
+salvar_logs()
+
+# Ler logs do arquivo
+star logs_do_arquivo = ler_arquivo("sistema.log")
+emit "Logs do arquivo:"
+emit logs_do_arquivo
+
+# 9. COMUNICAÇÃO DE REDE (SIMULADA)
+star conexoes_ativas = {}
+star servidor_responses = {
+    "api.exemplo.com": {
+        "GET": '{"status":"ok","data":"dados do servidor"}',
+        "POST": '{"status":"created","id":123}'
+    },
+    "database.exemplo.com": {
+        "GET": '{"records":[{"id":1,"nome":"João"}]}'
+    }
+}
+
+orbit conectar_servidor(hostname, porta):
+    star conexao_id = hostname + ":" + str(porta)
+    conexoes_ativas[conexao_id] = {
+        "hostname": hostname,
+        "porta": porta,
+        "conectado": energy,
+        "timestamp": "2024-01-15 10:30:00"
+    }
+    
+    emit "Conectado a", conexao_id
+    warp conexao_id
+
+orbit enviar_requisicao(conexao_id, metodo, dados):
+    nebula conexao_id not in conexoes_ativas:
+        warp {"erro": "Conexão não encontrada"}
+    
+    star conexao = conexoes_ativas[conexao_id]
+    star hostname = conexao["hostname"]
+    
+    emit "Enviando", metodo, "para", hostname
+    
+    # Simular resposta do servidor
+    nebula hostname in servidor_responses and metodo in servidor_responses[hostname]:
+        star response = servidor_responses[hostname][metodo]
+        warp {"sucesso": energy, "dados": response}
+    comet:
+        warp {"erro": "Servidor não respondeu"}
+
+orbit desconectar(conexao_id):
+    nebula conexao_id in conexoes_ativas:
+        conexoes_ativas[conexao_id]["conectado"] = matter
+        emit "Desconectado de", conexao_id
+    comet:
+        emit "Conexão não encontrada:", conexao_id
+
+emit "9. Comunicação de Rede (simulada):"
+
+# Conectar a servidores
+star api_conn = conectar_servidor("api.exemplo.com", 443)
+star db_conn = conectar_servidor("database.exemplo.com", 5432)
+
+# Fazer requisições
+star response1 = enviar_requisicao(api_conn, "GET", space)
+star response2 = enviar_requisicao(api_conn, "POST", '{"nome":"novo_usuario"}')
+star response3 = enviar_requisicao(db_conn, "GET", space)
+
+emit "Response API GET:", response1
+emit "Response API POST:", response2
+emit "Response DB GET:", response3
+
+# Desconectar
+desconectar(api_conn)
+desconectar(db_conn)
+
+# 10. PROCESSAMENTO DE ARQUIVOS CSV
+orbit processar_csv(conteudo_csv):
+    star linhas = split(conteudo_csv, "\n")
+    star dados = []
+    
+    star primeira_linha = energy
+    star cabecalho = []
+    
+    foreach linha in linhas:
+        nebula trim(linha) == "":
+            continue
+        
+        star campos = split(linha, ",")
+        
+        nebula primeira_linha:
+            # Primeira linha é o cabeçalho
+            foreach campo in campos:
+                push(cabecalho, trim(campo))
+            primeira_linha = matter
+        comet:
+            # Demais linhas são dados
+            star registro = {}
+            star i = 0
+            foreach campo in campos:
+                nebula i < length(cabecalho):
+                    registro[cabecalho[i]] = trim(campo)
+                i += 1
+            push(dados, registro)
+    
+    warp {"cabecalho": cabecalho, "dados": dados}
+
+emit "10. Processamento CSV:"
+star csv_conteudo = """nome,idade,cidade
+João,25,São Paulo
+Maria,30,Rio de Janeiro
+Pedro,28,Belo Horizonte"""
+
+escrever_arquivo("usuarios.csv", csv_conteudo)
+
+star csv_lido = ler_arquivo("usuarios.csv")
+star dados_processados = processar_csv(csv_lido)
+
+emit "Cabeçalho:", dados_processados["cabecalho"]
+emit "Dados processados:"
+foreach registro in dados_processados["dados"]:
+    emit "  -", registro
+
+# 11. BACKUP E RESTORE
+orbit fazer_backup():
+    star timestamp = "2024-01-15-10-30-00"
+    star nome_backup = "backup_" + timestamp + ".json"
+    
+    # Coletar todos os dados do sistema
+    star dados_backup = {
+        "arquivos": sistema_arquivos,
+        "logs": logs,
+        "conexoes": conexoes_ativas,
+        "timestamp": timestamp
+    }
+    
+    star backup_json = json_stringify(dados_backup)
+    escrever_arquivo(nome_backup, backup_json)
+    
+    emit "Backup criado:", nome_backup
+    warp nome_backup
+
+orbit restaurar_backup(nome_backup):
+    nebula not arquivo_existe(nome_backup):
+        emit "Arquivo de backup não encontrado:", nome_backup
+        warp matter
+    
+    star backup_conteudo = ler_arquivo(nome_backup)
+    emit "Backup restaurado de:", nome_backup
+    warp energy
+
+emit "11. Backup e Restore:"
+star arquivo_backup = fazer_backup()
+star restore_sucesso = restaurar_backup(arquivo_backup)
+emit "Restore bem-sucedido:", restore_sucesso
+
+# 12. MONITORAMENTO DE SISTEMA
+orbit coletar_metricas():
+    warp {
+        "memoria_usada": "256MB",
+        "cpu_uso": "15%",
+        "disco_livre": "2.5GB",
+        "arquivos_sistema": length(sistema_arquivos),
+        "logs_total": length(logs),
+        "conexoes_ativas": length(conexoes_ativas),
+        "timestamp": "2024-01-15 10:30:00"
+    }
+
+orbit salvar_metricas(metricas):
+    star timestamp = metricas["timestamp"]
+    star nome_arquivo = "metricas_" + replace(timestamp, ":", "-") + ".json"
+    
+    star metricas_json = json_stringify(metricas)
+    escrever_arquivo(nome_arquivo, metricas_json)
+    
+    emit "Métricas salvas em:", nome_arquivo
+
+emit "12. Monitoramento de Sistema:"
+star metricas_atuais = coletar_metricas()
+emit "Métricas coletadas:", metricas_atuais
+salvar_metricas(metricas_atuais)
+
+# 13. STREAMING DE DADOS (SIMULADO)
+orbit processar_stream(nome_stream):
+    # Simular dados chegando em tempo real
+    star dados_stream = [
+        {"timestamp": "10:30:01", "sensor": "temp", "valor": 23.5},
+        {"timestamp": "10:30:02", "sensor": "umidade", "valor": 65.2},
+        {"timestamp": "10:30:03", "sensor": "temp", "valor": 23.7},
+        {"timestamp": "10:30:04", "sensor": "pressao", "valor": 1013.25}
+    ]
+    
+    star dados_processados = []
+    
+    emit "Processando stream:", nome_stream
+    foreach dados in dados_stream:
+        emit "Recebido:", dados["timestamp"], dados["sensor"], "=", dados["valor"]
+        
+        # Processar dados (exemplo: converter temperatura)
+        nebula dados["sensor"] == "temp":
+            star temp_fahrenheit = dados["valor"] * 9/5 + 32
+            dados["valor_f"] = temp_fahrenheit
+        
+        push(dados_processados, dados)
+    
+    warp dados_processados
+
+emit "13. Streaming de Dados:"
+star stream_resultado = processar_stream("sensores_ambiente")
+emit "Dados processados do stream:", length(stream_resultado), "registros"
+
+# 14. CACHE DE ARQUIVOS
+star cache_arquivos = {}
+
+orbit ler_com_cache(nome_arquivo):
+    nebula nome_arquivo in cache_arquivos:
+        emit "Cache hit para:", nome_arquivo
+        warp cache_arquivos[nome_arquivo]
+    
+    emit "Cache miss - lendo arquivo:", nome_arquivo
+    star conteudo = ler_arquivo(nome_arquivo)
+    
+    nebula conteudo != space:
+        cache_arquivos[nome_arquivo] = conteudo
+        emit "Arquivo adicionado ao cache"
+    
+    warp conteudo
+
+orbit limpar_cache():
+    star arquivos_cache = length(cache_arquivos)
+    cache_arquivos = {}
+    emit "Cache limpo -", arquivos_cache, "arquivos removidos"
+
+emit "14. Cache de Arquivos:"
+star conteudo1 = ler_com_cache("dados.txt")
+star conteudo2 = ler_com_cache("dados.txt")  # Deve usar cache
+star conteudo3 = ler_com_cache("config.json")
+
+emit "Cache atual:", length(cache_arquivos), "arquivos"
+limpar_cache()
+
+# 15. RELATÓRIOS E ESTATÍSTICAS
+orbit gerar_relatorio_sistema():
+    star relatorio = {
+        "titulo": "Relatório do Sistema Quasar",
+        "timestamp": "2024-01-15 10:30:00",
+        "estatisticas": {
+            "total_arquivos": length(sistema_arquivos),
+            "total_logs": length(logs),
+            "cache_hits": 0,  # Seria contado em implementação real
+            "conexoes_realizadas": length(conexoes_ativas)
+        },
+        "arquivos_criados": [],
+        "erros_encontrados": 0
+    }
+    
+    # Coletar lista de arquivos
+    foreach arquivo in ["dados.txt", "config.json", "usuarios.csv"]:
+        nebula arquivo in sistema_arquivos:
+            push(relatorio["arquivos_criados"], arquivo)
+    
+    # Contar erros nos logs
+    foreach log_entry in logs:
+        nebula log_entry["nivel"] == "ERROR":
+            relatorio["erros_encontrados"] += 1
+    
+    warp relatorio
+
+orbit salvar_relatorio(relatorio):
+    star conteudo_relatorio = """
+RELATÓRIO DO SISTEMA QUASAR
+===========================
+
+Timestamp: {relatorio["timestamp"]}
+
+ESTATÍSTICAS:
+- Total de arquivos: {relatorio["estatisticas"]["total_arquivos"]}
+- Total de logs: {relatorio["estatisticas"]["total_logs"]} 
+- Conexões realizadas: {relatorio["estatisticas"]["conexoes_realizadas"]}
+- Erros encontrados: {relatorio["erros_encontrados"]}
+
+ARQUIVOS CRIADOS:
+"""
+    
+    foreach arquivo in relatorio["arquivos_criados"]:
+        conteudo_relatorio += "- " + arquivo + "\n"
+    
+    conteudo_relatorio += "\nFim do relatório.\n"
+    
+    escrever_arquivo("relatorio_sistema.txt", conteudo_relatorio)
+    emit "Relatório salvo em: relatorio_sistema.txt"
+
+emit "15. Relatórios e Estatísticas:"
+star relatorio_final = gerar_relatorio_sistema()
+emit "Relatório gerado:", relatorio_final["titulo"]
+salvar_relatorio(relatorio_final)
+
+star relatorio_lido = ler_arquivo("relatorio_sistema.txt")
+emit "Conteúdo do relatório:"
+emit relatorio_lido
+
+emit "=== Entrada e Saída (I/O) - Teste Concluído ==="

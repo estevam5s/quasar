@@ -1,0 +1,92 @@
+# Teste 5: Funções - Linguagem Quasar
+# Testa definição, parâmetros, retorno e escopo
+
+emit "=== Teste de Funções ==="
+
+# Função simples sem parâmetros
+orbit saudacao():
+    emit "Olá do Quasar!"
+
+saudacao()
+
+# Função com parâmetros
+orbit saudar_pessoa(nome):
+    emit "Olá, " + nome + "! Bem-vindo!"
+
+saudar_pessoa("Alice")
+saudar_pessoa("Bob")
+
+# Função com múltiplos parâmetros
+orbit calcular_area(largura, altura):
+    star area = largura * altura
+    warp area
+
+star area1 = calcular_area(5, 3)
+star area2 = calcular_area(10, 7)
+emit "Área 5x3: " + str(area1)
+emit "Área 10x7: " + str(area2)
+
+# Função com retorno
+orbit somar(a, b):
+    warp a + b
+
+orbit subtrair(a, b):
+    warp a - b
+
+emit "Soma 10 + 5: " + str(somar(10, 5))
+emit "Subtração 10 - 5: " + str(subtrair(10, 5))
+
+# Função recursiva
+orbit fatorial(n):
+    nebula n <= 1:
+        warp 1
+    comet:
+        warp n * fatorial(n - 1)
+
+emit "Fatorial de 5: " + str(fatorial(5))
+
+# Função que retorna múltiplos valores (como lista)
+orbit dividir_com_resto(dividendo, divisor):
+    star quociente = dividendo / divisor
+    star resto = dividendo % divisor
+    warp [quociente, resto]
+
+star resultado = dividir_com_resto(17, 3)
+emit "17 ÷ 3 = " + str(resultado[0]) + " resto " + str(resultado[1])
+
+# Função de alta ordem
+orbit aplicar_operacao(lista, operacao):
+    star resultado = []
+    foreach item in lista:
+        star novo_valor = operacao(item)
+        push(resultado, novo_valor)
+    warp resultado
+
+orbit dobrar(x):
+    warp x * 2
+
+orbit ao_quadrado(x):
+    warp x * x
+
+star numeros = [1, 2, 3, 4, 5]
+star dobrados = aplicar_operacao(numeros, dobrar)
+star quadrados = aplicar_operacao(numeros, ao_quadrado)
+
+emit "Originais: " + str(length(numeros)) + " números"
+emit "Dobrados: " + str(length(dobrados)) + " números"
+emit "Quadrados: " + str(length(quadrados)) + " números"
+
+# Escopo de variáveis
+star global_var = "variável global"
+
+orbit testar_escopo():
+    star local_var = "variável local"
+    emit "Dentro da função: " + global_var
+    emit "Variável local: " + local_var
+    warp local_var
+
+star resultado_escopo = testar_escopo()
+emit "Fora da função: " + global_var
+emit "Retorno da função: " + resultado_escopo
+
+emit "Teste de funções concluído"

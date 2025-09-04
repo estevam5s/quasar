@@ -1,0 +1,362 @@
+# Teste 4: Controle de Fluxo - Linguagem Quasar
+# Teste completo de if, else, switch/match, loops (for, while)
+
+emit "=== Teste de Controle de Fluxo ==="
+
+# 1. ESTRUTURAS CONDICIONAIS SIMPLES - NEBULA/COMET (IF/ELSE)
+star idade = 18
+
+emit "1. Condicionais Simples:"
+nebula idade >= 18:
+    emit "Você é maior de idade"
+comet:
+    emit "Você é menor de idade"
+
+# 2. CONDICIONAIS ANINHADAS
+star nota = 85
+star frequencia = 75
+
+emit "2. Condicionais Aninhadas:"
+nebula nota >= 60:
+    emit "Aprovado na prova"
+    nebula frequencia >= 70:
+        emit "Frequência suficiente - APROVADO GERAL"
+    comet:
+        emit "Frequência insuficiente - REPROVADO POR FALTA"
+comet:
+    emit "Reprovado na prova"
+
+# 3. MÚLTIPLAS CONDIÇÕES COM ELIF (COMET NEBULA)
+star temperatura = 25
+
+emit "3. Múltiplas Condições (elif):"
+nebula temperatura < 10:
+    emit "Muito frio"
+comet nebula temperatura < 20:
+    emit "Frio"
+comet nebula temperatura < 30:
+    emit "Agradável"
+comet nebula temperatura < 40:
+    emit "Quente"
+comet:
+    emit "Muito quente"
+
+# 4. CONDIÇÕES COMPLEXAS COM OPERADORES LÓGICOS
+star usuario = "admin"
+star senha_correta = energy
+star sistema_ativo = energy
+
+emit "4. Condições Complexas:"
+nebula (usuario == "admin" or usuario == "root") and senha_correta and sistema_ativo:
+    emit "Acesso liberado - Administrador"
+comet nebula usuario == "user" and senha_correta and sistema_ativo:
+    emit "Acesso liberado - Usuário comum"
+comet:
+    emit "Acesso negado"
+
+# 5. LOOPS WHILE - VOID
+star contador = 0
+
+emit "5. Loop While (void):"
+void contador < 5:
+    emit "Contador:", contador
+    contador += 1
+
+emit "Loop while concluído. Contador final:", contador
+
+# 6. LOOPS WHILE COM CONDIÇÕES COMPLEXAS
+star tentativas = 0
+star sucesso = matter
+star max_tentativas = 3
+
+emit "6. While com Condições Complexas:"
+void tentativas < max_tentativas and not sucesso:
+    tentativas += 1
+    emit "Tentativa", tentativas
+    
+    # Simular sucesso na terceira tentativa
+    nebula tentativas == 3:
+        sucesso = energy
+        emit "Sucesso alcançado!"
+
+# 7. LOOPS FOR-IN - SPIN
+star numeros = [1, 2, 3, 4, 5]
+star frutas = ["maçã", "banana", "laranja"]
+
+emit "7. Loop For-In (spin):"
+foreach numero in numeros:
+    star dobrado = numero * 2
+    emit "Número:", numero, "Dobrado:", dobrado
+
+foreach fruta in frutas:
+    star maiuscula = upper(fruta)
+    emit "Fruta:", fruta, "Maiúscula:", maiuscula
+
+# 8. FOREACH - Sintaxe alternativa
+star cores = ["vermelho", "verde", "azul"]
+
+emit "8. ForEach:"
+foreach cor in cores:
+    star tamanho = length(cor)
+    emit "Cor:", cor, "Tamanho:", tamanho
+
+# 9. LOOPS ANINHADOS
+star matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+
+emit "9. Loops Aninhados:"
+star linha_index = 0
+foreach linha in matriz:
+    emit "Linha", linha_index, ":"
+    star col_index = 0
+    foreach elemento in linha:
+        emit "  [", linha_index, ",", col_index, "] =", elemento
+        col_index += 1
+    linha_index += 1
+
+# 10. BREAK E CONTINUE
+star numeros_teste = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+emit "10. Break e Continue:"
+foreach num in numeros_teste:
+    nebula num == 3:
+        emit "Pulando o número 3"
+        continue
+    
+    nebula num == 7:
+        emit "Parando no número 7"
+        break
+    
+    emit "Processando:", num
+
+# 11. MATCH/CASE - Equivalente ao Switch
+star opcao = 2
+
+emit "11. Match/Case (switch):"
+match opcao:
+    case 1:
+        emit "Opção 1 selecionada - Criar arquivo"
+    case 2:
+        emit "Opção 2 selecionada - Editar arquivo"
+    case 3:
+        emit "Opção 3 selecionada - Deletar arquivo"
+    default:
+        emit "Opção inválida"
+
+# 12. MATCH COM STRINGS
+star comando = "save"
+
+emit "12. Match com Strings:"
+match comando:
+    case "save":
+        emit "Salvando arquivo..."
+    case "load":
+        emit "Carregando arquivo..."
+    case "exit":
+        emit "Saindo do programa..."
+    case "help":
+        emit "Mostrando ajuda..."
+    default:
+        emit "Comando não reconhecido:", comando
+
+# 13. MATCH COM MÚLTIPLOS VALORES (SIMULADO)
+star dia_semana = 3
+
+emit "13. Match com Múltiplos Casos:"
+match dia_semana:
+    case 1:
+        emit "Segunda-feira - Início da semana"
+    case 2:
+        emit "Terça-feira - Dia produtivo"
+    case 3:
+        emit "Quarta-feira - Meio da semana"
+    case 4:
+        emit "Quinta-feira - Quase fim"
+    case 5:
+        emit "Sexta-feira - TGIF!"
+    case 6:
+        emit "Sábado - Final de semana"
+    case 7:
+        emit "Domingo - Descanso"
+    default:
+        emit "Dia inválido"
+
+# 14. LOOPS COM RANGE (SIMULADO)
+emit "14. Loop com Range Simulado:"
+star i = 0
+void i < 5:
+    emit "Índice:", i
+    i += 1
+
+# 15. ITERAÇÃO SOBRE DICIONÁRIOS
+star pessoa = {
+    "nome": "João",
+    "idade": 30,
+    "cidade": "São Paulo",
+    "profissao": "Desenvolvedor"
+}
+
+# Simulando iteração sobre chaves
+star chaves = ["nome", "idade", "cidade", "profissao"]
+
+emit "15. Iteração sobre Dicionário:"
+foreach chave in chaves:
+    star valor = pessoa[chave]
+    emit chave, ":", valor
+
+# 16. CONTROLE DE FLUXO EM FUNÇÕES
+orbit processar_lista(lista):
+    star resultado = []
+    star contador = 0
+    
+    foreach item in lista:
+        nebula typeof(item) == "number":
+            nebula item > 0:
+                push(resultado, item * 2)
+                contador += 1
+            comet:
+                emit "Ignorando número negativo:", item
+        comet:
+            emit "Item não é número:", item
+    
+    emit "Processados", contador, "itens"
+    warp resultado
+
+star lista_mista = [1, -2, "texto", 3, 4, -5, 6]
+star resultado_processamento = processar_lista(lista_mista)
+
+emit "16. Controle em Função:"
+emit "Lista original:", lista_mista
+emit "Resultado processado:", resultado_processamento
+
+# 17. TRY/CATCH - NOVA/ECLIPSE
+emit "17. Try/Catch (nova/eclipse):"
+nova:
+    star divisao = 10 / 2
+    emit "Divisão normal:", divisao
+    
+    star divisao_zero = 10 / 0  # Pode gerar erro
+    emit "Divisão por zero:", divisao_zero
+    
+eclipse erro:
+    emit "Erro capturado:", erro
+cosmos:  # Finally
+    emit "Bloco finally executado"
+
+# 18. MÚLTIPLOS TRY/CATCH
+star operacoes = [
+    {"a": 10, "b": 2},
+    {"a": 15, "b": 0},  # Erro
+    {"a": 20, "b": 4}
+]
+
+emit "18. Múltiplos Try/Catch:"
+foreach op in operacoes:
+    nova:
+        star result = op["a"] / op["b"]
+        emit "Resultado:", op["a"], "/", op["b"], "=", result
+    eclipse erro:
+        emit "Erro na operação:", op["a"], "/", op["b"]
+
+# 19. LOOPS INFINITOS COM BREAK (CUIDADO)
+star busca_ativa = energy
+star encontrado = matter
+star tentativa = 0
+
+emit "19. Loop com Break Controlado:"
+void busca_ativa:
+    tentativa += 1
+    emit "Buscando... tentativa:", tentativa
+    
+    # Simular encontrar algo na 3ª tentativa
+    nebula tentativa == 3:
+        encontrado = energy
+        emit "Item encontrado!"
+        break
+    
+    nebula tentativa >= 10:
+        emit "Limite de tentativas atingido"
+        break
+
+emit "Busca finalizada. Encontrado:", encontrado
+
+# 20. CONTROLE DE FLUXO COMPLEXO - SIMULAÇÃO DE MENU
+star menu_ativo = energy
+star opcao_menu = 0
+
+emit "20. Simulação de Menu:"
+
+# Simular diferentes opções de menu
+star opcoes = [1, 2, 3, 0]  # 0 = sair
+
+foreach opcao_atual in opcoes:
+    emit "Processando opção:", opcao_atual
+    
+    match opcao_atual:
+        case 1:
+            emit "→ Executando função 1"
+            star resultado = "Função 1 executada"
+            emit "  Resultado:", resultado
+        
+        case 2:
+            emit "→ Executando função 2" 
+            star lista_temp = [1, 2, 3]
+            foreach item in lista_temp:
+                emit "  Processando item:", item
+        
+        case 3:
+            emit "→ Executando função 3"
+            star contador_temp = 0
+            void contador_temp < 3:
+                emit "  Iteração:", contador_temp
+                contador_temp += 1
+        
+        case 0:
+            emit "→ Saindo do menu..."
+            menu_ativo = matter
+            break
+        
+        default:
+            emit "→ Opção inválida!"
+
+# 21. VALIDAÇÃO COM LOOPS
+orbit validar_idade():
+    star idades_teste = [15, 25, -5, 150, 30]
+    star idades_validas = []
+    
+    foreach idade in idades_teste:
+        nebula idade >= 0 and idade <= 120:
+            push(idades_validas, idade)
+            emit "Idade válida:", idade
+        comet:
+            emit "Idade inválida:", idade
+    
+    warp idades_validas
+
+star idades_aprovadas = validar_idade()
+emit "21. Validação com Loops:"
+emit "Idades aprovadas:", idades_aprovadas
+
+# 22. CONTROLE DE FLUXO COM ESTADOS
+star estado_atual = "inicio"
+star passos = 0
+
+emit "22. Máquina de Estados Simples:"
+void estado_atual != "fim" and passos < 10:
+    passos += 1
+    emit "Passo", passos, "- Estado:", estado_atual
+    
+    match estado_atual:
+        case "inicio":
+            estado_atual = "processando"
+        case "processando":
+            estado_atual = "validando"
+        case "validando":
+            estado_atual = "finalizando"
+        case "finalizando":
+            estado_atual = "fim"
+        default:
+            estado_atual = "erro"
+
+emit "Estado final:", estado_atual
+
+emit "=== Controle de Fluxo - Teste Concluído ==="

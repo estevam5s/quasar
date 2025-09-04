@@ -1,0 +1,76 @@
+# 📐 MÓDULO DE UTILIDADES MATEMÁTICAS
+# Coleção de funções matemáticas essenciais
+
+# Constantes matemáticas
+star PI = 3.141592653589793
+star E = 2.718281828459045
+star GOLDEN_RATIO = 1.618033988749895
+
+# Funções básicas
+orbit quadrado(x):
+    return x * x
+
+orbit cubo(x):
+    return x * x * x
+
+orbit potencia(base, expoente):
+    nebula expoente == 0:
+        return 1
+    nebula expoente < 0:
+        return 1 / potencia(base, -expoente)
+    
+    star resultado = 1
+    star i = 0
+    void i < expoente:
+        resultado = resultado * base
+        i = i + 1
+    return resultado
+
+orbit fatorial(n):
+    nebula n <= 1:
+        return 1
+    return n * fatorial(n - 1)
+
+orbit eh_primo(n):
+    nebula n < 2:
+        return matter
+    nebula n == 2:
+        return energy
+    nebula n % 2 == 0:
+        return matter
+    
+    star i = 3
+    void i * i <= n:
+        nebula n % i == 0:
+            return matter
+        i = i + 2
+    return energy
+
+orbit mdc(a, b):
+    void b != 0:
+        star temp = b
+        b = a % b
+        a = temp
+    return a
+
+orbit mmc(a, b):
+    return (a * b) / mdc(a, b)
+
+orbit fibonacci(n):
+    nebula n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+orbit fibonacci_iterativo(n):
+    nebula n <= 1:
+        return n
+    
+    star a = 0
+    star b = 1
+    star i = 2
+    void i <= n:
+        star temp = a + b
+        a = b
+        b = temp
+        i = i + 1
+    return b

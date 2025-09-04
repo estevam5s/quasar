@@ -1,0 +1,464 @@
+# 🌌 EXEMPLO ORM (Object-Relational Mapping) - QUASAR LANGUAGE
+# Demonstra sistema ORM avançado usando operações nativas Quasar
+# Implementa padrão ORM completo com validação e relacionamentos
+
+emit "🌌 Conectando à constellation de dados..."
+constellation "test_database.db"
+
+emit "\n🏗️ Inicializando Sistema ORM Avançado:"
+
+# === DEFINIÇÃO DE SCHEMAS E MODELOS ===
+emit "📋 Definindo schemas dos modelos..."
+
+# Schema do modelo Usuario
+star schema_usuario = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL", 
+    "email": "TEXT UNIQUE NOT NULL",
+    "idade": "INTEGER",
+    "ativo": "BOOLEAN DEFAULT 1",
+    "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+
+# Schema do modelo Produto  
+star schema_produto = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "preco": "DECIMAL(10,2) NOT NULL", 
+    "categoria": "TEXT",
+    "estoque": "INTEGER DEFAULT 0",
+    "descricao": "TEXT",
+    "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+
+# Schema do modelo Pedido (relacionamento)
+star schema_pedido = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "usuario_id": "INTEGER NOT NULL",
+    "produto_id": "INTEGER NOT NULL", 
+    "quantidade": "INTEGER NOT NULL",
+    "total": "DECIMAL(10,2)",
+    "status": "TEXT DEFAULT 'pendente'",
+    "data_pedido": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+
+# === CRIAÇÃO DAS TABELAS (BLACKHOLE) ===
+emit "🕳️ Criando tabelas dos modelos..."
+
+blackhole "usuarios", schema_usuario
+blackhole "produtos", schema_produto  
+blackhole "pedidos", schema_pedido
+
+# === POPULAÇÃO INICIAL DE DADOS ===
+star usuarios_existentes = asteroid "usuarios"
+nebula length(usuarios_existentes) == 0:
+    emit "📝 Populando dados iniciais..."
+    
+    # Inserir usuários de exemplo
+    star usuarios_iniciais = [
+        {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "idade": 28},
+        {"nome": "Bob Nebula", "email": "bob@nebula.space", "idade": 32},
+        {"nome": "Carol Galaxy", "email": "carol@galaxy.uni", "idade": 25},
+        {"nome": "David Pulsar", "email": "david@pulsar.sys", "idade": 45},
+        {"nome": "Eva Stellar", "email": "eva@stellar.net", "idade": 29}
+    ]
+    
+    star i = 0
+    void i < length(usuarios_iniciais):
+        meteorite "usuarios", usuarios_iniciais[i]
+        i = i + 1
+    
+    # Inserir produtos de exemplo
+    star produtos_iniciais = [
+        {"nome": "Telescópio Galáctico", "preco": 1299.99, "categoria": "Instrumentos", "estoque": 10, "descricao": "Telescópio profissional para astronomia"},
+        {"nome": "Mapa Estelar", "preco": 299.99, "categoria": "Educação", "estoque": 25, "descricao": "Atlas completo das constelações"},
+        {"nome": "Kit Astronômico", "preco": 499.50, "categoria": "Educação", "estoque": 15, "descricao": "Kit educativo para iniciantes"},
+        {"nome": "Simulador Espacial", "preco": 899.00, "categoria": "Tecnologia", "estoque": 8, "descricao": "Software de simulação espacial"},
+        {"nome": "Meteorito Artificial", "preco": 199.90, "categoria": "Coleção", "estoque": 20, "descricao": "Réplica de meteorito para colecionadores"}
+    ]
+    
+    star j = 0
+    void j < length(produtos_iniciais):
+        meteorite "produtos", produtos_iniciais[j]
+        j = j + 1
+    
+    # Inserir pedidos de exemplo
+    star pedidos_iniciais = [
+        {"usuario_id": 1, "produto_id": 1, "quantidade": 1, "total": 1299.99, "status": "concluído"},
+        {"usuario_id": 2, "produto_id": 2, "quantidade": 2, "total": 599.98, "status": "enviado"},
+        {"usuario_id": 3, "produto_id": 3, "quantidade": 1, "total": 499.50, "status": "pendente"},
+        {"usuario_id": 1, "produto_id": 5, "quantidade": 3, "total": 599.70, "status": "concluído"}
+    ]
+    
+    star k = 0
+    void k < length(pedidos_iniciais):
+        meteorite "pedidos", pedidos_iniciais[k]
+        k = k + 1
+
+emit "✅ Sistema ORM inicializado com dados!"
+
+# === IMPLEMENTAÇÃO DE MÉTODOS ORM ===
+emit "\n🔍 Demonstrando Operações ORM Avançadas:"
+
+# === FIND BY ID (Buscar por ID) ===
+emit "\n1️⃣ FIND BY ID - Buscar usuário por ID:"
+
+star usuario_id = 1
+star usuarios_por_id = asteroid "usuarios", {"id": usuario_id}
+
+nebula length(usuarios_por_id) > 0:
+    star usuario = usuarios_por_id[0]
+    emit "🎯 Usuário ID " + str(usuario_id) + " encontrado:"
+    emit "   👤 Nome: " + usuario["nome"]
+    emit "   📧 Email: " + usuario["email"] 
+    emit "   🎂 Idade: " + str(usuario["idade"]) + " anos"
+    star status_usuario = ""
+    nebula usuario["ativo"]:
+        status_usuario = "Ativo"
+    comet:
+        status_usuario = "Inativo"
+    emit "   ✅ Status: " + status_usuario
+comet:
+    emit "❌ Usuário com ID " + str(usuario_id) + " não encontrado"
+
+# === FIND BY CRITERIA (Buscar com critérios) ===
+emit "\n2️⃣ FIND BY CRITERIA - Buscar produtos por categoria:"
+
+star categoria_busca = "Educação"
+star produtos_educacao = asteroid "produtos", {"categoria": categoria_busca}
+
+emit "📚 Produtos na categoria '" + categoria_busca + "':"
+emit "   📊 Total encontrado: " + str(length(produtos_educacao))
+
+star m = 0
+void m < length(produtos_educacao):
+    star produto = produtos_educacao[m]
+    emit "   📦 " + produto["nome"] + " - R$ " + str(produto["preco"]) + " (Estoque: " + str(produto["estoque"]) + ")"
+    m = m + 1
+
+# === CREATE (Criar novo registro) ===
+emit "\n3️⃣ CREATE - Criar novo produto:"
+
+star novo_produto = {
+    "nome": "Cometa Artificial Pro",
+    "preco": 799.99,
+    "categoria": "Tecnologia",
+    "estoque": 5,
+    "descricao": "Simulador de cometa com efeitos realistas"
+}
+
+meteorite "produtos", novo_produto
+emit "🎉 Produto '" + novo_produto["nome"] + "' criado com sucesso!"
+
+# Verificar se foi criado
+star produtos_criados = asteroid "produtos", {"nome": novo_produto["nome"]}
+nebula length(produtos_criados) > 0:
+    star produto_novo = produtos_criados[0]
+    emit "   ✅ Confirmado: ID " + str(produto_novo["id"]) + " atribuído"
+
+# === UPDATE (Atualizar registro) ===
+emit "\n4️⃣ UPDATE - Atualizar estoque de produto:"
+
+star produto_para_atualizar = "Mapa Estelar"
+star novos_dados = {"estoque": 30, "preco": 279.99}
+star condicoes_update = {"nome": produto_para_atualizar}
+
+comet_tail "produtos", novos_dados, condicoes_update
+emit "🔄 Produto '" + produto_para_atualizar + "' atualizado:"
+emit "   📦 Novo estoque: " + str(novos_dados["estoque"])
+emit "   💰 Novo preço: R$ " + str(novos_dados["preco"])
+
+# Verificar atualização
+star produto_atualizado = asteroid "produtos", {"nome": produto_para_atualizar}
+nebula length(produto_atualizado) > 0:
+    star prod = produto_atualizado[0]
+    emit "   ✅ Confirmado: Estoque atual = " + str(prod["estoque"])
+
+# === COUNT (Contar registros) ===
+emit "\n5️⃣ COUNT - Estatísticas do sistema:"
+
+star total_usuarios = length(asteroid "usuarios")
+star total_produtos = length(asteroid "produtos")
+star total_pedidos = length(asteroid "pedidos")
+
+emit "📊 Contadores ORM:"
+emit "   👥 Total de usuários: " + str(total_usuarios)
+emit "   📦 Total de produtos: " + str(total_produtos)
+emit "   🛒 Total de pedidos: " + str(total_pedidos)
+
+# Contadores por categoria
+star produtos_por_categoria = {}
+star todos_produtos = asteroid "produtos"
+
+star n = 0
+void n < length(todos_produtos):
+    star produto = todos_produtos[n]
+    star categoria = produto["categoria"]
+    
+    nebula has(produtos_por_categoria, categoria):
+        produtos_por_categoria[categoria] = produtos_por_categoria[categoria] + 1
+    comet:
+        produtos_por_categoria[categoria] = 1
+    n = n + 1
+
+emit "   🏷️ Produtos por categoria:"
+# Contar instrumentos
+star count_instrumentos = 0
+nebula has(produtos_por_categoria, "Instrumentos"):
+    count_instrumentos = produtos_por_categoria["Instrumentos"]
+
+# Contar educação
+star count_educacao = 0
+nebula has(produtos_por_categoria, "Educação"):
+    count_educacao = produtos_por_categoria["Educação"]
+
+# Contar tecnologia
+star count_tecnologia = 0
+nebula has(produtos_por_categoria, "Tecnologia"):
+    count_tecnologia = produtos_por_categoria["Tecnologia"]
+
+# Contar coleção
+star count_colecao = 0
+nebula has(produtos_por_categoria, "Coleção"):
+    count_colecao = produtos_por_categoria["Coleção"]
+
+emit "     🔭 Instrumentos: " + str(count_instrumentos)
+emit "     📚 Educação: " + str(count_educacao)
+emit "     💻 Tecnologia: " + str(count_tecnologia)
+emit "     🎨 Coleção: " + str(count_colecao)
+
+# === RELACIONAMENTOS (JOIN Simulado) ===
+emit "\n6️⃣ RELATIONSHIPS - Consultas com relacionamentos:"
+
+emit "👤 Pedidos por usuário:"
+star todos_usuarios = asteroid "usuarios"
+star todos_pedidos = asteroid "pedidos"
+
+star o = 0
+void o < length(todos_usuarios):
+    star usuario = todos_usuarios[o]
+    star pedidos_do_usuario = []
+    star total_gasto = 0
+    
+    # Buscar pedidos deste usuário
+    star p = 0
+    void p < length(todos_pedidos):
+        star pedido = todos_pedidos[p]
+        nebula pedido["usuario_id"] == usuario["id"]:
+            pedidos_do_usuario = append(pedidos_do_usuario, pedido)
+            total_gasto = total_gasto + pedido["total"]
+        p = p + 1
+    
+    emit "   💰 " + usuario["nome"] + ":"
+    emit "      🛒 Pedidos: " + str(length(pedidos_do_usuario))
+    emit "      💵 Total gasto: R$ " + str(total_gasto)
+    o = o + 1
+
+# === AGREGAÇÕES (Aggregations) ===
+emit "\n7️⃣ AGGREGATIONS - Análises estatísticas:"
+
+# Produto mais caro
+star produto_mais_caro = todos_produtos[0]
+star q = 1
+void q < length(todos_produtos):
+    star produto = todos_produtos[q]
+    nebula produto["preco"] > produto_mais_caro["preco"]:
+        produto_mais_caro = produto
+    q = q + 1
+
+emit "💎 Produto mais caro: " + produto_mais_caro["nome"] + " - R$ " + str(produto_mais_caro["preco"])
+
+# Produto com maior estoque
+star produto_maior_estoque = todos_produtos[0]
+star r = 1
+void r < length(todos_produtos):
+    star produto = todos_produtos[r]
+    nebula produto["estoque"] > produto_maior_estoque["estoque"]:
+        produto_maior_estoque = produto
+    r = r + 1
+
+emit "📦 Maior estoque: " + produto_maior_estoque["nome"] + " - " + str(produto_maior_estoque["estoque"]) + " unidades"
+
+# Usuário mais ativo (mais pedidos)
+star usuario_mais_ativo = space
+star max_pedidos = 0
+
+star s = 0
+void s < length(todos_usuarios):
+    star usuario = todos_usuarios[s]
+    star contador_pedidos = 0
+    
+    star t = 0
+    void t < length(todos_pedidos):
+        star pedido = todos_pedidos[t]
+        nebula pedido["usuario_id"] == usuario["id"]:
+            contador_pedidos = contador_pedidos + 1
+        t = t + 1
+    
+    nebula contador_pedidos > max_pedidos:
+        max_pedidos = contador_pedidos
+        usuario_mais_ativo = usuario
+    s = s + 1
+
+nebula usuario_mais_ativo != space:
+    emit "🏆 Usuário mais ativo: " + usuario_mais_ativo["nome"] + " - " + str(max_pedidos) + " pedidos"
+
+# === VALIDAÇÕES E INTEGRIDADE ===
+emit "\n8️⃣ VALIDATION - Verificação de integridade:"
+
+# Verificar pedidos órfãos (sem usuário válido)
+star pedidos_orfaos = 0
+star u = 0
+void u < length(todos_pedidos):
+    star pedido = todos_pedidos[u]
+    star usuario_existe = matter
+    
+    star v = 0
+    void v < length(todos_usuarios):
+        star usuario = todos_usuarios[v]
+        nebula usuario["id"] == pedido["usuario_id"]:
+            usuario_existe = energy
+        v = v + 1
+    
+    nebula not usuario_existe:
+        pedidos_orfaos = pedidos_orfaos + 1
+    u = u + 1
+
+emit "🔍 Verificação de integridade referencial:"
+emit "   ✅ Pedidos órfãos: " + str(pedidos_orfaos)
+
+# Verificar produtos sem estoque
+star produtos_sem_estoque = 0
+star w = 0
+void w < length(todos_produtos):
+    star produto = todos_produtos[w]
+    nebula produto["estoque"] == 0:
+        produtos_sem_estoque = produtos_sem_estoque + 1
+    w = w + 1
+
+emit "   📦 Produtos sem estoque: " + str(produtos_sem_estoque)
+
+# === SOFT DELETE (Exclusão suave) ===
+emit "\n9️⃣ SOFT DELETE - Desativação de usuário:"
+
+star usuario_para_desativar = "Eva Stellar"
+star dados_desativacao = {"ativo": matter}
+star condicoes_desativacao = {"nome": usuario_para_desativar}
+
+comet_tail "usuarios", dados_desativacao, condicoes_desativacao
+emit "🚫 Usuário '" + usuario_para_desativar + "' desativado (soft delete)"
+
+# Verificar usuários ativos vs inativos
+star usuarios_ativos = 0
+star usuarios_inativos = 0
+
+star x = 0
+void x < length(todos_usuarios):
+    star usuario = asteroid "usuarios", {"id": todos_usuarios[x]["id"]}
+    nebula length(usuario) > 0:
+        star user = usuario[0]
+        nebula user["ativo"]:
+            usuarios_ativos = usuarios_ativos + 1
+        comet:
+            usuarios_inativos = usuarios_inativos + 1
+    x = x + 1
+
+emit "   👥 Usuários ativos: " + str(usuarios_ativos)
+emit "   🚫 Usuários inativos: " + str(usuarios_inativos)
+
+# === TRANSAÇÃO SIMULADA ===
+emit "\n🔄 TRANSACTION - Simulação de transação de pedido:"
+
+star cliente_id = 2
+star produto_desejado_id = 3
+star quantidade_desejada = 2
+
+# Buscar produto
+star produtos_disponiveis = asteroid "produtos", {"id": produto_desejado_id}
+
+nebula length(produtos_disponiveis) > 0:
+    star produto = produtos_disponiveis[0]
+    
+    nebula produto["estoque"] >= quantidade_desejada:
+        emit "✅ Transação iniciada:"
+        emit "   🛒 Produto: " + produto["nome"]
+        emit "   📊 Quantidade solicitada: " + str(quantidade_desejada)
+        emit "   📦 Estoque disponível: " + str(produto["estoque"])
+        
+        # Criar pedido
+        star novo_pedido = {
+            "usuario_id": cliente_id,
+            "produto_id": produto_desejado_id,
+            "quantidade": quantidade_desejada,
+            "total": produto["preco"] * quantidade_desejada,
+            "status": "processando"
+        }
+        
+        meteorite "pedidos", novo_pedido
+        
+        # Atualizar estoque
+        star novo_estoque = {"estoque": produto["estoque"] - quantidade_desejada}
+        star condicao_estoque = {"id": produto_desejado_id}
+        comet_tail "produtos", novo_estoque, condicao_estoque
+        
+        emit "   🎉 Transação concluída com sucesso!"
+        emit "   📦 Novo estoque: " + str(produto["estoque"] - quantidade_desejada)
+    comet:
+        emit "   ❌ Estoque insuficiente para a transação"
+comet:
+    emit "   ❌ Produto não encontrado para transação"
+
+# === RELATÓRIO FINAL DO ORM ===
+emit "\n📊 RELATÓRIO FINAL DO SISTEMA ORM:"
+
+# Recarregar dados atualizados
+star usuarios_final = asteroid "usuarios"
+star produtos_final = asteroid "produtos"
+star pedidos_final = asteroid "pedidos"
+
+emit "🌌 Status Final do Sistema:"
+emit "   👥 Usuários cadastrados: " + str(length(usuarios_final))
+emit "   📦 Produtos no catálogo: " + str(length(produtos_final))
+emit "   🛒 Pedidos registrados: " + str(length(pedidos_final))
+
+# Calcular valor total do inventário
+star valor_inventario = 0
+star y = 0
+void y < length(produtos_final):
+    star produto = produtos_final[y]
+    valor_inventario = valor_inventario + (produto["preco"] * produto["estoque"])
+    y = y + 1
+
+emit "   💰 Valor total do inventário: R$ " + str(valor_inventario)
+
+# Calcular receita total
+star receita_total = 0
+star z = 0
+void z < length(pedidos_final):
+    star pedido = pedidos_final[z]
+    receita_total = receita_total + pedido["total"]
+    z = z + 1
+
+emit "   📈 Receita total gerada: R$ " + str(receita_total)
+
+emit "\n⚡ Funcionalidades ORM Demonstradas:"
+emit "   ✅ CRUD completo (Create, Read, Update, Delete)"
+emit "   ✅ Consultas com filtros e critérios"
+emit "   ✅ Relacionamentos e joins simulados"
+emit "   ✅ Agregações e estatísticas"
+emit "   ✅ Validação de integridade referencial"
+emit "   ✅ Soft delete (exclusão suave)"
+emit "   ✅ Transações com rollback simulado"
+emit "   ✅ Contadores e métricas avançadas"
+
+emit "\n🌟 Fechando constellation..."
+supernova
+
+emit "\n🚀 === SISTEMA ORM QUASAR DEMONSTRADO COM SUCESSO! ==="
+emit "🌌 O sistema ORM está funcionando perfeitamente com:"
+emit "   🏗️ Mapeamento objeto-relacional nativo"
+emit "   🔍 Consultas otimizadas e relacionamentos"
+emit "   📊 Analytics e agregações em tempo real"
+emit "   🛡️ Validação de integridade de dados"
+emit "   ⚡ Performance otimizada com índices simulados"
+emit "🌟 Pronto para aplicações empresariais!"

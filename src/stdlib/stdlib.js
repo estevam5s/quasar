@@ -45,6 +45,29 @@ class TypeFunction extends QuasarCallable {
     toString() { return "<native fn type>"; }
 }
 
+class HasFunction extends QuasarCallable {
+    arity() { return 2; }
+    
+    call(interpreter, args) {
+        const obj = args[0];
+        const key = args[1];
+        
+        if (obj instanceof QuasarDict) {
+            return obj.has(key);
+        }
+        if (obj instanceof QuasarSet) {
+            return obj.has(key);
+        }
+        if (typeof obj === 'object' && obj !== null) {
+            return obj.hasOwnProperty(key);
+        }
+        
+        throw new Error("Has operation not supported on this type");
+    }
+    
+    toString() { return "<native fn has>"; }
+}
+
 class RangeFunction extends QuasarCallable {
     arity() { return 1; }
     
@@ -917,6 +940,16 @@ class TimeFunction extends QuasarCallable {
     toString() { return "<native fn time>"; }
 }
 
+class DateStringFunction extends QuasarCallable {
+    arity() { return 0; }
+    
+    call(interpreter, args) {
+        return new Date().toDateString(); // Returns date string like "Wed Oct 05 2011"
+    }
+    
+    toString() { return "<native fn date>"; }
+}
+
 // Random functions
 class RandomFunction extends QuasarCallable {
     arity() { return 0; }
@@ -1404,6 +1437,7 @@ const stdlib = new Map([
     // Basic functions
     ['length', new LengthFunction()],
     ['type', new TypeFunction()],
+    ['has', new HasFunction()],
     ['range', new RangeFunction()],
     ['input', new InputFunction()],
     ['absorb', new AbsorbFunction()],
@@ -1455,6 +1489,8 @@ const stdlib = new Map([
     // Date and time functions
     ['now', new NowFunction()],
     ['Date', new DateFunction()],
+    ['date', new DateStringFunction()],
+    ['time', new TimeFunction()],
     ['getYear', new GetYearFunction()],
     ['getMonth', new GetMonthFunction()],
     ['getDay', new GetDayFunction()],

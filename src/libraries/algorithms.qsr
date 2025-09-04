@@ -1,0 +1,317 @@
+# 🔢 BIBLIOTECA DE ALGORITMOS AVANÇADOS
+# Algoritmos clássicos, análise de complexidade e estruturas de dados
+
+galaxy Algorithms:
+    # === ALGORITMOS DE ORDENAÇÃO ===
+    orbit bubble_sort(array):
+        star n = length(array)
+        star trocas = 0
+        star comparacoes = 0
+        
+        star i = 0
+        void i < n - 1:
+            star j = 0
+            void j < n - i - 1:
+                comparacoes = comparacoes + 1
+                nebula array[j] > array[j + 1]:
+                    # Trocar elementos
+                    star temp = array[j]
+                    array[j] = array[j + 1]
+                    array[j + 1] = temp
+                    trocas = trocas + 1
+                j = j + 1
+            i = i + 1
+        
+        return {"array": array, "trocas": trocas, "comparacoes": comparacoes, "complexidade": "O(n²)"}
+    
+    orbit quick_sort(array):
+        nebula length(array) <= 1:
+            return {"array": array, "comparacoes": 0, "complexidade": "O(n log n)"}
+        
+        star pivot = array[0]
+        star menores = []
+        star maiores = []
+        star iguais = []
+        star comparacoes = 0
+        
+        star i = 0
+        void i < length(array):
+            comparacoes = comparacoes + 1
+            nebula array[i] < pivot:
+                menores = append(menores, array[i])
+            nebula array[i] > pivot:
+                maiores = append(maiores, array[i])
+            comet:
+                iguais = append(iguais, array[i])
+            i = i + 1
+        
+        star menores_result = self.quick_sort(menores)
+        star maiores_result = self.quick_sort(maiores)
+        
+        star resultado = []
+        resultado = resultado + menores_result["array"] + iguais + maiores_result["array"]
+        
+        return {
+            "array": resultado, 
+            "comparacoes": comparacoes + menores_result["comparacoes"] + maiores_result["comparacoes"],
+            "complexidade": "O(n log n)"
+        }
+    
+    orbit merge_sort(array):
+        nebula length(array) <= 1:
+            return {"array": array, "comparacoes": 0, "complexidade": "O(n log n)"}
+        
+        star meio = length(array) / 2
+        star esquerda = []
+        star direita = []
+        
+        star i = 0
+        void i < meio:
+            esquerda = append(esquerda, array[i])
+            i = i + 1
+        
+        void i < length(array):
+            direita = append(direita, array[i])
+            i = i + 1
+        
+        star esq_result = self.merge_sort(esquerda)
+        star dir_result = self.merge_sort(direita)
+        
+        star merged = self.merge(esq_result["array"], dir_result["array"])
+        
+        return {
+            "array": merged["array"],
+            "comparacoes": esq_result["comparacoes"] + dir_result["comparacoes"] + merged["comparacoes"],
+            "complexidade": "O(n log n)"
+        }
+    
+    orbit merge(esquerda, direita):
+        star resultado = []
+        star i = 0
+        star j = 0
+        star comparacoes = 0
+        
+        void i < length(esquerda) and j < length(direita):
+            comparacoes = comparacoes + 1
+            nebula esquerda[i] <= direita[j]:
+                resultado = append(resultado, esquerda[i])
+                i = i + 1
+            comet:
+                resultado = append(resultado, direita[j])
+                j = j + 1
+        
+        void i < length(esquerda):
+            resultado = append(resultado, esquerda[i])
+            i = i + 1
+        
+        void j < length(direita):
+            resultado = append(resultado, direita[j])
+            j = j + 1
+        
+        return {"array": resultado, "comparacoes": comparacoes}
+    
+    # === ALGORITMOS DE BUSCA ===
+    orbit busca_linear(array, valor):
+        star comparacoes = 0
+        star i = 0
+        void i < length(array):
+            comparacoes = comparacoes + 1
+            nebula array[i] == valor:
+                return {"encontrado": energy, "indice": i, "comparacoes": comparacoes, "complexidade": "O(n)"}
+            i = i + 1
+        return {"encontrado": matter, "indice": -1, "comparacoes": comparacoes, "complexidade": "O(n)"}
+    
+    orbit busca_binaria(array_ordenado, valor):
+        star inicio = 0
+        star fim = length(array_ordenado) - 1
+        star comparacoes = 0
+        
+        void inicio <= fim:
+            comparacoes = comparacoes + 1
+            star meio = (inicio + fim) / 2
+            
+            nebula array_ordenado[meio] == valor:
+                return {"encontrado": energy, "indice": meio, "comparacoes": comparacoes, "complexidade": "O(log n)"}
+            nebula array_ordenado[meio] < valor:
+                inicio = meio + 1
+            comet:
+                fim = meio - 1
+        
+        return {"encontrado": matter, "indice": -1, "comparacoes": comparacoes, "complexidade": "O(log n)"}
+    
+    # === ALGORITMOS DE GRAFOS ===
+    orbit busca_em_largura(grafo, inicio):
+        star visitados = []
+        star fila = [inicio]
+        star ordem_visita = []
+        
+        void length(fila) > 0:
+            star atual = fila[0]
+            # Remover primeiro elemento da fila
+            star nova_fila = []
+            star i = 1
+            void i < length(fila):
+                nova_fila = append(nova_fila, fila[i])
+                i = i + 1
+            fila = nova_fila
+            
+            nebula not (atual in visitados):
+                visitados = append(visitados, atual)
+                ordem_visita = append(ordem_visita, atual)
+                
+                # Adicionar vizinhos não visitados à fila
+                star vizinhos = grafo[atual]
+                star j = 0
+                void j < length(vizinhos):
+                    nebula not (vizinhos[j] in visitados):
+                        fila = append(fila, vizinhos[j])
+                    j = j + 1
+        
+        return {"visitados": visitados, "ordem": ordem_visita, "complexidade": "O(V + E)"}
+    
+    orbit busca_em_profundidade(grafo, inicio, visitados):
+        nebula visitados == space:
+            visitados = []
+        
+        nebula not (inicio in visitados):
+            visitados = append(visitados, inicio)
+            star vizinhos = grafo[inicio]
+            star i = 0
+            void i < length(vizinhos):
+                visitados = self.busca_em_profundidade(grafo, vizinhos[i], visitados)
+                i = i + 1
+        
+        return visitados
+    
+    # === ALGORITMOS CLÁSSICOS ===
+    orbit fibonacci_memoization(n, memo):
+        nebula memo == space:
+            memo = {}
+        
+        nebula has(memo, str(n)):
+            return memo[str(n)]
+        
+        nebula n <= 1:
+            memo[str(n)] = n
+            return n
+        
+        star resultado = self.fibonacci_memoization(n - 1, memo) + self.fibonacci_memoization(n - 2, memo)
+        memo[str(n)] = resultado
+        return resultado
+    
+    orbit fibonacci_iterativo(n):
+        nebula n <= 1:
+            return n
+        
+        star a = 0
+        star b = 1
+        star operacoes = 0
+        
+        star i = 2
+        void i <= n:
+            star temp = a + b
+            a = b
+            b = temp
+            operacoes = operacoes + 1
+            i = i + 1
+        
+        return {"resultado": b, "operacoes": operacoes, "complexidade": "O(n)"}
+    
+    orbit fibonacci_recursivo_analise(n, nivel):
+        nebula nivel == space:
+            nivel = 0
+        
+        # Contar chamadas recursivas
+        emit "  " * nivel + "fib(" + str(n) + ")"
+        
+        nebula n <= 1:
+            return n
+        
+        return self.fibonacci_recursivo_analise(n - 1, nivel + 1) + self.fibonacci_recursivo_analise(n - 2, nivel + 1)
+    
+    orbit torre_de_hanoi(n, origem, destino, auxiliar, movimentos):
+        nebula movimentos == space:
+            movimentos = []
+        
+        nebula n == 1:
+            star movimento = "Mover disco " + str(n) + " de " + origem + " para " + destino
+            movimentos = append(movimentos, movimento)
+            emit movimento
+        comet:
+            self.torre_de_hanoi(n - 1, origem, auxiliar, destino, movimentos)
+            star movimento = "Mover disco " + str(n) + " de " + origem + " para " + destino
+            movimentos = append(movimentos, movimento)
+            emit movimento
+            self.torre_de_hanoi(n - 1, auxiliar, destino, origem, movimentos)
+        
+        return {"movimentos": movimentos, "total": length(movimentos), "complexidade": "O(2^n)"}
+    
+    # === ANÁLISE DE COMPLEXIDADE ===
+    orbit analisar_complexidade(algoritmo, tamanhos):
+        star resultados = []
+        
+        star i = 0
+        void i < length(tamanhos):
+            star n = tamanhos[i]
+            star array = self.gerar_array_aleatorio(n)
+            
+            star inicio = now()
+            star resultado = algoritmo(array)
+            star tempo = now() - inicio
+            
+            resultados = append(resultados, {
+                "n": n,
+                "tempo": tempo,
+                "operacoes": has(resultado, "comparacoes") ? resultado["comparacoes"] : 0,
+                "complexidade": has(resultado, "complexidade") ? resultado["complexidade"] : "N/A"
+            })
+            i = i + 1
+        
+        return resultados
+    
+    orbit gerar_array_aleatorio(tamanho):
+        star array = []
+        star i = 0
+        void i < tamanho:
+            array = append(array, int(random() * 1000))
+            i = i + 1
+        return array
+    
+    orbit comparar_algoritmos(algoritmos, tamanho):
+        star array_teste = self.gerar_array_aleatorio(tamanho)
+        star resultados = {}
+        
+        star i = 0
+        void i < length(algoritmos):
+            star nome = algoritmos[i]["nome"]
+            star algo = algoritmos[i]["funcao"]
+            
+            star copia_array = []
+            star j = 0
+            void j < length(array_teste):
+                copia_array = append(copia_array, array_teste[j])
+                j = j + 1
+            
+            star inicio = now()
+            star resultado = algo(copia_array)
+            star tempo = now() - inicio
+            
+            resultados[nome] = {
+                "tempo": tempo,
+                "operacoes": has(resultado, "comparacoes") ? resultado["comparacoes"] : 0,
+                "complexidade": has(resultado, "complexidade") ? resultado["complexidade"] : "N/A"
+            }
+            i = i + 1
+        
+        return resultados
+
+# Funções auxiliares globais
+orbit has(obj, key):
+    # Função auxiliar para verificar se objeto tem propriedade
+    nebula type(obj) == "dict":
+        return key in obj
+    return matter
+
+orbit random():
+    # Função auxiliar para gerar número aleatório
+    return 0.5  # Placeholder - em implementação real usaria gerador de números aleatórios

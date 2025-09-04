@@ -1,0 +1,41 @@
+# Teste 1: Sintaxe Básica - Linguagem Quasar
+# Testa os fundamentos da sintaxe Quasar
+
+emit "=== Teste de Sintaxe Básica ==="
+
+# Declaração de variáveis
+star nome = "Quasar"
+star versao = 1.0
+star ativo = energy
+
+emit "Nome da linguagem: " + nome
+emit "Versão: " + str(versao)
+emit "Status ativo: " + str(ativo)
+
+# Função básica
+orbit saudacao(nome_pessoa):
+    emit "Olá, " + nome_pessoa + "!"
+
+saudacao("Usuário")
+
+# Estrutura condicional
+nebula versao >= 1.0:
+    emit "Versão estável"
+comet:
+    emit "Versão beta"
+
+# Loop simples
+star contador = 0
+void contador < 3:
+    emit "Contador: " + str(contador)
+    contador = contador + 1
+
+# Listas
+star numeros = [1, 2, 3, 4, 5]
+emit "Lista de números criada com " + str(length(numeros)) + " elementos"
+
+# Dicionário
+star config = {"host": "localhost", "porta": 8080}
+emit "Configuração: " + config["host"]
+
+emit "Teste de sintaxe básica concluído"
