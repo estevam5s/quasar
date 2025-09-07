@@ -1,7 +1,7 @@
 Esta dando erro ao executar o codigo do arquivo abaixo:                                                                           │
 
-node index.js examples/scripts/funcionando/concurrency_test.qsr
-[Error] Unexpected token: 'void' at line 15
+node index.js examples/scripts/error/test_environment_manager2.qsr
+[Error] Unexpected token: 'nebula' at line 149
 
 Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.                                        │
 Caso tenha, apenas melhorar codigo do arquivo.
