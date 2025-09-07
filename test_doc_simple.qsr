@@ -1,5 +1,4 @@
 emit "🧪 === TESTE BÁSICO DA DOCUMENTAÇÃO ==="
-
 emit "📋 Testando variáveis básicas:"
 star nome como "Quasar"
 star versao como 1
