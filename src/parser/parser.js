@@ -13,7 +13,6 @@ const {
     InterfaceDeclarationNode,
     IfStatementNode,
     WhileStatementNode,
-    ForStatementNode,
     ReturnStatementNode,
     BreakStatementNode,
     ContinueStatementNode,
@@ -58,19 +57,36 @@ class Parser {
 
     parse() {
         const statements = [];
+        let parseAttempts = 0;
+        const maxParseAttempts = 1000; // Prevent infinite loops
         
         // Skip initial newlines
         this.skipNewlines();
         
-        while (!this.isAtEnd()) {
+        while (!this.isAtEnd() && parseAttempts < maxParseAttempts) {
+            const currentPosition = this.current;
+            
             try {
                 const stmt = this.statement();
                 if (stmt) statements.push(stmt);
                 this.skipNewlines();
+                
+                // Ensure we're making progress
+                if (this.current === currentPosition && !this.isAtEnd()) {
+                    // Force advance if we're stuck
+                    this.advance();
+                }
+                
             } catch (error) {
                 this.synchronize();
                 throw error;
             }
+            
+            parseAttempts++;
+        }
+        
+        if (parseAttempts >= maxParseAttempts) {
+            throw new Error(`Parser exceeded maximum attempts: possible infinite loop at line ${this.peek().line}`);
         }
         
         return new ProgramNode(statements);
@@ -280,8 +296,8 @@ class Parser {
         this.consume(TokenType.COLON, "Expected ':' after for clause");
         const body = this.block();
         
-        // Converter for-in em while loop equivalente
-        return new ForStatementNode(null, null, null, body);
+        // Use the variable and iterable in the ForEachStatementNode instead
+        return new ForEachStatementNode(variable, iterable, body);
     }
     
     forEachStatement() {
@@ -1047,8 +1063,10 @@ class Parser {
 
     synchronize() {
         this.advance();
+        let attempts = 0;
+        const maxAttempts = 100; // Prevent infinite loops
 
-        while (!this.isAtEnd()) {
+        while (!this.isAtEnd() && attempts < maxAttempts) {
             if (this.previous().type === TokenType.NEWLINE) return;
 
             switch (this.peek().type) {
@@ -1064,6 +1082,11 @@ class Parser {
             }
 
             this.advance();
+            attempts++;
+        }
+        
+        if (attempts >= maxAttempts) {
+            throw new Error(`Parser synchronization failed: possible infinite loop detected at line ${this.peek().line}`);
         }
     }
 }

@@ -1,0 +1,183 @@
+emit("⚡ SISTEMA DE CONCORRÊNCIA AVANÇADO QUASAR")
+emit("==================================================")
+
+emit("🔧 Inicializando sistema de concorrência")
+star poolSize = 8
+star maxTasks = 100
+
+emit("📊 Sistema de monitoramento ativo")
+star currentTasks = 0
+star completedTasks = 0
+
+emit("🔄 Criando tasks de alta prioridade")
+star highPriorityTasks = []
+star taskCounter = 0
+
+star i = 0
+void i < 5:
+    star taskId = "HIGH_" + str(i)
+    emit("Criando task de alta prioridade: " + taskId)
+    append(highPriorityTasks, taskId)
+    taskCounter = taskCounter + 1
+    i = i + 1
+
+emit("⚡ Sistema de pipeline de processamento")
+star pipelineData = [
+    {"id": 1, "type": "DATA_VALIDATION", "priority": "HIGH"},
+    {"id": 2, "type": "DATA_PROCESSING", "priority": "MEDIUM"},
+    {"id": 3, "type": "DATA_STORAGE", "priority": "LOW"}
+]
+
+emit("Pipeline criado com " + str(length(pipelineData)) + " estágios")
+
+star processedData = []
+star j = 0
+void j < length(pipelineData):
+    star currentData = pipelineData[j]
+    emit("Processando estágio " + str(currentData.id) + ": " + currentData.type)
+    
+    nebula currentData.type == "DATA_VALIDATION":
+        emit("✅ Dados validados com sucesso")
+        currentData.status = "VALIDATED"
+    
+    nebula currentData.type == "DATA_PROCESSING":
+        emit("⚙️ Processamento de dados iniciado")
+        currentData.status = "PROCESSED"
+    
+    nebula currentData.type == "DATA_STORAGE":
+        emit("💾 Dados armazenados com segurança")
+        currentData.status = "STORED"
+    
+    append(processedData, currentData)
+    j = j + 1
+
+emit("🔄 Sistema Producer-Consumer")
+star bufferSize = 10
+star producerItems = []
+star consumerItems = []
+
+star producerId = 1
+void producerId <= 3:
+    star item = {
+        "id": producerId,
+        "data": "PRODUCER_DATA_" + str(producerId),
+        "timestamp": "2024-01-01T10:00:" + str(producerId * 10),
+        "status": "PRODUCED"
+    }
+    
+    emit("Producer " + str(producerId) + " criou item: " + item.data)
+    append(producerItems, item)
+    producerId = producerId + 1
+
+emit("Itens produzidos: " + str(length(producerItems)))
+
+star consumerId = 0
+void consumerId < length(producerItems):
+    star item = producerItems[consumerId]
+    emit("Consumer processando item " + str(item.id) + ": " + item.data)
+    
+    item.status = "CONSUMED"
+    item.processedAt = "2024-01-01T10:01:" + str(consumerId * 15)
+    append(consumerItems, item)
+    
+    consumerId = consumerId + 1
+
+emit("📈 Sistema de Rate Limiting")
+star requestLimit = 10
+star currentRequests = 0
+star rejectedRequests = 0
+
+star requestId = 1
+void requestId <= 15:
+    nebula currentRequests < requestLimit:
+        emit("✅ Request " + str(requestId) + " aceita")
+        currentRequests = currentRequests + 1
+    comet:
+        emit("❌ Request " + str(requestId) + " rejeitada - limite atingido")
+        rejectedRequests = rejectedRequests + 1
+    
+    requestId = requestId + 1
+
+emit("Requests aceitas: " + str(currentRequests))
+emit("Requests rejeitadas: " + str(rejectedRequests))
+
+emit("🎯 Sistema de Event Processing")
+star events = [
+    {"type": "USER_LOGIN", "userId": 1, "timestamp": "10:00:00"},
+    {"type": "DATA_UPDATE", "userId": 1, "timestamp": "10:01:00"},
+    {"type": "USER_LOGOUT", "userId": 1, "timestamp": "10:05:00"}
+]
+
+star processedEvents = []
+star eventIndex = 0
+void eventIndex < length(events):
+    star event = events[eventIndex]
+    emit("Processando evento: " + event.type + " para usuário " + str(event.userId))
+    
+    nebula event.type == "USER_LOGIN":
+        emit("🔐 Usuário logado - sessão iniciada")
+        event.sessionId = "SESSION_" + str(event.userId)
+    
+    nebula event.type == "DATA_UPDATE":
+        emit("📝 Dados atualizados - cache invalidado")
+        event.cacheCleared = energy
+    
+    nebula event.type == "USER_LOGOUT":
+        emit("🚪 Usuário deslogado - sessão encerrada")
+        event.sessionEnded = energy
+    
+    event.processed = energy
+    append(processedEvents, event)
+    eventIndex = eventIndex + 1
+
+emit("🔄 Sistema de Circuit Breaker")
+star circuitState = "CLOSED"
+star failureCount = 0
+star failureThreshold = 3
+
+star operation = 1
+void operation <= 5:
+    star shouldFail = (operation % 2 == 0)
+    
+    nebula circuitState == "OPEN":
+        emit("🔴 Circuito aberto - operação " + str(operation) + " rejeitada")
+    comet:
+        nebula shouldFail:
+            failureCount = failureCount + 1
+            emit("❌ Operação " + str(operation) + " falhou (" + str(failureCount) + "/" + str(failureThreshold) + ")")
+            
+            nebula failureCount >= failureThreshold:
+                circuitState = "OPEN"
+                emit("🔥 Circuit Breaker ABERTO - muitas falhas")
+        comet:
+            failureCount = 0
+            emit("✅ Operação " + str(operation) + " bem-sucedida")
+    
+    operation = operation + 1
+
+emit("Estado final do circuit breaker: " + circuitState)
+
+emit("📊 Coletando métricas finais do sistema")
+star metrics = {
+    "totalTasks": taskCounter,
+    "processedData": length(processedData),
+    "producedItems": length(producerItems),
+    "consumedItems": length(consumerItems),
+    "acceptedRequests": currentRequests,
+    "rejectedRequests": rejectedRequests,
+    "processedEvents": length(processedEvents),
+    "circuitState": circuitState
+}
+
+emit("📈 MÉTRICAS FINAIS:")
+emit("  - Tasks criadas: " + str(metrics.totalTasks))
+emit("  - Dados processados: " + str(metrics.processedData))
+emit("  - Itens produzidos: " + str(metrics.producedItems))
+emit("  - Itens consumidos: " + str(metrics.consumedItems))
+emit("  - Requests aceitas: " + str(metrics.acceptedRequests))
+emit("  - Requests rejeitadas: " + str(metrics.rejectedRequests))
+emit("  - Eventos processados: " + str(metrics.processedEvents))
+emit("  - Estado do circuit breaker: " + metrics.circuitState)
+
+emit("\n🎉 SISTEMA DE CONCORRÊNCIA AVANÇADO CONCLUÍDO")
+emit("✨ Todos os padrões de concorrência executados com sucesso!")
