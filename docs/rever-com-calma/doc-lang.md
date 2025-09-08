@@ -327,6 +327,10 @@ star apresentar_prof_func = funcionario["apresentar_prof"]
 emit apresentar_prof_func()  # "Sou Maria, Desenvolvedora"
 ```
 
+node index.js teste.qsr
+Error: Undefined variable 'criar_pessoa'.
+[Error] Undefined variable 'criar_pessoa'.
+
 ---
 
 ## 🛡️ Tratamento de Erros
@@ -772,6 +776,9 @@ sub_func("user_created", log_handler)
 star user_data = {"nome": "João", "email": "joao@test.com"}
 notify_func("user_created", user_data)
 ```
+node index.js teste.qsr
+Error: Undefined variable 'contem_chave'.
+[Error] Undefined variable 'contem_chave'.
 
 ---
 
@@ -945,6 +952,10 @@ orbit main():
 # Executar sistema
 main()
 ```
+node index.js teste.qsr
+🚀 Sistema de Usuários Quasar v1.0
+Error: Undefined variable 'criar_user_service'.
+[Error] Undefined variable 'criar_user_service'.
 
 ### Exemplo 2: Processamento de Dados
 
@@ -1004,6 +1015,10 @@ orbit processar_dados_vendas():
 
 processar_dados_vendas()
 ```
+node index.js teste.qsr
+📊 Processamento de Dados de Vendas
+Error: Undefined variable 'criar_pipeline'.
+[Error] Undefined variable 'criar_pipeline'.
 
 ---
 
@@ -1026,6 +1041,8 @@ orbit obter_dados_cliente():
 # star nomeUsuario = "João"  # Evite
 # orbit calcularSalario():   # Evite
 ```
+node index.js teste.qsr
+[Error] Expected indented block. Got: ORBIT "orbit"
 
 ### Estrutura de Arquivos
 
@@ -1095,6 +1112,9 @@ orbit operacao_custosa(dados):
     
     warp resultado_calculado
 ```
+node index.js teste.qsr
+Error: Undefined variable 'criar_cache_system'.
+[Error] Undefined variable 'criar_cache_system'.
 
 2. **Evite loops desnecessários**
 ```quasar
@@ -1168,6 +1188,8 @@ orbit funcao_com_debug(x, y):
     log_func("Função concluída")
     warp resultado
 ```
+node index.js teste.qsr
+[Error] Unexpected character: ? at line 15
 
 ### Erros Comuns
 
@@ -1221,6 +1243,8 @@ nebula a and b:    # E lógico
 nebula a or b:     # OU lógico
 nebula not a:      # NÃO lógico
 ```
+node index.js teste.qsr
+[Error] Expected indented block. Got: NEBULA "nebula"
 
 ---
 

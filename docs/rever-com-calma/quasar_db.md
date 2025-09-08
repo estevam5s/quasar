@@ -39,6 +39,7 @@ supernova
 emit "🚀 Missão concluída!"
 ```
 
+
 ---
 
 ## 🔗 Conectividade
