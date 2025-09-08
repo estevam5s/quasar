@@ -1,9 +1,13 @@
 Esta dando erro ao executar o codigo do arquivo abaixo:                                                                           │
 
-node index.js examples/scripts/error/test_enhanced_cli.qsr
-🧪 Testando CLI Aprimorada...
-Error: Undefined variable 'i'.
-[Error] Undefined variable 'i'.
+node index.js examples/scripts/error/test_advanced_debugger.qsr
+🧪 Testando Debugger Avançado...
+🔴 Breakpoints definidos: 3
+🟢 Breakpoints ativos: 2
+📊 Taxa de ativação: 66.66666666666667%
+✅ Watch de variáveis: FUNCIONAL
+Error: Undefined variable 'var'.
+[Error] Undefined variable 'var'.
 
 Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.                                        │
 Caso tenha, apenas melhorar codigo do arquivo.
