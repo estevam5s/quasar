@@ -8,45 +8,53 @@ constellation "test_database.db"
 emit "\n🏗️ Inicializando sistema de dados..."
 
 # === CRIAÇÃO E POPULAÇÃO DE DADOS ===
-# Criar estrutura básica se não existir
+# Forçar criação das tabelas primeiro
+emit "📝 Criando estruturas de dados..."
+
+# Schema de usuários
+star schema_usuarios = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL",
+    "idade": "INTEGER",
+    "ativo": "BOOLEAN DEFAULT 1",
+    "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "usuarios", schema_usuarios
+
+# Schema de produtos
+star schema_produtos = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "preco": "DECIMAL(10,2) NOT NULL",
+    "categoria": "TEXT",
+    "estoque": "INTEGER DEFAULT 0",
+    "descricao": "TEXT",
+    "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "produtos", schema_produtos
+
+# Schema de pedidos
+star schema_pedidos = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "usuario_id": "INTEGER",
+    "produto_id": "INTEGER",
+    "quantidade": "INTEGER NOT NULL",
+    "total": "DECIMAL(10,2)",
+    "status": "TEXT DEFAULT 'pendente'",
+    "data_pedido": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+}
+blackhole "pedidos", schema_pedidos
+
+# Verificar se dados já existem para evitar conflitos de UNIQUE constraint
 star usuarios_existentes = asteroid "usuarios"
-nebula length(usuarios_existentes) == 0:
+star precisa_popular = matter
+
+nebula length(usuarios_existentes) < 5:
+    precisa_popular = energy
+
+nebula precisa_popular:
     emit "📝 Inicializando dados para demonstração..."
-    
-    # Schema de usuários
-    star schema_usuarios = {
-        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-        "nome": "TEXT NOT NULL",
-        "email": "TEXT UNIQUE NOT NULL",
-        "idade": "INTEGER",
-        "ativo": "BOOLEAN DEFAULT 1",
-        "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
-    }
-    blackhole "usuarios", schema_usuarios
-    
-    # Schema de produtos
-    star schema_produtos = {
-        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-        "nome": "TEXT NOT NULL",
-        "preco": "DECIMAL(10,2) NOT NULL",
-        "categoria": "TEXT",
-        "estoque": "INTEGER DEFAULT 0",
-        "descricao": "TEXT",
-        "data_criacao": "DATETIME DEFAULT CURRENT_TIMESTAMP"
-    }
-    blackhole "produtos", schema_produtos
-    
-    # Schema de pedidos
-    star schema_pedidos = {
-        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
-        "usuario_id": "INTEGER",
-        "produto_id": "INTEGER",
-        "quantidade": "INTEGER NOT NULL",
-        "total": "DECIMAL(10,2)",
-        "status": "TEXT DEFAULT 'pendente'",
-        "data_pedido": "DATETIME DEFAULT CURRENT_TIMESTAMP"
-    }
-    blackhole "pedidos", schema_pedidos
     
     # Inserir usuários de exemplo
     star usuarios_demo = [
@@ -58,7 +66,7 @@ nebula length(usuarios_existentes) == 0:
     ]
     
     star i = 0
-    void i < length(usuarios_demo):
+    void i < 5:
         meteorite "usuarios", usuarios_demo[i]
         i = i + 1
     
@@ -75,7 +83,7 @@ nebula length(usuarios_existentes) == 0:
     ]
     
     star j = 0
-    void j < length(produtos_demo):
+    void j < 8:
         meteorite "produtos", produtos_demo[j]
         j = j + 1
     
@@ -92,7 +100,7 @@ nebula length(usuarios_existentes) == 0:
     ]
     
     star k = 0
-    void k < length(pedidos_demo):
+    void k < 8:
         meteorite "pedidos", pedidos_demo[k]
         k = k + 1
 
@@ -102,20 +110,22 @@ emit "✅ Sistema de dados inicializado!"
 emit "\n🔍 1️⃣ QUERY: Usuários Ativos (WHERE ativo = true)"
 
 star todos_usuarios = asteroid "usuarios"
-star usuarios_ativos = []
+star usuarios_ativos_count = 0
 
+# Contar e exibir usuários ativos diretamente
 star m = 0
-void m < length(todos_usuarios):
+void m < 5:
     star usuario = todos_usuarios[m]
     nebula usuario["ativo"]:
-        usuarios_ativos = append(usuarios_ativos, usuario)
+        usuarios_ativos_count = usuarios_ativos_count + 1
     m = m + 1
 
-emit "👥 Usuários ativos encontrados: " + str(length(usuarios_ativos))
+emit "👥 Usuários ativos encontrados: " + str(usuarios_ativos_count)
 star n = 0
-void n < length(usuarios_ativos):
-    star usuario = usuarios_ativos[n]
-    emit "   ✨ " + usuario["nome"] + " (" + usuario["email"] + ") - " + str(usuario["idade"]) + " anos"
+void n < 5:
+    star usuario = todos_usuarios[n]
+    nebula usuario["ativo"]:
+        emit "   ✨ " + usuario["nome"] + " (" + usuario["email"] + ") - " + str(usuario["idade"]) + " anos"
     n = n + 1
 
 # === QUERY 2: RELATÓRIO DE PEDIDOS COM JOIN ===
@@ -123,18 +133,17 @@ emit "\n🔍 2️⃣ QUERY: Relatório Completo de Pedidos (JOIN Simulado)"
 
 star todos_pedidos = asteroid "pedidos"
 star todos_produtos = asteroid "produtos"
-star relatorio_pedidos = []
 
 emit "🛒 Relatório de pedidos com informações completas:"
 
 star o = 0
-void o < length(todos_pedidos):
+void o < 8:
     star pedido = todos_pedidos[o]
     
     # Buscar dados do usuário (JOIN usuarios)
     star usuario_pedido = space
     star p = 0
-    void p < length(todos_usuarios):
+    void p < 5:
         star usuario = todos_usuarios[p]
         nebula usuario["id"] == pedido["usuario_id"]:
             usuario_pedido = usuario
@@ -143,83 +152,134 @@ void o < length(todos_pedidos):
     # Buscar dados do produto (JOIN produtos)
     star produto_pedido = space
     star q = 0
-    void q < length(todos_produtos):
+    void q < 8:
         star produto = todos_produtos[q]
         nebula produto["id"] == pedido["produto_id"]:
             produto_pedido = produto
         q = q + 1
     
-    # Criar registro do relatório
+    # Exibir resultado diretamente
     nebula usuario_pedido != space and produto_pedido != space:
-        star registro_relatorio = {
-            "pedido_id": pedido["id"],
-            "cliente": usuario_pedido["nome"],
-            "cliente_email": usuario_pedido["email"],
-            "produto": produto_pedido["nome"],
-            "categoria": produto_pedido["categoria"],
-            "quantidade": pedido["quantidade"],
-            "total": pedido["total"],
-            "status": pedido["status"]
-        }
-        relatorio_pedidos = append(relatorio_pedidos, registro_relatorio)
-        
-        emit "   📋 " + registro_relatorio["cliente"] + " comprou " + str(registro_relatorio["quantidade"]) + "x " + registro_relatorio["produto"]
-        emit "      💰 Total: R$ " + str(registro_relatorio["total"]) + " | Status: " + registro_relatorio["status"]
+        emit "   📋 " + usuario_pedido["nome"] + " comprou " + str(pedido["quantidade"]) + "x " + produto_pedido["nome"]
+        emit "      💰 Total: R$ " + str(pedido["total"]) + " | Status: " + pedido["status"]
     o = o + 1
 
 # === QUERY 3: ESTATÍSTICAS POR CATEGORIA (GROUP BY Equivalente) ===
 emit "\n🔍 3️⃣ QUERY: Estatísticas por Categoria (GROUP BY)"
 
-star stats_por_categoria = {}
+# Estatísticas por categoria usando contadores individuais
+# Inicializar contadores e acumuladores para estatísticas por categoria
+star educacao_count = 0
+star educacao_soma = 0
+star educacao_estoque = 0
+star educacao_min = 9999
+star educacao_max = 0
 
-# Agrupar produtos por categoria e calcular estatísticas
+star instrumentos_count = 0
+star instrumentos_soma = 0
+star instrumentos_estoque = 0
+star instrumentos_min = 9999
+star instrumentos_max = 0
+
+star tecnologia_count = 0
+star tecnologia_soma = 0
+star tecnologia_estoque = 0
+star tecnologia_min = 9999
+star tecnologia_max = 0
+
+star colecao_count = 0
+star colecao_soma = 0
+star colecao_estoque = 0
+star colecao_min = 9999
+star colecao_max = 0
+
+# Calcular estatísticas por categoria
 star r = 0
-void r < length(todos_produtos):
+void r < 8:
     star produto = todos_produtos[r]
     star categoria = produto["categoria"]
+    star preco = produto["preco"]
+    star estoque = produto["estoque"]
     
-    nebula not has(stats_por_categoria, categoria):
-        stats_por_categoria[categoria] = {
-            "total_produtos": 0,
-            "soma_precos": 0,
-            "estoque_total": 0,
-            "preco_min": produto["preco"],
-            "preco_max": produto["preco"]
-        }
+    nebula categoria == "Educação":
+        educacao_count = educacao_count + 1
+        educacao_soma = educacao_soma + preco
+        educacao_estoque = educacao_estoque + estoque
+        nebula preco < educacao_min: 
+            educacao_min = preco
+        nebula preco > educacao_max: 
+            educacao_max = preco
     
-    # Atualizar estatísticas
-    star stats = stats_por_categoria[categoria]
-    stats["total_produtos"] = stats["total_produtos"] + 1
-    stats["soma_precos"] = stats["soma_precos"] + produto["preco"]
-    stats["estoque_total"] = stats["estoque_total"] + produto["estoque"]
+    nebula categoria == "Instrumentos":
+        instrumentos_count = instrumentos_count + 1
+        instrumentos_soma = instrumentos_soma + preco
+        instrumentos_estoque = instrumentos_estoque + estoque
+        nebula preco < instrumentos_min: 
+            instrumentos_min = preco
+        nebula preco > instrumentos_max: 
+            instrumentos_max = preco
     
-    nebula produto["preco"] < stats["preco_min"]:
-        stats["preco_min"] = produto["preco"]
-    nebula produto["preco"] > stats["preco_max"]:
-        stats["preco_max"] = produto["preco"]
+    nebula categoria == "Tecnologia":
+        tecnologia_count = tecnologia_count + 1
+        tecnologia_soma = tecnologia_soma + preco
+        tecnologia_estoque = tecnologia_estoque + estoque
+        nebula preco < tecnologia_min: 
+            tecnologia_min = preco
+        nebula preco > tecnologia_max: 
+            tecnologia_max = preco
+    
+    nebula categoria == "Coleção":
+        colecao_count = colecao_count + 1
+        colecao_soma = colecao_soma + preco
+        colecao_estoque = colecao_estoque + estoque
+        nebula preco < colecao_min: 
+            colecao_min = preco
+        nebula preco > colecao_max: 
+            colecao_max = preco
     
     r = r + 1
 
 emit "📊 Estatísticas por categoria:"
 
-# Exibir estatísticas (simulando ORDER BY total_produtos DESC)
-star categorias_ordenadas = ["Educação", "Instrumentos", "Tecnologia", "Coleção"]
+# Exibir Educação
+nebula educacao_count > 0:
+    star educacao_media = educacao_soma / educacao_count
+    emit "   📈 Educação:"
+    emit "      🔢 Produtos: " + str(educacao_count)
+    emit "      💵 Preço médio: R$ " + str(educacao_media)
+    emit "      📦 Estoque total: " + str(educacao_estoque)
+    emit "      💎 Mais caro: R$ " + str(educacao_max)
+    emit "      💰 Mais barato: R$ " + str(educacao_min)
 
-star s = 0
-void s < length(categorias_ordenadas):
-    star categoria = categorias_ordenadas[s]
-    
-    nebula has(stats_por_categoria, categoria):
-        star stats = stats_por_categoria[categoria]
-        star preco_medio = stats["soma_precos"] / stats["total_produtos"]
-        
-        emit "   📈 " + categoria + ":"
-        emit "      🔢 Produtos: " + str(stats["total_produtos"])
-        emit "      💵 Preço médio: R$ " + str(preco_medio)
-        emit "      📦 Estoque total: " + str(stats["estoque_total"])
-        emit "      💎 Mais caro: R$ " + str(stats["preco_max"])
-        emit "      💰 Mais barato: R$ " + str(stats["preco_min"])
-    s = s + 1
+# Exibir Instrumentos
+nebula instrumentos_count > 0:
+    star instrumentos_media = instrumentos_soma / instrumentos_count
+    emit "   📈 Instrumentos:"
+    emit "      🔢 Produtos: " + str(instrumentos_count)
+    emit "      💵 Preço médio: R$ " + str(instrumentos_media)
+    emit "      📦 Estoque total: " + str(instrumentos_estoque)
+    emit "      💎 Mais caro: R$ " + str(instrumentos_max)
+    emit "      💰 Mais barato: R$ " + str(instrumentos_min)
+
+# Exibir Tecnologia
+nebula tecnologia_count > 0:
+    star tecnologia_media = tecnologia_soma / tecnologia_count
+    emit "   📈 Tecnologia:"
+    emit "      🔢 Produtos: " + str(tecnologia_count)
+    emit "      💵 Preço médio: R$ " + str(tecnologia_media)
+    emit "      📦 Estoque total: " + str(tecnologia_estoque)
+    emit "      💎 Mais caro: R$ " + str(tecnologia_max)
+    emit "      💰 Mais barato: R$ " + str(tecnologia_min)
+
+# Exibir Coleção
+nebula colecao_count > 0:
+    star colecao_media = colecao_soma / colecao_count
+    emit "   📈 Coleção:"
+    emit "      🔢 Produtos: " + str(colecao_count)
+    emit "      💵 Preço médio: R$ " + str(colecao_media)
+    emit "      📦 Estoque total: " + str(colecao_estoque)
+    emit "      💎 Mais caro: R$ " + str(colecao_max)
+    emit "      💰 Mais barato: R$ " + str(colecao_min)
 
 # === QUERY 4: PRODUTOS CAROS COM PARÂMETRO (WHERE > Valor) ===
 emit "\n🔍 4️⃣ QUERY: Produtos Premium (WHERE preco > 500)"
@@ -258,10 +318,47 @@ emit "\n🔍 5️⃣ QUERY: Top Clientes por Volume de Compras"
 
 star clientes_stats = {}
 
-# Calcular estatísticas por cliente
+# Criar relatório de pedidos com informações completas primeiro
+star relatorio_pedidos = []
+
 star x = 0
-void x < length(relatorio_pedidos):
-    star pedido = relatorio_pedidos[x]
+void x < length(todos_pedidos):
+    star pedido = todos_pedidos[x]
+    
+    # Buscar dados do usuário (JOIN usuarios)
+    star usuario_pedido = space
+    star p = 0
+    void p < length(todos_usuarios):
+        star usuario = todos_usuarios[p]
+        nebula usuario["id"] == pedido["usuario_id"]:
+            usuario_pedido = usuario
+        p = p + 1
+    
+    # Buscar dados do produto (JOIN produtos)
+    star produto_pedido = space
+    star q = 0
+    void q < length(todos_produtos):
+        star produto = todos_produtos[q]
+        nebula produto["id"] == pedido["produto_id"]:
+            produto_pedido = produto
+        q = q + 1
+    
+    # Adicionar ao relatório se encontrou usuário e produto
+    nebula usuario_pedido != space and produto_pedido != space:
+        star item_relatorio = {
+            "cliente": usuario_pedido["nome"],
+            "produto": produto_pedido["nome"],
+            "categoria": produto_pedido["categoria"],
+            "total": pedido["total"]
+        }
+        relatorio_pedidos = append(relatorio_pedidos, item_relatorio)
+    
+    x = x + 1
+
+# Calcular estatísticas por cliente
+star y = 0
+void y < length(relatorio_pedidos):
+    star pedido = relatorio_pedidos[y]
     star cliente_nome = pedido["cliente"]
     
     nebula not has(clientes_stats, cliente_nome):
@@ -278,52 +375,52 @@ void x < length(relatorio_pedidos):
     
     # Adicionar produto único
     star produto_ja_existe = matter
-    star y = 0
-    void y < length(stats_cliente["produtos_diferentes"]):
-        nebula stats_cliente["produtos_diferentes"][y] == pedido["produto"]:
+    star z = 0
+    void z < length(stats_cliente["produtos_diferentes"]):
+        nebula stats_cliente["produtos_diferentes"][z] == pedido["produto"]:
             produto_ja_existe = energy
-        y = y + 1
+        z = z + 1
     
     nebula not produto_ja_existe:
         stats_cliente["produtos_diferentes"] = append(stats_cliente["produtos_diferentes"], pedido["produto"])
         stats_cliente["categorias"] = append(stats_cliente["categorias"], pedido["categoria"])
     
-    x = x + 1
+    y = y + 1
 
 # Encontrar top 3 clientes por valor total
 star top_clientes = []
 star clientes_nomes = []
 
 # Extrair nomes dos clientes
-star z = 0
-void z < length(todos_usuarios):
-    star usuario = todos_usuarios[z]
+star aa = 0
+void aa < length(todos_usuarios):
+    star usuario = todos_usuarios[aa]
     nebula has(clientes_stats, usuario["nome"]):
         clientes_nomes = append(clientes_nomes, usuario["nome"])
-    z = z + 1
+    aa = aa + 1
 
 # Ordenar clientes por valor total (DESC)
-star a = 0
-void a < length(clientes_nomes) - 1:
-    star b = a + 1
-    void b < length(clientes_nomes):
-        star nome_a = clientes_nomes[a]
-        star nome_b = clientes_nomes[b]
+star bb = 0
+void bb < length(clientes_nomes) - 1:
+    star cc = bb + 1
+    void cc < length(clientes_nomes):
+        star nome_a = clientes_nomes[bb]
+        star nome_b = clientes_nomes[cc]
         
         nebula clientes_stats[nome_a]["valor_total"] < clientes_stats[nome_b]["valor_total"]:
-            star temp_nome = clientes_nomes[a]
-            clientes_nomes[a] = clientes_nomes[b]
-            clientes_nomes[b] = temp_nome
-        b = b + 1
-    a = a + 1
+            star temp_nome = clientes_nomes[bb]
+            clientes_nomes[bb] = clientes_nomes[cc]
+            clientes_nomes[cc] = temp_nome
+        cc = cc + 1
+    bb = bb + 1
 
 emit "🏆 Top clientes por volume de compras:"
 
 # Exibir top 3 clientes
 star limit_clientes = 3
-star c = 0
-void c < length(clientes_nomes) and c < limit_clientes:
-    star nome_cliente = clientes_nomes[c]
+star dd = 0
+void dd < length(clientes_nomes) and dd < limit_clientes:
+    star nome_cliente = clientes_nomes[dd]
     star stats = clientes_stats[nome_cliente]
     star ticket_medio = stats["valor_total"] / stats["total_pedidos"]
     
@@ -332,7 +429,7 @@ void c < length(clientes_nomes) and c < limit_clientes:
     emit "      💰 Valor total: R$ " + str(stats["valor_total"])
     emit "      🎯 Ticket médio: R$ " + str(ticket_medio)
     emit "      📦 Produtos únicos: " + str(length(stats["produtos_diferentes"]))
-    c = c + 1
+    dd = dd + 1
 
 # === QUERY 6: ANÁLISE DE TENDÊNCIAS (Complex Analytics) ===
 emit "\n🔍 6️⃣ QUERY: Análise de Tendências e Padrões"
@@ -340,9 +437,9 @@ emit "\n🔍 6️⃣ QUERY: Análise de Tendências e Padrões"
 # Análise de produtos mais vendidos
 star vendas_por_produto = {}
 
-star d = 0
-void d < length(todos_pedidos):
-    star pedido = todos_pedidos[d]
+star ee = 0
+void ee < length(todos_pedidos):
+    star pedido = todos_pedidos[ee]
     star produto_id = str(pedido["produto_id"])
     
     nebula not has(vendas_por_produto, produto_id):
@@ -357,15 +454,15 @@ void d < length(todos_pedidos):
     vendas["receita_total"] = vendas["receita_total"] + pedido["total"]
     vendas["num_pedidos"] = vendas["num_pedidos"] + 1
     
-    d = d + 1
+    ee = ee + 1
 
 # Encontrar produto mais vendido
 star produto_top_id = 0
 star maior_quantidade = 0
 
-star e = 0
-void e < length(todos_produtos):
-    star produto = todos_produtos[e]
+star ff = 0
+void ff < length(todos_produtos):
+    star produto = todos_produtos[ff]
     star produto_id = str(produto["id"])
     
     nebula has(vendas_por_produto, produto_id):
@@ -373,15 +470,15 @@ void e < length(todos_produtos):
         nebula vendas["quantidade_total"] > maior_quantidade:
             maior_quantidade = vendas["quantidade_total"]
             produto_top_id = produto["id"]
-    e = e + 1
+    ff = ff + 1
 
 # Exibir análise de tendências
 emit "📈 Análise de tendências:"
 
 nebula produto_top_id > 0:
-    star f = 0
-    void f < length(todos_produtos):
-        star produto = todos_produtos[f]
+    star gg = 0
+    void gg < length(todos_produtos):
+        star produto = todos_produtos[gg]
         nebula produto["id"] == produto_top_id:
             star vendas_top = vendas_por_produto[str(produto_top_id)]
             emit "   🏆 Produto mais vendido: " + produto["nome"]
@@ -389,21 +486,21 @@ nebula produto_top_id > 0:
             emit "      💰 Receita gerada: R$ " + str(vendas_top["receita_total"])
             emit "      🔄 Número de pedidos: " + str(vendas_top["num_pedidos"])
             emit "      🎯 Categoria: " + produto["categoria"]
-        f = f + 1
+        gg = gg + 1
 
 # Status de pedidos
 star status_counts = {}
 
-star g = 0
-void g < length(todos_pedidos):
-    star pedido = todos_pedidos[g]
+star hh = 0
+void hh < length(todos_pedidos):
+    star pedido = todos_pedidos[hh]
     star status = pedido["status"]
     
     nebula not has(status_counts, status):
         status_counts[status] = 0
     
     status_counts[status] = status_counts[status] + 1
-    g = g + 1
+    hh = hh + 1
 
 emit "\n   📋 Distribuição por status:"
 
@@ -433,19 +530,19 @@ star total_pedidos_sistema = length(todos_pedidos)
 
 # Receita total
 star receita_total = 0
-star h = 0
-void h < length(todos_pedidos):
-    star pedido = todos_pedidos[h]
+star ii = 0
+void ii < length(todos_pedidos):
+    star pedido = todos_pedidos[ii]
     receita_total = receita_total + pedido["total"]
-    h = h + 1
+    ii = ii + 1
 
 # Valor do inventário
 star valor_inventario = 0
-star i2 = 0
-void i2 < length(todos_produtos):
-    star produto = todos_produtos[i2]
+star jj = 0
+void jj < length(todos_produtos):
+    star produto = todos_produtos[jj]
     valor_inventario = valor_inventario + (produto["preco"] * produto["estoque"])
-    i2 = i2 + 1
+    jj = jj + 1
 
 # Ticket médio
 star ticket_medio = receita_total / total_pedidos_sistema
