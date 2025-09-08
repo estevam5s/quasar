@@ -1,0 +1,176 @@
+// ========== TESTE AVANÇADO DE I/O DE ARQUIVOS ==========
+// Sistema completo de operações de arquivo com funcionalidades profissionais
+
+emit("📁 TESTE AVANÇADO DE I/O DE ARQUIVOS")
+emit("=" * 50)
+
+// Teste 1: Escrita de arquivo com verificação de erro
+emit("\n📋 Teste 1: Escrita Avançada de Arquivo")
+star conteudo = "=== ARQUIVO DE TESTE QUASAR ===\n"
+conteudo = conteudo + "Este é um teste de escrita!\n"
+conteudo = conteudo + "Segunda linha do arquivo.\n"  
+conteudo = conteudo + "Terceira linha com dados especiais: 🌟💫⭐\n"
+conteudo = conteudo + "Data de criação: " + str(Date()) + "\n"
+conteudo = conteudo + "Linguagem: Quasar Programming Language\n"
+conteudo = conteudo + "=== FIM DO ARQUIVO ==="
+
+star resultado = write_file("teste_saida.txt", conteudo)
+emit("✅ Resultado da escrita: " + resultado)
+
+// Teste 2: Verificação de existência com múltiplos arquivos
+emit("\n📋 Teste 2: Verificação de Existência")
+star arquivos_teste = ["teste_saida.txt", "arquivo_inexistente.txt", "main.qsr"]
+star i = 0
+void i < length(arquivos_teste):
+    star arquivo = arquivos_teste[i]
+    star existe = file_exists(arquivo)
+    nebula existe:
+        emit("✅ Arquivo '" + arquivo + "' existe")
+    comet:
+        emit("❌ Arquivo '" + arquivo + "' não existe")
+    i = i + 1
+
+// Teste 3: Leitura de arquivo com processamento
+emit("\n📋 Teste 3: Leitura e Processamento de Arquivo")
+star dados_lidos = read_file("teste_saida.txt")
+emit("📄 Conteúdo lido do arquivo:")
+emit(dados_lidos)
+
+// Análise do conteúdo
+star linhas = split(dados_lidos, "\n")
+emit("\n📊 Análise do arquivo:")
+emit("- Total de linhas: " + str(length(linhas)))
+emit("- Total de caracteres: " + str(length(dados_lidos)))
+emit("- Primeira linha: " + linhas[0])
+emit("- Última linha: " + linhas[length(linhas)-1])
+
+// Teste 4: Informações do arquivo usando acesso por índice
+emit("\n📋 Teste 4: Informações Detalhadas do Arquivo")
+star info = get_file_info("teste_saida.txt")
+emit("📋 Informações do arquivo 'teste_saida.txt':")
+emit("- Nome: " + str(info["name"]))
+emit("- Caminho: " + str(info["path"]))
+emit("- Tamanho: " + str(info["size"]) + " bytes")
+emit("- É arquivo: " + str(info["is_file"]))
+emit("- É diretório: " + str(info["is_directory"]))
+emit("- Data de criação: " + str(info["created"]))
+emit("- Data de modificação: " + str(info["modified"]))
+emit("- Extensão: " + str(info["extension"]))
+
+// Teste 5: Operações de diretório
+emit("\n📋 Teste 5: Operações de Diretório")
+star dir_atual = get_cwd()
+emit("📂 Diretório atual: " + dir_atual)
+
+// Listar conteúdo do diretório atual
+star conteudo_dir = list_dir(".")
+emit("📁 Conteúdo do diretório atual:")
+star j = 0
+star total_arquivos = 0
+star total_diretorios = 0
+void j < length(conteudo_dir):
+    star item = conteudo_dir[j]
+    nebula file_exists(item):
+        star info_item = get_file_info(item)
+        nebula info_item["is_file"]:
+            emit("📄 " + item + " (" + str(info_item["size"]) + " bytes)")
+            total_arquivos = total_arquivos + 1
+        comet:
+            emit("📁 " + item + " (diretório)")
+            total_diretorios = total_diretorios + 1
+    j = j + 1
+
+emit("📊 Resumo do diretório:")
+emit("- Total de arquivos: " + str(total_arquivos))
+emit("- Total de diretórios: " + str(total_diretorios))
+
+// Teste 6: Busca de arquivos avançada
+emit("\n📋 Teste 6: Busca Avançada de Arquivos")
+star arquivos_qsr = find_files(".", ".qsr")
+emit("🔍 Arquivos .qsr encontrados:")
+star k = 0
+void k < length(arquivos_qsr):
+    star arquivo_qsr = arquivos_qsr[k]
+    star info_qsr = get_file_info(arquivo_qsr)
+    emit("- " + arquivo_qsr + " (" + str(info_qsr["size"]) + " bytes)")
+    k = k + 1
+emit("Total de arquivos .qsr: " + str(length(arquivos_qsr)))
+
+// Teste 7: Operações avançadas de string para processamento de arquivo
+emit("\n📋 Teste 7: Processamento Avançado de Texto")
+star texto_processamento = "Linguagem Quasar - Event-Driven Programming"
+emit("Texto original: " + texto_processamento)
+emit("Maiúscula: " + upper(texto_processamento))
+emit("Minúscula: " + lower(texto_processamento))
+emit("Palavras: " + str(split(texto_processamento, " ")))
+
+// Teste 8: Criação de arquivo de log estruturado
+emit("\n📋 Teste 8: Criação de Arquivo de Log")
+star log_content = "[" + str(Date()) + "] LOG_LEVEL: INFO\n"
+log_content = log_content + "[" + str(Date()) + "] Sistema de I/O iniciado\n"
+log_content = log_content + "[" + str(Date()) + "] Teste de escrita executado\n"
+log_content = log_content + "[" + str(Date()) + "] Análise de arquivo concluída\n"
+log_content = log_content + "[" + str(Date()) + "] LOG_LEVEL: SUCCESS\n"
+log_content = log_content + "[" + str(Date()) + "] Todos os testes concluídos\n"
+
+star resultado_log = write_file("quasar_io_test.log", log_content)
+emit("📝 Log criado: " + resultado_log)
+
+// Teste 9: Função utilitária para análise de arquivos
+emit("\n📋 Teste 9: Função de Análise de Arquivo")
+
+orbit analisar_arquivo(nome_arquivo):
+    emit("🔍 Analisando arquivo: " + nome_arquivo)
+    
+    nebula not file_exists(nome_arquivo):
+        emit("❌ Arquivo não encontrado: " + nome_arquivo)
+        return {
+            "existe": matter,
+            "erro": "Arquivo não encontrado"
+        }
+    
+    star info_analise = get_file_info(nome_arquivo)
+    star conteudo_analise = read_file(nome_arquivo)
+    star linhas_analise = split(conteudo_analise, "\n")
+    
+    star resultado_analise = {
+        "existe": energy,
+        "nome": info_analise["name"],
+        "tamanho": info_analise["size"],
+        "linhas": length(linhas_analise),
+        "caracteres": length(conteudo_analise),
+        "extensao": info_analise["extension"],
+        "primeira_linha": linhas_analise[0],
+        "eh_vazio": length(conteudo_analise) == 0
+    }
+    
+    return resultado_analise
+
+// Testando a função de análise
+star analise_resultado = analisar_arquivo("teste_saida.txt")
+emit("📊 Resultado da análise:")
+emit("- Arquivo existe: " + str(analise_resultado["existe"]))
+emit("- Nome: " + str(analise_resultado["nome"]))
+emit("- Tamanho: " + str(analise_resultado["tamanho"]) + " bytes")
+emit("- Número de linhas: " + str(analise_resultado["linhas"]))
+emit("- Caracteres: " + str(analise_resultado["caracteres"]))
+emit("- Extensão: " + str(analise_resultado["extensao"]))
+emit("- Primeira linha: " + str(analise_resultado["primeira_linha"]))
+emit("- Está vazio: " + str(analise_resultado["eh_vazio"]))
+
+// Teste 10: Limpeza e finalização
+emit("\n📋 Teste 10: Finalização")
+star arquivos_temporarios = ["teste_saida.txt", "quasar_io_test.log"]
+emit("🧹 Arquivos temporários criados durante o teste:")
+star m = 0
+void m < length(arquivos_temporarios):
+    star arquivo_temp = arquivos_temporarios[m]
+    nebula file_exists(arquivo_temp):
+        star info_temp = get_file_info(arquivo_temp)
+        emit("- " + arquivo_temp + " (" + str(info_temp["size"]) + " bytes)")
+    m = m + 1
+
+emit("\n✅ TESTE AVANÇADO DE I/O DE ARQUIVOS CONCLUÍDO!")
+emit("🌟 Todas as funcionalidades foram testadas com sucesso!")
+emit("📊 Sistema de I/O da linguagem Quasar está operacional!")
+emit("🚀 Pronto para operações de arquivo em produção!")

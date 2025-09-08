@@ -10,14 +10,14 @@ star currentTasks = 0
 star completedTasks = 0
 
 emit("🔄 Criando tasks de alta prioridade")
-star highPriorityTasks = []
+star highPriorityTasks = ["", "", "", "", ""]
 star taskCounter = 0
 
 star i = 0
 void i < 5:
     star taskId = "HIGH_" + str(i)
     emit("Criando task de alta prioridade: " + taskId)
-    append(highPriorityTasks, taskId)
+    highPriorityTasks[i] = taskId
     taskCounter = taskCounter + 1
     i = i + 1
 
@@ -28,33 +28,38 @@ star pipelineData = [
     {"id": 3, "type": "DATA_STORAGE", "priority": "LOW"}
 ]
 
-emit("Pipeline criado com " + str(length(pipelineData)) + " estágios")
+star pipelineLength = 3
+emit("Pipeline criado com " + str(pipelineLength) + " estágios")
 
-star processedData = []
+star processedData = [{}, {}, {}]
+star processedCount = 0
 star j = 0
-void j < length(pipelineData):
+void j < pipelineLength:
     star currentData = pipelineData[j]
-    emit("Processando estágio " + str(currentData.id) + ": " + currentData.type)
+    emit("Processando estágio " + str(currentData["id"]) + ": " + currentData["type"])
     
-    nebula currentData.type == "DATA_VALIDATION":
+    nebula currentData["type"] == "DATA_VALIDATION":
         emit("✅ Dados validados com sucesso")
-        currentData.status = "VALIDATED"
+        currentData["status"] = "VALIDATED"
     
-    nebula currentData.type == "DATA_PROCESSING":
+    nebula currentData["type"] == "DATA_PROCESSING":
         emit("⚙️ Processamento de dados iniciado")
-        currentData.status = "PROCESSED"
+        currentData["status"] = "PROCESSED"
     
-    nebula currentData.type == "DATA_STORAGE":
+    nebula currentData["type"] == "DATA_STORAGE":
         emit("💾 Dados armazenados com segurança")
-        currentData.status = "STORED"
+        currentData["status"] = "STORED"
     
-    append(processedData, currentData)
+    processedData[processedCount] = currentData
+    processedCount = processedCount + 1
     j = j + 1
 
 emit("🔄 Sistema Producer-Consumer")
 star bufferSize = 10
-star producerItems = []
-star consumerItems = []
+star producerItems = [{}, {}, {}]
+star consumerItems = [{}, {}, {}]
+star producerCount = 0
+star consumerCount = 0
 
 star producerId = 1
 void producerId <= 3:
@@ -65,20 +70,22 @@ void producerId <= 3:
         "status": "PRODUCED"
     }
     
-    emit("Producer " + str(producerId) + " criou item: " + item.data)
-    append(producerItems, item)
+    emit("Producer " + str(producerId) + " criou item: " + item["data"])
+    producerItems[producerCount] = item
+    producerCount = producerCount + 1
     producerId = producerId + 1
 
-emit("Itens produzidos: " + str(length(producerItems)))
+emit("Itens produzidos: " + str(producerCount))
 
 star consumerId = 0
-void consumerId < length(producerItems):
+void consumerId < producerCount:
     star item = producerItems[consumerId]
-    emit("Consumer processando item " + str(item.id) + ": " + item.data)
+    emit("Consumer processando item " + str(item["id"]) + ": " + item["data"])
     
-    item.status = "CONSUMED"
-    item.processedAt = "2024-01-01T10:01:" + str(consumerId * 15)
-    append(consumerItems, item)
+    item["status"] = "CONSUMED"
+    item["processedAt"] = "2024-01-01T10:01:" + str(consumerId * 15)
+    consumerItems[consumerCount] = item
+    consumerCount = consumerCount + 1
     
     consumerId = consumerId + 1
 
@@ -108,26 +115,29 @@ star events = [
     {"type": "USER_LOGOUT", "userId": 1, "timestamp": "10:05:00"}
 ]
 
-star processedEvents = []
+star processedEvents = [{}, {}, {}]
+star processedEventsCount = 0
 star eventIndex = 0
-void eventIndex < length(events):
+star totalEvents = 3
+void eventIndex < totalEvents:
     star event = events[eventIndex]
-    emit("Processando evento: " + event.type + " para usuário " + str(event.userId))
+    emit("Processando evento: " + event["type"] + " para usuário " + str(event["userId"]))
     
-    nebula event.type == "USER_LOGIN":
+    nebula event["type"] == "USER_LOGIN":
         emit("🔐 Usuário logado - sessão iniciada")
-        event.sessionId = "SESSION_" + str(event.userId)
+        event["sessionId"] = "SESSION_" + str(event["userId"])
     
-    nebula event.type == "DATA_UPDATE":
+    nebula event["type"] == "DATA_UPDATE":
         emit("📝 Dados atualizados - cache invalidado")
-        event.cacheCleared = energy
+        event["cacheCleared"] = energy
     
-    nebula event.type == "USER_LOGOUT":
+    nebula event["type"] == "USER_LOGOUT":
         emit("🚪 Usuário deslogado - sessão encerrada")
-        event.sessionEnded = energy
+        event["sessionEnded"] = energy
     
-    event.processed = energy
-    append(processedEvents, event)
+    event["processed"] = energy
+    processedEvents[processedEventsCount] = event
+    processedEventsCount = processedEventsCount + 1
     eventIndex = eventIndex + 1
 
 emit("🔄 Sistema de Circuit Breaker")
@@ -160,24 +170,24 @@ emit("Estado final do circuit breaker: " + circuitState)
 emit("📊 Coletando métricas finais do sistema")
 star metrics = {
     "totalTasks": taskCounter,
-    "processedData": length(processedData),
-    "producedItems": length(producerItems),
-    "consumedItems": length(consumerItems),
+    "processedData": processedCount,
+    "producedItems": producerCount,
+    "consumedItems": consumerCount,
     "acceptedRequests": currentRequests,
     "rejectedRequests": rejectedRequests,
-    "processedEvents": length(processedEvents),
+    "processedEvents": processedEventsCount,
     "circuitState": circuitState
 }
 
 emit("📈 MÉTRICAS FINAIS:")
-emit("  - Tasks criadas: " + str(metrics.totalTasks))
-emit("  - Dados processados: " + str(metrics.processedData))
-emit("  - Itens produzidos: " + str(metrics.producedItems))
-emit("  - Itens consumidos: " + str(metrics.consumedItems))
-emit("  - Requests aceitas: " + str(metrics.acceptedRequests))
-emit("  - Requests rejeitadas: " + str(metrics.rejectedRequests))
-emit("  - Eventos processados: " + str(metrics.processedEvents))
-emit("  - Estado do circuit breaker: " + metrics.circuitState)
+emit("  - Tasks criadas: " + str(metrics["totalTasks"]))
+emit("  - Dados processados: " + str(metrics["processedData"]))
+emit("  - Itens produzidos: " + str(metrics["producedItems"]))
+emit("  - Itens consumidos: " + str(metrics["consumedItems"]))
+emit("  - Requests aceitas: " + str(metrics["acceptedRequests"]))
+emit("  - Requests rejeitadas: " + str(metrics["rejectedRequests"]))
+emit("  - Eventos processados: " + str(metrics["processedEvents"]))
+emit("  - Estado do circuit breaker: " + metrics["circuitState"])
 
 emit("\n🎉 SISTEMA DE CONCORRÊNCIA AVANÇADO CONCLUÍDO")
 emit("✨ Todos os padrões de concorrência executados com sucesso!")

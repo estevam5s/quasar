@@ -1,8 +1,0 @@
-Esta dando erro ao executar o codigo do arquivo abaixo:
-
-node index.js testar-linguagem/ParadigmasdeProgramacao/error/02_paradigma_funcional.qsr
-[Error] Unexpected token: 'orbit' at line 39
-
-Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.
-Caso tenha, apenas melhorar codigo do arquivo.
-Deve melhorar de forma profissional e eficiente e nao criar um novo arquivo, apenas melhore a estrutura da linguagem

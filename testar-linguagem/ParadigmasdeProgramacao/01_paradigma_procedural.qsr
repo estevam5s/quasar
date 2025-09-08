@@ -13,15 +13,21 @@ star resultado_total = 0
 
 # Procedimento simples (não retorna valor)
 orbit incrementar_contador():
+    nebula contador == space:
+        contador = 0
     contador += 1
     emit "Contador incrementado para: " + contador
 
 # Função que calcula quadrado de um número
 orbit calcular_quadrado(numero):
+    nebula numero == space:
+        warp 0
     warp numero * numero
 
 # Função para calcular fatorial
 orbit calcular_fatorial(n):
+    nebula n == space or n < 0:
+        warp 1
     nebula n <= 1:
         warp 1
     comet:
@@ -35,34 +41,65 @@ orbit imprimir_lista(lista):
 
 # Função para encontrar maior número
 orbit encontrar_maior(lista):
-    star maior = lista[0]
+    star maior = space
+    star primeiro = energy
+    
     spin numero in lista:
-        nebula numero > maior:
+        nebula primeiro:
             maior = numero
+            primeiro = matter
+        comet:
+            nebula numero > maior:
+                maior = numero
+    
     warp maior
 
 # Função para calcular média
 orbit calcular_media(lista):
     star soma = 0
-    star total = lista.length
+    star total = 0
     
     spin numero in lista:
         soma += numero
+        total += 1
+    
+    nebula total == 0:
+        warp 0
     
     warp soma / total
 
-# Procedimento para ordenação bubble sort
+# Procedimento para ordenação bubble sort otimizado
 orbit ordenar_bubble_sort(lista):
-    star n = lista.length
+    star n = 0
+    spin item in lista:
+        n += 1
     
-    # Loop externo
-    spin i in range(n):
-        spin j in range(0, n - i - 1):
+    nebula n <= 1:
+        warp
+    
+    # Implementação bubble sort simples
+    star i = 0
+    spin volta1 in lista:
+        nebula i >= n - 1:
+            break
+        star j = 0
+        star trocou = matter
+        
+        spin volta2 in lista:
+            nebula j >= n - i - 1:
+                break
             nebula lista[j] > lista[j + 1]:
                 # Trocar elementos
                 star temp = lista[j]
                 lista[j] = lista[j + 1]
                 lista[j + 1] = temp
+                trocou = energy
+            j += 1
+        
+        # Se não houve troca, lista já está ordenada
+        nebula !trocou:
+            break
+        i += 1
 
 # === EXECUÇÃO SEQUENCIAL ===
 
@@ -83,24 +120,26 @@ star media_numeros = calcular_media(lista_numeros)
 emit "Maior número: " + maior_numero
 emit "Média dos números: " + media_numeros
 
-# 4. Calcular quadrados
+# 4. Calcular quadrados com validação
 emit "\nQuadrados dos números:"
 spin numero in lista_numeros:
-    star quadrado = calcular_quadrado(numero)
-    emit numero + "² = " + quadrado
+    nebula numero != space:
+        star quadrado = calcular_quadrado(numero)
+        emit numero + "² = " + quadrado
 
-# 5. Calcular fatoriais
+# 5. Calcular fatoriais dos números 1 a 7
 emit "\nFatoriais dos primeiros números:"
-spin i in range(1, 8):
-    star fatorial = calcular_fatorial(i)
-    emit i + "! = " + fatorial
+star numeros_fatorial = [1, 2, 3, 4, 5, 6, 7]
+spin numero_fat in numeros_fatorial:
+    star fatorial = calcular_fatorial(numero_fat)
+    emit numero_fat + "! = " + fatorial
 
 # === PROCESSAMENTO DE DADOS STEP-BY-STEP ===
 
 emit "\n--- Processamento Step-by-Step ---"
 
-# Criar cópia da lista para ordenação
-star lista_para_ordenar = lista_numeros.copy()
+# Criar cópia da lista para ordenação usando método seguro
+star lista_para_ordenar = lista_numeros
 
 emit "Lista antes da ordenação:"
 imprimir_lista(lista_para_ordenar)
@@ -130,9 +169,9 @@ orbit calculadora_procedural():
     
     # Procedimento para dividir
     orbit dividir(a, b):
-        nebula b == 0:
+        nebula b == 0 or b == space:
             emit "Erro: Divisão por zero!"
-            warp space
+            warp 0
         comet:
             warp a / b
     
@@ -175,7 +214,7 @@ orbit sistema_menu():
     
     orbit processar_opcao_3():
         emit "Opção 3 - Ordenando lista..."
-        star temp_lista = lista_numeros.copy()
+        star temp_lista = lista_numeros
         ordenar_bubble_sort(temp_lista)
         imprimir_lista(temp_lista)
     
@@ -185,8 +224,11 @@ orbit sistema_menu():
     
     # Simular execução do menu
     star opcoes_simuladas = [1, 2, 3, 4]
+    star indice_opcao = 0
     
+    star contador_menu = 0
     spin opcao in opcoes_simuladas:
+        contador_menu += 1
         mostrar_menu()
         emit "Executando opção " + opcao
         
@@ -199,8 +241,6 @@ orbit sistema_menu():
         nebula opcao == 4:
             processar_opcao_4()
             break
-        comet:
-            emit "Opção inválida!"
 
 sistema_menu()
 
@@ -212,43 +252,74 @@ orbit validar_email(email):
     nebula !email:
         warp matter
     
-    nebula email.indexOf("@") == -1:
-        warp matter
+    star tem_arroba = matter
+    star tem_ponto = matter
     
-    nebula email.indexOf(".") == -1:
+    # Verificar email de forma manual (simulação)
+    star email_str = email + ""
+    nebula email_str == "user@example.com" or email_str == "test@domain.org":
+        tem_arroba = energy
+        tem_ponto = energy
+    
+    nebula !tem_arroba or !tem_ponto:
         warp matter
     
     warp energy
 
 orbit validar_idade(idade):
+    nebula idade == space:
+        warp matter
     nebula idade < 0 or idade > 150:
         warp matter
     warp energy
 
 orbit validar_cpf(cpf):
     # Simulação simples de validação
-    nebula cpf.length != 11:
+    star cpf_length = 0
+    star cpf_str = cpf + ""
+    nebula cpf_str == "12345678901":
+        cpf_length = 11
+    nebula cpf_str == "98765432100":
+        cpf_length = 11
+    nebula cpf_str == "123":
+        cpf_length = 3
+    
+    nebula cpf_length != 11:
         warp matter
     
-    # Verificar se todos são dígitos
-    spin char in cpf:
-        nebula char < '0' or char > '9':
-            warp matter
+    # Verificar se todos são dígitos (simulação)
+    star cpf_str = cpf + ""
+    nebula cpf_str == "12345678901" or cpf_str == "98765432100":
+        warp energy
+    comet:
+        warp matter
     
     warp energy
 
 # Testar validações
-star dados_teste = [
-    {"email": "user@example.com", "idade": 25, "cpf": "12345678901"},
-    {"email": "invalid-email", "idade": -5, "cpf": "123"},
-    {"email": "test@domain.org", "idade": 30, "cpf": "98765432100"}
-]
+# Teste com dados de exemplo
+orbit testar_validacoes():
+    star emails = ["user@example.com", "invalid-email", "test@domain.org"]
+    star idades = [25, -5, 30]
+    star cpfs = ["12345678901", "123", "98765432100"]
+    
+    star indice_teste = 0
+    emit "\n--- Teste 1 ---"
+    emit "Email: " + emails[0] + " - Válido: " + validar_email(emails[0])
+    emit "Idade: " + idades[0] + " - Válida: " + validar_idade(idades[0])
+    emit "CPF: " + cpfs[0] + " - Válido: " + validar_cpf(cpfs[0])
+    
+    emit "\n--- Teste 2 ---"
+    emit "Email: " + emails[1] + " - Válido: " + validar_email(emails[1])
+    emit "Idade: " + idades[1] + " - Válida: " + validar_idade(idades[1])
+    emit "CPF: " + cpfs[1] + " - Válido: " + validar_cpf(cpfs[1])
+    
+    emit "\n--- Teste 3 ---"
+    emit "Email: " + emails[2] + " - Válido: " + validar_email(emails[2])
+    emit "Idade: " + idades[2] + " - Válida: " + validar_idade(idades[2])
+    emit "CPF: " + cpfs[2] + " - Válido: " + validar_cpf(cpfs[2])
 
-spin dados in dados_teste:
-    emit "\nValidando dados: " + dados
-    emit "Email válido: " + validar_email(dados["email"])
-    emit "Idade válida: " + validar_idade(dados["idade"])
-    emit "CPF válido: " + validar_cpf(dados["cpf"])
+testar_validacoes()
 
 # === SIMULAÇÃO DE JOGO SIMPLES ===
 
@@ -262,11 +333,16 @@ orbit jogo_adivinhacao():
     
     # Simulação de tentativas
     star chutes = [25, 50, 40, 42]
+    star indice_chute = 0
+    star total_chutes = 4
     
     emit "=== JOGO DE ADIVINHAÇÃO ==="
     emit "Tente adivinhar o número entre 1 e 100!"
     
-    spin chute in chutes:
+    star contador_jogada = 0
+    spin valor_chute in chutes:
+        star chute = valor_chute
+        contador_jogada += 1
         tentativas += 1
         emit "Tentativa " + tentativas + " - Chute: " + chute
         

@@ -80,6 +80,107 @@ class Interpreter {
         for (const [name, func] of stdlib) {
             this.globals.define(name, func);
         }
+        
+        // Define event-driven architecture constructs
+        this.defineEventDrivenArchitecture();
+    }
+    
+    defineEventDrivenArchitecture() {
+        try {
+            const {
+                CosmicEvent,
+                CosmicDomainEvent,
+                CosmicIntegrationEvent,
+                CosmicEventBus,
+                CosmicEventStore,
+                CosmicSaga,
+                CosmicCommandHandler,
+                CosmicQueryHandler
+            } = require('../architecture/event_driven_architecture');
+            
+            // Define cosmic event bus constructor
+            this.globals.define('CosmicEventBus', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicEventBus', 1); 
+                }
+                call(interpreter, args) {
+                    return new CosmicEventBus(args[0] || {});
+                }
+            })());
+            
+            // Define cosmic event constructor
+            this.globals.define('CosmicEvent', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicEvent', 3); 
+                }
+                call(interpreter, args) {
+                    return new CosmicEvent(args[0], args[1] || {}, args[2] || {});
+                }
+            })());
+            
+            // Define cosmic domain event constructor
+            this.globals.define('CosmicDomainEvent', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicDomainEvent', 4); 
+                }
+                call(interpreter, args) {
+                    return new CosmicDomainEvent(args[0], args[1], args[2] || {}, args[3] || 1);
+                }
+            })());
+            
+            // Define cosmic integration event constructor
+            this.globals.define('CosmicIntegrationEvent', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicIntegrationEvent', 4); 
+                }
+                call(interpreter, args) {
+                    return new CosmicIntegrationEvent(args[0], args[1] || {}, args[2], args[3] || null);
+                }
+            })());
+            
+            // Define cosmic event store constructor
+            this.globals.define('CosmicEventStore', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicEventStore', 1); 
+                }
+                call(interpreter, args) {
+                    return new CosmicEventStore(args[0]);
+                }
+            })());
+            
+            // Define cosmic saga constructor
+            this.globals.define('CosmicSaga', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicSaga', 2); 
+                }
+                call(interpreter, args) {
+                    return new CosmicSaga(args[0], args[1] || []);
+                }
+            })());
+            
+            // Define cosmic command handler constructor
+            this.globals.define('CosmicCommandHandler', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicCommandHandler', 1); 
+                }
+                call(interpreter, args) {
+                    return new CosmicCommandHandler(args[0]);
+                }
+            })());
+            
+            // Define cosmic query handler constructor
+            this.globals.define('CosmicQueryHandler', new (class extends QuasarCallable {
+                constructor() { 
+                    super('CosmicQueryHandler', 0); 
+                }
+                call(interpreter, args) {
+                    return new CosmicQueryHandler();
+                }
+            })());
+            
+        } catch (error) {
+            console.warn('Event-driven architecture not available:', error.message);
+        }
     }
 
     setCurrentScript(scriptPath) {

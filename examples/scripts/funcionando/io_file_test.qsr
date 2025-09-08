@@ -29,13 +29,13 @@ emit("Arquivo inexistente: " + str(notExists))
 // Teste 4: Informações do arquivo
 emit("\n📋 Teste 4: Informações do Arquivo")
 star fileInfo = get_file_info(filename)
-emit("Nome: " + fileInfo.name)
-emit("Caminho: " + fileInfo.path)
-emit("Tamanho: " + str(fileInfo.size) + " bytes")
-emit("É arquivo: " + str(fileInfo.is_file))
-emit("É diretório: " + str(fileInfo.is_directory))
-emit("Criado em: " + fileInfo.created)
-emit("Modificado em: " + fileInfo.modified)
+emit("Nome: " + str(fileInfo["name"]))
+emit("Caminho: " + str(fileInfo["path"]))
+emit("Tamanho: " + str(fileInfo["size"]) + " bytes")
+emit("É arquivo: " + str(fileInfo["is_file"]))
+emit("É diretório: " + str(fileInfo["is_directory"]))
+emit("Criado em: " + str(fileInfo["created"]))
+emit("Modificado em: " + str(fileInfo["modified"]))
 
 // Teste 5: Operações de diretório
 emit("\n📋 Teste 5: Operações de Diretório")
@@ -50,10 +50,10 @@ emit("Criação de diretório: " + createDirResult)
 // Listar conteúdo do diretório atual
 star dirContents = list_dir(".")
 emit("Conteúdo do diretório atual:")
-void i = 0
+star i = 0
 void i < length(dirContents):
     emit("- " + dirContents[i])
-    star i = i + 1
+    i = i + 1
 
 // Teste 6: Escrita e leitura de arquivo JSON-like
 emit("\n📋 Teste 6: Arquivo com Dados Estruturados")
@@ -87,36 +87,36 @@ emit("Arquivo CSV criado")
 
 star csvData = read_csv(csvFile)
 emit("Dados CSV lidos (" + str(length(csvData)) + " linhas):")
-void i = 0
+star i = 0
 void i < length(csvData):
     star row = csvData[i]
     emit("Linha " + str(i + 1) + ": " + str(length(row)) + " colunas")
-    star i = i + 1
+    i = i + 1
 
 // Teste 8: Busca de arquivos
 emit("\n📋 Teste 8: Busca de Arquivos")
 star txtFiles = find_files(".", ".txt")
 emit("Arquivos .txt encontrados:")
-void i = 0
+star i = 0
 void i < length(txtFiles):
     emit("- " + txtFiles[i])
-    star i = i + 1
+    i = i + 1
 
 star qsrFiles = find_files(".", ".qsr")
 emit("\nArquivos .qsr encontrados:")
-void i = 0
-void i < length(qsrFiles):
-    emit("- " + qsrFiles[i])
-    star i = i + 1
+star j = 0
+void j < length(qsrFiles):
+    emit("- " + qsrFiles[j])
+    j = j + 1
 
 // Teste 9: Estrutura de diretório
 emit("\n📋 Teste 9: Estrutura de Diretório")
 star dirStructure = get_dir_structure(".")
 emit("Estrutura do diretório:")
-emit("Nome: " + dirStructure.name)
-emit("Tipo: " + dirStructure.type)
-emit("Tamanho: " + str(dirStructure.size) + " bytes")
-emit("Filhos: " + str(length(dirStructure.children)) + " itens")
+emit("Nome: " + str(dirStructure["name"]))
+emit("Tipo: " + str(dirStructure["type"]))
+emit("Tamanho: " + str(dirStructure["size"]) + " bytes")
+emit("Filhos: " + str(length(dirStructure["children"])) + " itens")
 
 // Teste 10: Operações com arquivos grandes
 emit("\n📋 Teste 10: Arquivo de Teste Grande")
@@ -124,17 +124,17 @@ star largeFile = "large_test.txt"
 star largeContent = ""
 
 // Gerar conteúdo grande
-void i = 0
-void i < 100:
-    star line = "Linha " + str(i + 1) + " - Dados de teste com conteúdo variado: " + str(random_int(1000, 9999)) + "\n"
-    star largeContent = largeContent + line
-    star i = i + 1
+star k = 0
+void k < 100:
+    star line = "Linha " + str(k + 1) + " - Dados de teste com conteúdo variado: " + str((k * 37 + 1000) % 9000 + 1000) + "\n"
+    largeContent = largeContent + line
+    k = k + 1
 
 write_file(largeFile, largeContent)
 emit("Arquivo grande criado")
 
 star largeInfo = get_file_info(largeFile)
-emit("Tamanho do arquivo grande: " + str(largeInfo.size) + " bytes")
+emit("Tamanho do arquivo grande: " + str(largeInfo["size"]) + " bytes")
 
 // Leitura parcial (simulada através da leitura completa)
 star largeRead = read_file(largeFile)
