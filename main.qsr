@@ -1,14 +1,9 @@
-Esta dando erro ao executar o codigo do arquivo abaixo:                                                                           │
+Esta dando erro ao executar o codigo do arquivo abaixo:
 
-node index.js examples/scripts/error/test_advanced_debugger.qsr
-🧪 Testando Debugger Avançado...
-🔴 Breakpoints definidos: 3
-🟢 Breakpoints ativos: 2
-📊 Taxa de ativação: 66.66666666666667%
-✅ Watch de variáveis: FUNCIONAL
-Error: Undefined variable 'variavel'.
-[Error] Undefined variable 'variavel'.
+node index.js examples/scripts/error/module_system_test.qsr
+[Error] Expected ':' after while condition. Got: NEWLINE "
+"
 
-Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.                                        │
+Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.
 Caso tenha, apenas melhorar codigo do arquivo.
 Deve melhorar de forma profissional e eficiente e nao criar um novo arquivo, apenas melhore a estrutura da linguagem

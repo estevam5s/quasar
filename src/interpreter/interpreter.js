@@ -347,8 +347,17 @@ class Interpreter {
                 if (right === 0) throw new QuasarRuntimeError("Division by zero", node.operator);
                 return left / right;
             case TokenType.STAR_OP:
-                this.checkNumberOperands(node.operator, left, right);
-                return left * right;
+                // Support string repetition (string * number or number * string)
+                if (typeof left === 'string' && typeof right === 'number') {
+                    if (right < 0) return '';
+                    return left.repeat(Math.floor(right));
+                } else if (typeof left === 'number' && typeof right === 'string') {
+                    if (left < 0) return '';
+                    return right.repeat(Math.floor(left));
+                } else {
+                    this.checkNumberOperands(node.operator, left, right);
+                    return left * right;
+                }
             case TokenType.POWER:
                 this.checkNumberOperands(node.operator, left, right);
                 return Math.pow(left, right);

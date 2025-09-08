@@ -93,11 +93,11 @@ emit("Random int (1-100): " + str(randomInt))
 
 // Gerar alguns números aleatórios
 star randomNumbers = []
-void i = 0
+star i = 0
 void i < 5:
     star randNum = random_int(1, 50)
     append(randomNumbers, randNum)
-    star i = i + 1
+    i = i + 1
 
 emit("5 números aleatórios: " + str(randomNumbers))
 

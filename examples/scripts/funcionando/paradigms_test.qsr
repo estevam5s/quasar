@@ -29,10 +29,10 @@ emit("Resultado do cálculo: " + str(calc_result))
 
 // Procedimento com loop
 orbit contar_ate(limite):
-    void i = 1
+    star i = 1
     void i <= limite:
         emit("Contador: " + str(i))
-        star i = i + 1
+        i = i + 1
 
 contar_ate(5)
 
@@ -71,11 +71,11 @@ emit("8 - 4 = " + str(result3))
 // Map simulation (functional style)
 orbit functional_map(lista, func):
     star resultado = []
-    void i = 0
+    star i = 0
     void i < length(lista):
         star mapped_value = func(lista[i])
         append(resultado, mapped_value)
-        star i = i + 1
+        i = i + 1
     return resultado
 
 star numbers = [1, 2, 3, 4, 5]
@@ -89,11 +89,11 @@ emit("Ao quadrado: " + str(squared))
 // Filter simulation
 orbit functional_filter(lista, predicate):
     star resultado = []
-    void i = 0
+    star i = 0
     void i < length(lista):
         nebula predicate(lista[i]):
             append(resultado, lista[i])
-        star i = i + 1
+        i = i + 1
     return resultado
 
 star even_numbers = functional_filter(numbers, (x) => x % 2 == 0)
@@ -105,10 +105,10 @@ emit("Números > 3: " + str(large_numbers))
 // Reduce simulation
 orbit functional_reduce(lista, func, initial):
     star accumulator = initial
-    void i = 0
+    star i = 0
     void i < length(lista):
-        star accumulator = func(accumulator, lista[i])
-        star i = i + 1
+        accumulator = func(accumulator, lista[i])
+        i = i + 1
     return accumulator
 
 star sum_all = functional_reduce(numbers, add, 0)
@@ -302,10 +302,10 @@ galaxy Queue:
             star item = self.items[0]
             // Remove primeiro elemento (simulação)
             star new_items = []
-            void i = 1
+            star i = 1
             void i < length(self.items):
                 append(new_items, self.items[i])
-                star i = i + 1
+                i = i + 1
             self.items = new_items
             emit("Dequeued: " + str(item))
             return item

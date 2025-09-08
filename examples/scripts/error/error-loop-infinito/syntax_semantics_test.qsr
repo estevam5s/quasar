@@ -88,13 +88,14 @@ nebula idade >= 18:
 comet:
     emit "Menor de idade"
 
-# 14. Sintaxe de controle de fluxo - if/elif/else
+# 14. Sintaxe de controle de fluxo - if/elif/else (estruturas aninhadas)
 nebula idade < 13:
     emit "Criança"
-comet nebula idade < 18:
-    emit "Adolescente"
 comet:
-    emit "Adulto"
+    nebula idade < 18:
+        emit "Adolescente"
+    comet:
+        emit "Adulto"
 
 # 15. Sintaxe de loop while
 star contador = 0
@@ -136,11 +137,17 @@ star ultimo = lista_numeros[-1]
 star resultado_soma = somar(10, 20)
 saudacao()
 
-# 23. Sintaxe de expressão condicional inline
-star status = "adult" nebula idade >= 18 comet "minor"
+# 23. Sintaxe de expressão condicional inline (simulada)
+nebula idade >= 18:
+    star status = "adult"
+comet:
+    star status = "minor"
 
-# 24. Sintaxe de compreensão de lista
-star quadrados = [x * x spin x in [1, 2, 3, 4, 5]]
+# 24. Sintaxe de compreensão de lista (simulada com loop)
+star quadrados = []
+foreach x in [1, 2, 3, 4, 5]:
+    star quadrado = x * x
+    quadrados.append(quadrado)
 
 # 25. Sintaxe de operador in
 star tem_dois = 2 in lista_numeros

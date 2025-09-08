@@ -127,7 +127,10 @@ class Lexer {
                 while (this.peek() != '\n' && !this.isAtEnd()) this.advance();
                 break;
             case '/':
-                if (this.match('*')) {
+                if (this.match('/')) {
+                    // Comentário de linha única estilo C++/JavaScript (//)
+                    this.singleLineComment();
+                } else if (this.match('*')) {
                     // Comentário de múltiplas linhas
                     this.multiLineComment();
                 } else {
@@ -442,6 +445,13 @@ class Lexer {
     addToken(type, literal = null) {
         const text = this.source.substring(this.start, this.current);
         this.tokens.push(new Token(type, text, literal, this.line));
+    }
+
+    singleLineComment() {
+        // Comentário de linha única (//) - pular até o final da linha
+        while (this.peek() != '\n' && !this.isAtEnd()) {
+            this.advance();
+        }
     }
 
     multiLineComment() {
