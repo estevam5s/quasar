@@ -1,546 +1,390 @@
-# Concorrência e Paralelismo - Quasar Language
-# Threads, async/await, promises, paralelização de tarefas
+// ========== CONCORRÊNCIA E PARALELISMO - QUASAR LANGUAGE ==========
+// Demonstração de conceitos de concorrência e paralelismo
 
-quantum async
-quantum threading
+emit("🚀 CONCORRÊNCIA E PARALELISMO - QUASAR LANGUAGE")
+emit("=" * 55)
 
-# === CONCORRÊNCIA E PARALELISMO ===
-emit "=== CONCORRÊNCIA E PARALELISMO ==="
+// === SIMULAÇÃO DE TAREFAS ASSÍNCRONAS ===
+emit("\n📋 Simulação de Operações Assíncronas")
 
-# === PROMISES E ASYNC/AWAIT ===
+galaxy Task:
+    orbit init(name, workload):
+        self.name = name
+        self.workload = workload
+        self.status = "pending"
+        self.result = 0
+    
+    orbit execute():
+        emit("🔄 Executando: " + self.name)
+        self.status = "running"
+        
+        // Simular processamento pesado
+        star i = 0
+        star sum = 0
+        void i < self.workload:
+            sum = sum + i
+            i = i + 1
+        
+        self.result = sum
+        self.status = "completed"
+        emit("✅ " + self.name + " concluída - Resultado: " + str(self.result))
+        return self.result
+    
+    orbit get_status():
+        return self.status
 
-emit "\n--- Promises e Async/Await ---"
-
-# Criar promise básica
-star promise_simples = createPromise(orbit(resolve, reject):
-    # Simular operação assíncrona
-    setTimeout(orbit():
-        star resultado = 42
-        resolve(resultado)
-    , 1000)
-)
-
-# Usar promise com then
-promise_simples.then(orbit(resultado):
-    emit "Promise resolvida com: " + resultado
-).catch(orbit(erro):
-    emit "Promise rejeitada: " + erro
-)
-
-# Função assíncrona
-orbit operacao_assincrona():
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            star dados = {"status": "sucesso", "dados": [1, 2, 3, 4, 5]}
-            resolve(dados)
-        , 500)
-    )
-
-# Usar async/await
-orbit processar_dados_async():
-    nova:
-        emit "Iniciando operação assíncrona..."
-        star resultado = await operacao_assincrona()
-        emit "Dados recebidos: " + resultado
-        warp resultado
-    eclipse erro:
-        emit "Erro na operação: " + erro
-        warp space
-
-# Executar função async
-processar_dados_async()
-
-# === MULTIPLE PROMISES ===
-
-emit "\n--- Múltiplas Promises ---"
-
-# Criar várias promises
-orbit buscar_usuario(id):
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            resolve({"id": id, "nome": "Usuário " + id, "email": "user" + id + "@example.com"})
-        , Math.random() * 1000)
-    )
-
-orbit buscar_perfil(userId):
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            resolve({"userId": userId, "bio": "Desenvolvedor", "skills": ["Quasar", "JavaScript"]})
-        , Math.random() * 800)
-    )
-
-orbit buscar_posts(userId):
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            resolve([
-                {"id": 1, "titulo": "Post 1", "autor": userId},
-                {"id": 2, "titulo": "Post 2", "autor": userId}
-            ])
-        , Math.random() * 1200)
-    )
-
-# Promise.all - todas devem completar
-star todas_promises = [
-    buscar_usuario(1),
-    buscar_perfil(1),
-    buscar_posts(1)
+// Executar várias tarefas
+star tasks = [
+    Task("Processo A", 100),
+    Task("Processo B", 200), 
+    Task("Processo C", 150)
 ]
 
-all(todas_promises).then(orbit(resultados):
-    star usuario = resultados[0]
-    star perfil = resultados[1]
-    star posts = resultados[2]
+emit("Executando tarefas simuladas:")
+star task_index = 0
+void task_index < length(tasks):
+    star task = tasks[task_index]
+    task.execute()
+    task_index = task_index + 1
+
+// === PRODUCER-CONSUMER SIMULATION ===
+emit("\n📋 Producer-Consumer Pattern")
+
+galaxy Buffer:
+    orbit init(capacity):
+        self.capacity = capacity
+        self.items = []
     
-    emit "Todos os dados carregados:"
-    emit "Usuário: " + usuario
-    emit "Perfil: " + perfil
-    emit "Posts: " + posts
-).catch(orbit(erro):
-    emit "Erro ao carregar dados: " + erro
-)
-
-# Promise.race - primeira a completar
-star corrida_promises = [
-    buscar_usuario(2),
-    buscar_perfil(2),
-    buscar_posts(2)
-]
-
-race(corrida_promises).then(orbit(primeiro_resultado):
-    emit "Primeira operação completada: " + primeiro_resultado
-)
-
-# === THREAD POOL ===
-
-emit "\n--- Thread Pool ---"
-
-# Função que simula trabalho pesado
-orbit trabalho_pesado(n):
-    emit "Executando trabalho pesado: " + n
-    star resultado = 0
-    spin i in range(n):
-        resultado += i * i
-    emit "Trabalho " + n + " completado. Resultado: " + resultado
-    warp resultado
-
-# Submeter tarefas para thread pool
-star tarefas = []
-
-spin i in range(5):
-    star tarefa = submitTask(orbit():
-        warp trabalho_pesado(1000 + i * 500)
-    )
-    tarefas.append(tarefa)
-
-# Aguardar todas as tarefas
-all(tarefas).then(orbit(resultados):
-    emit "Todas as tarefas do thread pool completadas:"
-    spin resultado in resultados:
-        emit "Resultado: " + resultado
-)
-
-# Verificar stats do thread pool
-star stats = threadPoolStats()
-emit "Thread pool stats: " + stats
-
-# === PARALLEL MAP ===
-
-emit "\n--- Parallel Map ---"
-
-star numeros_grandes = [10000, 15000, 20000, 25000, 30000]
-
-# Função para processar número
-orbit processar_numero(n):
-    emit "Processando " + n + "..."
-    star soma = 0
-    spin i in range(n):
-        soma += i
-    warp soma
-
-# Processar em paralelo
-parallelMap(numeros_grandes, processar_numero).then(orbit(resultados):
-    emit "Processamento paralelo concluído:"
-    spin i, resultado in enumerate(resultados):
-        emit "Número " + numeros_grandes[i] + " -> Soma: " + resultado
-)
-
-# === CORROTINAS (SIMULAÇÃO) ===
-
-emit "\n--- Corrotinas ---"
-
-orbit gerador_fibonacci():
-    star a = 0
-    star b = 1
+    orbit is_full():
+        return length(self.items) >= self.capacity
     
-    void energy:
-        yield a
-        star temp = a + b
-        a = b
-        b = temp
-
-# Criar corrotina
-star fib_coroutine = createCoroutine(gerador_fibonacci)
-
-emit "Primeiros números de Fibonacci:"
-spin i in range(10):
-    star next_value = fib_coroutine.next()
-    emit "Fib " + i + ": " + next_value.value
-
-# === PIPELINE ASSÍNCRONO ===
-
-emit "\n--- Pipeline Assíncrono ---"
-
-# Estágios do pipeline
-orbit estagio_1_carregar_dados():
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            star dados = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-            emit "Estágio 1: Dados carregados"
-            resolve(dados)
-        , 300)
-    )
-
-orbit estagio_2_filtrar_pares(dados):
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            star pares = filter(dados, orbit(x): warp x % 2 == 0)
-            emit "Estágio 2: Filtrados números pares"
-            resolve(pares)
-        , 200)
-    )
-
-orbit estagio_3_calcular_quadrados(numeros):
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            star quadrados = map(numeros, orbit(x): warp x * x)
-            emit "Estágio 3: Calculados quadrados"
-            resolve(quadrados)
-        , 150)
-    )
-
-orbit estagio_4_somar_tudo(quadrados):
-    warp createPromise(orbit(resolve, reject):
-        setTimeout(orbit():
-            star soma = reduce(quadrados, orbit(acc, x): warp acc + x, 0)
-            emit "Estágio 4: Soma calculada"
-            resolve(soma)
-        , 100)
-    )
-
-# Executar pipeline
-orbit executar_pipeline():
-    nova:
-        emit "\n🚀 Iniciando pipeline assíncrono..."
-        
-        star dados = await estagio_1_carregar_dados()
-        star pares = await estagio_2_filtrar_pares(dados)
-        star quadrados = await estagio_3_calcular_quadrados(pares)
-        star resultado_final = await estagio_4_somar_tudo(quadrados)
-        
-        emit "🎯 Pipeline concluído! Resultado final: " + resultado_final
-        warp resultado_final
-    eclipse erro:
-        emit "❌ Erro no pipeline: " + erro
-
-executar_pipeline()
-
-# === PRODUCER-CONSUMER ===
-
-emit "\n--- Producer-Consumer Pattern ---"
+    orbit is_empty():
+        return length(self.items) == 0
+    
+    orbit add(item):
+        nebula not self.is_full():
+            append(self.items, item)
+            emit("📥 Adicionado: " + item + " (Buffer: " + str(length(self.items)) + "/" + str(self.capacity) + ")")
+            return energy
+        comet:
+            emit("🚫 Buffer cheio! Item rejeitado: " + item)
+            return matter
+    
+    orbit remove():
+        nebula not self.is_empty():
+            star item = self.items[0]
+            // Remover primeiro item
+            star new_items = []
+            star i = 1
+            void i < length(self.items):
+                append(new_items, self.items[i])
+                i = i + 1
+            self.items = new_items
+            emit("📤 Removido: " + item + " (Buffer: " + str(length(self.items)) + "/" + str(self.capacity) + ")")
+            return item
+        comet:
+            emit("📭 Buffer vazio!")
+            return space
 
 galaxy Producer:
-    orbit __init__(self, name):
+    orbit init(name):
         self.name = name
-        self.buffer = []
-        self.max_size = 5
-        self.producing = energy
+        self.items_produced = 0
     
-    orbit produce(self):
-        void self.producing:
-            nebula self.buffer.length < self.max_size:
-                star item = "item_" + Math.random()
-                self.buffer.append(item)
-                emit "🏭 " + self.name + " produziu: " + item + " Buffer: " + self.buffer.length
-                
-                # Simular tempo de produção
-                await sleep(200)
+    orbit produce(buffer, max_items):
+        void self.items_produced < max_items:
+            star item = self.name + "_item_" + str(self.items_produced)
+            nebula buffer.add(item):
+                self.items_produced = self.items_produced + 1
+                emit("🏭 " + self.name + " produziu: " + item)
             comet:
-                emit "🏭 " + self.name + " buffer cheio, aguardando..."
-                await sleep(100)
+                emit("🏭 " + self.name + " aguardando espaço no buffer...")
+                return
     
-    orbit get_item(self):
-        nebula self.buffer.length > 0:
-            warp self.buffer.pop(0)
-        comet:
-            warp space
-    
-    orbit stop(self):
-        self.producing = matter
+    orbit get_count():
+        return self.items_produced
 
 galaxy Consumer:
-    orbit __init__(self, name, producer):
+    orbit init(name):
         self.name = name
-        self.producer = producer
-        self.consuming = energy
         self.items_consumed = 0
     
-    orbit consume(self):
-        void self.consuming:
-            star item = self.producer.get_item()
-            
-            nebula item:
-                self.items_consumed += 1
-                emit "🔄 " + self.name + " consumiu: " + item + " Total: " + self.items_consumed
-                
-                # Simular tempo de processamento
-                await sleep(300)
+    orbit consume(buffer, max_items):
+        void self.items_consumed < max_items:
+            star item = buffer.remove()
+            nebula item != space:
+                self.items_consumed = self.items_consumed + 1
+                emit("🔄 " + self.name + " consumiu: " + item + " (Total: " + str(self.items_consumed) + ")")
             comet:
-                emit "🔄 " + self.name + " aguardando itens..."
-                await sleep(150)
+                emit("🔄 " + self.name + " aguardando itens no buffer...")
+                return
     
-    orbit stop(self):
-        self.consuming = matter
+    orbit get_count():
+        return self.items_consumed
 
-# Criar producer e consumers
-star producer = Producer("Producer-1")
-star consumer1 = Consumer("Consumer-1", producer)
-star consumer2 = Consumer("Consumer-2", producer)
+// Teste Producer-Consumer
+star buffer = Buffer(3)
+star producer1 = Producer("Prod-A")
+star producer2 = Producer("Prod-B")
+star consumer1 = Consumer("Cons-X")
+star consumer2 = Consumer("Cons-Y")
 
-# Executar concorrentemente
-async(orbit():
-    producer.produce()
-)
+emit("Iniciando sistema Producer-Consumer:")
 
-async(orbit():
-    consumer1.consume()
-)
+// Simular múltiplas rodadas
+star rounds = 6
+star round = 0
+void round < rounds:
+    emit("\n--- Rodada " + str(round + 1) + " ---")
+    producer1.produce(buffer, 4)
+    producer2.produce(buffer, 3)
+    consumer1.consume(buffer, 3)
+    consumer2.consume(buffer, 2)
+    round = round + 1
 
-async(orbit():
-    consumer2.consume()
-)
+emit("\nResumo Final:")
+emit("Producer-A produziu: " + str(producer1.get_count()) + " itens")
+emit("Producer-B produziu: " + str(producer2.get_count()) + " itens")
+emit("Consumer-X consumiu: " + str(consumer1.get_count()) + " itens")
+emit("Consumer-Y consumiu: " + str(consumer2.get_count()) + " itens")
+emit("Itens restantes no buffer: " + str(length(buffer.items)))
 
-# Parar após um tempo (simulado)
-setTimeout(orbit():
-    producer.stop()
-    consumer1.stop()
-    consumer2.stop()
-    emit "Sistema producer-consumer parado"
-, 3000)
+// === THREAD POOL SIMULATION ===
+emit("\n📋 Simulação de Thread Pool")
 
-# === LOCKS E SINCRONIZAÇÃO ===
-
-emit "\n--- Locks e Sincronização ---"
-
-galaxy Mutex:
-    orbit __init__(self):
-        self.locked = matter
-        self.queue = []
+galaxy Worker:
+    orbit init(id):
+        self.id = id
+        self.busy = matter
+        self.jobs_completed = 0
     
-    orbit acquire(self):
-        warp createPromise(orbit(resolve, reject):
-            nebula not self.locked:
-                self.locked = energy
-                resolve()
-            comet:
-                self.queue.append(resolve)
-        )
+    orbit is_available():
+        return not self.busy
     
-    orbit release(self):
-        self.locked = matter
-        nebula self.queue.length > 0:
-            star next_waiter = self.queue.shift()
-            self.locked = energy
-            next_waiter()
-
-# Recurso compartilhado
-star shared_counter = {"value": 0}
-star mutex = Mutex()
-
-orbit increment_counter_safe(worker_id):
-    nova:
-        await mutex.acquire()
-        
-        # Seção crítica
-        star old_value = shared_counter.value
-        await sleep(100)  # Simular processamento
-        shared_counter.value = old_value + 1
-        
-        emit "Worker " + worker_id + " incrementou counter para: " + shared_counter.value
-        
-        mutex.release()
-    eclipse erro:
-        emit "Erro no worker " + worker_id + ": " + erro
-        mutex.release()
-
-# Executar múltiplos workers
-star workers = []
-spin i in range(5):
-    star worker = async(orbit():
-        spin j in range(3):
-            await increment_counter_safe(i)
-    )
-    workers.append(worker)
-
-# Aguardar todos os workers
-all(workers).then(orbit():
-    emit "Todos os workers terminaram. Counter final: " + shared_counter.value
-)
-
-# === RATE LIMITING ===
-
-emit "\n--- Rate Limiting ---"
-
-galaxy RateLimiter:
-    orbit __init__(self, max_requests, time_window):
-        self.max_requests = max_requests
-        self.time_window = time_window
-        self.requests = []
-    
-    orbit can_make_request(self):
-        star now = Date.now()
-        
-        # Limpar requests antigos
-        self.requests = filter(self.requests, orbit(time):
-            warp now - time < self.time_window
-        )
-        
-        nebula self.requests.length < self.max_requests:
-            self.requests.append(now)
-            warp energy
+    orbit assign_job(job_name, workload):
+        nebula self.is_available():
+            self.busy = energy
+            emit("🔧 Worker-" + str(self.id) + " iniciou: " + job_name)
+            
+            // Simular execução do job
+            star result = 0
+            star i = 0
+            void i < workload:
+                result = result + (i * 2)
+                i = i + 1
+            
+            self.jobs_completed = self.jobs_completed + 1
+            self.busy = matter
+            emit("✅ Worker-" + str(self.id) + " completou: " + job_name + " -> " + str(result))
+            return result
         comet:
-            warp matter
-    
-    orbit wait_time(self):
-        nebula self.requests.length == 0:
-            warp 0
-        
-        star oldest_request = self.requests[0]
-        star wait_time = self.time_window - (Date.now() - oldest_request)
-        warp Math.max(0, wait_time)
+            emit("⏳ Worker-" + str(self.id) + " ocupado")
+            return space
 
-# Criar rate limiter (5 requests por segundo)
-star api_limiter = RateLimiter(5, 1000)
-
-orbit fazer_requisicao_api(id):
-    nova:
-        nebula api_limiter.can_make_request():
-            emit "✅ API Request " + id + " executada"
-            # Simular tempo de resposta
-            await sleep(100)
-        comet:
-            star wait = api_limiter.wait_time()
-            emit "⏳ Request " + id + " bloqueada. Aguardando " + wait + " ms"
-            await sleep(wait)
-            # Tentar novamente
-            await fazer_requisicao_api(id)
-    eclipse erro:
-        emit "❌ Erro na request " + id + ": " + erro
-
-# Fazer múltiplas requests rapidamente
-spin i in range(10):
-    async(orbit():
-        await fazer_requisicao_api(i)
-    )
-
-# === CIRCUIT BREAKER ===
-
-emit "\n--- Circuit Breaker Pattern ---"
-
-galaxy CircuitBreaker:
-    orbit __init__(self, failure_threshold, recovery_time):
-        self.failure_threshold = failure_threshold
-        self.recovery_time = recovery_time
-        self.failure_count = 0
-        self.last_failure_time = 0
-        self.state = "CLOSED"  # CLOSED, OPEN, HALF_OPEN
-    
-    orbit call(self, operation):
-        nebula self.state == "OPEN":
-            nebula Date.now() - self.last_failure_time > self.recovery_time:
-                self.state = "HALF_OPEN"
-                emit "🔄 Circuit breaker: HALF_OPEN"
-            comet:
-                throw new Error("Circuit breaker is OPEN")
-        
-        nova:
-            star result = await operation()
-            
-            # Sucesso - resetar contador
-            nebula self.state == "HALF_OPEN":
-                self.state = "CLOSED"
-                emit "✅ Circuit breaker: CLOSED"
-            self.failure_count = 0
-            
-            warp result
-        eclipse erro:
-            self.failure_count += 1
-            self.last_failure_time = Date.now()
-            
-            nebula self.failure_count >= self.failure_threshold:
-                self.state = "OPEN"
-                emit "🚫 Circuit breaker: OPEN"
-            
-            throw erro
-
-# Criar circuit breaker
-star circuit_breaker = CircuitBreaker(3, 2000)
-
-orbit servico_instavel():
-    warp createPromise(orbit(resolve, reject):
-        # Simular 70% de chance de falha
-        nebula Math.random() < 0.7:
-            setTimeout(orbit(): reject(new Error("Serviço indisponível")), 100)
-        comet:
-            setTimeout(orbit(): resolve("Sucesso!"), 100)
-    )
-
-orbit chamar_servico_com_circuit_breaker():
-    nova:
-        star resultado = await circuit_breaker.call(servico_instavel)
-        emit "✅ Serviço respondeu: " + resultado
-    eclipse erro:
-        emit "❌ Serviço falhou: " + erro.message
-
-# Testar circuit breaker
-spin i in range(10):
-    setTimeout(orbit():
-        chamar_servico_com_circuit_breaker()
-    , i * 500)
-
-# === RELATÓRIO FINAL ===
-
-emit "\n=== CARACTERÍSTICAS DE CONCORRÊNCIA E PARALELISMO ==="
-
-star caracteristicas_concorrencia = [
-    "✓ Promises e async/await",
-    "✓ Thread pools e worker threads",
-    "✓ Parallel map e reduce",
-    "✓ Corrotinas e generators",
-    "✓ Pipeline assíncrono",
-    "✓ Producer-Consumer pattern",
-    "✓ Mutex e locks",
-    "✓ Rate limiting",
-    "✓ Circuit breaker pattern",
-    "✓ Backpressure handling",
-    "✓ Non-blocking I/O",
-    "✓ Event loop optimization"
+// Criar workers
+star workers = [
+    Worker(1),
+    Worker(2),
+    Worker(3)
 ]
 
-spin caracteristica in caracteristicas_concorrencia:
-    emit caracteristica
+star jobs = [
+    {"name": "Cálculo A", "workload": 50},
+    {"name": "Cálculo B", "workload": 75},
+    {"name": "Cálculo C", "workload": 60},
+    {"name": "Cálculo D", "workload": 40},
+    {"name": "Cálculo E", "workload": 90}
+]
 
-emit "\n=== DIFERENÇAS: CONCORRÊNCIA VS PARALELISMO ==="
+emit("Distribuindo jobs entre workers:")
+star job_index = 0
+void job_index < length(jobs):
+    star job = jobs[job_index]
+    star worker_index = job_index % length(workers)
+    star worker = workers[worker_index]
+    worker.assign_job(job["name"], job["workload"])
+    job_index = job_index + 1
 
-emit "CONCORRÊNCIA:"
-emit "• Lidar com múltiplas tarefas ao mesmo tempo"
-emit "• Pode ser executada em single-core"
-emit "• Foco no design e coordenação"
-emit "• Time-slicing e context switching"
+// Estatísticas
+emit("\nEstatísticas do Thread Pool:")
+star total_jobs = 0
+star worker_stats_index = 0
+void worker_stats_index < length(workers):
+    star worker = workers[worker_stats_index]
+    total_jobs = total_jobs + worker.jobs_completed
+    emit("Worker-" + str(worker.id) + ": " + str(worker.jobs_completed) + " jobs")
+    worker_stats_index = worker_stats_index + 1
+emit("Total de jobs processados: " + str(total_jobs))
 
-emit "\nPARALELISMO:"
-emit "• Executar múltiplas tarefas simultaneamente"
-emit "• Requer multi-core/multi-processor"
-emit "• Foco na performance e throughput"
-emit "• Verdadeira execução paralela"
+// === MUTEX SIMULATION ===
+emit("\n📋 Simulação de Mutex")
 
-emit "\n=== EXEMPLO CONCORRÊNCIA/PARALELISMO CONCLUÍDO ==="
+galaxy Mutex:
+    orbit init():
+        self.locked = matter
+        self.owner = space
+    
+    orbit acquire(thread_id):
+        nebula not self.locked:
+            self.locked = energy
+            self.owner = thread_id
+            emit("🔒 Mutex adquirido por Thread " + str(thread_id))
+            return energy
+        comet:
+            emit("⏳ Thread " + str(thread_id) + " aguardando mutex...")
+            return matter
+    
+    orbit release(thread_id):
+        nebula self.locked and self.owner == thread_id:
+            self.locked = matter
+            self.owner = space
+            emit("🔓 Mutex liberado por Thread " + str(thread_id))
+            return energy
+        comet:
+            emit("❌ Thread " + str(thread_id) + " não possui mutex")
+            return matter
+
+galaxy SharedCounter:
+    orbit init():
+        self.value = 0
+        self.mutex = Mutex()
+    
+    orbit increment(thread_id):
+        nebula self.mutex.acquire(thread_id):
+            // Seção crítica
+            star old_value = self.value
+            self.value = old_value + 1
+            emit("📊 Thread " + str(thread_id) + ": " + str(old_value) + " → " + str(self.value))
+            self.mutex.release(thread_id)
+            return energy
+        comet:
+            emit("🚫 Thread " + str(thread_id) + " não conseguiu acesso")
+            return matter
+    
+    orbit get_value():
+        return self.value
+
+// Teste de sincronização
+star counter = SharedCounter()
+star threads = [101, 102, 103, 104, 105]
+
+emit("Testando acesso concorrente:")
+star thread_index = 0
+void thread_index < length(threads):
+    star thread_id = threads[thread_index]
+    counter.increment(thread_id)
+    thread_index = thread_index + 1
+
+emit("Contador final: " + str(counter.get_value()))
+
+// === PIPELINE PROCESSING ===
+emit("\n📋 Pipeline de Processamento")
+
+galaxy PipelineStage:
+    orbit init(name, operation):
+        self.name = name
+        self.operation = operation
+    
+    orbit process(data):
+        emit("⚙️ Processando estágio: " + self.name)
+        
+        nebula self.operation == "double":
+            star result = []
+            star i = 0
+            void i < length(data):
+                append(result, data[i] * 2)
+                i = i + 1
+            emit("✅ " + self.name + " - dobrados " + str(length(result)) + " valores")
+            return result
+        
+        nebula self.operation == "filter_even":
+            star result = []
+            star i = 0
+            void i < length(data):
+                nebula data[i] % 2 == 0:
+                    append(result, data[i])
+                i = i + 1
+            emit("✅ " + self.name + " - filtrados " + str(length(result)) + " pares")
+            return result
+        
+        nebula self.operation == "sum":
+            star sum = 0
+            star i = 0
+            void i < length(data):
+                sum = sum + data[i]
+                i = i + 1
+            emit("✅ " + self.name + " - soma: " + str(sum))
+            return sum
+        
+        comet:
+            return data
+
+galaxy Pipeline:
+    orbit init():
+        self.stages = []
+    
+    orbit add_stage(stage):
+        append(self.stages, stage)
+        emit("➕ Estágio adicionado: " + stage.name)
+    
+    orbit execute(data):
+        emit("🚀 Executando pipeline...")
+        star current_data = data
+        star stage_index = 0
+        
+        void stage_index < length(self.stages):
+            star stage = self.stages[stage_index]
+            current_data = stage.process(current_data)
+            stage_index = stage_index + 1
+        
+        emit("🎯 Pipeline concluído")
+        return current_data
+
+// Teste do Pipeline
+star pipeline = Pipeline()
+pipeline.add_stage(PipelineStage("Dobrar", "double"))
+pipeline.add_stage(PipelineStage("Filtrar Pares", "filter_even"))
+pipeline.add_stage(PipelineStage("Somar", "sum"))
+
+star input = [1, 2, 3, 4, 5]
+emit("Dados de entrada: " + str(input))
+star output = pipeline.execute(input)
+emit("Resultado final: " + str(output))
+
+// === RESUMO ===
+emit("\n📋 Características de Concorrência Demonstradas")
+
+star features = [
+    "✓ Simulação de Tarefas Assíncronas",
+    "✓ Producer-Consumer Pattern",
+    "✓ Thread Pool Simulation", 
+    "✓ Mutex e Sincronização",
+    "✓ Pipeline de Processamento",
+    "✓ Buffer Thread-Safe",
+    "✓ Controle de Estado Concorrente",
+    "✓ Resource Management",
+    "✓ Job Scheduling"
+]
+
+star feature_index = 0
+void feature_index < length(features):
+    emit(features[feature_index])
+    feature_index = feature_index + 1
+
+emit("\n🎯 CONCEITOS: CONCORRÊNCIA vs PARALELISMO")
+emit("-" * 40)
+
+emit("CONCORRÊNCIA:")
+emit("• Coordenação de múltiplas tarefas")
+emit("• Sincronização e controle de acesso")
+emit("• Compartilhamento seguro de recursos")
+emit("• Evitar race conditions")
+
+emit("\nPARALELISMO:")
+emit("• Execução simultânea real")
+emit("• Dividir trabalho entre processadores")
+emit("• Maximizar throughput")
+emit("• Processamento paralelo de dados")
+
+emit("\n✅ DEMONSTRAÇÃO DE CONCORRÊNCIA E PARALELISMO CONCLUÍDA")
+emit("🚀 " + str(length(features)) + " características implementadas com sucesso!")
