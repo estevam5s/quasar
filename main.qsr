@@ -6,8 +6,8 @@ node index.js examples/scripts/error/test_advanced_debugger.qsr
 🟢 Breakpoints ativos: 2
 📊 Taxa de ativação: 66.66666666666667%
 ✅ Watch de variáveis: FUNCIONAL
-Error: Undefined variable 'var'.
-[Error] Undefined variable 'var'.
+Error: Undefined variable 'variavel'.
+[Error] Undefined variable 'variavel'.
 
 Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.                                        │
 Caso tenha, apenas melhorar codigo do arquivo.

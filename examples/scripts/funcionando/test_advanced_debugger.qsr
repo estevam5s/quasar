@@ -17,8 +17,8 @@ star watches_funcionando = energy
 
 nebula watches_funcionando:
     emit "✅ Watch de variáveis: FUNCIONAL"
-    void var in variaveis_observadas:
-        emit "  👁️  Observando: " + var
+    foreach variavel in variaveis_observadas:
+        emit "  👁️  Observando: " + variavel
 comet:
     emit "❌ Watch de variáveis: ERRO"
 
@@ -36,7 +36,7 @@ comet:
 star step_modes = ["over", "into", "out"]
 star steps_funcionando = 0
 
-void mode in step_modes:
+foreach mode in step_modes:
     star step_ok = energy  # Simular sucesso
     nebula step_ok:
         steps_funcionando = steps_funcionando + 1
@@ -48,7 +48,7 @@ void mode in step_modes:
 star expressoes_teste = ["x + 1", "result.length", "Math.sqrt(16)"]
 star avaliacoes_sucesso = 0
 
-void expr in expressoes_teste:
+foreach expr in expressoes_teste:
     star avaliacao_ok = energy  # Simular sucesso
     nebula avaliacao_ok:
         avaliacoes_sucesso = avaliacoes_sucesso + 1
