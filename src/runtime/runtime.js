@@ -91,6 +91,7 @@ class QuasarClass extends QuasarCallable {
         this.superclass = superclass;
         this.methods = methods;
         this.isAbstract = isAbstract;
+    this.staticFields = new Map(); // campos estáticos
     }
 
     arity() {
@@ -126,6 +127,19 @@ class QuasarClass extends QuasarCallable {
 
     toString() {
         return `<galaxy ${this.name}>`;
+    }
+
+    hasStatic(name) {
+        return this.staticFields.has(name);
+    }
+
+    getStatic(name) {
+        if (this.staticFields.has(name)) return this.staticFields.get(name);
+        return undefined;
+    }
+
+    setStatic(name, value) {
+        this.staticFields.set(name, value);
     }
 }
 

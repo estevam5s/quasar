@@ -68,6 +68,31 @@ class HasFunction extends QuasarCallable {
     toString() { return "<native fn has>"; }
 }
 
+class HasAttrFunction extends QuasarCallable {
+    arity() { return 2; }
+    call(interpreter, args) {
+        const obj = args[0];
+        const name = args[1];
+        if (obj === null || typeof name !== 'string') return false;
+        // Instância de classe Quasar
+        if (obj && obj.fields instanceof Map) {
+            return obj.fields.has(name) || !!obj.klass.findMethod(name);
+        }
+        // Dicionário
+        if (obj instanceof QuasarDict) {
+            return obj.has(name);
+        }
+        // Lista: atributos dinâmicos não suportados
+        if (obj instanceof QuasarList) return false;
+        // Objeto JS simples
+        if (typeof obj === 'object') {
+            return Object.prototype.hasOwnProperty.call(obj, name);
+        }
+        return false;
+    }
+    toString() { return '<native fn hasattr>'; }
+}
+
 class RangeFunction extends QuasarCallable {
     arity() { return 1; }
     
@@ -1438,6 +1463,7 @@ const stdlib = new Map([
     ['length', new LengthFunction()],
     ['type', new TypeFunction()],
     ['has', new HasFunction()],
+    ['hasattr', new HasAttrFunction()],
     ['range', new RangeFunction()],
     ['input', new InputFunction()],
     ['absorb', new AbsorbFunction()],

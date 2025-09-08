@@ -50,6 +50,7 @@ const {
     DatabaseMigrationNode
 } = require('../parser/ast');
 const {
+    QuasarCallable,
     QuasarFunction,
     QuasarClass,
     QuasarInstance,
@@ -93,12 +94,14 @@ class Interpreter {
             }
         } catch (error) {
             if (error instanceof QuasarRuntimeError) {
-                console.error(`Runtime Error: ${error.message}`);
+                const msg = (typeof error.message === 'string') ? error.message : JSON.stringify(error.message);
+                console.error(`Runtime Error: ${msg}`);
                 if (error.token) {
                     console.error(`  at line ${error.token.line}`);
                 }
             } else {
-                console.error(`Error: ${error.message}`);
+                const msg = (typeof error.message === 'string') ? error.message : JSON.stringify(error.message);
+                console.error(`Error: ${msg}`);
             }
             throw error;
         }
@@ -153,8 +156,11 @@ class Interpreter {
 
         const methods = new Map();
         for (const method of node.methods) {
-            const func = new QuasarFunction(method, this.environment, method.name.lexeme === 'init');
-            methods.set(method.name.lexeme, func);
+            // Mapear '__init__' para 'init' como construtor padrão
+            const originalName = method.name.lexeme;
+            const runtimeName = (originalName === '__init__') ? 'init' : originalName;
+            const func = new QuasarFunction(method, this.environment, runtimeName === 'init');
+            methods.set(runtimeName, func);
         }
 
         const klass = new QuasarClass(node.name.lexeme, superclass, methods, node.isAbstract);
@@ -448,8 +454,49 @@ class Interpreter {
                 
                 return object.get(node.property, callerContext);
             }
+            // Built-in list method emulation
+            if (object instanceof QuasarList) {
+                const prop = node.property.lexeme;
+                if (prop === 'append') {
+                    return new (class extends QuasarCallable {
+                        arity() { return 1; }
+                        call(interp, args) { object.elements.push(args[0]); return null; }
+                        toString() { return '<native list.append>'; }
+                    })();
+                }
+            }
+            if (object instanceof QuasarDict) {
+                const prop = node.property.lexeme;
+                if (prop === 'get') {
+                    return new (class extends QuasarCallable {
+                        arity() { return 1; }
+                        call(interp, args) { return object.get(args[0]); }
+                        toString() { return '<native dict.get>'; }
+                    })();
+                }
+                if (prop === 'set') {
+                    return new (class extends QuasarCallable {
+                        arity() { return 2; }
+                        call(interp, args) { object.set(args[0], args[1]); return null; }
+                        toString() { return '<native dict.set>'; }
+                    })();
+                }
+            }
             if (object instanceof QuasarModule) {
                 return object.get(node.property);
+            }
+            if (object instanceof QuasarClass) {
+                const propName = node.property.lexeme;
+                if (object.hasStatic(propName)) {
+                    return object.getStatic(propName);
+                }
+            }
+            // Fallback: permitir acesso a propriedades de objetos JS simples
+            if (object && typeof object === 'object') {
+                const propName = node.property.lexeme;
+                if (propName in object) {
+                    return object[propName];
+                }
             }
             throw new QuasarRuntimeError("Only galaxy instances and modules have properties", node.property);
         }
@@ -477,6 +524,9 @@ class Interpreter {
                 // obj.prop = value
                 if (object instanceof QuasarInstance) {
                     object.set(node.name.property, value);
+                } else if (object instanceof QuasarClass) {
+                    const propName = node.name.property.lexeme;
+                    object.setStatic(propName, value);
                 } else {
                     throw new QuasarRuntimeError("Only galaxy instances have properties");
                 }
@@ -553,7 +603,6 @@ class Interpreter {
 
     visitForEachStatementNode(node) {
         const iterable = this.evaluate(node.iterable);
-        
         if (iterable instanceof QuasarList) {
             for (let i = 0; i < iterable.elements.length; i++) {
                 this.environment.define(node.variable.lexeme, iterable.elements[i]);
@@ -579,9 +628,8 @@ class Interpreter {
                 }
             }
         } else {
-            throw new QuasarRuntimeError(node.variable, "Can only iterate over lists and dictionaries.");
+            throw new QuasarRuntimeError("Can only iterate over lists and dictionaries.", node.variable);
         }
-        
         return null;
     }
 
@@ -614,7 +662,7 @@ class Interpreter {
             return container.includes(element);
         }
         
-        throw new QuasarRuntimeError(node.container, "Can only use 'in' with lists, dictionaries, or strings.");
+    throw new QuasarRuntimeError("Can only use 'in' with lists, dictionaries, or strings.", node.container);
     }
 
     visitSuperExpressionNode(node) {
@@ -624,17 +672,16 @@ class Interpreter {
             if (!superclass || !superclass.findMethod) {
                 throw new QuasarRuntimeError(node, "Super can only be used in a class with a superclass.");
             }
-            
-            const method = superclass.findMethod(node.method.lexeme);
+            const targetName = node.method.lexeme === '__init__' ? 'init' : node.method.lexeme;
+            const method = superclass.findMethod(targetName);
             if (!method) {
                 throw new QuasarRuntimeError(node.method, `Undefined super method '${node.method.lexeme}'.`);
             }
-            
             // Bind the method to current instance
             const instance = this.environment.get('self');
             return method.bind(instance);
         } catch (error) {
-            throw new QuasarRuntimeError(node, "Super functionality requires proper class inheritance setup.");
+            throw new QuasarRuntimeError("Super functionality requires proper class inheritance setup.", node);
         }
     }
 
