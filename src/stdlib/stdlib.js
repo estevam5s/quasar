@@ -1562,4 +1562,76 @@ const stdlib = new Map([
     ['import', new ImportModuleFunction()]
 ]);
 
+// ===== Functional Programming Extensions =====
+class FPBase extends QuasarCallable {}
+
+class MapFunctionFP extends FPBase { arity(){return 2;} call(interp,args){const lst=args[0];const fn=args[1];if(!(lst instanceof QuasarList)) throw new Error('map expects list'); if(!fn||typeof fn.call!=='function') throw new Error('map expects function'); const out=[]; for(let i=0;i<lst.elements.length;i++){ out.push(fn.call(interp,[lst.elements[i]])); } return new QuasarList(out);} toString(){return '<native fn map>';}}
+class FilterFunctionFP extends FPBase { arity(){return 2;} call(interp,args){const lst=args[0];const fn=args[1];if(!(lst instanceof QuasarList)) throw new Error('filter expects list'); if(!fn||typeof fn.call!=='function') throw new Error('filter expects function'); const out=[]; for(let i=0;i<lst.elements.length;i++){ if(interp.isTruthy(fn.call(interp,[lst.elements[i]]))) out.push(lst.elements[i]); } return new QuasarList(out);} toString(){return '<native fn filter>';}}
+class ReduceFunctionFP extends FPBase { arity(){return 3;} call(interp,args){const lst=args[0];const fn=args[1];let acc=args[2];if(!(lst instanceof QuasarList)) throw new Error('reduce expects list'); if(!fn||typeof fn.call!=='function') throw new Error('reduce expects function'); for(let i=0;i<lst.elements.length;i++){ acc=fn.call(interp,[acc,lst.elements[i]]);} return acc;} toString(){return '<native fn reduce>';}}
+class PipeFunctionFP extends FPBase { arity(){return -1;} call(interp,args){const fns=args; fns.forEach(f=>{if(!f||typeof f.call!=='function') throw new Error('pipe expects functions');}); return new (class extends FPBase{arity(){return 1;} call(ip,a){let v=a[0]; for(const f of fns){ v=f.call(ip,[v]); } return v;} toString(){return '<pipe fn>';}})(); } toString(){return '<native fn pipe>';}}
+class ComposeFunctionFP extends FPBase { arity(){return -1;} call(interp,args){const fns=args; fns.forEach(f=>{if(!f||typeof f.call!=='function') throw new Error('compose expects functions');}); return new (class extends FPBase{arity(){return 1;} call(ip,a){let v=a[0]; for(let i=fns.length-1;i>=0;i--){ v=fns[i].call(ip,[v]); } return v;} toString(){return '<compose fn>';}})(); } toString(){return '<native fn compose>';}}
+class CurryFunctionFP extends FPBase { arity(){return 1;} call(interp,args){const fn=args[0]; if(!fn||typeof fn.call!=='function') throw new Error('curry expects function'); const target=fn.arity()===-1?(fn.declaration?.params?.length||1):fn.arity(); const build=(col)=> new (class extends FPBase{arity(){return 1;} call(ip,a){const all=[...col,...a]; if(all.length>=target){ return fn.call(ip,all);} return build(all);} toString(){return '<curried fn>';}})(); return build([]);} toString(){return '<native fn curry>';}}
+class PartialFunctionFP extends FPBase { arity(){return -1;} call(interp,args){if(args.length===0) throw new Error('partial expects function'); const fn=args[0]; const preset=args.slice(1); if(!fn||typeof fn.call!=='function') throw new Error('partial expects function'); return new (class extends FPBase{arity(){return -1;} call(ip,a){ return fn.call(ip,[...preset,...a]); } toString(){return '<partial fn>';}})(); } toString(){return '<native fn partial>';}}
+class LazyFunctionFP extends FPBase { arity(){return 1;} call(interp,args){const fn=args[0]; if(!fn||typeof fn.call!=='function') throw new Error('lazy expects function'); let done=false; let cache=null; return { force(){ if(!done){ cache=fn.call(interp,[]); done=true;} return cache;}, toString(){return '<lazy>';}};} toString(){return '<native fn lazy>';}}
+class MemoizeFunctionFP extends FPBase { arity(){return 1;} call(interp,args){const fn=args[0]; if(!fn||typeof fn.call!=='function') throw new Error('memoize expects function'); const store=new Map(); return new (class extends FPBase{arity(){return fn.arity();} call(ip,a){const k=JSON.stringify(a); if(store.has(k)) return store.get(k); const r=fn.call(ip,a); store.set(k,r); return r;} toString(){return '<memoized fn>';}})(); } toString(){return '<native fn memoize>';}}
+class ImmutableFunctionFP extends FPBase { 
+    arity(){return 1;}
+    call(ip,args){
+        const v=args[0];
+        let list;
+        if(v instanceof QuasarList) list=new QuasarList([...v.elements]);
+        else if(Array.isArray(v)) list=new QuasarList([...v]);
+        else list=new QuasarList([]);
+        // Wrapper que expõe .value (lista interna imutável) e operações que retornam novos wrappers
+                const wrap=(ql)=>({
+                    value: ql,
+                    map: {
+                        arity(){return 1;},
+                        call(innerIp,args){ const fn=args[0]; if(!fn||typeof fn.call!=='function') throw new Error('immutable.map expects function'); const out=[]; for(const el of ql.elements){ out.push(fn.call(innerIp,[el])); } return wrap(new QuasarList(out)); },
+                        toString(){return '<immutable.map>'}
+                    },
+                    filter: {
+                        arity(){return 1;},
+                        call(innerIp,args){ const fn=args[0]; if(!fn||typeof fn.call!=='function') throw new Error('immutable.filter expects function'); const out=[]; for(const el of ql.elements){ if(innerIp.isTruthy(fn.call(innerIp,[el]))) out.push(el); } return wrap(new QuasarList(out)); },
+                        toString(){return '<immutable.filter>'}
+                    },
+                    toString(){return 'Immutable'+ql.toString();}
+                });
+        return wrap(list);
+    }
+    toString(){return '<native fn immutable>';} 
+}
+class ImmutableMapFunctionFP extends FPBase { 
+    arity(){return -1;}
+    call(ip,args){ 
+        if(args.length%2!==0) throw new Error('immutable_map expects key/value pairs'); 
+        const pairs=[]; 
+        for(let i=0;i<args.length;i+=2){ pairs.push({key:args[i], value:args[i+1]}); } 
+        const dict=new QuasarDict(pairs);
+        const wrapper={
+            _dict: dict,
+            toObject(){ return dict.toObject(); },
+            get(key){ return dict.get(key); },
+            has(key){ return dict.has(key); },
+            toString(){ return 'ImmutableMap'+dict.toString(); }
+        };
+        return wrapper;
+    }
+    toString(){return '<native fn immutable_map>';}
+}
+class MaybeFunctionFP extends FPBase { arity(){return 1;} call(ip,args){ const value=args[0]; const isNothing=(value===null||value===undefined||value==='space'); const self={ _value:value,_nothing:isNothing,map(f){ if(self._nothing) return self; const nv=f.call? f.call(ip,[self._value]):f(self._value); return stdlib.get('maybe').call(ip,[nv]);}, getOrElse(d){return self._nothing? d : self._value;}, toString(){return self._nothing?'Maybe(Nothing)':'Maybe('+self._value+')';}}; return self;} toString(){return '<native fn maybe>';}}
+
+stdlib.set('map', new MapFunctionFP());
+stdlib.set('filter', new FilterFunctionFP());
+stdlib.set('reduce', new ReduceFunctionFP());
+stdlib.set('pipe', new PipeFunctionFP());
+stdlib.set('compose', new ComposeFunctionFP());
+stdlib.set('curry', new CurryFunctionFP());
+stdlib.set('partial', new PartialFunctionFP());
+stdlib.set('lazy', new LazyFunctionFP());
+stdlib.set('memoize', new MemoizeFunctionFP());
+stdlib.set('immutable', new ImmutableFunctionFP());
+stdlib.set('immutable_map', new ImmutableMapFunctionFP());
+stdlib.set('maybe', new MaybeFunctionFP());
+
 module.exports = stdlib;

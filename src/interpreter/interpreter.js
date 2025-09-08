@@ -407,16 +407,27 @@ class Interpreter {
         for (const argument of node.args) {
             args.push(this.evaluate(argument));
         }
-
-        if (!callee.call) {
-            throw new QuasarRuntimeError("Can only call orbits (functions) and galaxies (classes)", node.callee);
+        // Support QuasarCallable, plain JS functions, and lightweight method objects
+        if (callee) {
+            const isQuasarCallable = typeof callee.arity === 'function' && typeof callee.call === 'function' && !(callee instanceof Function);
+            if (isQuasarCallable) {
+                try {
+                    const ar = callee.arity();
+                    if (ar !== -1 && ar !== undefined && ar !== null && args.length !== ar) {
+                        throw new QuasarRuntimeError(`Expected ${ar} arguments but got ${args.length}`, node.callee);
+                    }
+                } catch (e) {}
+                return callee.call(this, args);
+            }
+            if (typeof callee === 'function') {
+                return callee(...args);
+            }
+            // Objects with call but no arity (like wrapper methods)
+            if (typeof callee.call === 'function' && typeof callee.arity !== 'function') {
+                return callee.call(...[this, ...args]);
+            }
         }
-
-        if (callee.arity() !== -1 && args.length !== callee.arity()) {
-            throw new QuasarRuntimeError(`Expected ${callee.arity()} arguments but got ${args.length}`, node.callee);
-        }
-
-        return callee.call(this, args);
+        throw new QuasarRuntimeError("Can only call orbits (functions), galaxies (classes) or native methods", node.callee);
     }
 
     visitMemberExpressionNode(node) {

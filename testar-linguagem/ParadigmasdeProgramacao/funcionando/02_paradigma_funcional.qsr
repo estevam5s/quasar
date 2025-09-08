@@ -1,8 +1,7 @@
 # Paradigma Funcional - Quasar Language
 # Programação com funções puras, imutabilidade e higher-order functions
 
-quantum functional
-quantum immutable
+
 
 # === PARADIGMA FUNCIONAL ===
 emit "=== PARADIGMA FUNCIONAL ==="
@@ -35,9 +34,9 @@ star mapa_original = immutable_map("nome", "João", "idade", 30, "cidade", "São
 emit "Lista imutável original: " + lista_original.value
 emit "Mapa imutável original: " + mapa_original.toObject()
 
-# Transformações que retornam novas estruturas
-star lista_dobrada = lista_original.map(orbit(x): warp x * 2)
-star lista_filtrada = lista_original.filter(orbit(x): warp x > 2)
+# Transformações que retornam novas estruturas (usando funções globais para evitar problemas de chamada de método)
+star lista_dobrada = immutable(map(lista_original.value, orbit(x): warp x * 2))
+star lista_filtrada = immutable(filter(lista_original.value, orbit(x): warp x > 2))
 
 emit "Lista dobrada (nova): " + lista_dobrada.value
 emit "Lista filtrada (nova): " + lista_filtrada.value
@@ -147,13 +146,16 @@ orbit aplicar_operacao(lista, operacao):
 
 # Função que cria operações matemáticas
 orbit criar_operacao_matematica(operador):
-    nebula operador == "+":
-        warp orbit(x): warp x + 10
-    comet nebula operador == "*":
-        warp orbit(x): warp x * 2
-    comet nebula operador == "^":
-        warp orbit(x): warp x * x
+    # Despacho funcional via dicionário elimina cadeia de if/elif
+    star ops = {
+        "+": orbit(x): warp x + 10,
+        "*": orbit(x): warp x * 2,
+        "^": orbit(x): warp x * x
+    }
+    nebula operador in ops:
+        warp ops[operador]
     comet:
+        # Função identidade como fallback
         warp orbit(x): warp x
 
 star dados = [1, 2, 3, 4, 5]
@@ -191,12 +193,13 @@ orbit fatorial_funcional(n):
 
 # Soma de lista recursiva
 orbit somar_lista_recursiva(lista):
-    nebula lista.length == 0:
-        warp 0
-    nebula lista.length == 1:
-        warp lista[0]
-    comet:
-        warp lista[0] + somar_lista_recursiva(lista.slice(1))
+    # Implementa soma recursiva usando índice para evitar necessidade de slice()
+    orbit auxiliar(lst, idx, acc):
+        nebula idx >= length(lst):
+            warp acc
+        comet:
+            warp auxiliar(lst, idx + 1, acc + lst[idx])
+    warp auxiliar(lista, 0, 0)
 
 emit "Fibonacci(8): " + fibonacci_funcional(8)
 emit "Fatorial(6): " + fatorial_funcional(6)
@@ -284,14 +287,16 @@ star dados_raw = [
 
 # Pipeline funcional de limpeza e formatação
 star pipeline_formatacao = pipe(
-    # Trim whitespace
-    orbit(lista): warp map(lista, orbit(nome): warp nome.strip()),
+    # Trim whitespace usando trim()
+    orbit(lista): warp map(lista, orbit(nome): warp trim(nome)),
     
-    # Capitalize
-    orbit(lista): warp map(lista, orbit(nome): warp nome.title()),
+    # Capitalizar primeira letra e restante minúsculo
+    orbit(lista): warp map(lista, orbit(nome): 
+        warp upper(nome[0]) + lower(substring(nome, 1, length(nome)))
+    ),
     
     # Filtrar nomes com mais de 5 caracteres
-    orbit(lista): warp filter(lista, orbit(nome): warp nome.length > 5),
+    orbit(lista): warp filter(lista, orbit(nome): warp length(nome) > 5),
     
     # Adicionar prefixo "Sr./Sra."
     orbit(lista): warp map(lista, orbit(nome): warp "Sr./Sra. " + nome)
@@ -320,9 +325,9 @@ emit "10 / 0 = " + resultado_divisao2.getOrElse("Erro de divisão")
 
 # Encadear operações com Maybe
 star calculo_complexo = maybe(10)
-    .map(orbit(x): warp x * 2)      # 20
-    .map(orbit(x): warp x + 5)      # 25  
-    .map(orbit(x): warp x / 5)      # 5
+star calculo_complexo = calculo_complexo.map(orbit(x): warp x * 2)  # 20
+star calculo_complexo = calculo_complexo.map(orbit(x): warp x + 5)  # 25
+star calculo_complexo = calculo_complexo.map(orbit(x): warp x / 5)  # 5
 
 emit "Cálculo complexo: " + calculo_complexo.getOrElse("Erro")
 

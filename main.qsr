@@ -1,7 +1,7 @@
 Esta dando erro ao executar o codigo do arquivo abaixo:
 
-node index.js testar-linguagem/ParadigmasdeProgramacao/error/03_paradigma_orientado_objetos.qsr
-[Error] Expected parameter name. Got: SELF "self"
+node index.js testar-linguagem/ParadigmasdeProgramacao/error/02_paradigma_funcional.qsr
+[Error] Unexpected token: 'orbit' at line 39
 
 Melhore o codigo do arquivo acima, caso nao tenha na linguagem, deve implementar de forma avancada.
 Caso tenha, apenas melhorar codigo do arquivo.

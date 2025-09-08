@@ -275,8 +275,8 @@ class Parser {
         
         let elseBranch = null;
         if (this.match(TokenType.COMET)) {
-            if (this.check(TokenType.NEBULA)) {
-                // elif -> else if
+            if (this.match(TokenType.NEBULA)) {
+                // else if chain
                 elseBranch = this.ifStatement();
             } else {
                 this.consume(TokenType.COLON, "Expected ':' after else");
@@ -746,6 +746,8 @@ class Parser {
         let expr = this.primary();
         
         while (true) {
+            // Permitir quebra de linha antes de continuacao da chamada
+            this.skipNewlines();
             if (this.match(TokenType.LEFT_PAREN)) {
                 expr = this.finishCall(expr);
             } else if (this.match(TokenType.DOT)) {
@@ -765,13 +767,21 @@ class Parser {
 
     finishCall(callee) {
         const args = [];
-        
+        // Permitir quebras de linha entre argumentos
+    this.skipNewlines();
+    while (this.match(TokenType.INDENT, TokenType.DEDENT)) { this.skipNewlines(); }
         if (!this.check(TokenType.RIGHT_PAREN)) {
             do {
+                this.skipNewlines();
+        while (this.match(TokenType.INDENT, TokenType.DEDENT)) { this.skipNewlines(); }
                 args.push(this.expression());
-            } while (this.match(TokenType.COMMA));
+                this.skipNewlines();
+        while (this.match(TokenType.INDENT, TokenType.DEDENT)) { this.skipNewlines(); }
+            } while (this.match(TokenType.COMMA) && (this.skipNewlines(), true));
         }
-        
+    // Ignorar indent/dedent residuais antes de fechar
+    this.skipNewlines();
+    while (this.match(TokenType.INDENT, TokenType.DEDENT, TokenType.NEWLINE)) { this.skipNewlines(); }
         this.consume(TokenType.RIGHT_PAREN, "Expected ')' after arguments");
         
         return new CallExpressionNode(callee, args);
@@ -788,6 +798,11 @@ class Parser {
         
         if (this.match(TokenType.SELF)) {
             return new IdentifierNode(this.previous());
+        }
+
+        // Função anônima estilo: orbit(x, y): warp x + y
+        if (this.match(TokenType.ORBIT)) {
+            return this.anonymousFunction();
         }
         
         if (this.match(TokenType.SUPER)) {
@@ -1069,6 +1084,49 @@ class Parser {
         this.consume(TokenType.LAMBDA, "Expected '=>' in lambda expression");
         const body = this.expression();
         return new LambdaExpressionNode(params, body);
+    }
+
+    anonymousFunction() {
+        const { BlockStatementNode, ReturnStatementNode } = require('./ast');
+        this.consume(TokenType.LEFT_PAREN, "Expected '(' after 'orbit' in anonymous function");
+        const params = [];
+        if (!this.check(TokenType.RIGHT_PAREN)) {
+            do {
+                if (this.check(TokenType.SELF)) params.push(this.advance());
+                else params.push(this.consume(TokenType.IDENTIFIER, "Expected parameter name"));
+            } while (this.match(TokenType.COMMA));
+        }
+        this.consume(TokenType.RIGHT_PAREN, "Expected ')' after parameters");
+        this.consume(TokenType.COLON, "Expected ':' after anonymous function signature");
+        // Formas suportadas:
+        // orbit(x): warp x * 2
+        // orbit(x): expressao
+        // orbit(x): \n  <bloco indentado>
+        if (this.match(TokenType.NEWLINE)) {
+            // Verificar se é linha única indentada com 'warp <expr>,'
+            if (this.match(TokenType.INDENT)) {
+                if (this.match(TokenType.WARP)) {
+                    // Parse expressão até encontrar COMMA ou NEWLINE mantendo COMMA não consumida
+                    const expr = this.expression();
+                    const { BlockStatementNode, ReturnStatementNode } = require('./ast');
+                    const bodyBlock = new BlockStatementNode([ new ReturnStatementNode(expr) ]);
+                    return new LambdaExpressionNode(params, bodyBlock);
+                } else {
+                    // Recuar um passo para permitir block()
+                    this.current--; // voltar do token após INDENT
+                }
+            }
+            // Bloco indentado padrão
+            const bodyBlock = this.block();
+            return new LambdaExpressionNode(params, bodyBlock);
+        }
+        if (this.match(TokenType.WARP)) {
+            const expr = this.expression();
+            const bodyBlock = new BlockStatementNode([ new ReturnStatementNode(expr) ]);
+            return new LambdaExpressionNode(params, bodyBlock);
+        }
+        const expr = this.expression();
+        return new LambdaExpressionNode(params, expr);
     }
 
     synchronize() {
