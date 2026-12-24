@@ -1,0 +1,37 @@
+emit "🌌 TESTE SIMPLES DA LINGUAGEM QUASAR"
+
+emit "Teste 1: Hello World"
+emit "Olá, Mundo!"
+
+emit "Teste 2: Variáveis"
+star nome = "Quasar"
+star versao = "2.0"
+emit "Nome: " + nome
+emit "Versão: " + versao
+
+emit "Teste 3: Números"
+star x = 10
+star y = 5
+emit "x = " + str(x)
+emit "y = " + str(y)
+emit "x + y = " + str(x + y)
+
+emit "Teste 4: Condicionais"
+nebula x > y:
+    emit "x é maior que y"
+comet:
+    emit "x não é maior que y"
+
+emit "Teste 5: Lista"
+star frutas = ["maçã", "banana", "laranja"]
+emit "Primeira fruta: " + frutas[0]
+emit "Número de frutas: " + str(length(frutas))
+
+emit "Teste 6: Função simples"
+orbit dobrar(numero):
+    return numero * 2
+
+star resultado = dobrar(21)
+emit "Dobro de 21: " + str(resultado)
+
+emit "✅ Teste simples concluído!"

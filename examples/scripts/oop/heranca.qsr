@@ -1,0 +1,134 @@
+# 🌌 Teste: Herança
+# Testando herança entre classes (sem super por limitações atuais)
+
+emit "=== HERANÇA ==="
+
+# Classe base
+galaxy Veiculo:
+    orbit init(marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidade = 0
+        self.ligado = matter
+    
+    orbit ligar():
+        self.ligado = energy
+        emit self.marca + " " + self.modelo + " ligado!"
+    
+    orbit desligar():
+        self.ligado = matter
+        self.velocidade = 0
+        emit self.marca + " " + self.modelo + " desligado!"
+    
+    orbit acelerar(incremento):
+        nebula self.ligado:
+            self.velocidade = self.velocidade + incremento
+            emit "Acelerando... Velocidade: " + str(self.velocidade) + " km/h"
+        comet:
+            emit "Precisa ligar o veículo primeiro!"
+    
+    orbit info():
+        emit "Veículo: " + self.marca + " " + self.modelo
+        emit "Velocidade: " + str(self.velocidade) + " km/h"
+        emit "Ligado: " + str(self.ligado)
+
+# Classe derivada - Carro
+galaxy Carro(Veiculo):
+    orbit init(marca, modelo, portas):
+        # Sem super, repetimos a inicialização
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidade = 0
+        self.ligado = matter
+        # Propriedade específica do carro
+        self.portas = portas
+        self.combustivel = 100
+    
+    orbit info():
+        # Sobrescrevendo método da classe base
+        emit "=== CARRO ==="
+        emit "Marca: " + self.marca
+        emit "Modelo: " + self.modelo
+        emit "Portas: " + str(self.portas)
+        emit "Combustível: " + str(self.combustivel) + "%"
+        emit "Velocidade: " + str(self.velocidade) + " km/h"
+        emit "Ligado: " + str(self.ligado)
+    
+    orbit abastecer():
+        self.combustivel = 100
+        emit "Tanque cheio!"
+    
+    orbit acelerar(incremento):
+        # Sobrescrevendo método com lógica específica
+        nebula self.ligado and self.combustivel > 0:
+            self.velocidade = self.velocidade + incremento
+            self.combustivel = self.combustivel - 1
+            emit "Acelerando carro... Velocidade: " + str(self.velocidade) + " km/h"
+            emit "Combustível restante: " + str(self.combustivel) + "%"
+        comet:
+            nebula not self.ligado:
+                emit "Precisa ligar o carro primeiro!"
+            comet:
+                emit "Sem combustível!"
+
+# Classe derivada - Moto
+galaxy Moto(Veiculo):
+    orbit init(marca, modelo, cilindradas):
+        # Sem super, repetimos a inicialização
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidade = 0
+        self.ligado = matter
+        # Propriedade específica da moto
+        self.cilindradas = cilindradas
+    
+    orbit info():
+        # Sobrescrevendo método da classe base
+        emit "=== MOTO ==="
+        emit "Marca: " + self.marca
+        emit "Modelo: " + self.modelo
+        emit "Cilindradas: " + str(self.cilindradas) + "cc"
+        emit "Velocidade: " + str(self.velocidade) + " km/h"
+        emit "Ligado: " + str(self.ligado)
+    
+    orbit empinar():
+        nebula self.ligado and self.velocidade > 20:
+            emit "Empinando a moto! 🏍️"
+        comet:
+            emit "Precisa estar ligada e com velocidade > 20 km/h"
+
+# Testando herança
+emit "--- Testando Herança ---"
+
+# Criando instâncias das classes derivadas
+star carro = Carro("Toyota", "Corolla", 4)
+star moto = Moto("Honda", "CB600", 600)
+
+# Testando métodos herdados e sobrescritos
+carro.info()
+carro.ligar()
+carro.acelerar(30)
+carro.acelerar(20)
+carro.info()
+
+emit ""
+
+moto.info()
+moto.ligar()
+moto.acelerar(25)
+moto.empinar()
+moto.info()
+
+# Testando polimorfismo básico
+emit "--- Testando Polimorfismo ---"
+star veiculos = [carro, moto]
+
+# Não há foreach ainda, usando índices
+emit "Informações de todos os veículos:"
+star i = 0
+void i < length(veiculos):
+    veiculos[i].info()
+    emit "---"
+    i = i + 1
+
+emit "✅ Herança testada!"

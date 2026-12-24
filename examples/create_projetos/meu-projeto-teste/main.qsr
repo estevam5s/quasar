@@ -1,0 +1,13 @@
+# 🌟 meu-projeto-teste
+# Projeto de teste gerado automaticamente
+# Autor: Desenvolvedor Teste
+
+emit "🚀 Iniciando meu-projeto-teste..."
+emit ""
+
+# Seu código Quasar aqui
+star mensagem = "Olá, mundo Quasar!"
+emit mensagem
+
+emit ""
+emit "✅ meu-projeto-teste executado com sucesso!"

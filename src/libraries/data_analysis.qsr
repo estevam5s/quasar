@@ -1,0 +1,388 @@
+# 📊 BIBLIOTECA DE ANÁLISE DE DADOS
+# Ferramentas estatísticas, visualização e processamento de dados
+
+galaxy DataAnalysis:
+    # === ESTATÍSTICA DESCRITIVA ===
+    orbit media(dados):
+        star soma = 0
+        star i = 0
+        void i < length(dados):
+            soma = soma + dados[i]
+            i = i + 1
+        return soma / length(dados)
+    
+    orbit mediana(dados):
+        star dados_ordenados = self.ordenar(dados)
+        star n = length(dados_ordenados)
+        
+        nebula n % 2 == 1:
+            return dados_ordenados[n / 2]
+        comet:
+            star meio1 = dados_ordenados[(n / 2) - 1]
+            star meio2 = dados_ordenados[n / 2]
+            return (meio1 + meio2) / 2
+    
+    orbit moda(dados):
+        star frequencias = {}
+        star i = 0
+        
+        # Contar frequências
+        void i < length(dados):
+            star valor = str(dados[i])
+            nebula has(frequencias, valor):
+                frequencias[valor] = frequencias[valor] + 1
+            comet:
+                frequencias[valor] = 1
+            i = i + 1
+        
+        # Encontrar maior frequência
+        star max_freq = 0
+        star moda_valor = space
+        
+        # Iterar sobre frequências (simulação)
+        star j = 0
+        void j < length(dados):
+            star valor = str(dados[j])
+            nebula frequencias[valor] > max_freq:
+                max_freq = frequencias[valor]
+                moda_valor = dados[j]
+            j = j + 1
+        
+        return {"valor": moda_valor, "frequencia": max_freq}
+    
+    orbit variancia(dados):
+        star media_valor = self.media(dados)
+        star soma_diferencas = 0
+        
+        star i = 0
+        void i < length(dados):
+            star diferenca = dados[i] - media_valor
+            soma_diferencas = soma_diferencas + (diferenca * diferenca)
+            i = i + 1
+        
+        return soma_diferencas / length(dados)
+    
+    orbit desvio_padrao(dados):
+        return sqrt(self.variancia(dados))
+    
+    orbit coeficiente_variacao(dados):
+        star media_valor = self.media(dados)
+        star desvio = self.desvio_padrao(dados)
+        return (desvio / media_valor) * 100
+    
+    orbit quartis(dados):
+        star dados_ordenados = self.ordenar(dados)
+        star n = length(dados_ordenados)
+        
+        star q1_pos = n * 0.25
+        star q2_pos = n * 0.5
+        star q3_pos = n * 0.75
+        
+        return {
+            "Q1": dados_ordenados[int(q1_pos)],
+            "Q2": dados_ordenados[int(q2_pos)],
+            "Q3": dados_ordenados[int(q3_pos)]
+        }
+    
+    orbit amplitude(dados):
+        star min_val = dados[0]
+        star max_val = dados[0]
+        
+        star i = 1
+        void i < length(dados):
+            nebula dados[i] < min_val:
+                min_val = dados[i]
+            nebula dados[i] > max_val:
+                max_val = dados[i]
+            i = i + 1
+        
+        return {"min": min_val, "max": max_val, "amplitude": max_val - min_val}
+    
+    # === CORRELAÇÃO E REGRESSÃO ===
+    orbit correlacao_pearson(x, y):
+        nebula length(x) != length(y):
+            return {"erro": "Arrays devem ter o mesmo tamanho"}
+        
+        star n = length(x)
+        star media_x = self.media(x)
+        star media_y = self.media(y)
+        
+        star numerador = 0
+        star soma_x2 = 0
+        star soma_y2 = 0
+        
+        star i = 0
+        void i < n:
+            star dx = x[i] - media_x
+            star dy = y[i] - media_y
+            
+            numerador = numerador + (dx * dy)
+            soma_x2 = soma_x2 + (dx * dx)
+            soma_y2 = soma_y2 + (dy * dy)
+            i = i + 1
+        
+        star denominador = sqrt(soma_x2 * soma_y2)
+        nebula denominador == 0:
+            return {"correlacao": 0, "interpretacao": "Sem correlação"}
+        
+        star r = numerador / denominador
+        
+        star interpretacao = ""
+        nebula abs(r) < 0.1:
+            interpretacao = "Correlação muito fraca"
+        nebula abs(r) < 0.3:
+            interpretacao = "Correlação fraca"
+        nebula abs(r) < 0.7:
+            interpretacao = "Correlação moderada"
+        nebula abs(r) < 0.9:
+            interpretacao = "Correlação forte"
+        comet:
+            interpretacao = "Correlação muito forte"
+        
+        return {"correlacao": r, "interpretacao": interpretacao}
+    
+    orbit regressao_linear(x, y):
+        star n = length(x)
+        star soma_x = 0
+        star soma_y = 0
+        star soma_xy = 0
+        star soma_x2 = 0
+        
+        star i = 0
+        void i < n:
+            soma_x = soma_x + x[i]
+            soma_y = soma_y + y[i]
+            soma_xy = soma_xy + (x[i] * y[i])
+            soma_x2 = soma_x2 + (x[i] * x[i])
+            i = i + 1
+        
+        # Calcular coeficientes: y = a + bx
+        star b = (n * soma_xy - soma_x * soma_y) / (n * soma_x2 - soma_x * soma_x)
+        star a = (soma_y - b * soma_x) / n
+        
+        # Calcular R²
+        star media_y = soma_y / n
+        star ss_tot = 0
+        star ss_res = 0
+        
+        star j = 0
+        void j < n:
+            star y_pred = a + b * x[j]
+            ss_tot = ss_tot + ((y[j] - media_y) * (y[j] - media_y))
+            ss_res = ss_res + ((y[j] - y_pred) * (y[j] - y_pred))
+            j = j + 1
+        
+        star r2 = 1 - (ss_res / ss_tot)
+        
+        return {
+            "a": a,
+            "b": b, 
+            "equacao": "y = " + str(a) + " + " + str(b) + "x",
+            "r_quadrado": r2
+        }
+    
+    # === ANÁLISE DE SÉRIES TEMPORAIS ===
+    orbit media_movel(dados, janela):
+        star medias = []
+        star i = 0
+        void i <= length(dados) - janela:
+            star soma = 0
+            star j = 0
+            void j < janela:
+                soma = soma + dados[i + j]
+                j = j + 1
+            medias = append(medias, soma / janela)
+            i = i + 1
+        return medias
+    
+    orbit tendencia_linear(dados):
+        star n = length(dados)
+        star x = []
+        star i = 0
+        void i < n:
+            x = append(x, i + 1)
+            i = i + 1
+        
+        return self.regressao_linear(x, dados)
+    
+    orbit sazonalidade(dados, periodo):
+        star n = length(dados)
+        star padroes = {}
+        
+        star i = 0
+        void i < n:
+            star pos_sazonal = (i % periodo) + 1
+            star chave = str(pos_sazonal)
+            
+            nebula has(padroes, chave):
+                padroes[chave] = append(padroes[chave], dados[i])
+            comet:
+                padroes[chave] = [dados[i]]
+            i = i + 1
+        
+        star medias_sazonais = {}
+        star j = 1
+        void j <= periodo:
+            star chave = str(j)
+            nebula has(padroes, chave):
+                medias_sazonais[chave] = self.media(padroes[chave])
+            j = j + 1
+        
+        return medias_sazonais
+    
+    # === TESTES ESTATÍSTICOS ===
+    orbit teste_normalidade(dados):
+        # Teste de normalidade simplificado baseado em assimetria e curtose
+        star n = length(dados)
+        star media_val = self.media(dados)
+        star desvio = self.desvio_padrao(dados)
+        
+        star assimetria = 0
+        star curtose = 0
+        
+        star i = 0
+        void i < n:
+            star z = (dados[i] - media_val) / desvio
+            assimetria = assimetria + (z * z * z)
+            curtose = curtose + (z * z * z * z)
+            i = i + 1
+        
+        assimetria = assimetria / n
+        curtose = (curtose / n) - 3  # Excesso de curtose
+        
+        star normal = abs(assimetria) < 1 and abs(curtose) < 1
+        
+        return {
+            "normal": normal,
+            "assimetria": assimetria,
+            "curtose": curtose,
+            "interpretacao": normal ? "Distribuição aproximadamente normal" : "Distribuição não normal"
+        }
+    
+    orbit outliers_iqr(dados):
+        star quartis_dados = self.quartis(dados)
+        star q1 = quartis_dados["Q1"]
+        star q3 = quartis_dados["Q3"]
+        star iqr = q3 - q1
+        
+        star limite_inferior = q1 - 1.5 * iqr
+        star limite_superior = q3 + 1.5 * iqr
+        
+        star outliers = []
+        star dados_limpos = []
+        
+        star i = 0
+        void i < length(dados):
+            nebula dados[i] < limite_inferior or dados[i] > limite_superior:
+                outliers = append(outliers, dados[i])
+            comet:
+                dados_limpos = append(dados_limpos, dados[i])
+            i = i + 1
+        
+        return {
+            "outliers": outliers,
+            "dados_limpos": dados_limpos,
+            "limite_inferior": limite_inferior,
+            "limite_superior": limite_superior
+        }
+    
+    # === FUNÇÕES AUXILIARES ===
+    orbit ordenar(dados):
+        # Implementação simples do bubble sort
+        star array = []
+        star i = 0
+        void i < length(dados):
+            array = append(array, dados[i])
+            i = i + 1
+        
+        star n = length(array)
+        star j = 0
+        void j < n - 1:
+            star k = 0
+            void k < n - j - 1:
+                nebula array[k] > array[k + 1]:
+                    star temp = array[k]
+                    array[k] = array[k + 1]
+                    array[k + 1] = temp
+                k = k + 1
+            j = j + 1
+        
+        return array
+    
+    orbit gerar_relatorio_completo(dados, nome_dataset):
+        emit "📊 RELATÓRIO DE ANÁLISE DE DADOS: " + nome_dataset
+        emit "=" * 50
+        
+        star n = length(dados)
+        star media_val = self.media(dados)
+        star mediana_val = self.mediana(dados)
+        star moda_val = self.moda(dados)
+        star desvio_val = self.desvio_padrao(dados)
+        star amplitude_val = self.amplitude(dados)
+        star quartis_val = self.quartis(dados)
+        
+        emit "📈 ESTATÍSTICAS DESCRITIVAS:"
+        emit "  • Tamanho da amostra: " + str(n)
+        emit "  • Média: " + str(media_val)
+        emit "  • Mediana: " + str(mediana_val)
+        emit "  • Moda: " + str(moda_val["valor"]) + " (freq: " + str(moda_val["frequencia"]) + ")"
+        emit "  • Desvio padrão: " + str(desvio_val)
+        emit "  • Amplitude: " + str(amplitude_val["amplitude"])
+        emit "  • Q1: " + str(quartis_val["Q1"])
+        emit "  • Q2 (Mediana): " + str(quartis_val["Q2"])
+        emit "  • Q3: " + str(quartis_val["Q3"])
+        
+        star normalidade = self.teste_normalidade(dados)
+        emit ""
+        emit "📐 TESTES ESTATÍSTICOS:"
+        emit "  • Normalidade: " + normalidade["interpretacao"]
+        emit "  • Assimetria: " + str(normalidade["assimetria"])
+        emit "  • Curtose: " + str(normalidade["curtose"])
+        
+        star outliers_info = self.outliers_iqr(dados)
+        emit ""
+        emit "🎯 DETECÇÃO DE OUTLIERS:"
+        emit "  • Outliers encontrados: " + str(length(outliers_info["outliers"]))
+        emit "  • Valores limpos: " + str(length(outliers_info["dados_limpos"]))
+        
+        return {
+            "estatisticas": {
+                "media": media_val,
+                "mediana": mediana_val,
+                "desvio": desvio_val
+            },
+            "outliers": outliers_info,
+            "normalidade": normalidade
+        }
+
+# Funções auxiliares globais
+orbit sqrt(x):
+    # Implementação aproximada da raiz quadrada
+    nebula x < 0:
+        return space
+    nebula x == 0:
+        return 0
+    
+    star chute = x / 2
+    star i = 0
+    void i < 10:  # 10 iterações de aproximação
+        chute = (chute + x / chute) / 2
+        i = i + 1
+    return chute
+
+orbit abs(x):
+    nebula x < 0:
+        return -x
+    return x
+
+orbit int(x):
+    # Converter para inteiro (truncar)
+    nebula x >= 0:
+        return x - (x % 1)
+    return x - (x % 1) - 1
+
+orbit has(obj, key):
+    # Função auxiliar para verificar se objeto tem propriedade
+    nebula type(obj) == "dict":
+        return key in obj
+    return matter

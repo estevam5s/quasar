@@ -1,0 +1,27 @@
+# Debug específico para arrays
+
+emit "🔍 Testando arrays e objetos..."
+
+constellation "debug_array.db"
+
+# Dropar tabela se existir
+pulsar "DROP TABLE IF EXISTS teste"
+
+# Criar tabela com schema correto
+star schema = {"id": "INTEGER PRIMARY KEY", "nome": "TEXT"}
+blackhole "teste", schema
+
+star dados1 = {"nome": "Alice"}
+star dados2 = {"nome": "Bob"}
+
+meteorite "teste", dados1
+meteorite "teste", dados2
+
+# Testar consulta individual
+star primeiro = pulsar "SELECT * FROM teste LIMIT 1"
+emit "Primeiro registro: " + str(primeiro)
+
+# Testar tipo do resultado
+emit "Tipo do resultado: " + type(primeiro)
+
+supernova

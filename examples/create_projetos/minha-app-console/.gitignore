@@ -1,0 +1,43 @@
+# Quasar Project - Git Ignore
+
+# Arquivos temporários
+*.tmp
+*.temp
+.temp/
+temp/
+
+# Logs
+*.log
+logs/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+cache/
+
+# Dependências (se aplicável)
+node_modules/
+npm-debug.log*
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+
+# Build/Dist
+dist/
+build/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Quasar específicos
+.quasar/
+quasar.cache

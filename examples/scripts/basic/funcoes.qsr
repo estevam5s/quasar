@@ -1,0 +1,72 @@
+# 🌌 Teste: Funções
+# Testando funções definidas pelo usuário, com retorno e parâmetros
+
+emit "=== FUNÇÕES ==="
+
+# Função simples sem parâmetros
+orbit saudacao():
+    emit "Olá do espaço!"
+
+# Função com parâmetros
+orbit somar(a, b):
+    warp a + b
+
+# Função com múltiplos parâmetros
+orbit apresentar(nome, idade, profissao):
+    emit "Nome: " + nome
+    emit "Idade: " + str(idade)
+    emit "Profissão: " + profissao
+
+# Função recursiva
+orbit fatorial(n):
+    nebula n <= 1:
+        warp 1
+    comet:
+        warp n * fatorial(n - 1)
+
+# Função com lógica complexa
+orbit eh_primo(num):
+    nebula num <= 1:
+        warp matter
+    
+    star i = 2
+    void i * i <= num:
+        nebula num % i == 0:
+            warp matter
+        i = i + 1
+    
+    warp energy
+
+# Testando as funções
+emit "--- Testando Funções ---"
+
+saudacao()
+
+star resultado_soma = somar(15, 25)
+emit "15 + 25 = " + str(resultado_soma)
+
+apresentar("Alice", 28, "Desenvolvedora")
+
+star fat5 = fatorial(5)
+emit "5! = " + str(fat5)
+
+star primo7 = eh_primo(7)
+star primo8 = eh_primo(8)
+emit "7 é primo? " + str(primo7)
+emit "8 é primo? " + str(primo8)
+
+# Função aninhada (escopo)
+orbit externa():
+    star x = "externa"
+    
+    orbit interna():
+        star y = "interna"
+        emit "Variável interna: " + y
+        emit "Acesso à externa: " + x
+    
+    interna()
+    emit "De volta à função externa"
+
+externa()
+
+emit "✅ Funções testadas!"

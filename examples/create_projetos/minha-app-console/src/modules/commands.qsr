@@ -1,0 +1,13 @@
+# ⚡ Sistema de Comandos
+# Processamento de comandos da aplicação
+
+galaxy Commands:
+    orbit init():
+        self.handlers = {}
+    
+    orbit execute(command):
+        emit "⚡ Executando comando: " + command
+        # Implementar lógica dos comandos aqui
+
+orbit create():
+    warp Commands()

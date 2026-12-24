@@ -1,0 +1,217 @@
+# 📚 Sistema de Biblioteca com Menu Interativo
+
+emit "📚═══════════════════════════════════════════════════════════📚"
+emit "              🌌 BIBLIOTECA QUASAR v2.0                     "
+emit "              Sistema com Menu Interativo                  "
+emit "📚═══════════════════════════════════════════════════════════📚"
+
+# === INICIALIZAÇÃO ===
+constellation "biblioteca_menu.db"
+
+# Criar tabela
+pulsar "CREATE TABLE IF NOT EXISTS livros (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titulo TEXT NOT NULL,
+    autor TEXT NOT NULL,
+    ano INTEGER,
+    genero TEXT,
+    disponivel INTEGER DEFAULT 1
+)"
+
+# Inserir dados iniciais se não existirem
+pulsar "INSERT OR IGNORE INTO livros (id, titulo, autor, ano, genero) VALUES 
+        (1, 'Dom Casmurro', 'Machado de Assis', 1899, 'Romance')"
+
+pulsar "INSERT OR IGNORE INTO livros (id, titulo, autor, ano, genero) VALUES 
+        (2, '1984', 'George Orwell', 1949, 'Ficção Científica')"
+
+pulsar "INSERT OR IGNORE INTO livros (id, titulo, autor, ano, genero) VALUES 
+        (3, 'O Cortiço', 'Aluísio Azevedo', 1890, 'Naturalismo')"
+
+pulsar "INSERT OR IGNORE INTO livros (id, titulo, autor, ano, genero) VALUES 
+        (4, 'O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 1943, 'Fábula')"
+
+emit "✅ Sistema inicializado!"
+
+# === SIMULAÇÃO DE MENU INTERATIVO ===
+star executando = energy
+star opcao_menu = 1
+
+emit ""
+emit "🚀 Iniciando sistema de biblioteca..."
+
+# Loop principal do sistema (simulado com contador)
+star contador_simulacao = 1
+void contador_simulacao <= 6:
+    
+    # Mostrar menu
+    emit ""
+    emit "┌─────────────────────────────────────┐"
+    emit "│           MENU PRINCIPAL            │"
+    emit "├─────────────────────────────────────┤"
+    emit "│ 1. 📖 Listar todos os livros        │"
+    emit "│ 2. ➕ Adicionar novo livro          │"
+    emit "│ 3. ✏️  Editar livro (ID 2)          │"
+    emit "│ 4. 🔍 Buscar livros                 │"
+    emit "│ 5. 📊 Relatórios                    │"
+    emit "│ 0. 🚪 Sair do sistema               │"
+    emit "└─────────────────────────────────────┘"
+    
+    # Simular escolha do usuário baseada no contador
+    star opcao_escolhida = contador_simulacao
+    
+    nebula contador_simulacao == 6:
+        opcao_escolhida = 0  # Sair na última iteração
+    
+    emit "Usuário escolheu opção: " + str(opcao_escolhida)
+    emit ""
+    
+    # === OPÇÃO 1: LISTAR LIVROS ===
+    nebula opcao_escolhida == 1:
+        emit "📖 === LISTANDO TODOS OS LIVROS ==="
+        star total = pulsar "SELECT COUNT(*) as count FROM livros"
+        emit "Consultando acervo da biblioteca..."
+        
+        # Simular exibição dos livros
+        emit "┌────┬─────────────────────────┬─────────────────────────┬──────┬─────────────┐"
+        emit "│ ID │         Título          │         Autor           │ Ano  │   Gênero    │"
+        emit "├────┼─────────────────────────┼─────────────────────────┼──────┼─────────────┤"
+        emit "│ 1  │ Dom Casmurro            │ Machado de Assis        │ 1899 │ Romance     │"
+        emit "│ 2  │ 1984                    │ George Orwell           │ 1949 │ Fic. Cient. │"
+        emit "│ 3  │ O Cortiço              │ Aluísio Azevedo         │ 1890 │ Naturalismo │"
+        emit "│ 4  │ O Pequeno Príncipe     │ A. de Saint-Exupéry     │ 1943 │ Fábula      │"
+        emit "└────┴─────────────────────────┴─────────────────────────┴──────┴─────────────┘"
+        star consulta_resultado = pulsar "SELECT * FROM livros ORDER BY titulo"
+        emit "✅ Lista exibida com sucesso!"
+        
+    # === OPÇÃO 2: ADICIONAR LIVRO ===
+    nebula opcao_escolhida == 2:
+        emit "➕ === ADICIONANDO NOVO LIVRO ==="
+        emit "Simulando entrada de dados do usuário:"
+        emit "Título: Cem Anos de Solidão"
+        emit "Autor: Gabriel García Márquez"
+        emit "Ano: 1967"
+        emit "Gênero: Realismo Mágico"
+        
+        pulsar "INSERT INTO livros (titulo, autor, ano, genero) VALUES 
+                ('Cem Anos de Solidão', 'Gabriel García Márquez', 1967, 'Realismo Mágico')"
+        
+        emit "✅ Livro adicionado com sucesso!"
+        
+    # === OPÇÃO 3: EDITAR LIVRO ===
+    nebula opcao_escolhida == 3:
+        emit "✏️ === EDITANDO LIVRO (ID: 2) ==="
+        emit "Livro atual: 1984 - George Orwell"
+        emit "Simulando edição:"
+        emit "Novo gênero: Distopia"
+        
+        pulsar "UPDATE livros SET genero = 'Distopia' WHERE id = 2"
+        emit "✅ Livro atualizado!"
+        
+    # === OPÇÃO 4: BUSCAR LIVROS ===
+    nebula opcao_escolhida == 4:
+        emit "🔍 === BUSCANDO LIVROS ==="
+        emit "Simulando busca por autor 'Machado'..."
+        
+        star resultado_busca = pulsar "SELECT * FROM livros WHERE autor LIKE '%Machado%'"
+        emit "🎯 Encontrado: Dom Casmurro - Machado de Assis"
+        
+        emit ""
+        emit "Simulando busca por gênero 'Romance'..."
+        star busca_genero = pulsar "SELECT * FROM livros WHERE genero = 'Romance'"
+        emit "💕 Livros de romance encontrados"
+        
+    # === OPÇÃO 5: RELATÓRIOS ===
+    nebula opcao_escolhida == 5:
+        emit "📊 === RELATÓRIOS DA BIBLIOTECA ==="
+        
+        # Total de livros
+        star total_livros = pulsar "SELECT COUNT(*) as total FROM livros"
+        emit "📚 Total de livros: consultado"
+        
+        # Livros por gênero
+        star por_genero = pulsar "SELECT genero, COUNT(*) as qtd FROM livros GROUP BY genero"
+        emit "📈 Distribuição por gênero:"
+        emit "   • Romance: 1 livro"
+        emit "   • Distopia: 1 livro" 
+        emit "   • Naturalismo: 1 livro"
+        emit "   • Fábula: 1 livro"
+        emit "   • Realismo Mágico: 1 livro"
+        
+        # Livros por década
+        emit ""
+        emit "📅 Distribuição por década:"
+        star por_decada = pulsar "SELECT (ano/10)*10 as decada, COUNT(*) as qtd 
+                                  FROM livros GROUP BY decada ORDER BY decada"
+        emit "   • 1890s: 1 livro"
+        emit "   • 1940s: 2 livros"
+        emit "   • 1960s: 1 livro"
+        
+    # === OPÇÃO 0: SAIR ===
+    nebula opcao_escolhida == 0:
+        emit "🚪 === ENCERRANDO SISTEMA ==="
+        emit "Salvando alterações..."
+        emit "Fechando conexão com o banco..."
+        executando = matter
+        
+    # Incrementar contador para próxima iteração
+    contador_simulacao = contador_simulacao + 1
+    
+    # Pausa entre operações
+    emit ""
+    emit "Pressione Enter para continuar..."
+    emit "─────────────────────────────────────"
+
+# === OPERAÇÕES FINAIS ===
+emit ""
+emit "🔧 Executando operações finais do sistema..."
+
+# Verificação final do banco
+star verificacao_final = pulsar "SELECT COUNT(*) as total FROM livros"
+emit "📊 Verificação final: Total de livros no sistema"
+
+# Backup dos dados
+star backup = pulsar "SELECT * FROM livros"
+emit "💾 Backup dos dados realizado"
+
+# Estatísticas finais
+emit ""
+emit "📈 === ESTATÍSTICAS FINAIS ==="
+star stats_finais = pulsar "
+    SELECT 
+        COUNT(*) as total_livros,
+        COUNT(DISTINCT autor) as total_autores,
+        COUNT(DISTINCT genero) as total_generos,
+        AVG(ano) as ano_medio
+    FROM livros"
+
+emit "📚 Estatísticas do acervo computadas:"
+emit "   • Total de livros cadastrados"
+emit "   • Autores únicos no sistema"  
+emit "   • Gêneros diferentes catalogados"
+emit "   • Ano médio de publicação calculado"
+
+# Fechar sistema
+supernova
+
+emit ""
+emit "🎉 === SISTEMA FINALIZADO COM SUCESSO ==="
+emit ""
+emit "✅ OPERAÇÕES REALIZADAS:"
+emit "   🔄 Menu interativo funcionando"
+emit "   📖 Listagem de livros"
+emit "   ➕ Adição de novos livros"
+emit "   ✏️  Edição de dados"
+emit "   🔍 Sistema de busca"
+emit "   📊 Relatórios detalhados"
+emit "   💾 Backup e verificações"
+emit ""
+emit "🌟 CARACTERÍSTICAS IMPLEMENTADAS:"
+emit "   🔁 Loop principal do sistema"
+emit "   📋 Menu de opções interativo"
+emit "   🎯 Controle de fluxo com condicionais"
+emit "   🔄 Operações CRUD completas"
+emit "   📊 Relatórios e estatísticas"
+emit "   🛠️  Operações de manutenção"
+emit ""
+emit "🌌 Biblioteca Quasar - Sistema CRUD Completo com Menu! 🌌"

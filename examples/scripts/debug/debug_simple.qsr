@@ -1,0 +1,16 @@
+# Debug ultra simples
+
+constellation "debug_simple.db"
+
+# Query direta para criar tabela
+pulsar "CREATE TABLE IF NOT EXISTS usuarios (id INTEGER PRIMARY KEY, nome TEXT)"
+
+# Query direta para inserir
+pulsar "INSERT INTO usuarios (nome) VALUES ('Alice')"
+
+# Query direta para consultar
+star resultado = pulsar "SELECT * FROM usuarios"
+
+emit "Resultado obtido"
+
+supernova

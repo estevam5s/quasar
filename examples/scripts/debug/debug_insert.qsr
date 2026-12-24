@@ -1,0 +1,33 @@
+# Debug da inserção de dados
+
+emit "🔍 Investigando problema de inserção..."
+
+constellation "debug_test.db"
+
+# Criar tabela
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL"
+}
+
+blackhole "usuarios", schema
+
+# Inserir dados
+emit "📝 Inserindo usuário..."
+star usuario = {"nome": "Alice Cosmic", "email": "alice@cosmos.star"}
+emit "Dados a inserir: " + str(usuario)
+
+meteorite "usuarios", usuario
+
+# Consultar dados
+emit "🔍 Consultando dados inseridos..."
+star resultado = asteroid "usuarios"
+emit "Resultado: " + str(resultado)
+
+# Query direta para verificar
+star query_resultado = pulsar "SELECT * FROM usuarios"
+emit "Query direta: " + str(query_resultado)
+
+supernova
+emit "✅ Debug concluído"

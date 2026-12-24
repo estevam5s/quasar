@@ -1,0 +1,23 @@
+# 🧪 Teste de Funcionalidades Problemáticas/Faltantes
+# Verificando o que não funciona ou precisa ser implementado
+
+emit "🔍 TESTE DE FUNCIONALIDADES PROBLEMÁTICAS"
+emit "=========================================="
+emit ""
+
+# === 1. FUNÇÕES COM RETURN ===
+emit "📋 1. TESTANDO FUNÇÕES COM RETURN"
+emit "================================="
+
+emit "Tentando definir função simples com return..."
+
+# Tentativa 1: Função básica
+orbit teste_return(x):
+    star resultado = x * 2
+    return resultado
+
+emit "Função definida, tentando chamar..."
+
+# Tentar usar a função
+star valor_retornado = teste_return(5)
+emit "Resultado: " + str(valor_retornado)

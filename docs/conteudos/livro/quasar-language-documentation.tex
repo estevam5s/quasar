@@ -1,0 +1,826 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+\geometry{margin=1in}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{Documentação Quasar}
+
+% Configuração do código
+\lstdefinestyle{quasar}{
+    language=Python,
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{red},
+    commentstyle=\color{green!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    frame=single,
+    breaklines=true,
+    tabsize=2,
+    showstringspaces=false,
+    morekeywords={star, emit, orbit, galaxy, nebula, comet, void, spin, warp, energy, matter, space, self, import, from}
+}
+
+\lstset{style=quasar}
+
+\title{\Huge\textbf{🌌 Quasar Programming Language}\\\Large Documentação Completa}
+\author{Versão 1.0}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Introdução}
+
+A linguagem de programação Quasar é uma linguagem interpretada inspirada em conceitos astronômicos e espaciais. Desenvolvida com sintaxe intuitiva e palavras-chave temáticas, oferece uma experiência única de programação combinando funcionalidades modernas com uma estética cósmica.
+
+\subsection{Características Principais}
+\begin{itemize}
+    \item Sintaxe inspirada no universo e astronomia
+    \item Interpretador implementado em JavaScript/Node.js
+    \item Suporte a paradigmas procedural e orientado a objetos
+    \item Sistema de tipos dinâmico
+    \item REPL interativo
+    \item Sistema de módulos e importação
+\end{itemize}
+
+\section{Instalação}
+
+\subsection{Pré-requisitos}
+\begin{itemize}
+    \item Node.js versão 12.0 ou superior
+    \item npm (Node Package Manager)
+\end{itemize}
+
+\subsection{Instalação Local}
+\begin{lstlisting}[language=bash, style=quasar]
+# Clone o repositório
+git clone <repository-url>
+cd Quasar
+
+# Tornar o arquivo executável (Unix/Linux/macOS)
+chmod +x index.js
+
+# Executar arquivo Quasar
+node index.js script.qsr
+
+# Iniciar REPL
+node index.js
+\end{lstlisting}
+
+\subsection{Uso do REPL}
+O REPL (Read-Eval-Print Loop) oferece uma interface interativa:
+
+\begin{lstlisting}[style=quasar]
+$ node index.js
+🌌 Quasar Programming Language REPL
+Type "exit" to quit, "help" for help
+
+🌌 quasar> star x = 42
+🌌 quasar> emit x
+42
+🌌 quasar> help
+🌌 quasar> exit
+Goodbye! 🌟
+\end{lstlisting}
+
+\section{Sintaxe Básica}
+
+\subsection{Palavras-chave}
+A linguagem Quasar utiliza terminologia espacial para suas palavras-chave:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Quasar} & \textbf{Equivalente} & \textbf{Descrição} \\
+\hline
+\texttt{star} & var/let & Declaração de variável \\
+\texttt{emit} & print & Emitir/imprimir valor \\
+\texttt{orbit} & function & Definir função \\
+\texttt{galaxy} & class & Definir classe \\
+\texttt{nebula} & if & Estrutura condicional \\
+\texttt{comet} & else & Alternativa condicional \\
+\texttt{void} & while & Laço de repetição \\
+\texttt{spin} & for & Laço iterativo (planejado) \\
+\texttt{warp} & return & Retornar valor \\
+\texttt{energy} & true & Valor verdadeiro \\
+\texttt{matter} & false & Valor falso \\
+\texttt{space} & null/none & Valor nulo \\
+\texttt{import} & import & Importar módulo \\
+\texttt{from} & from & Importar de módulo \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Comentários}
+\begin{lstlisting}[style=quasar]
+# Comentário de linha simples
+star x = 42  # Comentário no final da linha
+\end{lstlisting}
+
+\subsection{Tipos de Dados}
+
+\subsubsection{Números}
+\begin{lstlisting}[style=quasar]
+star inteiro = 42
+star decimal = 3.14159
+star negativo = -17
+\end{lstlisting}
+
+\subsubsection{Strings}
+\begin{lstlisting}[style=quasar]
+star nome = "Quasar"
+star aspas_simples = 'Linguagem'
+star concatenacao = "Hello " + "World"
+\end{lstlisting}
+
+\subsubsection{Booleanos}
+\begin{lstlisting}[style=quasar]
+star verdadeiro = energy
+star falso = matter
+\end{lstlisting}
+
+\subsubsection{Valor Nulo}
+\begin{lstlisting}[style=quasar]
+star vazio = space
+\end{lstlisting}
+
+\subsubsection{Listas}
+\begin{lstlisting}[style=quasar]
+star numeros = [1, 2, 3, 4, 5]
+star mista = [1, "dois", energy, space]
+star vazia = []
+
+# Acesso por índice
+emit numeros[0]  # Resultado: 1
+emit numeros[2]  # Resultado: 3
+\end{lstlisting}
+
+\subsubsection{Dicionários}
+\begin{lstlisting}[style=quasar]
+star pessoa = {"nome": "João", "idade": 30}
+star config = {"debug": energy, "version": "1.0"}
+
+# Acesso por chave
+emit pessoa["nome"]     # Resultado: João
+emit pessoa["idade"]    # Resultado: 30
+\end{lstlisting}
+
+\section{Operadores}
+
+\subsection{Operadores Aritméticos}
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Operador} & \textbf{Descrição} & \textbf{Exemplo} \\
+\hline
+\texttt{+} & Adição & \texttt{5 + 3 = 8} \\
+\texttt{-} & Subtração & \texttt{5 - 3 = 2} \\
+\texttt{*} & Multiplicação & \texttt{5 * 3 = 15} \\
+\texttt{/} & Divisão & \texttt{6 / 2 = 3} \\
+\texttt{\%} & Módulo & \texttt{7 \% 3 = 1} \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Operadores de Comparação}
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Operador} & \textbf{Descrição} & \textbf{Exemplo} \\
+\hline
+\texttt{==} & Igualdade & \texttt{5 == 5} \\
+\texttt{!=} & Diferença & \texttt{5 != 3} \\
+\texttt{<} & Menor que & \texttt{3 < 5} \\
+\texttt{<=} & Menor ou igual & \texttt{3 <= 5} \\
+\texttt{>} & Maior que & \texttt{5 > 3} \\
+\texttt{>=} & Maior ou igual & \texttt{5 >= 5} \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Operadores Lógicos}
+\begin{center}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Operador} & \textbf{Descrição} & \textbf{Exemplo} \\
+\hline
+\texttt{and} & E lógico & \texttt{energy and matter} \\
+\texttt{or} & OU lógico & \texttt{energy or matter} \\
+\texttt{not} & NÃO lógico & \texttt{not energy} \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Estruturas de Controle}
+
+\subsection{Condicionais}
+
+\subsubsection{Estrutura Nebula (If)}
+\begin{lstlisting}[style=quasar]
+star idade = 18
+
+nebula idade >= 18:
+    emit "Maior de idade"
+
+nebula idade < 18:
+    emit "Menor de idade"
+\end{lstlisting}
+
+\subsubsection{Múltiplas Condições}
+\begin{lstlisting}[style=quasar]
+star nota = 85
+
+nebula nota >= 90:
+    emit "Excelente!"
+
+nebula nota >= 80:
+    emit "Muito bom!"
+
+nebula nota >= 70:
+    emit "Bom!"
+
+nebula nota >= 60:
+    emit "Aprovado"
+
+nebula nota < 60:
+    emit "Reprovado"
+\end{lstlisting}
+
+\subsection{Laços de Repetição}
+
+\subsubsection{Laço Void (While)}
+\begin{lstlisting}[style=quasar]
+star contador = 0
+
+void contador < 5:
+    emit "Contador: " + str(contador)
+    star contador = contador + 1
+\end{lstlisting}
+
+\section{Funções}
+
+\subsection{Definição e Chamada}
+\begin{lstlisting}[style=quasar]
+# Função simples
+orbit saudar():
+    emit "Olá, Mundo!"
+
+# Chamada da função
+saudar()
+
+# Função com parâmetros
+orbit saudar_pessoa(nome):
+    emit "Olá, " + nome + "!"
+
+saudar_pessoa("João")
+
+# Função com retorno
+orbit somar(a, b):
+    warp a + b
+
+star resultado = somar(5, 3)
+emit resultado  # Resultado: 8
+\end{lstlisting}
+
+\subsection{Funções com Múltiplos Parâmetros}
+\begin{lstlisting}[style=quasar]
+orbit calcular_media(a, b, c):
+    star soma = a + b + c
+    star media = soma / 3
+    warp media
+
+star resultado = calcular_media(8, 7, 9)
+emit "Média: " + str(resultado)
+\end{lstlisting}
+
+\subsection{Funções Recursivas}
+\begin{lstlisting}[style=quasar]
+orbit fatorial(n):
+    nebula n <= 1:
+        warp 1
+    warp n * fatorial(n - 1)
+
+star resultado = fatorial(5)
+emit "5! = " + str(resultado)  # Resultado: 120
+\end{lstlisting}
+
+\section{Classes e Objetos}
+
+\subsection{Definição de Classe}
+\begin{lstlisting}[style=quasar]
+galaxy Pessoa:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+    
+    orbit apresentar():
+        emit "Meu nome é " + self.nome
+        emit "Tenho " + str(self.idade) + " anos"
+    
+    orbit fazer_aniversario():
+        self.idade = self.idade + 1
+        emit self.nome + " fez aniversário! Agora tem " + str(self.idade) + " anos"
+
+# Instanciação e uso
+star pessoa1 = Pessoa("Ana", 25)
+pessoa1.apresentar()
+pessoa1.fazer_aniversario()
+\end{lstlisting}
+
+\subsection{Herança}
+\begin{lstlisting}[style=quasar]
+galaxy Funcionario(Pessoa):
+    orbit init(nome, idade, cargo):
+        super.init(nome, idade)
+        self.cargo = cargo
+    
+    orbit trabalhar():
+        emit self.nome + " está trabalhando como " + self.cargo
+
+star func = Funcionario("Carlos", 30, "Desenvolvedor")
+func.apresentar()
+func.trabalhar()
+\end{lstlisting}
+
+\section{Módulos e Importação}
+
+\subsection{Sistema de Módulos}
+\begin{lstlisting}[style=quasar]
+# arquivo: math_utils.qsr
+orbit quadrado(x):
+    warp x * x
+
+orbit cubo(x):
+    warp x * x * x
+
+star PI = 3.14159
+\end{lstlisting}
+
+\begin{lstlisting}[style=quasar]
+# arquivo principal
+import math_utils
+
+star resultado = math_utils.quadrado(5)
+emit "Quadrado: " + str(resultado)
+
+emit "PI: " + str(math_utils.PI)
+\end{lstlisting}
+
+\subsection{Importação Específica}
+\begin{lstlisting}[style=quasar]
+from math_utils import quadrado, PI
+
+star resultado = quadrado(5)
+emit "PI = " + str(PI)
+\end{lstlisting}
+
+\section{Estruturas de Dados Avançadas}
+
+\subsection{Listas e Operações}
+\begin{lstlisting}[style=quasar]
+star numeros = [1, 2, 3, 4, 5]
+
+# Operações básicas
+emit length(numeros)    # Comprimento da lista
+emit str(numeros)       # Conversão para string
+
+# Manipulação de listas
+star nova_lista = []
+nova_lista = append(nova_lista, 10)
+nova_lista = append(nova_lista, 20)
+emit nova_lista  # [10, 20]
+\end{lstlisting}
+
+\subsection{Dicionários Avançados}
+\begin{lstlisting}[style=quasar]
+star configuracao = {
+    "servidor": "localhost",
+    "porta": 8080,
+    "debug": energy,
+    "usuarios": ["admin", "user1", "user2"]
+}
+
+# Acesso e modificação
+emit configuracao["servidor"]
+star configuracao["timeout"] = 30
+emit configuracao["usuarios"][0]  # "admin"
+\end{lstlisting}
+
+\section{Algoritmos Implementados}
+
+\subsection{Algoritmos de Busca}
+
+\subsubsection{Busca Linear}
+\begin{lstlisting}[style=quasar]
+orbit busca_linear(lista, item):
+    star i = 0
+    void i < length(lista):
+        nebula lista[i] == item:
+            warp i
+        star i = i + 1
+    warp -1  # Não encontrado
+\end{lstlisting}
+
+\subsubsection{Busca Binária}
+\begin{lstlisting}[style=quasar]
+orbit busca_binaria(lista, item):
+    star inicio = 0
+    star fim = length(lista) - 1
+    
+    void inicio <= fim:
+        star meio = int((inicio + fim) / 2)
+        nebula lista[meio] == item:
+            warp meio
+        nebula lista[meio] < item:
+            star inicio = meio + 1
+        nebula lista[meio] > item:
+            star fim = meio - 1
+    warp -1
+\end{lstlisting}
+
+\subsection{Algoritmos de Ordenação}
+
+\subsubsection{Bubble Sort}
+\begin{lstlisting}[style=quasar]
+orbit bubble_sort(lista):
+    star n = length(lista)
+    star i = 0
+    void i < n - 1:
+        star j = 0
+        void j < n - i - 1:
+            nebula lista[j] > lista[j + 1]:
+                # Troca elementos
+                star temp = lista[j]
+                star lista[j] = lista[j + 1]
+                star lista[j + 1] = temp
+            star j = j + 1
+        star i = i + 1
+    warp lista
+\end{lstlisting}
+
+\subsubsection{Quick Sort}
+\begin{lstlisting}[style=quasar]
+orbit quick_sort(lista, baixo, alto):
+    nebula baixo < alto:
+        star pi = particionar(lista, baixo, alto)
+        quick_sort(lista, baixo, pi - 1)
+        quick_sort(lista, pi + 1, alto)
+
+orbit particionar(lista, baixo, alto):
+    star pivot = lista[alto]
+    star i = baixo - 1
+    star j = baixo
+    void j < alto:
+        nebula lista[j] <= pivot:
+            star i = i + 1
+            # Troca elementos
+            star temp = lista[i]
+            star lista[i] = lista[j]
+            star lista[j] = temp
+        star j = j + 1
+    star temp = lista[i + 1]
+    star lista[i + 1] = lista[alto]
+    star lista[alto] = temp
+    warp i + 1
+\end{lstlisting}
+
+\subsection{Estruturas de Dados}
+
+\subsubsection{Árvore Binária de Busca}
+\begin{lstlisting}[style=quasar]
+galaxy No:
+    orbit init(valor):
+        self.valor = valor
+        self.esquerda = space
+        self.direita = space
+
+galaxy ArvoreBST:
+    orbit init():
+        self.raiz = space
+    
+    orbit inserir(valor):
+        nebula self.raiz == space:
+            self.raiz = No(valor)
+        nebula self.raiz != space:
+            self.inserir_recursivo(self.raiz, valor)
+    
+    orbit inserir_recursivo(no, valor):
+        nebula valor < no.valor:
+            nebula no.esquerda == space:
+                star no.esquerda = No(valor)
+            nebula no.esquerda != space:
+                self.inserir_recursivo(no.esquerda, valor)
+        nebula valor > no.valor:
+            nebula no.direita == space:
+                star no.direita = No(valor)
+            nebula no.direita != space:
+                self.inserir_recursivo(no.direita, valor)
+\end{lstlisting}
+
+\section{Tratamento de Erros}
+
+\subsection{Tipos de Erro}
+A linguagem Quasar trata diferentes tipos de erros:
+
+\begin{itemize}
+    \item \textbf{Erros de Sintaxe}: Detectados durante o parsing
+    \item \textbf{Erros de Runtime}: Detectados durante a execução
+    \item \textbf{Erros de Referência}: Variáveis ou funções não definidas
+\end{itemize}
+
+\subsection{Exemplos de Erros Comuns}
+\begin{lstlisting}[style=quasar]
+# Erro: Variável não definida
+emit variavel_inexistente
+
+# Erro: Sintaxe incorreta
+star x = 42  # Correto
+x = 42       # Erro: falta 'star' para declaração
+
+# Erro: Função não definida
+resultado = funcao_inexistente(10)
+\end{lstlisting}
+
+\section{Boas Práticas}
+
+\subsection{Convenções de Nomenclatura}
+\begin{itemize}
+    \item Variáveis e funções: snake\_case
+    \item Classes: PascalCase
+    \item Constantes: UPPER\_CASE
+\end{itemize}
+
+\begin{lstlisting}[style=quasar]
+# Variáveis
+star nome_usuario = "João"
+star idade_maxima = 100
+
+# Funções
+orbit calcular_media(valores):
+    # implementação
+
+# Classes
+galaxy ContadorEspacial:
+    # implementação
+
+# Constantes
+star VELOCIDADE_LUZ = 299792458
+\end{lstlisting}
+
+\subsection{Organização de Código}
+\begin{lstlisting}[style=quasar]
+# 1. Importações no topo
+import math_utils
+from utils import helper_function
+
+# 2. Definição de constantes
+star PI = 3.14159
+star MAX_TENTATIVAS = 5
+
+# 3. Definição de classes
+galaxy MinhaClasse:
+    # implementação
+
+# 4. Definição de funções
+orbit minha_funcao():
+    # implementação
+
+# 5. Código principal
+star resultado = minha_funcao()
+emit resultado
+\end{lstlisting}
+
+\section{Recursos Avançados}
+
+\subsection{Funções Lambda}
+\begin{lstlisting}[style=quasar]
+# Função lambda simples
+star quadrado = lambda x: x * x
+emit quadrado(5)  # 25
+
+# Lambda com múltiplos parâmetros
+star somar = lambda a, b: a + b
+emit somar(3, 4)  # 7
+\end{lstlisting}
+
+\subsection{Closures}
+\begin{lstlisting}[style=quasar]
+orbit criar_contador(inicial):
+    star valor = inicial
+    
+    orbit incrementar():
+        star valor = valor + 1
+        warp valor
+    
+    warp incrementar
+
+star contador = criar_contador(0)
+emit contador()  # 1
+emit contador()  # 2
+emit contador()  # 3
+\end{lstlisting}
+
+\section{Exemplos Práticos}
+
+\subsection{Calculadora Simples}
+\begin{lstlisting}[style=quasar]
+galaxy Calculadora:
+    orbit somar(a, b):
+        warp a + b
+    
+    orbit subtrair(a, b):
+        warp a - b
+    
+    orbit multiplicar(a, b):
+        warp a * b
+    
+    orbit dividir(a, b):
+        nebula b != 0:
+            warp a / b
+        emit "Erro: Divisão por zero!"
+        warp 0
+
+star calc = Calculadora()
+emit "2 + 3 = " + str(calc.somar(2, 3))
+emit "10 - 4 = " + str(calc.subtrair(10, 4))
+emit "5 * 6 = " + str(calc.multiplicar(5, 6))
+emit "15 / 3 = " + str(calc.dividir(15, 3))
+\end{lstlisting}
+
+\subsection{Sistema de Gerenciamento de Estudantes}
+\begin{lstlisting}[style=quasar]
+galaxy Estudante:
+    orbit init(nome, matricula):
+        self.nome = nome
+        self.matricula = matricula
+        self.notas = []
+    
+    orbit adicionar_nota(nota):
+        self.notas = append(self.notas, nota)
+    
+    orbit calcular_media():
+        nebula length(self.notas) == 0:
+            warp 0
+        
+        star soma = 0
+        star i = 0
+        void i < length(self.notas):
+            star soma = soma + self.notas[i]
+            star i = i + 1
+        
+        warp soma / length(self.notas)
+    
+    orbit situacao():
+        star media = self.calcular_media()
+        nebula media >= 7.0:
+            warp "Aprovado"
+        nebula media >= 5.0:
+            warp "Recuperação"
+        warp "Reprovado"
+
+# Uso do sistema
+star estudante1 = Estudante("Ana Silva", "2023001")
+estudante1.adicionar_nota(8.5)
+estudante1.adicionar_nota(7.0)
+estudante1.adicionar_nota(9.2)
+
+emit "Estudante: " + estudante1.nome
+emit "Média: " + str(estudante1.calcular_media())
+emit "Situação: " + estudante1.situacao()
+\end{lstlisting}
+
+\section{Performance e Otimização}
+
+\subsection{Complexidade Algorítmica}
+Exemplos de análise de complexidade em Quasar:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Algoritmo} & \textbf{Complexidade} & \textbf{Descrição} \\
+\hline
+Busca Linear & O(n) & Percorre toda a lista \\
+Busca Binária & O(log n) & Divide pela metade \\
+Bubble Sort & O(n²) & Comparações aninhadas \\
+Quick Sort & O(n log n) & Divisão e conquista \\
+Merge Sort & O(n log n) & Sempre estável \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Otimizações Recomendadas}
+\begin{lstlisting}[style=quasar]
+# Evitar recálculos desnecessários
+orbit fibonacci_otimizado(n, cache):
+    nebula n <= 1:
+        warp n
+    
+    # Verificar cache
+    nebula cache[str(n)] != space:
+        warp cache[str(n)]
+    
+    # Calcular e armazenar
+    star resultado = fibonacci_otimizado(n-1, cache) + fibonacci_otimizado(n-2, cache)
+    star cache[str(n)] = resultado
+    warp resultado
+
+star cache = {}
+star resultado = fibonacci_otimizado(30, cache)
+\end{lstlisting}
+
+\section{Depuração e Testes}
+
+\subsection{Técnicas de Depuração}
+\begin{lstlisting}[style=quasar]
+# Usar emit para debug
+orbit funcao_debug(x):
+    emit "Debug: Entrada x = " + str(x)
+    star resultado = x * 2
+    emit "Debug: Resultado = " + str(resultado)
+    warp resultado
+
+# Verificações condicionais
+orbit divisao_segura(a, b):
+    nebula b == 0:
+        emit "Aviso: Tentativa de divisão por zero"
+        warp 0
+    warp a / b
+\end{lstlisting}
+
+\subsection{Testes Unitários}
+\begin{lstlisting}[style=quasar]
+orbit testar_funcao(nome, entrada, esperado, resultado):
+    nebula resultado == esperado:
+        emit "✅ " + nome + " PASSOU"
+    nebula resultado != esperado:
+        emit "❌ " + nome + " FALHOU"
+        emit "   Esperado: " + str(esperado)
+        emit "   Obtido: " + str(resultado)
+
+# Exemplo de teste
+orbit quadrado(x):
+    warp x * x
+
+# Execução dos testes
+testar_funcao("Quadrado de 5", 5, 25, quadrado(5))
+testar_funcao("Quadrado de 0", 0, 0, quadrado(0))
+testar_funcao("Quadrado de -3", -3, 9, quadrado(-3))
+\end{lstlisting}
+
+\section{Conclusão}
+
+A linguagem Quasar oferece uma abordagem única para programação, combinando sintaxe intuitiva com funcionalidades robustas. Sua temática espacial torna o aprendizado mais envolvente, enquanto mantém todos os recursos necessários para desenvolvimento de aplicações complexas.
+
+\subsection{Recursos Principais}
+\begin{itemize}
+    \item Sintaxe clara e expressiva
+    \item Suporte completo a POO
+    \item Sistema de módulos flexível
+    \item Estruturas de dados nativas
+    \item Algoritmos otimizados implementados
+\end{itemize}
+
+\subsection{Próximos Passos}
+\begin{itemize}
+    \item Implementação de bibliotecas padrão expandidas
+    \item Otimizações de performance no interpretador
+    \item Ferramentas de desenvolvimento integradas
+    \item Documentação de APIs estendida
+\end{itemize}
+
+\section{Referências}
+
+\begin{itemize}
+    \item Documentação oficial do projeto Quasar
+    \item Exemplos de código no diretório \texttt{/examples/}
+    \item Testes unitários no diretório \texttt{/tests/}
+    \item Repositório GitHub do projeto
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{center}
+\textit{🌌 Quasar Programming Language - Explorando o universo da programação 🌌}
+\end{center}
+
+\end{document}

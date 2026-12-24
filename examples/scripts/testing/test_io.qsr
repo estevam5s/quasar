@@ -1,0 +1,6 @@
+star conteudo = "Hello Quasar World!"
+write_file("output.txt", conteudo)
+star arquivo_existe = file_exists("output.txt")
+emit("Arquivo criado: " + str(arquivo_existe))
+star conteudo_lido = read_file("output.txt")
+emit("Conteúdo lido: " + conteudo_lido)

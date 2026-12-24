@@ -1,0 +1,2 @@
+star resultado = 5 + 3
+emit("Resultado: " + str(resultado))

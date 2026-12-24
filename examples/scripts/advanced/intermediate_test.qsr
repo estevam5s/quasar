@@ -1,0 +1,26 @@
+# 🧪 Teste Intermediário de Módulos
+
+emit "🧪 Iniciando testes de módulos..."
+
+# Teste 1: Import completo
+import config
+emit "✅ Config importado: " + config.NOME_SISTEMA
+
+# Teste 2: From import específico
+from config import VERSAO, MSG_BEM_VINDO
+emit "✅ Versão importada: " + VERSAO
+emit "✅ Mensagem: " + MSG_BEM_VINDO
+
+# Teste 3: Import com alias
+import math_utils as math
+emit "✅ Math importado como alias!"
+
+# Testar função matemática
+star resultado = math.potencia(3, 4)
+emit "3^4 = " + str(resultado)
+
+star primo = math.eh_primo(13)
+emit "13 é primo? " + str(primo)
+
+emit ""
+emit "🎉 Teste intermediário concluído!"

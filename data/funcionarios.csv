@@ -1,0 +1,11 @@
+id,nome,departamento,salario,idade,cidade
+1,João Silva,TI,5000.00,28,São Paulo
+2,Maria Santos,RH,4500.00,32,Rio de Janeiro
+3,Pedro Costa,Financeiro,5500.00,35,Belo Horizonte
+4,Ana Lima,Marketing,4800.00,29,Salvador
+5,Carlos Oliveira,TI,6200.00,31,Porto Alegre
+6,Lucia Ferreira,RH,4200.00,26,Brasília
+7,Roberto Silva,Vendas,5800.00,33,Recife
+8,Fernanda Costa,TI,5300.00,27,Curitiba
+9,Marcos Santos,Operações,4900.00,30,Fortaleza
+10,Patricia Lima,Marketing,5100.00,34,Manaus

@@ -1,0 +1,45 @@
+# ⚙️ Módulo de Configuração
+# Configurações globais do sistema
+
+emit "⚙️ Carregando configurações..."
+
+# === CONFIGURAÇÕES DO SISTEMA ===
+star VERSAO = "2.1.0"
+star NOME_SISTEMA = "Quasar Language"
+star AUTOR = "Equipe Quasar"
+
+# === CONFIGURAÇÕES DE DEBUG ===
+star DEBUG_ATIVO = energy
+star NIVEL_LOG = "INFO"
+
+# === CONFIGURAÇÕES DE ARQUIVO ===
+star MAX_TAMANHO_ARQUIVO = 1048576  # 1MB
+star TIPOS_SUPORTADOS = ["txt", "csv", "qsr", "md"]
+
+# === MENSAGENS DO SISTEMA ===
+star MSG_BEM_VINDO = "🌟 Bem-vindo ao Quasar!"
+star MSG_ERRO_ARQUIVO = "❌ Erro ao processar arquivo"
+star MSG_SUCESSO = "✅ Operação realizada com sucesso"
+
+# === FUNÇÃO DE CONFIGURAÇÃO ===
+orbit obter_info_sistema():
+    star info = {}
+    info["versao"] = VERSAO
+    info["nome"] = NOME_SISTEMA
+    info["autor"] = AUTOR
+    info["debug"] = DEBUG_ATIVO
+    warp info
+
+orbit mostrar_config():
+    emit "📋 === CONFIGURAÇÕES DO SISTEMA ==="
+    emit "Versão: " + VERSAO
+    emit "Sistema: " + NOME_SISTEMA
+    emit "Autor: " + AUTOR
+    emit "Debug: " + str(DEBUG_ATIVO)
+    emit "Nível de Log: " + NIVEL_LOG
+    emit "================================"
+
+# === CONFIGURAÇÕES PRIVADAS ===
+star _chave_interna = "quasar_secret_2024"
+
+emit "✅ Configurações carregadas!"

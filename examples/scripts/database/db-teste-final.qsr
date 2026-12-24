@@ -1,0 +1,24 @@
+# Teste Final - Funcionalidades Básicas
+
+emit "🌌 Teste Final do Sistema de Banco"
+
+# Conectar
+constellation "teste_final.db"
+
+# Criar tabela
+star schema = {"id": "INTEGER PRIMARY KEY", "nome": "TEXT"}
+blackhole "teste", schema
+
+# Inserir
+star dados = {"nome": "Alice"}
+meteorite "teste", dados
+
+# Consultar
+star resultado = asteroid "teste"
+
+# Query simples
+star simples = pulsar "SELECT COUNT(*) as total FROM teste"
+
+# Fechar
+supernova
+emit "✅ Teste concluído!"

@@ -1,0 +1,148 @@
+# 🔍 TESTE DE NOTAÇÃO BIG-O E ANÁLISE DE COMPLEXIDADE
+emit("=== 📊 ANÁLISE DE COMPLEXIDADE BIG-O ===")
+
+# Função para medir tempo de execução (simulado com contadores)
+orbit medir_operacoes(algoritmo_nome, operacoes):
+    emit(algoritmo_nome + " - Operações: " + str(operacoes))
+    warp operacoes
+
+# 1. O(1) - COMPLEXIDADE CONSTANTE
+emit("\n--- O(1) - Complexidade Constante ---")
+orbit acesso_constante(lista, indice):
+    star contador = 1  # Uma operação
+    warp lista[indice]
+
+star lista_teste = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+star resultado = acesso_constante(lista_teste, 5)
+emit("Acesso ao índice 5: " + str(resultado))
+medir_operacoes("O(1) - Acesso", 1)
+
+# 2. O(log n) - COMPLEXIDADE LOGARÍTMICA
+emit("\n--- O(log n) - Complexidade Logarítmica ---")
+orbit busca_binaria_com_contador(lista, alvo):
+    star esquerda = 0
+    star direita = length(lista) - 1
+    star operacoes = 0
+    
+    void esquerda <= direita:
+        operacoes = operacoes + 1
+        star meio = (esquerda + direita) / 2
+        star meio_int = int(meio)
+        
+        nebula lista[meio_int] == alvo:
+            medir_operacoes("O(log n) - Busca Binária", operacoes)
+            warp meio_int
+        nebula lista[meio_int] < alvo:
+            esquerda = meio_int + 1
+        
+        direita = meio_int - 1
+    
+    medir_operacoes("O(log n) - Busca Binária", operacoes)
+    warp -1
+
+star lista_ordenada = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+star pos = busca_binaria_com_contador(lista_ordenada, 15)
+emit("Posição do 15: " + str(pos))
+
+# 3. O(n) - COMPLEXIDADE LINEAR
+emit("\n--- O(n) - Complexidade Linear ---")
+orbit busca_linear_com_contador(lista, alvo):
+    star operacoes = 0
+    star i = 0
+    void i < length(lista):
+        operacoes = operacoes + 1
+        nebula lista[i] == alvo:
+            medir_operacoes("O(n) - Busca Linear", operacoes)
+            warp i
+        i = i + 1
+    
+    medir_operacoes("O(n) - Busca Linear", operacoes)
+    warp -1
+
+star pos_linear = busca_linear_com_contador(lista_ordenada, 15)
+emit("Busca linear - Posição do 15: " + str(pos_linear))
+
+# 4. O(n²) - COMPLEXIDADE QUADRÁTICA
+emit("\n--- O(n²) - Complexidade Quadrática ---")
+orbit bubble_sort_com_contador(lista):
+    star n = length(lista)
+    star operacoes = 0
+    star i = 0
+    
+    void i < n - 1:
+        star j = 0
+        void j < n - i - 1:
+            operacoes = operacoes + 1
+            nebula lista[j] > lista[j + 1]:
+                # Troca elementos
+                star temp = lista[j]
+                lista[j] = lista[j + 1]
+                lista[j + 1] = temp
+            j = j + 1
+        i = i + 1
+    
+    medir_operacoes("O(n²) - Bubble Sort", operacoes)
+    warp lista
+
+star lista_desordenada = [64, 34, 25, 12, 22, 11, 90]
+emit("Lista original: " + str(lista_desordenada))
+star lista_ordenada_bubble = bubble_sort_com_contador(lista_desordenada)
+emit("Lista ordenada: " + str(lista_ordenada_bubble))
+
+# 5. ANÁLISE DE LOOPS
+emit("\n--- 📈 ANÁLISE DE LOOPS ---")
+
+# Loop simples O(n)
+orbit loop_simples(n):
+    star operacoes = 0
+    star i = 0
+    void i < n:
+        operacoes = operacoes + 1
+        i = i + 1
+    medir_operacoes("Loop Simples O(n)", operacoes)
+
+# Loops aninhados O(n²)
+orbit loops_aninhados(n):
+    star operacoes = 0
+    star i = 0
+    void i < n:
+        star j = 0
+        void j < n:
+            operacoes = operacoes + 1
+            j = j + 1
+        i = i + 1
+    medir_operacoes("Loops Aninhados O(n²)", operacoes)
+
+# Três loops aninhados O(n³)
+orbit tres_loops_aninhados(n):
+    star operacoes = 0
+    star i = 0
+    void i < n:
+        star j = 0
+        void j < n:
+            star k = 0
+            void k < n:
+                operacoes = operacoes + 1
+                k = k + 1
+            j = j + 1
+        i = i + 1
+    medir_operacoes("Três Loops Aninhados O(n³)", operacoes)
+
+emit("\n--- 🧮 Testando com n = 5 ---")
+loop_simples(5)
+loops_aninhados(5)
+tres_loops_aninhados(5)
+
+# 6. COMPARAÇÃO DE COMPLEXIDADES
+emit("\n--- 📊 COMPARAÇÃO DE COMPLEXIDADES (n = 10) ---")
+star n = 10
+
+emit("O(1) - Constante: 1 operação")
+emit("O(log n) - Logarítmica: ~" + str(int(3.3)) + " operações")
+emit("O(n) - Linear: " + str(n) + " operações")
+emit("O(n log n) - Linearítmica: ~" + str(int(n * 3.3)) + " operações")
+emit("O(n²) - Quadrática: " + str(n * n) + " operações")
+emit("O(n³) - Cúbica: " + str(n * n * n) + " operações")
+emit("O(2ⁿ) - Exponencial: " + str(int(1024)) + " operações (2¹⁰)")
+
+emit("\n=== ✅ ANÁLISE DE COMPLEXIDADE CONCLUÍDA ===")

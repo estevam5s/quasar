@@ -1,0 +1,371 @@
+# Test - Manipulação de Memória
+# Testa gerenciamento de memória, alocação, liberação
+
+echo "🧠 Testando Manipulação de Memória..."
+
+# Teste 1: Monitoramento de Memória
+echo "📋 Teste 1: Monitoramento de Memória"
+
+func getMemoryInfo() {
+    # Simula informações de memória (em uma implementação real seria nativo)
+    let memInfo = {
+        "heapUsed": random() * 100,
+        "heapTotal": 100,
+        "external": random() * 10,
+        "rss": random() * 150
+    }
+    return memInfo
+}
+
+let initialMemory = getMemoryInfo()
+echo "🔍 Memória inicial:"
+echo "  Heap usado: " + str(int(initialMemory["heapUsed"])) + " MB"
+echo "  Heap total: " + str(int(initialMemory["heapTotal"])) + " MB"
+echo "  RSS: " + str(int(initialMemory["rss"])) + " MB"
+
+# Teste 2: Simulação de Alocação de Memória
+echo "📋 Teste 2: Alocação de Memória"
+
+class MemoryBlock {
+    init(size, data) {
+        self.size = size
+        self.data = data
+        self.allocated = true
+        self.id = int(random() * 10000)
+    }
+    
+    deallocate() {
+        self.allocated = false
+        self.data = null
+        echo "🗑️  Bloco de memória " + str(self.id) + " liberado"
+    }
+    
+    isAllocated() {
+        return self.allocated
+    }
+    
+    getSize() {
+        return self.size
+    }
+}
+
+class MemoryManager {
+    init() {
+        self.blocks = []
+        self.totalAllocated = 0
+    }
+    
+    allocate(size, data) {
+        let block = MemoryBlock(size, data)
+        append(self.blocks, block)
+        self.totalAllocated = self.totalAllocated + size
+        echo "📦 Alocado bloco " + str(block.id) + " (" + str(size) + " bytes)"
+        return block
+    }
+    
+    deallocate(block) {
+        if block.isAllocated() {
+            self.totalAllocated = self.totalAllocated - block.getSize()
+            block.deallocate()
+        }
+    }
+    
+    garbageCollect() {
+        echo "🧹 Iniciando coleta de lixo..."
+        let collected = 0
+        let newBlocks = []
+        
+        for block in self.blocks {
+            if block.isAllocated() {
+                append(newBlocks, block)
+            } else {
+                collected = collected + 1
+            }
+        }
+        
+        self.blocks = newBlocks
+        echo "✅ Coleta de lixo concluída: " + str(collected) + " blocos coletados"
+    }
+    
+    getStats() {
+        let allocated = 0
+        let deallocated = 0
+        
+        for block in self.blocks {
+            if block.isAllocated() {
+                allocated = allocated + 1
+            } else {
+                deallocated = deallocated + 1
+            }
+        }
+        
+        return {
+            "totalBlocks": length(self.blocks),
+            "allocated": allocated,
+            "deallocated": deallocated,
+            "totalSize": self.totalAllocated
+        }
+    }
+}
+
+let memManager = MemoryManager()
+
+# Alocar alguns blocos
+let block1 = memManager.allocate(1024, "Dados do usuário")
+let block2 = memManager.allocate(512, "Cache temporário")
+let block3 = memManager.allocate(2048, "Buffer de I/O")
+
+let stats = memManager.getStats()
+echo "📊 Estatísticas após alocação:"
+echo "  Total de blocos: " + str(stats["totalBlocks"])
+echo "  Blocos alocados: " + str(stats["allocated"])
+echo "  Memória total: " + str(stats["totalSize"]) + " bytes"
+
+# Teste 3: Gerenciamento de Stack vs Heap (Simulação)
+echo "📋 Teste 3: Stack vs Heap"
+
+class StackFrame {
+    init(functionName) {
+        self.functionName = functionName
+        self.localVars = {}
+        self.size = 0
+    }
+    
+    addVar(name, value) {
+        self.localVars[name] = value
+        self.size = self.size + length(str(value))
+    }
+    
+    getSize() {
+        return self.size
+    }
+}
+
+class CallStack {
+    init() {
+        self.frames = []
+        self.maxSize = 1000
+    }
+    
+    push(functionName) {
+        if length(self.frames) >= self.maxSize {
+            throw "Stack overflow!"
+        }
+        let frame = StackFrame(functionName)
+        append(self.frames, frame)
+        echo "📚 Push: " + functionName + " (profundidade: " + str(length(self.frames)) + ")"
+        return frame
+    }
+    
+    pop() {
+        if length(self.frames) > 0 {
+            let frame = self.frames[length(self.frames) - 1]
+            self.frames = self.frames[0:length(self.frames)-1]
+            echo "📤 Pop: " + frame.functionName
+            return frame
+        }
+        return null
+    }
+    
+    getCurrentDepth() {
+        return length(self.frames)
+    }
+}
+
+let callStack = CallStack()
+
+func recursiveFunction(n) {
+    let frame = callStack.push("recursiveFunction(" + str(n) + ")")
+    frame.addVar("n", n)
+    
+    if n <= 0 {
+        callStack.pop()
+        return 1
+    }
+    
+    let result = n * recursiveFunction(n - 1)
+    callStack.pop()
+    return result
+}
+
+try {
+    echo "🔄 Testando recursão com gerenciamento de stack:"
+    let factorial = recursiveFunction(5)
+    echo "✅ Fatorial de 5: " + str(factorial)
+    echo "📊 Profundidade final da stack: " + str(callStack.getCurrentDepth())
+except e {
+    echo "❌ Erro na recursão: " + str(e)
+}
+
+# Teste 4: Pool de Objetos (Reutilização de Memória)
+echo "📋 Teste 4: Pool de Objetos"
+
+class ObjectPool {
+    init(objectType, initialSize) {
+        self.objectType = objectType
+        self.available = []
+        self.inUse = []
+        
+        # Pre-alocar objetos
+        for i in range(0, initialSize) {
+            append(self.available, objectType())
+        }
+    }
+    
+    acquire() {
+        if length(self.available) > 0 {
+            let obj = self.available[length(self.available) - 1]
+            self.available = self.available[0:length(self.available)-1]
+            append(self.inUse, obj)
+            echo "🎯 Objeto reutilizado do pool"
+            return obj
+        } else {
+            let obj = self.objectType()
+            append(self.inUse, obj)
+            echo "🆕 Novo objeto criado"
+            return obj
+        }
+    }
+    
+    release(obj) {
+        let newInUse = []
+        let found = false
+        
+        for usedObj in self.inUse {
+            if usedObj != obj {
+                append(newInUse, usedObj)
+            } else {
+                found = true
+            }
+        }
+        
+        if found {
+            self.inUse = newInUse
+            append(self.available, obj)
+            echo "🔄 Objeto retornado ao pool"
+        }
+    }
+    
+    getStats() {
+        return {
+            "available": length(self.available),
+            "inUse": length(self.inUse)
+        }
+    }
+}
+
+class PoolableObject {
+    init() {
+        self.data = "Objeto poolable"
+        self.id = int(random() * 1000)
+    }
+    
+    reset() {
+        self.data = "Reset"
+    }
+}
+
+let pool = ObjectPool(PoolableObject, 3)
+
+# Usar objetos do pool
+let obj1 = pool.acquire()
+let obj2 = pool.acquire()
+let poolStats = pool.getStats()
+
+echo "📊 Stats do pool após uso:"
+echo "  Disponíveis: " + str(poolStats["available"])
+echo "  Em uso: " + str(poolStats["inUse"])
+
+# Retornar objetos
+pool.release(obj1)
+poolStats = pool.getStats()
+
+echo "📊 Stats após liberação:"
+echo "  Disponíveis: " + str(poolStats["available"])
+echo "  Em uso: " + str(poolStats["inUse"])
+
+# Teste 5: Memory Leak Detection (Simulação)
+echo "📋 Teste 5: Detecção de Memory Leaks"
+
+class LeakDetector {
+    init() {
+        self.allocations = {}
+        self.totalAllocated = 0
+    }
+    
+    trackAllocation(id, size) {
+        self.allocations[id] = {
+            "size": size,
+            "timestamp": now()
+        }
+        self.totalAllocated = self.totalAllocated + size
+    }
+    
+    trackDeallocation(id) {
+        if id in self.allocations {
+            let size = self.allocations[id]["size"]
+            self.totalAllocated = self.totalAllocated - size
+            # Remove da tracking
+            let newAllocations = {}
+            for key in self.allocations {
+                if key != id {
+                    newAllocations[key] = self.allocations[key]
+                }
+            }
+            self.allocations = newAllocations
+        }
+    }
+    
+    detectLeaks() {
+        echo "🔍 Detectando memory leaks..."
+        let currentTime = now()
+        let leaks = []
+        
+        for id in self.allocations {
+            let allocation = self.allocations[id]
+            let age = currentTime - allocation["timestamp"]
+            
+            # Se a alocação está ativa por mais de 1000ms, considerar leak
+            if age > 1000 {
+                append(leaks, {
+                    "id": id,
+                    "size": allocation["size"],
+                    "age": age
+                })
+            }
+        }
+        
+        if length(leaks) > 0 {
+            echo "⚠️  Possíveis memory leaks detectados:"
+            for leak in leaks {
+                echo "  - ID: " + str(leak["id"]) + ", Size: " + str(leak["size"]) + " bytes"
+            }
+        } else {
+            echo "✅ Nenhum memory leak detectado"
+        }
+        
+        return leaks
+    }
+}
+
+let detector = LeakDetector()
+
+# Simular algumas alocações
+detector.trackAllocation("obj1", 1024)
+detector.trackAllocation("obj2", 512)
+detector.trackAllocation("obj3", 2048)
+
+# Liberar apenas uma
+detector.trackDeallocation("obj2")
+
+# Detectar leaks após delay simulado
+detector.detectLeaks()
+
+echo ""
+echo "🏁 Teste de Manipulação de Memória concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ Monitoramento de memória"
+echo "  ✓ Gerenciador de blocos de memória"
+echo "  ✓ Simulação de stack vs heap"
+echo "  ✓ Pool de objetos"
+echo "  ✓ Detecção de memory leaks"

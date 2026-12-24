@@ -1,0 +1,14 @@
+# ⚙️ Configurações da Aplicação
+
+star APP_NAME = "minha-app-console"
+star APP_VERSION = "1.0.0"
+star APP_AUTHOR = "Dev Teste"
+star DEBUG_MODE = energy
+
+orbit load():
+    star config = {}
+    config["name"] = APP_NAME
+    config["version"] = APP_VERSION
+    config["author"] = APP_AUTHOR
+    config["debug"] = DEBUG_MODE
+    warp config

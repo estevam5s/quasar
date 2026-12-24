@@ -1,0 +1,223 @@
+{
+  "timestamp": "2025-09-03T00:42:07.796Z",
+  "summary": {
+    "total": 21,
+    "passed": 13,
+    "failed": 8,
+    "successRate": 61.904761904761905,
+    "details": [
+      {
+        "name": "Declaração de variável",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Função simples",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "If statement",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Função com parâmetros",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Função com estruturas aninhadas",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Classe simples",
+        "passed": false,
+        "details": "\nEsperado:\n\"galaxy Pessoa:\n    orbit __init__(self, nome):\n        self.nome = nome\n    \n    orbit saudacao(self):\n        emit \"Olá, eu sou \" + self.nome\n\"\nRecebido:\n\"galaxy Pessoa:\n    orbit __init__(self, nome):\n        self.nome = nome\n\n        orbit saudacao(self):\n            emit \"Olá, eu sou \" + self.nome\n\""
+      },
+      {
+        "name": "Classe com herança",
+        "passed": false,
+        "details": "\nEsperado:\n\"galaxy Estudante(Pessoa):\n    orbit estudar(self):\n        emit \"Estudando...\"\n    orbit nota(self, disciplina):\n        warp self.notas[disciplina]\n\"\nRecebido:\n\"galaxy Estudante(Pessoa):\n    orbit estudar(self):\n        emit \"Estudando...\"\n        orbit nota(self, disciplina):\n            warp self.notas[disciplina]\n\""
+      },
+      {
+        "name": "While loop",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "For loop",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Try-catch-finally",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Match statement",
+        "passed": false,
+        "details": "\nEsperado:\n\"match valor:\n    case 1:\n        emit \"Um\"\n    case 2:\n        emit \"Dois\"\n    default:\n        emit \"Outro\"\n\"\nRecebido:\n\"match valor:\ncase 1:\n    emit \"Um\"\ncase 2:\n    emit \"Dois\"\ndefault:\n    emit \"Outro\"\n\""
+      },
+      {
+        "name": "Estrutura complexa aninhada",
+        "passed": false,
+        "details": "\nEsperado:\n\"orbit processarDados(dados):\n    spin item in dados:\n        nebula item.tipo == \"importante\":\n            nova:\n                star resultado = processar(item)\n                nebula resultado.sucesso:\n                    emit \"Processado: \" + item.nome\n                    storage.salvar(resultado)\n                comet:\n                    emit \"Falha no processamento\"\n            eclipse erro:\n                emit \"Erro: \" + str(erro)\n                log.error(erro)\n            cosmos:\n                cleanup()\n\"\nRecebido:\n\"orbit processarDados(dados):\n    spin item in dados:\n        nebula item.tipo == \"importante\":\n            nova:\n                star resultado = processar(item)\n                nebula resultado.sucesso:\n                    emit \"Processado: \" + item.nome\n                    storage.salvar(resultado)\n                comet:\n                    emit \"Falha no processamento\"\n                eclipse erro:\n                    emit \"Erro: \" + str(erro)\n                    log.error(erro)\n                cosmos:\n                    cleanup()\n\""
+      },
+      {
+        "name": "Linhas vazias",
+        "passed": false,
+        "details": "\nEsperado:\n\"orbit teste():\n    \n    emit \"teste\"\n    \n    \n    warp \"resultado\"\n\"\nRecebido:\n\"orbit teste():\n\n    emit \"teste\"\n\n    warp \"resultado\"\n\""
+      },
+      {
+        "name": "Comentários",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Indentação mista",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Sistema de banco de dados",
+        "passed": false,
+        "details": "\nEsperado:\n\"galaxy DatabaseManager:\n    orbit __init__(self, connection_string):\n        self.conn = constellation connection_string\n    \n    orbit executar_query(self, sql, params):\n        nova:\n            star cursor = pulsar sql, params\n            star resultados = cursor.fetchall()\n            warp resultados\n        eclipse erro:\n            emit \"Erro na query: \" + str(erro)\n            warp space\n        cosmos:\n            nebula cursor:\n                cursor.close()\n    \n    orbit criar_tabela(self, nome, schema):\n        blackhole nome, schema\n    \n    orbit inserir_dados(self, tabela, dados):\n        meteorite tabela, dados\n\"\nRecebido:\n\"galaxy DatabaseManager:\n    orbit __init__(self, connection_string):\n        self.conn = constellation connection_string\n\n        orbit executar_query(self, sql, params):\n            nova:\n                star cursor = pulsar sql, params\n                star resultados = cursor.fetchall()\n                warp resultados\n            eclipse erro:\n                emit \"Erro na query: \" + str(erro)\n                warp space\n            cosmos:\n                nebula cursor:\n                    cursor.close()\n\n                    orbit criar_tabela(self, nome, schema):\n                        blackhole nome, schema\n\n                        orbit inserir_dados(self, tabela, dados):\n                            meteorite tabela, dados\n\""
+      },
+      {
+        "name": "Sistema de análise",
+        "passed": false,
+        "details": "\nEsperado:\n\"orbit analisar_vendas(dados_vendas):\n    star total_vendas = 0\n    star vendas_por_categoria = {}\n    \n    spin venda in dados_vendas:\n        total_vendas += venda.valor\n        nebula venda.categoria in vendas_por_categoria:\n            vendas_por_categoria[venda.categoria] += venda.valor\n        comet:\n            vendas_por_categoria[venda.categoria] = venda.valor\n    \n    star relatorio = {\n        \"total\": total_vendas,\n        \"por_categoria\": vendas_por_categoria,\n        \"media_por_venda\": total_vendas / len(dados_vendas)\n    }\n    \n    warp relatorio\n\"\nRecebido:\n\"orbit analisar_vendas(dados_vendas):\n    star total_vendas = 0\n    star vendas_por_categoria = {}\n\n    spin venda in dados_vendas:\n        total_vendas += venda.valor\n        nebula venda.categoria in vendas_por_categoria:\n            vendas_por_categoria[venda.categoria] += venda.valor\n        comet:\n            vendas_por_categoria[venda.categoria] = venda.valor\n\n            star relatorio = {\n            \"total\": total_vendas,\n            \"por_categoria\": vendas_por_categoria,\n            \"media_por_venda\": total_vendas / len(dados_vendas)\n            }\n\n            warp relatorio\n\""
+      },
+      {
+        "name": "Integração formatter",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Código de boa qualidade",
+        "passed": true,
+        "details": ""
+      },
+      {
+        "name": "Código de má qualidade",
+        "passed": false,
+        "details": ""
+      },
+      {
+        "name": "Performance (1000 linhas)",
+        "passed": true,
+        "details": " | Tempo: 2091ms"
+      }
+    ]
+  },
+  "testDetails": [
+    {
+      "name": "Declaração de variável",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Função simples",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "If statement",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Função com parâmetros",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Função com estruturas aninhadas",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Classe simples",
+      "passed": false,
+      "details": "\nEsperado:\n\"galaxy Pessoa:\n    orbit __init__(self, nome):\n        self.nome = nome\n    \n    orbit saudacao(self):\n        emit \"Olá, eu sou \" + self.nome\n\"\nRecebido:\n\"galaxy Pessoa:\n    orbit __init__(self, nome):\n        self.nome = nome\n\n        orbit saudacao(self):\n            emit \"Olá, eu sou \" + self.nome\n\""
+    },
+    {
+      "name": "Classe com herança",
+      "passed": false,
+      "details": "\nEsperado:\n\"galaxy Estudante(Pessoa):\n    orbit estudar(self):\n        emit \"Estudando...\"\n    orbit nota(self, disciplina):\n        warp self.notas[disciplina]\n\"\nRecebido:\n\"galaxy Estudante(Pessoa):\n    orbit estudar(self):\n        emit \"Estudando...\"\n        orbit nota(self, disciplina):\n            warp self.notas[disciplina]\n\""
+    },
+    {
+      "name": "While loop",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "For loop",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Try-catch-finally",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Match statement",
+      "passed": false,
+      "details": "\nEsperado:\n\"match valor:\n    case 1:\n        emit \"Um\"\n    case 2:\n        emit \"Dois\"\n    default:\n        emit \"Outro\"\n\"\nRecebido:\n\"match valor:\ncase 1:\n    emit \"Um\"\ncase 2:\n    emit \"Dois\"\ndefault:\n    emit \"Outro\"\n\""
+    },
+    {
+      "name": "Estrutura complexa aninhada",
+      "passed": false,
+      "details": "\nEsperado:\n\"orbit processarDados(dados):\n    spin item in dados:\n        nebula item.tipo == \"importante\":\n            nova:\n                star resultado = processar(item)\n                nebula resultado.sucesso:\n                    emit \"Processado: \" + item.nome\n                    storage.salvar(resultado)\n                comet:\n                    emit \"Falha no processamento\"\n            eclipse erro:\n                emit \"Erro: \" + str(erro)\n                log.error(erro)\n            cosmos:\n                cleanup()\n\"\nRecebido:\n\"orbit processarDados(dados):\n    spin item in dados:\n        nebula item.tipo == \"importante\":\n            nova:\n                star resultado = processar(item)\n                nebula resultado.sucesso:\n                    emit \"Processado: \" + item.nome\n                    storage.salvar(resultado)\n                comet:\n                    emit \"Falha no processamento\"\n                eclipse erro:\n                    emit \"Erro: \" + str(erro)\n                    log.error(erro)\n                cosmos:\n                    cleanup()\n\""
+    },
+    {
+      "name": "Linhas vazias",
+      "passed": false,
+      "details": "\nEsperado:\n\"orbit teste():\n    \n    emit \"teste\"\n    \n    \n    warp \"resultado\"\n\"\nRecebido:\n\"orbit teste():\n\n    emit \"teste\"\n\n    warp \"resultado\"\n\""
+    },
+    {
+      "name": "Comentários",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Indentação mista",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Sistema de banco de dados",
+      "passed": false,
+      "details": "\nEsperado:\n\"galaxy DatabaseManager:\n    orbit __init__(self, connection_string):\n        self.conn = constellation connection_string\n    \n    orbit executar_query(self, sql, params):\n        nova:\n            star cursor = pulsar sql, params\n            star resultados = cursor.fetchall()\n            warp resultados\n        eclipse erro:\n            emit \"Erro na query: \" + str(erro)\n            warp space\n        cosmos:\n            nebula cursor:\n                cursor.close()\n    \n    orbit criar_tabela(self, nome, schema):\n        blackhole nome, schema\n    \n    orbit inserir_dados(self, tabela, dados):\n        meteorite tabela, dados\n\"\nRecebido:\n\"galaxy DatabaseManager:\n    orbit __init__(self, connection_string):\n        self.conn = constellation connection_string\n\n        orbit executar_query(self, sql, params):\n            nova:\n                star cursor = pulsar sql, params\n                star resultados = cursor.fetchall()\n                warp resultados\n            eclipse erro:\n                emit \"Erro na query: \" + str(erro)\n                warp space\n            cosmos:\n                nebula cursor:\n                    cursor.close()\n\n                    orbit criar_tabela(self, nome, schema):\n                        blackhole nome, schema\n\n                        orbit inserir_dados(self, tabela, dados):\n                            meteorite tabela, dados\n\""
+    },
+    {
+      "name": "Sistema de análise",
+      "passed": false,
+      "details": "\nEsperado:\n\"orbit analisar_vendas(dados_vendas):\n    star total_vendas = 0\n    star vendas_por_categoria = {}\n    \n    spin venda in dados_vendas:\n        total_vendas += venda.valor\n        nebula venda.categoria in vendas_por_categoria:\n            vendas_por_categoria[venda.categoria] += venda.valor\n        comet:\n            vendas_por_categoria[venda.categoria] = venda.valor\n    \n    star relatorio = {\n        \"total\": total_vendas,\n        \"por_categoria\": vendas_por_categoria,\n        \"media_por_venda\": total_vendas / len(dados_vendas)\n    }\n    \n    warp relatorio\n\"\nRecebido:\n\"orbit analisar_vendas(dados_vendas):\n    star total_vendas = 0\n    star vendas_por_categoria = {}\n\n    spin venda in dados_vendas:\n        total_vendas += venda.valor\n        nebula venda.categoria in vendas_por_categoria:\n            vendas_por_categoria[venda.categoria] += venda.valor\n        comet:\n            vendas_por_categoria[venda.categoria] = venda.valor\n\n            star relatorio = {\n            \"total\": total_vendas,\n            \"por_categoria\": vendas_por_categoria,\n            \"media_por_venda\": total_vendas / len(dados_vendas)\n            }\n\n            warp relatorio\n\""
+    },
+    {
+      "name": "Integração formatter",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Código de boa qualidade",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "name": "Código de má qualidade",
+      "passed": false,
+      "details": ""
+    },
+    {
+      "name": "Performance (1000 linhas)",
+      "passed": true,
+      "details": " | Tempo: 2091ms"
+    }
+  ]
+}

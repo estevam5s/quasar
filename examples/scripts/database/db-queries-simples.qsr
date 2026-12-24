@@ -1,0 +1,287 @@
+# 🌌 EXEMPLO DE QUERIES SIMPLES - QUASAR LANGUAGE
+# Demonstra consultas básicas usando operações nativas Quasar
+# Versão corrigida sem conflitos de schema
+
+emit "🌌 === EXEMPLO QUERIES SIMPLES === 🌌"
+
+# Conectar ao banco
+emit "🔗 Conectando à constellation..."
+constellation "exemplo_queries_simples_v2.db"
+
+# === SETUP: CRIAR TABELA COM SCHEMA SIMPLES ===
+emit "🏗️ Criando tabela de vendas com schema básico..."
+
+# Schema inicial básico (apenas nome e valor)
+star schema_simples = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "valor": "DECIMAL(10,2) NOT NULL"
+}
+
+blackhole "vendas", schema_simples
+emit "✅ Tabela 'vendas' criada!"
+
+# === INSERIR DADOS BÁSICOS ===
+emit "\n📝 Inserindo dados básicos..."
+
+star vendas_basicas = [
+    {"nome": "Telescópio Básico", "valor": 100.50},
+    {"nome": "Mapa Estelar", "valor": 250.75},
+    {"nome": "Telescópio Básico", "valor": 100.50},
+    {"nome": "Kit Astronômico", "valor": 450.00},
+    {"nome": "Lente Especial", "valor": 75.25},
+    {"nome": "Manual Avançado", "valor": 89.90},
+    {"nome": "Tripé Profissional", "valor": 320.00}
+]
+
+star i = 0
+void i < length(vendas_basicas):
+    meteorite "vendas", vendas_basicas[i]
+    emit "   ✨ " + vendas_basicas[i]["nome"] + " - R$ " + str(vendas_basicas[i]["valor"])
+    i = i + 1
+
+emit "✅ " + str(length(vendas_basicas)) + " registros inseridos!"
+
+# === QUERY 1: TODOS OS REGISTROS ===
+emit "\n🔍 1️⃣ QUERY: Todos os registros (SELECT * FROM vendas)"
+
+star todas_vendas = asteroid "vendas"
+emit "📊 Total encontrado: " + str(length(todas_vendas))
+
+star j = 0
+void j < length(todas_vendas):
+    star venda = todas_vendas[j]
+    emit "   💼 ID " + str(venda["id"]) + ": " + venda["nome"] + " - R$ " + str(venda["valor"])
+    j = j + 1
+
+# === QUERY 2: FILTRO POR VALOR ===
+emit "\n🔍 2️⃣ QUERY: Produtos caros (WHERE valor > 200)"
+
+star limite = 200
+star produtos_caros = []
+
+star k = 0
+void k < length(todas_vendas):
+    star venda = todas_vendas[k]
+    nebula venda["valor"] > limite:
+        produtos_caros = append(produtos_caros, venda)
+    k = k + 1
+
+emit "💰 Produtos acima de R$ " + str(limite) + ": " + str(length(produtos_caros))
+
+star m = 0
+void m < length(produtos_caros):
+    star produto = produtos_caros[m]
+    emit "   💎 " + produto["nome"] + " - R$ " + str(produto["valor"])
+    m = m + 1
+
+# === QUERY 3: FILTRO POR NOME ===
+emit "\n🔍 3️⃣ QUERY: Produto específico (WHERE nome = 'Telescópio Básico')"
+
+star nome_busca = "Telescópio Básico"
+star telescopios = []
+
+star n = 0
+void n < length(todas_vendas):
+    star venda = todas_vendas[n]
+    nebula venda["nome"] == nome_busca:
+        telescopios = append(telescopios, venda)
+    n = n + 1
+
+emit "🎯 Vendas de '" + nome_busca + "': " + str(length(telescopios))
+
+star o = 0
+void o < length(telescopios):
+    star telescopio = telescopios[o]
+    emit "   🔍 ID " + str(telescopio["id"]) + ": R$ " + str(telescopio["valor"])
+    o = o + 1
+
+# === QUERY 4: FAIXA DE PREÇOS ===
+emit "\n🔍 4️⃣ QUERY: Faixa de preços (BETWEEN 80 AND 300)"
+
+star preco_min = 80
+star preco_max = 300
+star faixa_media = []
+
+star p = 0
+void p < length(todas_vendas):
+    star venda = todas_vendas[p]
+    nebula venda["valor"] >= preco_min and venda["valor"] <= preco_max:
+        faixa_media = append(faixa_media, venda)
+    p = p + 1
+
+emit "💵 Produtos na faixa R$ " + str(preco_min) + " - R$ " + str(preco_max) + ": " + str(length(faixa_media))
+
+star q = 0
+void q < length(faixa_media):
+    star produto = faixa_media[q]
+    emit "   💲 " + produto["nome"] + " - R$ " + str(produto["valor"])
+    q = q + 1
+
+# === QUERY 5: AGREGAÇÃO (GROUP BY nome) ===
+emit "\n🔍 5️⃣ QUERY: Resumo por produto (GROUP BY nome)"
+
+star resumo_por_produto = {}
+
+# Calcular estatísticas por produto
+star r = 0
+void r < length(todas_vendas):
+    star venda = todas_vendas[r]
+    star nome = venda["nome"]
+    
+    nebula not has(resumo_por_produto, nome):
+        resumo_por_produto[nome] = {
+            "quantidade": 0,
+            "total_valor": 0
+        }
+    
+    star stats = resumo_por_produto[nome]
+    stats["quantidade"] = stats["quantidade"] + 1
+    stats["total_valor"] = stats["total_valor"] + venda["valor"]
+    r = r + 1
+
+emit "📈 Resumo de vendas por produto:"
+
+# Listar produtos únicos
+star produtos_unicos = []
+star s = 0
+void s < length(todas_vendas):
+    star venda = todas_vendas[s]
+    star nome = venda["nome"]
+    star ja_listado = matter
+    
+    star t = 0
+    void t < length(produtos_unicos):
+        nebula produtos_unicos[t] == nome:
+            ja_listado = energy
+        t = t + 1
+    
+    nebula not ja_listado:
+        produtos_unicos = append(produtos_unicos, nome)
+    s = s + 1
+
+# Exibir resumo
+star u = 0
+void u < length(produtos_unicos):
+    star nome_produto = produtos_unicos[u]
+    star stats = resumo_por_produto[nome_produto]
+    star valor_medio = stats["total_valor"] / stats["quantidade"]
+    
+    emit "   📊 " + nome_produto + ":"
+    emit "      🔢 Vendas: " + str(stats["quantidade"])
+    emit "      💰 Total: R$ " + str(stats["total_valor"])
+    emit "      📈 Média: R$ " + str(valor_medio)
+    u = u + 1
+
+# === QUERY 6: ORDENAÇÃO (ORDER BY valor DESC) ===
+emit "\n🔍 6️⃣ QUERY: Ordenação por valor (ORDER BY valor DESC)"
+
+# Copiar array para não modificar original
+star vendas_ordenadas = []
+star v = 0
+void v < length(todas_vendas):
+    vendas_ordenadas = append(vendas_ordenadas, todas_vendas[v])
+    v = v + 1
+
+# Bubble sort decrescente
+star w = 0
+void w < length(vendas_ordenadas) - 1:
+    star x = w + 1
+    void x < length(vendas_ordenadas):
+        nebula vendas_ordenadas[w]["valor"] < vendas_ordenadas[x]["valor"]:
+            star temp = vendas_ordenadas[w]
+            vendas_ordenadas[w] = vendas_ordenadas[x]
+            vendas_ordenadas[x] = temp
+        x = x + 1
+    w = w + 1
+
+emit "📊 Produtos ordenados por valor (maior → menor):"
+
+star y = 0
+void y < length(vendas_ordenadas):
+    star venda = vendas_ordenadas[y]
+    emit "   🏆 " + str(y + 1) + "º: " + venda["nome"] + " - R$ " + str(venda["valor"])
+    y = y + 1
+
+# === ESTATÍSTICAS GERAIS ===
+emit "\n📊 === ESTATÍSTICAS FINAIS ==="
+
+# Calcular métricas gerais
+star receita_total = 0
+star maior_venda = vendas_ordenadas[0]["valor"]
+star menor_venda = vendas_ordenadas[length(vendas_ordenadas) - 1]["valor"]
+
+star z = 0
+void z < length(todas_vendas):
+    star venda = todas_vendas[z]
+    receita_total = receita_total + venda["valor"]
+    z = z + 1
+
+star ticket_medio = receita_total / length(todas_vendas)
+
+# Encontrar produto mais vendido
+star produto_mais_vendido = ""
+star max_vendas = 0
+
+star a = 0
+void a < length(produtos_unicos):
+    star produto = produtos_unicos[a]
+    star vendas_produto = resumo_por_produto[produto]["quantidade"]
+    
+    nebula vendas_produto > max_vendas:
+        max_vendas = vendas_produto
+        produto_mais_vendido = produto
+    a = a + 1
+
+emit "🌟 Resumo Executivo:"
+emit "   📊 Total de vendas: " + str(length(todas_vendas))
+emit "   💰 Receita total: R$ " + str(receita_total)
+emit "   📈 Ticket médio: R$ " + str(ticket_medio)
+emit "   💎 Maior venda: R$ " + str(maior_venda)
+emit "   💸 Menor venda: R$ " + str(menor_venda)
+emit "   🏆 Mais vendido: " + produto_mais_vendido + " (" + str(max_vendas) + " vendas)"
+
+# === DEMONSTRAÇÃO DE DIFERENTES TIPOS DE CONSULTA ===
+emit "\n🎯 === DEMONSTRAÇÃO DE QUERIES VARIADAS ==="
+
+# Contar produtos únicos
+emit "🔢 Total de produtos únicos: " + str(length(produtos_unicos))
+
+# Produtos acima da média
+star produtos_premium = []
+star b = 0
+void b < length(todas_vendas):
+    star venda = todas_vendas[b]
+    nebula venda["valor"] > ticket_medio:
+        produtos_premium = append(produtos_premium, venda)
+    b = b + 1
+
+emit "💎 Produtos acima da média (R$ " + str(ticket_medio) + "): " + str(length(produtos_premium))
+
+# Top 3 mais caros
+emit "🏆 Top 3 produtos mais caros:"
+star c = 0
+void c < length(vendas_ordenadas) and c < 3:
+    star venda = vendas_ordenadas[c]
+    emit "   " + str(c + 1) + "º: " + venda["nome"] + " - R$ " + str(venda["valor"])
+    c = c + 1
+
+# Análise de duplicatas
+star total_duplicatas = length(todas_vendas) - length(produtos_unicos)
+emit "🔄 Produtos com vendas duplicadas: " + str(total_duplicatas)
+
+# === FINALIZAÇÃO ===
+emit "\n🌟 Fechando constellation..."
+supernova
+
+emit "\n🎉 === QUERIES SIMPLES CONCLUÍDAS COM SUCESSO! ==="
+emit "🌌 Funcionalidades demonstradas:"
+emit "   ✅ SELECT * - Consulta geral"
+emit "   ✅ WHERE valor > X - Filtro numérico"  
+emit "   ✅ WHERE nome = 'X' - Filtro texto"
+emit "   ✅ BETWEEN - Faixa de valores"
+emit "   ✅ GROUP BY - Agregação por campo"
+emit "   ✅ ORDER BY - Ordenação"
+emit "   ✅ COUNT, SUM, AVG - Estatísticas"
+emit "   ✅ Duplicatas e produtos únicos"
+emit "🔍 Sistema de queries robusto e sem erros de schema!"

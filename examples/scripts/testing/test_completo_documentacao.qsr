@@ -1,0 +1,173 @@
+emit "🌌 === TESTE COMPLETO DA DOCUMENTAÇÃO QUASAR ==="
+
+emit "\n📊 1. TESTANDO TIPOS DE DADOS:"
+
+star texto = "Quasar Enterprise"
+star numero = 42
+star decimal = 3.14159
+star ativo = energy
+star inativo = matter
+star vazio = space
+
+emit "Texto: " + texto
+emit "Número: " + str(numero)
+emit "Decimal: " + str(decimal)
+emit "Ativo: " + str(ativo)
+emit "Inativo: " + str(inativo)
+emit "Vazio: " + str(vazio)
+
+emit "\n🔧 2. TESTANDO FUNÇÕES:"
+
+orbit somar(a, b):
+    warp a + b
+
+orbit multiplicar(a, b):
+    warp a * b
+
+orbit saudacao(nome):
+    warp "Olá, " + nome + "! Bem-vindo ao Quasar!"
+
+star soma = somar(10, 5)
+star produto = multiplicar(3, 7)
+star msg = saudacao("Desenvolvedor")
+
+emit "Soma 10 + 5 = " + str(soma)
+emit "Produto 3 × 7 = " + str(produto)
+emit msg
+
+emit "\n🔀 3. TESTANDO ESTRUTURAS DE CONTROLE:"
+
+star idade = 30
+
+nebula idade >= 18:
+    emit "✓ Usuário é maior de idade"
+comet:
+    emit "• Usuário não é maior de idade"
+
+star nota = 85
+
+nebula nota >= 80:
+    emit "Conceito: B (Bom) - Nota: " + str(nota)
+comet:
+    emit "Conceito: C (Regular) - Nota: " + str(nota)
+
+emit "\n🔄 4. TESTANDO LOOPS:"
+
+emit "Contagem crescente:"
+star i = 0
+void i < 5:
+    emit "Contador: " + str(i)
+    i = i + 1
+
+emit "Processando lista de nomes:"
+star nomes = ["Ana", "Bruno", "Carlos", "Diana"]
+star j = 0
+void j < length(nomes):
+    star nome = nomes[j]
+    emit str(j + 1) + ". " + nome
+    j = j + 1
+
+emit "\n📊 5. TESTANDO ESTRUTURAS DE DADOS:"
+
+star lista_numeros = [1, 2, 3, 4, 5]
+emit "Lista: " + str(lista_numeros)
+emit "Primeiro elemento: " + str(lista_numeros[0])
+emit "Último elemento: " + str(lista_numeros[length(lista_numeros) - 1])
+
+star funcionario = {
+    "nome": "Maria Silva",
+    "idade": 28,
+    "cargo": "Desenvolvedora",
+    "salario": 8500,
+    "ativo": energy
+}
+
+emit "Funcionário:"
+emit "Nome: " + funcionario["nome"]
+emit "Idade: " + str(funcionario["idade"])
+emit "Cargo: " + funcionario["cargo"]
+emit "Salário: R$ " + str(funcionario["salario"])
+
+emit "\n⚡ 6. TESTANDO OPERADORES LÓGICOS:"
+
+star verdadeiro = energy
+star falso = matter
+
+emit "Operador AND:"
+emit "energy and matter = " + str(verdadeiro and falso)
+emit "energy and energy = " + str(verdadeiro and verdadeiro)
+
+emit "Operador OR:"
+emit "energy or matter = " + str(verdadeiro or falso)
+emit "matter or matter = " + str(falso or falso)
+
+emit "Operador NOT:"
+emit "not energy = " + str(not verdadeiro)
+emit "not matter = " + str(not falso)
+
+emit "\n🏢 7. TESTANDO SISTEMA EMPRESARIAL SIMPLES:"
+
+orbit criar_produto(nome, preco):
+    warp {
+        "id": 1,
+        "nome": nome,
+        "preco": preco,
+        "ativo": energy,
+        "estoque": 100
+    }
+
+orbit calcular_desconto(preco, percentual):
+    star desconto = preco * (percentual / 100)
+    star preco_final = preco - desconto
+    warp {
+        "preco_original": preco,
+        "desconto": desconto,
+        "preco_final": preco_final
+    }
+
+star produto1 = criar_produto("Notebook Quasar Pro", 2999.99)
+star promocao = calcular_desconto(produto1["preco"], 15)
+
+emit "Produto criado: " + produto1["nome"]
+emit "Preço original: R$ " + str(promocao["preco_original"])
+emit "Desconto (15%): R$ " + str(promocao["desconto"])
+emit "Preço final: R$ " + str(promocao["preco_final"])
+
+emit "\n✅ 8. TESTANDO VALIDAÇÕES:"
+
+orbit validar_numero_positivo(num):
+    nebula num > 0:
+        warp energy
+    comet:
+        warp matter
+
+orbit processar_dados(nome, idade, email):
+    star erros = []
+    
+    nebula nome == "" or nome == space:
+        erros = erros + ["Nome é obrigatório"]
+    
+    nebula idade <= 0 or idade >= 120:
+        erros = erros + ["Idade deve estar entre 1 e 119 anos"]
+    
+    nebula email == "" or email == space:
+        erros = erros + ["Email é obrigatório"]
+    
+    nebula length(erros) > 0:
+        emit "❌ Erros encontrados:"
+        star k = 0
+        void k < length(erros):
+            emit "  - " + erros[k]
+            k = k + 1
+        warp matter
+    comet:
+        emit "✅ Dados válidos para " + nome
+        warp energy
+
+processar_dados("João Santos", 35, "joao@empresa.com")
+processar_dados("", -5, "")
+processar_dados("Ana Costa", 28, "ana@teste.com")
+
+emit "\n🎯 === TESTE COMPLETO CONCLUÍDO COM SUCESSO ==="
+emit "📈 Todos os recursos da linguagem Quasar foram validados!"
+emit "🚀 Sistema pronto para uso em produção!"

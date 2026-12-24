@@ -1,0 +1,50 @@
+# 🌌 Teste: Operadores
+# Testando aritméticos, lógicos, relacionais
+
+emit "=== OPERADORES ==="
+
+# Operadores Aritméticos
+star a = 10
+star b = 3
+
+emit "--- Operadores Aritméticos ---"
+emit "a = " + str(a) + ", b = " + str(b)
+emit "a + b = " + str(a + b)    # Soma
+emit "a - b = " + str(a - b)    # Subtração
+emit "a * b = " + str(a * b)    # Multiplicação
+emit "a / b = " + str(a / b)    # Divisão
+emit "a % b = " + str(a % b)    # Módulo
+emit "a ** b = " + str(a ** b)  # Potência
+
+# Operadores Relacionais
+emit "--- Operadores Relacionais ---"
+emit "a == b: " + str(a == b)   # Igual
+emit "a != b: " + str(a != b)   # Diferente
+emit "a > b: " + str(a > b)     # Maior que
+emit "a < b: " + str(a < b)     # Menor que
+emit "a >= b: " + str(a >= b)   # Maior ou igual
+emit "a <= b: " + str(a <= b)   # Menor ou igual
+
+# Operadores Lógicos
+star verdade = energy
+star mentira = matter
+
+emit "--- Operadores Lógicos ---"
+emit "verdade and mentira: " + str(verdade and mentira)  # E lógico
+emit "verdade or mentira: " + str(verdade or mentira)    # OU lógico
+emit "not verdade: " + str(not verdade)                  # NÃO lógico
+emit "not mentira: " + str(not mentira)
+
+# Operadores de Atribuição
+star x = 5
+emit "--- Operadores de Atribuição ---"
+emit "x inicial: " + str(x)
+
+x = x + 2
+emit "x + 2: " + str(x)
+
+# Note: += e -= precisam ser testados se implementados
+# x += 3  # Se suportado
+# emit "x += 3: " + str(x)
+
+emit "✅ Operadores testados!"

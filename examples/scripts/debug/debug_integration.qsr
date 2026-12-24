@@ -1,0 +1,4 @@
+star x = 10
+star y = 20
+star result = x + y
+emit str(result)

@@ -1,0 +1,60 @@
+# Teste 2: Tipos de Dados - Linguagem Quasar
+# Testa números, strings, booleanos, null, listas e dicionários
+
+emit "=== Teste de Tipos de Dados ==="
+
+# Números inteiros
+star idade = 25
+star temperatura = -10
+star zero = 0
+
+emit "Inteiros: " + str(idade) + ", " + str(temperatura) + ", " + str(zero)
+
+# Números decimais
+star preco = 29.99
+star pi = 3.14159
+
+emit "Decimais: " + str(preco) + ", " + str(pi)
+
+# Strings
+star nome = "João Silva"
+star cidade = "São Paulo"
+star vazio = ""
+
+emit "Strings: " + nome + " de " + cidade
+emit "String vazia tem tamanho: " + str(length(vazio))
+
+# Booleanos
+star verdadeiro = energy
+star falso = matter
+
+emit "Booleanos: " + str(verdadeiro) + " e " + str(falso)
+
+# Null/None
+star valor_nulo = space
+emit "Valor nulo: " + str(valor_nulo)
+
+# Listas
+star numeros = [1, 2, 3, 4, 5]
+star strings = ["apple", "banana", "cherry"]
+star mista = [1, "texto", energy, 3.14]
+
+emit "Lista números: " + str(length(numeros)) + " elementos"
+emit "Lista strings: " + strings[0]
+emit "Lista mista: " + str(mista[0]) + " e " + mista[1]
+
+# Dicionários
+star pessoa = {"nome": "Ana", "idade": 28, "ativo": energy}
+star config = {"host": "localhost", "port": 8080}
+
+emit "Pessoa: " + pessoa["nome"] + ", " + str(pessoa["idade"]) + " anos"
+emit "Config: " + config["host"] + ":" + str(config["port"])
+
+# Operações com tipos
+star soma = 10 + 5
+star concatenacao = "Hello" + " World"
+
+emit "Soma: " + str(soma)
+emit "Concatenação: " + concatenacao
+
+emit "Teste de tipos de dados concluído"

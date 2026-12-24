@@ -1,0 +1,39 @@
+# Teste Simples do Sistema de Banco de Dados Quasar 🌌
+
+emit "🌌 Testando sistema de banco de dados..."
+
+# Conectar ao banco
+constellation "test_simple.db"
+
+# Criar tabela
+emit "🏗️ Criando tabela de usuários..."
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL"
+}
+
+blackhole "usuarios", schema
+emit "✅ Tabela criada!"
+
+# Inserir dados
+emit "📝 Inserindo usuário..."
+star usuario = {"nome": "Alice Cosmic", "email": "alice@cosmos.star"}
+meteorite "usuarios", usuario
+emit "👤 Usuário inserido!"
+
+# Consultar dados
+emit "🔍 Consultando usuários..."
+star usuarios = asteroid "usuarios"
+emit "👥 Usuários consultados!"
+
+# Atualizar dados
+emit "🔄 Atualizando usuário..."
+star dados = {"nome": "Alice Galáctica"}
+star condicoes = {"email": "alice@cosmos.star"}
+comet_tail "usuarios", dados, condicoes
+emit "✅ Usuário atualizado!"
+
+# Fechar conexão
+supernova
+emit "🔐 Teste concluído!"

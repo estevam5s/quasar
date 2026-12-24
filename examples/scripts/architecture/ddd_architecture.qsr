@@ -1,0 +1,432 @@
+# 🧪 DOMAIN DRIVEN DESIGN (DDD) EM QUASAR
+# Implementação de arquitetura DDD com Bounded Contexts, Entities, Value Objects, etc.
+
+emit "🌌 DOMAIN DRIVEN DESIGN (DDD) EM QUASAR"
+emit "========================================"
+emit ""
+
+# === DOMAIN LAYER - CAMADA DE DOMÍNIO ===
+emit "📋 DOMAIN LAYER - VALUE OBJECTS"
+emit "==============================="
+
+# Value Objects - Objetos imutáveis que representam conceitos do domínio
+galaxy Email:
+    orbit init(address):
+        nebula self.isValid(address):
+            self.address = address
+        comet:
+            emit "❌ Email inválido: " + address
+    
+    orbit isValid(address):
+        return indexOf(address, "@") != -1 and indexOf(address, ".") != -1
+    
+    orbit getValue():
+        return self.address
+    
+    orbit equals(other):
+        return self.address == other.getValue()
+
+galaxy CPF:
+    orbit init(number):
+        star cleanNumber = replace(replace(replace(number, ".", ""), "-", ""), " ", "")
+        nebula self.isValid(cleanNumber):
+            self.number = cleanNumber
+        comet:
+            emit "❌ CPF inválido: " + number
+    
+    orbit isValid(number):
+        return length(number) == 11
+    
+    orbit getValue():
+        return self.number
+    
+    orbit getFormatted():
+        star n = self.number
+        return substr(n, 0, 3) + "." + substr(n, 3, 3) + "." + substr(n, 6, 3) + "-" + substr(n, 9, 2)
+
+galaxy Money:
+    orbit init(amount, currency):
+        self.amount = amount
+        self.currency = currency
+    
+    orbit add(other):
+        nebula self.currency == other.currency:
+            return Money(self.amount + other.amount, self.currency)
+        comet:
+            emit "❌ Não é possível somar moedas diferentes"
+            return self
+    
+    orbit getValue():
+        return self.amount
+    
+    orbit getCurrency():
+        return self.currency
+    
+    orbit toString():
+        return str(self.amount) + " " + self.currency
+
+emit "✅ Value Objects definidos (Email, CPF, Money)"
+emit ""
+
+# === ENTITIES - ENTIDADES DE DOMÍNIO ===
+emit "📋 DOMAIN LAYER - ENTITIES"
+emit "=========================="
+
+galaxy CustomerId:
+    orbit init():
+        self.value = self.generateId()
+    
+    orbit generateId():
+        return "CUST-" + str(now())
+    
+    orbit getValue():
+        return self.value
+
+galaxy Customer:
+    orbit init(name, email, cpf):
+        self.id = CustomerId()
+        self.name = name
+        self.email = Email(email)
+        self.cpf = CPF(cpf)
+        emit "👤 Cliente criado: " + self.name + " (ID: " + self.id.getValue() + ")"
+    
+    orbit getId():
+        return self.id
+    
+    orbit getName():
+        return self.name
+    
+    orbit getEmail():
+        return self.email.getValue()
+    
+    orbit getCPF():
+        return self.cpf.getFormatted()
+    
+    orbit changeEmail(newEmail):
+        self.email = Email(newEmail)
+        emit "📧 Email do cliente " + self.name + " alterado para: " + newEmail
+
+galaxy OrderId:
+    orbit init():
+        self.value = "ORD-" + str(now())
+    
+    orbit getValue():
+        return self.value
+
+galaxy Order:
+    orbit init(customer):
+        self.id = OrderId()
+        self.customer = customer
+        self.items = []
+        self.total = Money(0, "BRL")
+        self.status = "PENDING"
+        emit "📦 Pedido criado: " + self.id.getValue() + " para " + customer.getName()
+    
+    orbit addItem(product, quantity, unitPrice):
+        star item = {
+            "product": product,
+            "quantity": quantity,
+            "unitPrice": unitPrice,
+            "totalPrice": Money(quantity * unitPrice.getValue(), unitPrice.getCurrency())
+        }
+        self.items = append(self.items, item)
+        self.recalculateTotal()
+        emit "➕ Item adicionado: " + product + " x" + str(quantity)
+    
+    orbit recalculateTotal():
+        star totalAmount = 0
+        star i = 0
+        void i < length(self.items):
+            totalAmount = totalAmount + self.items[i]["totalPrice"].getValue()
+            i = i + 1
+        self.total = Money(totalAmount, "BRL")
+    
+    orbit getTotal():
+        return self.total
+    
+    orbit confirm():
+        self.status = "CONFIRMED"
+        emit "✅ Pedido " + self.id.getValue() + " confirmado"
+    
+    orbit getStatus():
+        return self.status
+
+emit "✅ Entities definidas (Customer, Order)"
+emit ""
+
+# === DOMAIN SERVICES ===
+emit "📋 DOMAIN LAYER - DOMAIN SERVICES"
+emit "================================="
+
+galaxy PricingService:
+    orbit calculateDiscount(order):
+        star total = order.getTotal().getValue()
+        star discount = 0
+        
+        # Regra de negócio: desconto baseado no valor
+        nebula total > 1000:
+            discount = total * 0.1  # 10%
+            emit "💰 Desconto de 10% aplicado"
+        nebula total > 500:
+            discount = total * 0.05  # 5%
+            emit "💰 Desconto de 5% aplicado"
+        
+        return Money(discount, "BRL")
+    
+    orbit applyDiscount(order, discount):
+        star newTotal = order.getTotal().getValue() - discount.getValue()
+        return Money(newTotal, "BRL")
+
+galaxy OrderValidationService:
+    orbit validateOrder(order):
+        nebula length(order.items) == 0:
+            emit "❌ Pedido não pode estar vazio"
+            return matter
+        
+        nebula order.getTotal().getValue() <= 0:
+            emit "❌ Total do pedido deve ser maior que zero"
+            return matter
+        
+        emit "✅ Pedido validado com sucesso"
+        return energy
+
+emit "✅ Domain Services definidos"
+emit ""
+
+# === REPOSITORIES - CAMADA DE ACESSO A DADOS ===
+emit "📋 INFRASTRUCTURE LAYER - REPOSITORIES"
+emit "======================================"
+
+interface CustomerRepository:
+    orbit save(customer)
+    orbit findById(id)
+    orbit findByEmail(email)
+
+interface OrderRepository:
+    orbit save(order)
+    orbit findById(id)
+    orbit findByCustomerId(customerId)
+
+# Implementação em memória (simulação)
+galaxy InMemoryCustomerRepository:
+    orbit init():
+        self.customers = []
+    
+    orbit save(customer):
+        self.customers = append(self.customers, customer)
+        emit "💾 Cliente salvo no repositório: " + customer.getName()
+    
+    orbit findById(id):
+        star i = 0
+        void i < length(self.customers):
+            nebula self.customers[i].getId().getValue() == id:
+                return self.customers[i]
+            i = i + 1
+        return space
+    
+    orbit findByEmail(email):
+        star i = 0
+        void i < length(self.customers):
+            nebula self.customers[i].getEmail() == email:
+                return self.customers[i]
+            i = i + 1
+        return space
+
+galaxy InMemoryOrderRepository:
+    orbit init():
+        self.orders = []
+    
+    orbit save(order):
+        self.orders = append(self.orders, order)
+        emit "💾 Pedido salvo no repositório: " + order.id.getValue()
+    
+    orbit findById(id):
+        star i = 0
+        void i < length(self.orders):
+            nebula self.orders[i].id.getValue() == id:
+                return self.orders[i]
+            i = i + 1
+        return space
+
+emit "✅ Repositories implementados"
+emit ""
+
+# === APPLICATION LAYER - SERVIÇOS DE APLICAÇÃO ===
+emit "📋 APPLICATION LAYER - APPLICATION SERVICES"
+emit "==========================================="
+
+galaxy CreateCustomerCommand:
+    orbit init(name, email, cpf):
+        self.name = name
+        self.email = email
+        self.cpf = cpf
+
+galaxy CreateOrderCommand:
+    orbit init(customerId):
+        self.customerId = customerId
+
+galaxy CustomerApplicationService:
+    orbit init(customerRepository):
+        self.customerRepository = customerRepository
+    
+    orbit createCustomer(command):
+        star customer = Customer(command.name, command.email, command.cpf)
+        self.customerRepository.save(customer)
+        emit "🎯 Use Case: Cliente criado com sucesso"
+        return customer
+    
+    orbit getCustomerByEmail(email):
+        return self.customerRepository.findByEmail(email)
+
+galaxy OrderApplicationService:
+    orbit init(orderRepository, customerRepository, pricingService, validationService):
+        self.orderRepository = orderRepository
+        self.customerRepository = customerRepository
+        self.pricingService = pricingService
+        self.validationService = validationService
+    
+    orbit createOrder(command):
+        star customer = self.customerRepository.findById(command.customerId)
+        nebula customer == space:
+            emit "❌ Cliente não encontrado"
+            return space
+        
+        star order = Order(customer)
+        self.orderRepository.save(order)
+        emit "🎯 Use Case: Pedido criado com sucesso"
+        return order
+    
+    orbit addItemToOrder(orderId, product, quantity, unitPrice):
+        star order = self.orderRepository.findById(orderId)
+        nebula order != space:
+            order.addItem(product, quantity, unitPrice)
+            self.orderRepository.save(order)
+        return order
+    
+    orbit confirmOrder(orderId):
+        star order = self.orderRepository.findById(orderId)
+        nebula order == space:
+            emit "❌ Pedido não encontrado"
+            return matter
+        
+        nebula not self.validationService.validateOrder(order):
+            return matter
+        
+        star discount = self.pricingService.calculateDiscount(order)
+        star finalTotal = self.pricingService.applyDiscount(order, discount)
+        
+        order.confirm()
+        self.orderRepository.save(order)
+        
+        emit "🎯 Use Case: Pedido confirmado - Total: " + finalTotal.toString()
+        return energy
+
+emit "✅ Application Services definidos"
+emit ""
+
+# === DEMONSTRAÇÃO COMPLETA DDD ===
+emit "🚀 DEMONSTRAÇÃO COMPLETA DDD"
+emit "============================"
+emit ""
+
+# Configuração da infraestrutura
+star customerRepo = InMemoryCustomerRepository()
+star orderRepo = InMemoryOrderRepository()
+star pricingService = PricingService()
+star validationService = OrderValidationService()
+
+# Configuração dos serviços de aplicação
+star customerService = CustomerApplicationService(customerRepo)
+star orderService = OrderApplicationService(orderRepo, customerRepo, pricingService, validationService)
+
+# Cenário 1: Criar cliente
+emit "=== CENÁRIO 1: CRIAR CLIENTE ==="
+star createCustomerCmd = CreateCustomerCommand("João Silva", "joao@email.com", "123.456.789-01")
+star customer = customerService.createCustomer(createCustomerCmd)
+emit ""
+
+# Cenário 2: Criar pedido
+emit "=== CENÁRIO 2: CRIAR E PROCESSAR PEDIDO ==="
+star createOrderCmd = CreateOrderCommand(customer.getId().getValue())
+star order = orderService.createOrder(createOrderCmd)
+
+# Adicionar itens ao pedido
+orderService.addItemToOrder(order.id.getValue(), "Notebook", 1, Money(2500, "BRL"))
+orderService.addItemToOrder(order.id.getValue(), "Mouse", 2, Money(50, "BRL"))
+
+# Confirmar pedido
+orderService.confirmOrder(order.id.getValue())
+emit ""
+
+# Cenário 3: Buscar cliente por email
+emit "=== CENÁRIO 3: BUSCAR CLIENTE ==="
+star foundCustomer = customerService.getCustomerByEmail("joao@email.com")
+nebula foundCustomer != space:
+    emit "👤 Cliente encontrado: " + foundCustomer.getName()
+comet:
+    emit "❌ Cliente não encontrado"
+
+emit ""
+
+# === BOUNDED CONTEXTS ===
+emit "📋 BOUNDED CONTEXTS DEMONSTRATION"
+emit "================================="
+
+# Context 1: Sales Context
+emit "🛒 SALES CONTEXT:"
+emit "  • Customer (como comprador)"
+emit "  • Order (como pedido de venda)"
+emit "  • Product (como item comercializável)"
+
+# Context 2: Shipping Context  
+emit "📦 SHIPPING CONTEXT:"
+emit "  • Customer (como destinatário)"
+emit "  • Order (como item para entrega)"
+emit "  • Address (como local de entrega)"
+
+# Context 3: Accounting Context
+emit "💰 ACCOUNTING CONTEXT:"
+emit "  • Customer (como devedor/credor)"
+emit "  • Order (como transação financeira)"
+emit "  • Invoice (como documento fiscal)"
+
+emit ""
+
+# === RELATÓRIO DDD ===
+emit "🎯 RELATÓRIO DOMAIN DRIVEN DESIGN"
+emit "================================="
+emit ""
+emit "✅ CONCEITOS DDD IMPLEMENTADOS:"
+emit ""
+emit "🔹 VALUE OBJECTS:"
+emit "    • Email, CPF, Money - Imutáveis e auto-validados"
+emit "    • Encapsulam regras de negócio específicas"
+emit ""
+emit "🔹 ENTITIES:"
+emit "    • Customer, Order - Identidade única e ciclo de vida"
+emit "    • Agregam comportamentos de domínio"
+emit ""
+emit "🔹 DOMAIN SERVICES:"
+emit "    • PricingService - Lógica de precificação"
+emit "    • OrderValidationService - Validações complexas"
+emit ""
+emit "🔹 REPOSITORIES:"
+emit "    • Abstraem persistência de dados"
+emit "    • Implementações intercambiáveis"
+emit ""
+emit "🔹 APPLICATION SERVICES:"
+emit "    • Coordenam use cases"
+emit "    • Orquestram objetos de domínio"
+emit ""
+emit "🔹 BOUNDED CONTEXTS:"
+emit "    • Sales, Shipping, Accounting"
+emit "    • Modelos específicos por contexto"
+emit ""
+emit "💡 BENEFÍCIOS DDD:"
+emit "  ✅ Código alinhado com domínio de negócio"
+emit "  ✅ Linguagem ubíqua entre equipe e stakeholders"
+emit "  ✅ Arquitetura limpa e testável"
+emit "  ✅ Separação clara de responsabilidades"
+emit "  ✅ Facilita manutenção e evolução"
+emit ""
+emit "🌟 QUASAR - DOMAIN DRIVEN DESIGN IMPLEMENTADO COM SUCESSO!"

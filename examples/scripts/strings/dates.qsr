@@ -1,0 +1,214 @@
+# 🧪 Teste de Datas e Horas Nativas
+# Testando funcionalidades de data e hora na linguagem Quasar
+
+emit "🚀 TESTE DE DATAS E HORAS NATIVAS"
+emit "================================="
+emit ""
+
+# === 1. CRIAÇÃO DE DATAS ===
+emit "📋 1. CRIAÇÃO DE DATAS"
+emit "====================="
+
+# Data atual
+star agora = Date()
+emit "✓ Date() (data atual): " + str(agora)
+
+# Timestamp atual
+star timestamp_agora = now()
+emit "✓ now() (timestamp): " + str(timestamp_agora)
+
+# Data de timestamp específico
+star data_timestamp = Date(1672531200000)
+emit "✓ Date(timestamp): " + str(data_timestamp)
+
+# Data específica (ano, mês, dia)
+star data_especifica = Date(2024, 1, 15)
+emit "✓ Date(2024, 1, 15): " + str(data_especifica)
+
+# Data com hora específica
+star data_com_hora = Date(2024, 12, 25, 14, 30, 0)
+emit "✓ Date(2024, 12, 25, 14, 30, 0): " + str(data_com_hora)
+
+# Data de string
+star data_string = Date("2024-06-15")
+emit "✓ Date('2024-06-15'): " + str(data_string)
+emit ""
+
+# === 2. EXTRAÇÃO DE COMPONENTES ===
+emit "📋 2. EXTRAÇÃO DE COMPONENTES"
+emit "============================="
+
+star data_teste = Date(2024, 3, 15, 14, 30, 45)
+emit "Data de teste: " + str(data_teste)
+emit ""
+
+star ano = getYear(data_teste)
+star mes = getMonth(data_teste)
+star dia = getDay(data_teste)
+star hora = getHour(data_teste)
+star minuto = getMinute(data_teste)
+star segundo = getSecond(data_teste)
+star dia_semana = getWeekday(data_teste)
+
+emit "✓ getYear(): " + str(ano)
+emit "✓ getMonth(): " + str(mes)
+emit "✓ getDay(): " + str(dia)
+emit "✓ getHour(): " + str(hora)
+emit "✓ getMinute(): " + str(minuto)
+emit "✓ getSecond(): " + str(segundo)
+emit "✓ getWeekday(): " + str(dia_semana) + " (0=Domingo, 6=Sábado)"
+emit ""
+
+# === 3. FORMATAÇÃO DE DATAS ===
+emit "📋 3. FORMATAÇÃO DE DATAS"
+emit "========================="
+
+star data_formato = Date(2024, 7, 4, 15, 30, 45)
+
+# Formatos básicos
+star formato_basico = formatDate(data_formato, "DD/MM/YYYY")
+star formato_americano = formatDate(data_formato, "MM/DD/YYYY")
+star formato_iso = formatDate(data_formato, "YYYY-MM-DD")
+
+emit "✓ DD/MM/YYYY: " + formato_basico
+emit "✓ MM/DD/YYYY: " + formato_americano
+emit "✓ YYYY-MM-DD: " + formato_iso
+
+# Formatos com hora
+star formato_completo = formatDate(data_formato, "DD/MM/YYYY HH:mm:ss")
+star formato_12h = formatDate(data_formato, "DD/MM/YYYY HH:mm")
+
+emit "✓ DD/MM/YYYY HH:mm:ss: " + formato_completo
+emit "✓ DD/MM/YYYY HH:mm: " + formato_12h
+
+# Formatos com nomes
+star formato_extenso = formatDate(data_formato, "WEEKDAY, DD de MONTH de YYYY")
+star formato_mes = formatDate(data_formato, "DD de MONTH")
+
+emit "✓ Formato extenso: " + formato_extenso
+emit "✓ Dia e mês: " + formato_mes
+emit ""
+
+# === 4. OPERAÇÕES COM DATAS ===
+emit "📋 4. OPERAÇÕES COM DATAS"
+emit "========================="
+
+star data_base = Date(2024, 6, 15)
+emit "Data base: " + formatDate(data_base, "DD/MM/YYYY")
+
+# Adicionar dias
+star mais_7_dias = addDays(data_base, 7)
+star menos_10_dias = addDays(data_base, -10)
+
+emit "✓ +7 dias: " + formatDate(mais_7_dias, "DD/MM/YYYY")
+emit "✓ -10 dias: " + formatDate(menos_10_dias, "DD/MM/YYYY")
+
+# Adicionar meses
+star mais_2_meses = addMonths(data_base, 2)
+star menos_3_meses = addMonths(data_base, -3)
+
+emit "✓ +2 meses: " + formatDate(mais_2_meses, "DD/MM/YYYY")
+emit "✓ -3 meses: " + formatDate(menos_3_meses, "DD/MM/YYYY")
+
+# Diferença entre datas
+star data1 = Date(2024, 1, 1)
+star data2 = Date(2024, 1, 10)
+star diferenca = daysBetween(data1, data2)
+
+emit "✓ Dias entre 01/01/2024 e 10/01/2024: " + str(diferenca)
+emit ""
+
+# === 5. VERIFICAÇÕES UTILITÁRIAS ===
+emit "📋 5. VERIFICAÇÕES UTILITÁRIAS"
+emit "=============================="
+
+# Anos bissextos
+star bissexto_2024 = isLeapYear(2024)
+star bissexto_2023 = isLeapYear(2023)
+star bissexto_2000 = isLeapYear(2000)
+star bissexto_1900 = isLeapYear(1900)
+
+emit "✓ 2024 é bissexto? " + str(bissexto_2024)
+emit "✓ 2023 é bissexto? " + str(bissexto_2023)
+emit "✓ 2000 é bissexto? " + str(bissexto_2000)
+emit "✓ 1900 é bissexto? " + str(bissexto_1900)
+emit ""
+
+# === 6. CASOS DE USO PRÁTICOS ===
+emit "📋 6. CASOS DE USO PRÁTICOS"
+emit "==========================="
+
+# Calcular idade
+star nascimento = Date(1990, 5, 15)
+star hoje = Date()
+star idade_dias = daysBetween(nascimento, hoje)
+star idade_anos = idade_dias / 365
+
+emit "✓ Nascimento: " + formatDate(nascimento, "DD/MM/YYYY")
+emit "✓ Idade aproximada: " + str(int(idade_anos)) + " anos"
+
+# Próximo aniversário
+star prox_aniversario = Date(2025, 5, 15)
+star dias_aniversario = daysBetween(hoje, prox_aniversario)
+
+emit "✓ Próximo aniversário: " + formatDate(prox_aniversario, "DD/MM/YYYY")
+emit "✓ Dias até aniversário: " + str(dias_aniversario)
+
+# Formatação para log
+star log_timestamp = formatDate(hoje, "YYYY-MM-DD HH:mm:ss")
+emit "✓ Formato log: [" + log_timestamp + "] Evento registrado"
+
+# Data para arquivo
+star nome_arquivo = "backup_" + formatDate(hoje, "YYYY_MM_DD") + ".sql"
+emit "✓ Nome arquivo: " + nome_arquivo
+
+# Validar fim de semana
+star data_verificar = Date(2024, 9, 1) # 1 de setembro de 2024
+star dia_semana_num = getWeekday(data_verificar)
+star eh_fim_semana = dia_semana_num == 0 or dia_semana_num == 6
+
+emit "✓ " + formatDate(data_verificar, "DD/MM/YYYY (WEEKDAY)") + " é fim de semana? " + str(eh_fim_semana)
+emit ""
+
+# === 7. BENCHMARK DE PERFORMANCE ===
+emit "📋 7. BENCHMARK DE PERFORMANCE"
+emit "=============================="
+
+star inicio = now()
+
+# Criar 1000 datas
+star contador = 0
+void contador < 1000:
+    star temp_data = Date(2024, 1, 1)
+    contador = contador + 1
+
+star fim = now()
+star tempo_decorrido = fim - inicio
+
+emit "✓ Criação de 1000 datas: " + str(tempo_decorrido) + "ms"
+emit ""
+
+# === RELATÓRIO FINAL ===
+emit "📊 RELATÓRIO DE DATAS E HORAS"
+emit "============================="
+emit ""
+emit "✅ FUNCIONALIDADES TESTADAS:"
+emit "  • now() - Timestamp atual"
+emit "  • Date() - Construtor de datas flexível"
+emit "  • getYear/Month/Day/Hour/Minute/Second() - Extração"
+emit "  • getWeekday() - Dia da semana"
+emit "  • formatDate() - Formatação personalizada"
+emit "  • addDays/addMonths() - Aritmética de datas"
+emit "  • daysBetween() - Diferença entre datas"
+emit "  • isLeapYear() - Verificação ano bissexto"
+emit ""
+emit "🎯 CASOS DE USO CONFIRMADOS:"
+emit "  • Cálculo de idades"
+emit "  • Agendamento e prazos"
+emit "  • Logs com timestamp"
+emit "  • Nomes de arquivos com data"
+emit "  • Validação de fins de semana"
+emit "  • Formatação em português"
+emit ""
+emit "🌟 DATAS E HORAS NATIVAS IMPLEMENTADAS!"
+emit "🎉 TESTE CONCLUÍDO!"

@@ -1,0 +1,58 @@
+# Teste 3: Operadores - Linguagem Quasar
+# Testa operadores aritméticos, lógicos e de comparação
+
+emit "=== Teste de Operadores ==="
+
+# Operadores aritméticos
+star a = 15
+star b = 4
+
+emit "Números: a = " + str(a) + ", b = " + str(b)
+emit "Soma: " + str(a + b)
+emit "Subtração: " + str(a - b)
+emit "Multiplicação: " + str(a * b)
+emit "Divisão: " + str(a / b)
+emit "Módulo: " + str(a % b)
+
+# Operador de potência
+star potencia = 2 ** 3
+emit "2 elevado a 3: " + str(potencia)
+
+# Operadores de comparação
+star num1 = 10
+star num2 = 20
+
+emit "Comparações:"
+emit "10 == 10: " + str(num1 == 10)
+emit "10 != 20: " + str(num1 != num2)
+emit "10 < 20: " + str(num1 < num2)
+emit "20 > 10: " + str(num2 > num1)
+
+# Operadores lógicos
+star verdadeiro = energy
+star falso = matter
+
+emit "Lógicos:"
+emit "energy AND energy: " + str(verdadeiro and verdadeiro)
+emit "energy OR matter: " + str(verdadeiro or falso)
+emit "NOT energy: " + str(not verdadeiro)
+
+# Precedência
+star resultado1 = 2 + 3 * 4
+star resultado2 = (2 + 3) * 4
+
+emit "Precedência:"
+emit "2 + 3 * 4 = " + str(resultado1)
+emit "(2 + 3) * 4 = " + str(resultado2)
+
+# Operadores com strings
+star str1 = "Hello"
+star str2 = " World"
+emit "String: " + str1 + str2
+
+# Operador in
+star lista = [1, 2, 3, 4]
+emit "2 está na lista: " + str(2 in lista)
+emit "5 está na lista: " + str(5 in lista)
+
+emit "Teste de operadores concluído"

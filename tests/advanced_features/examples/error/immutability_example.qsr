@@ -1,0 +1,159 @@
+# Exemplo de Imutabilidade em Quasar
+
+# Importar módulo de imutabilidade
+import "immutability"
+
+# Teste de valores imutáveis
+orbit test_immutable_values():
+    emit "=== Testando Valores Imutáveis ==="
+    
+    # Criar valor imutável
+    star original_data = immutable({
+        "name": "Alice",
+        "age": 25,
+        "hobbies": ["reading", "coding"]
+    })
+    
+    emit "Dados originais: " + str(original_data.value)
+    
+    # Tentar modificar (deve falhar)
+    nova:
+        original_data.value["age"] = 30
+        emit "❌ ERRO: Conseguiu modificar valor imutável!"
+    eclipse error:
+        emit "✅ Valor imutável protegido corretamente"
+    
+    # Criar nova versão com mudanças
+    star updated_data = original_data.with({"age": 26})
+    
+    emit "Dados atualizados: " + str(updated_data.value)
+    emit "Dados originais (inalterados): " + str(original_data.value)
+
+# Teste de listas imutáveis
+orbit test_immutable_lists():
+    emit "\\n=== Testando Listas Imutáveis ==="
+    
+    # Criar lista imutável
+    star numbers = immutable_list(1, 2, 3, 4, 5)
+    
+    emit "Lista original: " + str(numbers.toArray())
+    emit "Tamanho: " + str(numbers.length)
+    
+    # Adicionar elemento (retorna nova lista)
+    star with_new = numbers.push(6)
+    
+    emit "Após push(6): " + str(with_new.toArray())
+    emit "Lista original: " + str(numbers.toArray()) + " (inalterada)"
+    
+    # Transformações funcionais
+    star doubled = numbers.map((x) => x * 2)
+    star evens = numbers.filter((x) => x % 2 == 0)
+    star sum = numbers.reduce((acc, x) => acc + x, 0)
+    
+    emit "Dobrados: " + str(doubled.toArray())
+    emit "Pares: " + str(evens.toArray())
+    emit "Soma: " + str(sum)
+
+# Teste de mapas imutáveis
+orbit test_immutable_maps():
+    emit "\\n=== Testando Mapas Imutáveis ==="
+    
+    # Criar mapa imutável
+    star user_data = immutable_map(
+        "name", "Bob",
+        "email", "bob@example.com",
+        "role", "developer"
+    )
+    
+    emit "Dados do usuário:"
+    emit "  Nome: " + str(user_data.get("name"))
+    emit "  Email: " + str(user_data.get("email"))
+    emit "  Cargo: " + str(user_data.get("role"))
+    
+    # Atualizar dados (retorna novo mapa)
+    star promoted = user_data.set("role", "senior developer")
+                             .set("salary", 80000)
+    
+    emit "\\nApós promoção:"
+    emit "  Cargo: " + str(promoted.get("role"))
+    emit "  Salário: " + str(promoted.get("salary"))
+    
+    emit "\\nDados originais (inalterados):"
+    emit "  Cargo: " + str(user_data.get("role"))
+    emit "  Tem salário: " + str(user_data.has("salary"))
+
+# Teste de freeze/thaw
+orbit test_freeze_thaw():
+    emit "\\n=== Testando Freeze/Thaw ==="
+    
+    # Criar objeto mutável
+    star mutable_obj = {
+        "counter": 0,
+        "items": [1, 2, 3]
+    }
+    
+    emit "Objeto mutável: " + str(mutable_obj)
+    
+    # Congelar objeto
+    star frozen = freeze(mutable_obj)
+    
+    emit "Congelado: " + str(is_immutable(frozen))
+    
+    # Tentar modificar frozen
+    nova:
+        frozen.value["counter"] = 10
+        emit "❌ ERRO: Conseguiu modificar objeto congelado!"
+    eclipse error:
+        emit "✅ Objeto congelado protegido"
+    
+    # Descongelar
+    star thawed = thaw(frozen)
+    
+    emit "Descongelado: " + str(is_immutable(thawed))
+    
+    # Agora pode modificar
+    thawed["counter"] = 10
+    emit "Objeto descongelado modificado: " + str(thawed)
+
+# Teste de performance com immutables
+orbit test_immutable_performance():
+    emit "\\n=== Testando Performance de Imutáveis ==="
+    
+    star start_time = now()
+    
+    # Criar lista grande
+    star large_list = immutable_list()
+    star i = 0
+    void i < 1000:
+        large_list = large_list.push(i)
+        i = i + 1
+    
+    star mid_time = now()
+    
+    # Aplicar transformações
+    star doubled = large_list.map((x) => x * 2)
+    star filtered = large_list.filter((x) => x % 2 == 0)
+    
+    star end_time = now()
+    
+    emit "Lista de 1000 elementos criada em: " + str(mid_time - start_time) + "ms"
+    emit "Transformações aplicadas em: " + str(end_time - mid_time) + "ms"
+    emit "Tamanho final - original: " + str(large_list.length)
+    emit "Tamanho final - dobrados: " + str(doubled.length)
+    emit "Tamanho final - pares: " + str(filtered.length)
+
+# Função principal
+orbit main():
+    emit "🧊 DEMONSTRAÇÃO DE IMUTABILIDADE EM QUASAR"
+    emit "============================================="
+    
+    test_immutable_values()
+    test_immutable_lists()
+    test_immutable_maps()
+    test_freeze_thaw()
+    test_immutable_performance()
+    
+    emit "\\n✅ Todos os testes de imutabilidade concluídos!"
+
+# Executar
+main()

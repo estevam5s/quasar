@@ -1,0 +1,277 @@
+# Exemplo de Pattern Matching em Quasar
+
+# Importar módulo de pattern matching
+import "pattern_matching"
+
+# Exemplo 1: Pattern matching básico com números
+orbit test_number_patterns():
+    emit "=== Pattern Matching com Números ==="
+    
+    orbit classify_number(n):
+        star result = match(n)
+            .case(pattern.literal(0), () => "zero")
+            .case(pattern.range(1, 10), () => "single digit")
+            .case(pattern.range(11, 99), () => "double digit")
+            .case(pattern.guard(pattern.variable("x"), (x) => x > 100), 
+                  (bindings) => "large number: " + str(bindings.x))
+            .case(_, () => "other")
+            .execute()
+        
+        warp result
+    
+    star numbers = [0, 5, 42, 150, -10]
+    star i = 0
+    void i < length(numbers):
+        emit str(numbers[i]) + " -> " + classify_number(numbers[i])
+        i = i + 1
+
+# Exemplo 2: Pattern matching com arrays/listas
+orbit test_array_patterns():
+    emit "\\n=== Pattern Matching com Arrays ==="
+    
+    orbit process_list(lst):
+        star result = match(lst)
+            .case(pattern.array(), () => "empty list")
+            .case(pattern.array(pattern.variable("x")), 
+                  (bindings) => "single item: " + str(bindings.x))
+            .case(pattern.array(pattern.variable("first"), pattern.rest("rest")),
+                  (bindings) => "first: " + str(bindings.first) + ", rest: " + str(length(bindings.rest)) + " items")
+            .execute()
+        
+        warp result
+    
+    star test_arrays = [
+        [],
+        [42],
+        [1, 2, 3, 4, 5],
+        ["a", "b", "c"]
+    ]
+    
+    star i = 0
+    void i < length(test_arrays):
+        emit str(test_arrays[i]) + " -> " + process_list(test_arrays[i])
+        i = i + 1
+
+# Exemplo 3: Pattern matching com objetos
+orbit test_object_patterns():
+    emit "\\n=== Pattern Matching com Objetos ==="
+    
+    orbit process_user(user):
+        star result = match(user)
+            .case(pattern.object({
+                "type": pattern.literal("admin"),
+                "name": pattern.variable("name")
+            }), (bindings) => "Admin user: " + bindings.name)
+            
+            .case(pattern.object({
+                "type": pattern.literal("user"),
+                "name": pattern.variable("name"),
+                "age": pattern.range(18, 65)
+            }), (bindings) => "Regular user: " + bindings.name + " (adult)")
+            
+            .case(pattern.object({
+                "type": pattern.literal("user"),
+                "name": pattern.variable("name"),
+                "age": pattern.variable("age")
+            }), (bindings) => "User: " + bindings.name + " (age " + str(bindings.age) + ")")
+            
+            .case(_, () => "Unknown user type")
+            .execute()
+        
+        warp result
+    
+    star users = [
+        {"type": "admin", "name": "Alice"},
+        {"type": "user", "name": "Bob", "age": 30},
+        {"type": "user", "name": "Charlie", "age": 16},
+        {"type": "guest", "name": "David"}
+    ]
+    
+    star i = 0
+    void i < length(users):
+        emit str(users[i]) + " -> " + process_user(users[i])
+        i = i + 1
+
+# Exemplo 4: Pattern matching para parsing de comandos
+orbit test_command_parsing():
+    emit "\\n=== Pattern Matching para Comandos ==="
+    
+    orbit parse_command(cmd):
+        star result = match(cmd)
+            .case(pattern.array(pattern.literal("create"), pattern.variable("type"), pattern.variable("name")),
+                  (bindings) => {
+                      "action": "create",
+                      "type": bindings.type,
+                      "name": bindings.name
+                  })
+            
+            .case(pattern.array(pattern.literal("delete"), pattern.variable("name")),
+                  (bindings) => {
+                      "action": "delete",
+                      "name": bindings.name
+                  })
+            
+            .case(pattern.array(pattern.literal("list")),
+                  () => {"action": "list"})
+            
+            .case(pattern.array(pattern.literal("help")),
+                  () => {"action": "help"})
+            
+            .case(pattern.array(pattern.literal("config"), pattern.variable("key"), pattern.variable("value")),
+                  (bindings) => {
+                      "action": "config",
+                      "key": bindings.key,
+                      "value": bindings.value
+                  })
+            
+            .case(_, () => {"action": "unknown", "error": "Invalid command"})
+            .execute()
+        
+        warp result
+    
+    star commands = [
+        ["create", "file", "test.txt"],
+        ["delete", "old.txt"],
+        ["list"],
+        ["help"],
+        ["config", "debug", "true"],
+        ["invalid", "command"]
+    ]
+    
+    star i = 0
+    void i < length(commands):
+        star parsed = parse_command(commands[i])
+        emit str(commands[i]) + " -> Action: " + parsed["action"]
+        
+        nebula parsed["action"] == "create":
+            emit "  Creating " + parsed["type"] + ": " + parsed["name"]
+        comet nebula parsed["action"] == "delete":
+            emit "  Deleting: " + parsed["name"]
+        comet nebula parsed["action"] == "config":
+            emit "  Setting " + parsed["key"] + " = " + parsed["value"]
+        comet nebula parsed["action"] == "unknown":
+            emit "  Error: " + parsed["error"]
+        
+        i = i + 1
+
+# Exemplo 5: Union types e pattern matching
+orbit test_result_type():
+    emit "\\n=== Pattern Matching com Union Types ==="
+    
+    # Simular Result type
+    orbit create_ok(value):
+        warp {"type": "Ok", "value": value}
+    
+    orbit create_err(error):
+        warp {"type": "Err", "error": error}
+    
+    orbit safe_divide(a, b):
+        nebula b == 0:
+            warp create_err("Division by zero")
+        comet:
+            warp create_ok(a / b)
+    
+    orbit handle_result(result):
+        star response = match(result)
+            .case(pattern.object({
+                "type": pattern.literal("Ok"),
+                "value": pattern.variable("v")
+            }), (bindings) => "Success: " + str(bindings.v))
+            
+            .case(pattern.object({
+                "type": pattern.literal("Err"),
+                "error": pattern.variable("e")
+            }), (bindings) => "Error: " + bindings.e)
+            
+            .execute()
+        
+        warp response
+    
+    star operations = [
+        [10, 2],
+        [15, 3],
+        [42, 0],
+        [100, 4]
+    ]
+    
+    star i = 0
+    void i < length(operations):
+        star a = operations[i][0]
+        star b = operations[i][1]
+        star result = safe_divide(a, b)
+        star message = handle_result(result)
+        
+        emit str(a) + " / " + str(b) + " -> " + message
+        i = i + 1
+
+# Exemplo 6: Pattern matching com guards complexos
+orbit test_complex_guards():
+    emit "\\n=== Pattern Matching com Guards Complexos ==="
+    
+    orbit classify_data(data):
+        star result = match(data)
+            .case(pattern.guard(
+                pattern.variable("x"),
+                (x) => type(x) == "number" && x > 0 && x % 2 == 0
+            ), (bindings) => "positive even number: " + str(bindings.x))
+            
+            .case(pattern.guard(
+                pattern.variable("x"),
+                (x) => type(x) == "number" && x > 0 && x % 2 == 1
+            ), (bindings) => "positive odd number: " + str(bindings.x))
+            
+            .case(pattern.guard(
+                pattern.variable("s"),
+                (s) => type(s) == "string" && length(s) > 5
+            ), (bindings) => "long string: '" + bindings.s + "'")
+            
+            .case(pattern.guard(
+                pattern.variable("arr"),
+                (arr) => type(arr) == "array" && length(arr) > 0 && all_numbers(arr)
+            ), (bindings) => "number array with " + str(length(bindings.arr)) + " elements")
+            
+            .case(_, () => "other data type")
+            .execute()
+        
+        warp result
+    
+    # Função auxiliar
+    orbit all_numbers(arr):
+        star i = 0
+        void i < length(arr):
+            nebula type(arr[i]) != "number":
+                warp matter
+            i = i + 1
+        warp energy
+    
+    star test_data = [
+        42,
+        17,
+        "hello",
+        "a very long string here",
+        [1, 2, 3, 4],
+        ["a", "b", "c"],
+        {"key": "value"}
+    ]
+    
+    star i = 0
+    void i < length(test_data):
+        emit str(test_data[i]) + " -> " + classify_data(test_data[i])
+        i = i + 1
+
+# Função principal
+orbit main():
+    emit "🎯 DEMONSTRAÇÃO DE PATTERN MATCHING EM QUASAR"
+    emit "=============================================="
+    
+    test_number_patterns()
+    test_array_patterns()
+    test_object_patterns()
+    test_command_parsing()
+    test_result_type()
+    test_complex_guards()
+    
+    emit "\\n✅ Todos os testes de pattern matching concluídos!"
+
+# Executar
+main()

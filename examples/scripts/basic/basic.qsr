@@ -1,0 +1,35 @@
+# 🌌 Exemplo básico da linguagem Quasar
+# Demonstra sintaxe fundamental
+
+# Declaração de variáveis
+star name = "Universe"
+star age = 13800000000
+star is_expanding = energy
+
+# Função simples
+orbit greet(person):
+    emit "Hello, " + person + "!"
+    emit "Welcome to the Quasar language!"
+
+# Chamar função
+greet(name)
+
+# Condicional
+nebula age > 1000000:
+    emit "This universe is very old!"
+comet:
+    emit "This is a young universe"
+
+# Loop
+star counter = 0
+void counter < 5:
+    emit "Count: " + str(counter)
+    counter = counter + 1
+
+# Listas
+star planets = ["Mercury", "Venus", "Earth", "Mars"]
+emit "Number of inner planets: " + str(length(planets))
+
+# Dicionário
+star planet_info = {"name": "Earth", "distance": 149600000}
+emit "Planet: " + planet_info["name"]

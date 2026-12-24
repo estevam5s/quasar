@@ -1,0 +1,87 @@
+# Teste 4: Controle de Fluxo - Linguagem Quasar
+# Testa if/else, loops e match/case
+
+emit "=== Teste de Controle de Fluxo ==="
+
+# Estruturas condicionais - NEBULA/COMET
+star idade = 25
+
+nebula idade >= 18:
+    emit "Maior de idade"
+comet:
+    emit "Menor de idade"
+
+# Condicionais múltiplas
+star temperatura = 25
+
+nebula temperatura < 10:
+    emit "Muito frio"
+comet:
+    nebula temperatura < 20:
+        emit "Frio"
+    comet:
+        nebula temperatura < 30:
+            emit "Agradável"
+        comet:
+            emit "Quente"
+
+# Loop while - VOID
+star contador = 0
+emit "Contando de 0 a 2:"
+void contador < 3:
+    emit "Contador: " + str(contador)
+    contador = contador + 1
+
+# Loop for-in - FOREACH
+star numeros = [10, 20, 30]
+emit "Iterando lista:"
+foreach numero in numeros:
+    emit "Número: " + str(numero)
+
+# Loop foreach
+star frutas = ["maçã", "banana", "laranja"]
+emit "Iterando frutas:"
+foreach fruta in frutas:
+    emit "Fruta: " + fruta
+
+# Break e continue (conceitual)
+star lista_teste = [1, 2, 3, 4, 5]
+emit "Processando até encontrar 4:"
+foreach item in lista_teste:
+    nebula item == 3:
+        emit "Pulando 3"
+        # continue seria aqui
+    comet:
+        nebula item == 4:
+            emit "Encontrou 4, parando"
+            # break seria aqui
+        comet:
+            emit "Processando: " + str(item)
+
+# Match/Case - equivalente ao switch
+star opcao = 2
+
+match opcao:
+    case 1:
+        emit "Opção 1 selecionada"
+    case 2:
+        emit "Opção 2 selecionada"
+    case 3:
+        emit "Opção 3 selecionada"
+    default:
+        emit "Opção inválida"
+
+# Match com strings
+star comando = "save"
+
+match comando:
+    case "save":
+        emit "Salvando arquivo..."
+    case "load":
+        emit "Carregando arquivo..."
+    case "exit":
+        emit "Saindo..."
+    default:
+        emit "Comando não reconhecido"
+
+emit "Teste de controle de fluxo concluído"

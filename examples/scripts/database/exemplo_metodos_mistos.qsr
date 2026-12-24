@@ -1,0 +1,64 @@
+# exemplo_metodos_mistos.qsr - Testando métodos SQL e Object
+emit "🔀 Testando Métodos Mistos - SQL vs Object"
+
+constellation "metodos_mistos.db"
+
+# Criar tabela com SQL
+pulsar "CREATE TABLE IF NOT EXISTS produtos (id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT NOT NULL, preco REAL, categoria TEXT)"
+
+emit "=== INSERINDO DADOS ==="
+
+# Método 1: SQL direto
+pulsar "INSERT INTO produtos (nome, preco, categoria) VALUES ('Notebook', 2500.00, 'Eletrônicos')"
+
+# Método 2: meteorite (objeto)
+star produto1 = {"nome": "Mouse Gamer", "preco": 150.00, "categoria": "Eletrônicos"}
+meteorite "produtos", produto1
+
+star produto2 = {"nome": "Teclado", "preco": 200.00, "categoria": "Eletrônicos"}
+meteorite "produtos", produto2
+
+emit "✅ Produtos inseridos com ambos os métodos!"
+
+emit "=== CONSULTANDO DADOS ==="
+
+# Método 1: SQL direto (mais flexível)
+star sql_query = pulsar "SELECT * FROM produtos WHERE preco > 100 ORDER BY preco DESC"
+emit "📊 Via SQL: " + str(sql_query)
+
+# Método 2: asteroid (limitado)
+star obj_query = asteroid "produtos"
+emit "📦 Via asteroid: " + str(obj_query)
+
+emit "=== ATUALIZANDO DADOS ==="
+
+# Método 1: SQL direto
+pulsar "UPDATE produtos SET preco = 180.00 WHERE nome = 'Mouse Gamer'"
+
+# Método 2: comet_tail (objeto)
+star novos_dados = {"preco": 250.00}
+star condicao = {"nome": "Teclado"}
+comet_tail "produtos", novos_dados, condicao
+
+emit "✅ Dados atualizados com ambos os métodos!"
+
+# Verificar atualizações
+star verificacao = pulsar "SELECT nome, preco FROM produtos ORDER BY nome"
+emit "🔍 Preços após atualização: " + str(verificacao)
+
+emit "=== REMOVENDO DADOS ==="
+
+# Inserir produto para testar delete
+pulsar "INSERT INTO produtos (nome, preco, categoria) VALUES ('Produto Teste', 50.00, 'Teste')"
+
+# Método 1: SQL direto
+pulsar "DELETE FROM produtos WHERE categoria = 'Teste'"
+
+emit "✅ Produto removido!"
+
+# Contagem final
+star total = pulsar "SELECT COUNT(*) as total FROM produtos"
+emit "📊 Total final de produtos: " + str(total)
+
+supernova
+emit "🎉 Teste de métodos mistos concluído!"

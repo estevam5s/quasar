@@ -1,0 +1,44 @@
+# Exemplo Básico - Primeiros Passos com Banco de Dados Quasar
+
+emit "🌌 === EXEMPLO BÁSICO === 🌌"
+
+# 1. CONEXÃO
+emit "🔗 Conectando ao banco..."
+constellation "exemplo_basico.db"
+
+# 2. CRIAR TABELA
+emit "🏗️ Criando tabela de usuários..."
+star schema = {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "nome": "TEXT NOT NULL",
+    "email": "TEXT UNIQUE NOT NULL",
+    "idade": "INTEGER"
+}
+
+blackhole "usuarios", schema
+emit "✅ Tabela criada!"
+
+# 3. INSERIR DADOS
+emit "📝 Inserindo usuários..."
+star usuario1 = {"nome": "Alice Cosmic", "email": "alice@cosmos.star", "idade": 28}
+star usuario2 = {"nome": "Bob Galaxy", "email": "bob@galaxy.universe", "idade": 32}
+
+meteorite "usuarios", usuario1
+meteorite "usuarios", usuario2
+emit "👥 Usuários inseridos!"
+
+# 4. CONSULTAR DADOS
+emit "🔍 Consultando usuários..."
+star todos_usuarios = asteroid "usuarios"
+emit "📊 Consulta realizada!"
+
+# 5. ATUALIZAR DADOS
+emit "🔄 Atualizando idade do Bob..."
+star novos_dados = {"idade": 33}
+star condicoes = {"nome": "Bob Galaxy"}
+comet_tail "usuarios", novos_dados, condicoes
+emit "✅ Dados atualizados!"
+
+# 6. FINALIZAR
+supernova
+emit "🎉 Exemplo básico concluído com sucesso!"

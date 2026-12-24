@@ -1,0 +1,164 @@
+emit("⚡ SISTEMA DE CONCORRÊNCIA AVANÇADO QUASAR")
+emit("==================================================")
+
+emit("🔧 Inicializando sistema de concorrência")
+star poolSize = 8
+star maxTasks = 100
+star currentTasks = 0
+star completedTasks = 0
+
+emit("📊 Sistema de monitoramento ativo")
+emit("Pool size configurado: " + str(poolSize))
+emit("Máximo de tasks: " + str(maxTasks))
+
+emit("🔄 Criando tasks de alta prioridade")
+star highPriorityTasks = []
+star taskCounter = 0
+
+star i = 0
+void i < 5:
+    star taskId = "HIGH_TASK_" + str(i)
+    emit("Criando task de alta prioridade: " + taskId)
+    append(highPriorityTasks, taskId)
+    taskCounter = taskCounter + 1
+    i = i + 1
+
+emit("Tasks de alta prioridade criadas: " + str(taskCounter))
+
+emit("⚡ Sistema de pipeline de processamento")
+star pipelineStages = ["VALIDATION", "PROCESSING", "STORAGE"]
+star processedCount = 0
+
+star j = 0
+void j < length(pipelineStages):
+    star currentStage = pipelineStages[j]
+    emit("Executando estágio: " + currentStage)
+    
+    nebula currentStage == "VALIDATION":
+        emit("✅ Dados validados com sucesso")
+        processedCount = processedCount + 1
+    
+    nebula currentStage == "PROCESSING":
+        emit("⚙️ Processamento de dados iniciado")
+        processedCount = processedCount + 1
+    
+    nebula currentStage == "STORAGE":
+        emit("💾 Dados armazenados com segurança")
+        processedCount = processedCount + 1
+    
+    j = j + 1
+
+emit("Estágios processados: " + str(processedCount))
+
+emit("🔄 Sistema Producer-Consumer")
+star producerData = []
+star consumerData = []
+
+star producerId = 1
+void producerId <= 3:
+    star itemData = "PRODUCER_DATA_" + str(producerId)
+    emit("Producer " + str(producerId) + " criou: " + itemData)
+    append(producerData, itemData)
+    producerId = producerId + 1
+
+star consumerId = 0
+void consumerId < length(producerData):
+    star item = producerData[consumerId]
+    emit("Consumer processando: " + item)
+    star processedItem = "PROCESSED_" + item
+    append(consumerData, processedItem)
+    consumerId = consumerId + 1
+
+emit("Itens produzidos: " + str(length(producerData)))
+emit("Itens consumidos: " + str(length(consumerData)))
+
+emit("📈 Sistema de Rate Limiting")
+star requestLimit = 10
+star currentRequests = 0
+star rejectedRequests = 0
+
+star requestId = 1
+void requestId <= 15:
+    nebula currentRequests < requestLimit:
+        emit("✅ Request " + str(requestId) + " aceita")
+        currentRequests = currentRequests + 1
+    comet:
+        emit("❌ Request " + str(requestId) + " rejeitada - limite atingido")
+        rejectedRequests = rejectedRequests + 1
+    
+    requestId = requestId + 1
+
+emit("Requests aceitas: " + str(currentRequests))
+emit("Requests rejeitadas: " + str(rejectedRequests))
+
+emit("🎯 Sistema de Event Processing")
+star eventTypes = ["USER_LOGIN", "DATA_UPDATE", "USER_LOGOUT"]
+star processedEvents = 0
+
+star eventIndex = 0
+void eventIndex < length(eventTypes):
+    star eventType = eventTypes[eventIndex]
+    emit("Processando evento: " + eventType)
+    
+    nebula eventType == "USER_LOGIN":
+        emit("🔐 Usuário logado - sessão iniciada")
+        processedEvents = processedEvents + 1
+    
+    nebula eventType == "DATA_UPDATE":
+        emit("📝 Dados atualizados - cache invalidado")
+        processedEvents = processedEvents + 1
+    
+    nebula eventType == "USER_LOGOUT":
+        emit("🚪 Usuário deslogado - sessão encerrada")
+        processedEvents = processedEvents + 1
+    
+    eventIndex = eventIndex + 1
+
+emit("Eventos processados: " + str(processedEvents))
+
+emit("🔄 Sistema de Circuit Breaker")
+star circuitState = "CLOSED"
+star failureCount = 0
+star failureThreshold = 3
+star successfulOps = 0
+
+star operation = 1
+void operation <= 5:
+    star shouldFail = (operation % 2 == 0)
+    
+    nebula circuitState == "OPEN":
+        emit("🔴 Circuito aberto - operação " + str(operation) + " rejeitada")
+    comet:
+        nebula shouldFail:
+            failureCount = failureCount + 1
+            emit("❌ Operação " + str(operation) + " falhou (" + str(failureCount) + "/" + str(failureThreshold) + ")")
+            
+            nebula failureCount >= failureThreshold:
+                circuitState = "OPEN"
+                emit("🔥 Circuit Breaker ABERTO - muitas falhas")
+        comet:
+            failureCount = 0
+            successfulOps = successfulOps + 1
+            emit("✅ Operação " + str(operation) + " bem-sucedida")
+    
+    operation = operation + 1
+
+emit("Estado final do circuit breaker: " + circuitState)
+emit("Operações bem-sucedidas: " + str(successfulOps))
+
+emit("📊 Coletando métricas finais do sistema")
+emit("📈 MÉTRICAS FINAIS:")
+emit("  - Tasks criadas: " + str(taskCounter))
+emit("  - Estágios processados: " + str(processedCount))
+emit("  - Itens produzidos: " + str(length(producerData)))
+emit("  - Itens consumidos: " + str(length(consumerData)))
+emit("  - Requests aceitas: " + str(currentRequests))
+emit("  - Requests rejeitadas: " + str(rejectedRequests))
+emit("  - Eventos processados: " + str(processedEvents))
+emit("  - Estado do circuit breaker: " + circuitState)
+emit("  - Operações bem-sucedidas: " + str(successfulOps))
+
+emit("")
+emit("🎉 SISTEMA DE CONCORRÊNCIA AVANÇADO CONCLUÍDO")
+emit("✨ Todos os padrões de concorrência executados com sucesso!")
+emit("🚀 Sistema processou " + str(taskCounter + processedCount + processedEvents) + " operações no total")

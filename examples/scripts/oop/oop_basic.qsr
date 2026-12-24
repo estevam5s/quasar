@@ -1,0 +1,161 @@
+# 🧪 TESTE BÁSICO DE OOP EM QUASAR
+# Verificar funcionalidades de Programação Orientada a Objetos
+
+emit "🌌 TESTE DE PROGRAMAÇÃO ORIENTADA A OBJETOS"
+emit "============================================"
+emit ""
+
+# === 1. TESTE DE CLASSE BÁSICA ===
+emit "📋 1. CLASSE BÁSICA"
+emit "=================="
+
+galaxy Pessoa:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+        emit "✓ Pessoa criada: " + nome
+    
+    orbit falar():
+        emit self.nome + " está falando!"
+    
+    orbit aniversario():
+        self.idade = self.idade + 1
+        emit self.nome + " fez aniversário! Agora tem " + str(self.idade) + " anos."
+
+# Criando instâncias
+star pessoa1 = Pessoa("João", 25)
+star pessoa2 = Pessoa("Maria", 30)
+
+# Testando métodos
+pessoa1.falar()
+pessoa2.falar()
+pessoa1.aniversario()
+
+emit "Nome da pessoa1: " + pessoa1.nome
+emit "Idade da pessoa1: " + str(pessoa1.idade)
+emit ""
+
+# === 2. TESTE DE HERANÇA ===
+emit "📋 2. HERANÇA DE CLASSES"
+emit "========================"
+
+galaxy Funcionario(Pessoa):
+    orbit init(nome, idade, cargo, salario):
+        super.init(nome, idade)
+        self.cargo = cargo
+        self.salario = salario
+        emit "✓ Funcionário contratado: " + nome + " como " + cargo
+    
+    orbit trabalhar():
+        emit self.nome + " está trabalhando como " + self.cargo
+    
+    orbit receber_aumento(valor):
+        self.salario = self.salario + valor
+        emit self.nome + " recebeu aumento! Novo salário: R$" + str(self.salario)
+
+# Testando herança
+star funcionario1 = Funcionario("Carlos", 35, "Desenvolvedor", 5000)
+funcionario1.falar()        # Método herdado
+funcionario1.trabalhar()    # Método próprio
+funcionario1.receber_aumento(1000)
+
+emit "Cargo: " + funcionario1.cargo
+emit "Salário: R$" + str(funcionario1.salario)
+emit ""
+
+# === 3. TESTE DE POLIMORFISMO ===
+emit "📋 3. POLIMORFISMO"
+emit "=================="
+
+galaxy Animal:
+    orbit init(nome):
+        self.nome = nome
+    
+    orbit som():
+        emit self.nome + " faz algum som"
+
+galaxy Cachorro(Animal):
+    orbit som():
+        emit self.nome + " faz: Au au!"
+
+galaxy Gato(Animal):
+    orbit som():
+        emit self.nome + " faz: Miau!"
+
+# Testando polimorfismo
+star animais = [
+    Cachorro("Rex"),
+    Gato("Mimi"),
+    Animal("Genérico")
+]
+
+star i = 0
+void i < length(animais):
+    animais[i].som()
+    i = i + 1
+emit ""
+
+# === 4. TESTE DE MÚLTIPLAS CLASSES ===
+emit "📋 4. SISTEMA DE CLASSES COMPLEXO"
+emit "================================="
+
+galaxy Veiculo:
+    orbit init(marca, modelo, ano):
+        self.marca = marca
+        self.modelo = modelo
+        self.ano = ano
+        self.ligado = matter
+    
+    orbit ligar():
+        self.ligado = energy
+        emit self.marca + " " + self.modelo + " foi ligado"
+    
+    orbit desligar():
+        self.ligado = matter
+        emit self.marca + " " + self.modelo + " foi desligado"
+    
+    orbit info():
+        star status = "ligado"
+        nebula not self.ligado:
+            status = "desligado"
+        emit "Veículo: " + self.marca + " " + self.modelo + " (" + str(self.ano) + ") - " + status
+
+galaxy Carro(Veiculo):
+    orbit init(marca, modelo, ano, portas):
+        super.init(marca, modelo, ano)
+        self.portas = portas
+    
+    orbit acelerar():
+        nebula self.ligado:
+            emit self.marca + " " + self.modelo + " está acelerando!"
+        comet:
+            emit "Precisa ligar o carro primeiro!"
+
+# Testando sistema complexo
+star meu_carro = Carro("Toyota", "Corolla", 2022, 4)
+meu_carro.info()
+meu_carro.acelerar()  # Deve dar aviso
+meu_carro.ligar()
+meu_carro.acelerar()  # Agora funciona
+meu_carro.info()
+
+emit "Portas: " + str(meu_carro.portas)
+emit ""
+
+# === RELATÓRIO DE RESULTADOS ===
+emit "🎯 RELATÓRIO DE TESTES OOP"
+emit "=========================="
+emit ""
+emit "✅ FUNCIONALIDADES TESTADAS:"
+emit "  🔹 Definição de classes com 'galaxy'"
+emit "  🔹 Construtores com método 'init'"
+emit "  🔹 Instanciação de objetos"
+emit "  🔹 Atributos de instância (self.propriedade)"
+emit "  🔹 Métodos de instância"
+emit "  🔹 Herança de classes (galaxy Filho(Pai))"
+emit "  🔹 Chamada de métodos da classe pai (super.metodo)"
+emit "  🔹 Polimorfismo (sobrescrita de métodos)"
+emit "  🔹 Acesso a propriedades de objetos"
+emit "  🔹 Modificação de propriedades"
+emit ""
+emit "🌟 QUASAR - OOP BÁSICO FUNCIONANDO!"

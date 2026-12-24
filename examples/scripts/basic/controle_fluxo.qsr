@@ -1,0 +1,54 @@
+# 🌌 Teste: Controle de Fluxo
+# Testando if/else, while, for
+
+emit "=== CONTROLE DE FLUXO ==="
+
+# If/Else (nebula/comet)
+star idade = 18
+
+emit "--- If/Else ---"
+nebula idade >= 18:
+    emit "Maior de idade"
+comet:
+    emit "Menor de idade"
+
+star numero = 7
+nebula numero % 2 == 0:
+    emit str(numero) + " é par"
+comet:
+    emit str(numero) + " é ímpar"
+
+# While (void)
+emit "--- While Loop ---"
+star contador = 1
+void contador <= 5:
+    emit "Contador: " + str(contador)
+    contador = contador + 1
+
+# For Loop simulado com While (spin não totalmente implementado)
+emit "--- For Loop (simulado) ---"
+star lista = [10, 20, 30, 40]
+star i = 0
+void i < length(lista):
+    emit "Item " + str(i) + ": " + str(lista[i])
+    i = i + 1
+
+# Estruturas de controle aninhadas
+emit "--- Estruturas Aninhadas ---"
+star x = 3
+star y = 4
+
+nebula x > 0:
+    emit "X é positivo"
+    nebula y > 0:
+        emit "Y também é positivo"
+        nebula x + y > 5:
+            emit "Soma é maior que 5"
+        comet:
+            emit "Soma é 5 ou menor"
+    comet:
+        emit "Y não é positivo"
+comet:
+    emit "X não é positivo"
+
+emit "✅ Controle de fluxo testado!"

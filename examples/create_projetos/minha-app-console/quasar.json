@@ -1,0 +1,19 @@
+{
+  "name": "minha-app-console",
+  "version": "1.0.0",
+  "description": "Aplicação console com menus e comandos",
+  "author": "Dev Teste",
+  "main": "main.qsr",
+  "type": "console-app",
+  "features": [
+    "testing",
+    "linting"
+  ],
+  "quasar": {
+    "version": "^2.0.0"
+  },
+  "scripts": {
+    "start": "node index.js main.qsr",
+    "test": "node index.js run_tests.qsr"
+  }
+}

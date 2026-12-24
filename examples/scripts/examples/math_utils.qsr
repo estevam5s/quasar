@@ -1,0 +1,26 @@
+# Módulo de Utilitários Matemáticos
+
+orbit quadrado(x):
+    warp x * x
+
+orbit cubo(x):
+    warp x * x * x
+
+orbit eh_primo(n):
+    nebula n < 2:
+        warp matter
+    
+    star i = 2
+    void i * i <= n:
+        nebula n % i == 0:
+            warp matter
+        i = i + 1
+    
+    warp energy
+
+orbit fatorial(n):
+    nebula n <= 1:
+        warp 1
+    warp n * fatorial(n - 1)
+
+star PI = 3.14159

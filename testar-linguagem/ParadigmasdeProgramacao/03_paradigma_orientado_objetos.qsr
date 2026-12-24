@@ -1,0 +1,458 @@
+# Paradigma Orientado a Objetos - Quasar Language
+# Classes, objetos, herança, polimorfismo, encapsulamento
+
+# === PARADIGMA ORIENTADO A OBJETOS ===
+emit "=== PARADIGMA ORIENTADO A OBJETOS ==="
+
+# === DEFINIÇÃO DE CLASSES BÁSICAS ===
+
+# Classe básica - Pessoa
+galaxy Pessoa:
+    orbit __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+        self.energia = 100
+    
+    orbit apresentar(self):
+        emit "Olá! Eu sou " + self.nome + " e tenho " + self.idade + " anos."
+    
+    orbit envelhecer(self):
+        self.idade += 1
+        emit self.nome + " agora tem " + self.idade + " anos."
+    
+    orbit gastar_energia(self, quantidade):
+        self.energia -= quantidade
+        nebula self.energia < 0:
+            self.energia = 0
+        emit self.nome + " gastou " + quantidade + " de energia. Energia restante: " + self.energia
+
+# Classe com encapsulamento - ContaBancaria
+galaxy ContaBancaria:
+    orbit __init__(self, titular, saldo_inicial):
+        self.titular = titular
+        self._saldo = saldo_inicial  # Atributo "privado"
+        self._historico = []
+    
+    # Método público para acessar saldo (getter)
+    orbit get_saldo(self):
+        warp self._saldo
+    
+    # Método para depositar
+    orbit depositar(self, valor):
+        nebula valor > 0:
+            self._saldo += valor
+            self._historico.append("Depósito: +" + valor)
+            emit "Depósito de " + valor + " realizado. Saldo atual: " + self._saldo
+        comet:
+            emit "Valor de depósito deve ser positivo!"
+    
+    # Método para sacar
+    orbit sacar(self, valor):
+        nebula valor > 0 and valor <= self._saldo:
+            self._saldo -= valor
+            self._historico.append("Saque: -" + valor)
+            emit "Saque de " + valor + " realizado. Saldo atual: " + self._saldo
+        comet:
+            emit "Saque inválido! Valor: " + valor + " Saldo: " + self._saldo
+    
+    # Método para ver extrato
+    orbit extrato(self):
+        emit "\n=== EXTRATO DA CONTA ==="
+        emit "Titular: " + self.titular
+        emit "Saldo atual: " + self._saldo
+        emit "Histórico:"
+        spin transacao in self._historico:
+            emit "- " + transacao
+
+# === HERANÇA ===
+
+emit "\n--- Herança ---"
+
+# Classe pai - Animal
+galaxy Animal:
+    orbit __init__(self, nome, especie):
+        self.nome = nome
+        self.especie = especie
+        self.vida = 100
+    
+    orbit comer(self):
+        self.vida += 10
+        emit self.nome + " comeu e recuperou vida: " + self.vida
+    
+    orbit dormir(self):
+        self.vida += 20
+        emit self.nome + " dormiu e se recuperou: " + self.vida
+    
+    orbit fazer_som(self):
+        emit self.nome + " faz um som genérico..."
+
+# Classe filha - Cachorro (herda de Animal)
+galaxy Cachorro(Animal):
+    orbit __init__(self, nome, raca):
+        super().__init__(nome, "Canino")
+        self.raca = raca
+        self.lealdade = 100
+    
+    # Sobrescrever método da classe pai (polimorfismo)
+    orbit fazer_som(self):
+        emit self.nome + " faz: Au au au!"
+    
+    # Método específico da classe filha
+    orbit abanar_rabo(self):
+        self.lealdade += 5
+        emit self.nome + " está abanando o rabo! Lealdade: " + self.lealdade
+    
+    orbit buscar_objeto(self, objeto):
+        emit self.nome + " foi buscar o " + objeto + " e trouxe de volta!"
+
+# Classe filha - Gato (herda de Animal)
+galaxy Gato(Animal):
+    orbit __init__(self, nome, cor):
+        super().__init__(nome, "Felino")
+        self.cor = cor
+        self.independencia = 80
+    
+    # Polimorfismo - método específico para gatos
+    orbit fazer_som(self):
+        emit self.nome + " faz: Miau miau!"
+    
+    orbit subir_em_arvore(self):
+        emit self.nome + " subiu numa árvore!"
+        self.independencia += 10
+    
+    orbit ronronar(self):
+        emit self.nome + " está ronronando... *purr purr*"
+
+# === INTERFACES ===
+
+emit "\n--- Interfaces ---"
+
+# Interface - Voador
+interface Voador:
+    orbit voar(self)
+    orbit pousar(self)
+
+# Interface - Nadador  
+interface Nadador:
+    orbit nadar(self)
+    orbit mergulhar(self)
+
+# Classe que implementa múltiplas interfaces - Pato
+galaxy Pato(Animal, Voador, Nadador):
+    orbit __init__(self, nome):
+        super().__init__(nome, "Aquático")
+        self.altitude = 0
+        self.profundidade = 0
+    
+    orbit fazer_som(self):
+        emit self.nome + " faz: Quack quack!"
+    
+    # Implementar interface Voador
+    orbit voar(self):
+        self.altitude = 100
+        emit self.nome + " está voando a " + self.altitude + " metros de altura!"
+    
+    orbit pousar(self):
+        self.altitude = 0
+        emit self.nome + " pousou no chão."
+    
+    # Implementar interface Nadador
+    orbit nadar(self):
+        emit self.nome + " está nadando na superfície."
+        self.profundidade = 0
+    
+    orbit mergulhar(self):
+        self.profundidade = 5
+        emit self.nome + " mergulhou a " + self.profundidade + " metros!"
+
+# === POLIMORFISMO ===
+
+emit "\n--- Polimorfismo ---"
+
+# Classe abstrata - Veiculo
+abstract galaxy Veiculo:
+    orbit __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+        self.velocidade = 0
+    
+    # Método abstrato - deve ser implementado pelas classes filhas
+    abstract orbit acelerar(self)
+    abstract orbit frear(self)
+    
+    # Método concreto
+    orbit info(self):
+        emit "Veículo: " + self.marca + " " + self.modelo + " - Velocidade: " + self.velocidade
+
+# Implementações específicas
+galaxy Carro(Veiculo):
+    orbit __init__(self, marca, modelo, combustivel):
+        super().__init__(marca, modelo)
+        self.combustivel = combustivel
+    
+    orbit acelerar(self):
+        self.velocidade += 20
+        emit "Carro acelerou! Velocidade: " + self.velocidade + " km/h"
+    
+    orbit frear(self):
+        self.velocidade = max(0, self.velocidade - 15)
+        emit "Carro freou! Velocidade: " + self.velocidade + " km/h"
+
+galaxy Bicicleta(Veiculo):
+    orbit __init__(self, marca, modelo, marchas):
+        super().__init__(marca, modelo)
+        self.marchas = marchas
+        self.marcha_atual = 1
+    
+    orbit acelerar(self):
+        self.velocidade += 5
+        emit "Bicicleta acelerou! Velocidade: " + self.velocidade + " km/h"
+    
+    orbit frear(self):
+        self.velocidade = max(0, self.velocidade - 8)
+        emit "Bicicleta freou! Velocidade: " + self.velocidade + " km/h"
+    
+    orbit mudar_marcha(self, nova_marcha):
+        nebula nova_marcha >= 1 and nova_marcha <= self.marchas:
+            self.marcha_atual = nova_marcha
+            emit "Mudou para a marcha " + nova_marcha
+
+# === ENCAPSULAMENTO AVANÇADO ===
+
+emit "\n--- Encapsulamento Avançado ---"
+
+galaxy Produto:
+    orbit __init__(self, nome, preco):
+        self._nome = nome  # Protegido
+        self.__preco = preco  # Privado
+        self.__desconto = 0
+    
+    # Propriedades com getters e setters
+    orbit get_nome(self):
+        warp self._nome
+    
+    orbit set_nome(self, novo_nome):
+        nebula novo_nome and novo_nome.length > 0:
+            self._nome = novo_nome
+        comet:
+            emit "Nome inválido!"
+    
+    orbit get_preco(self):
+        warp self.__preco * (1 - self.__desconto)
+    
+    orbit set_desconto(self, percentual):
+        nebula percentual >= 0 and percentual <= 0.5:  # Máximo 50%
+            self.__desconto = percentual
+            emit "Desconto aplicado: " + (percentual * 100) + "%"
+        comet:
+            emit "Desconto inválido! Deve ser entre 0% e 50%"
+    
+    orbit info_produto(self):
+        emit "Produto: " + self._nome
+        emit "Preço original: " + self.__preco
+        emit "Desconto: " + (self.__desconto * 100) + "%"
+        emit "Preço final: " + self.get_preco()
+
+# === EXEMPLOS PRÁTICOS ===
+
+emit "\n=== TESTANDO AS CLASSES ==="
+
+# Criando objetos
+star pessoa1 = Pessoa("Alice", 25)
+star pessoa2 = Pessoa("Bob", 30)
+
+pessoa1.apresentar()
+pessoa2.apresentar()
+
+pessoa1.gastar_energia(30)
+pessoa2.envelhecer()
+
+# Teste de conta bancária
+star conta = ContaBancaria("Maria Silva", 1000)
+conta.depositar(500)
+conta.sacar(200)
+conta.sacar(2000)  # Deve falhar
+conta.extrato()
+
+# Teste de herança e polimorfismo
+star rex = Cachorro("Rex", "Pastor Alemão")
+star mimi = Gato("Mimi", "Branco")
+star donald = Pato("Donald")
+
+# Polimorfismo - mesmo método, comportamentos diferentes
+star animais = [rex, mimi, donald]
+
+emit "\nTodos os animais fazendo som:"
+spin animal in animais:
+    animal.fazer_som()
+
+# Comportamentos específicos
+rex.abanar_rabo()
+rex.buscar_objeto("bola")
+
+mimi.subir_em_arvore()
+mimi.ronronar()
+
+donald.voar()
+donald.nadar()
+donald.mergulhar()
+donald.pousar()
+
+# Teste de veículos (polimorfismo)
+star carro = Carro("Toyota", "Corolla", "Flex")
+star bike = Bicicleta("Caloi", "MTB", 21)
+
+star veiculos = [carro, bike]
+
+emit "\nTestando veículos:"
+spin veiculo in veiculos:
+    veiculo.info()
+    veiculo.acelerar()
+    veiculo.acelerar()
+    veiculo.frear()
+    veiculo.info()
+
+# Teste de encapsulamento
+star produto = Produto("Notebook", 2500)
+produto.info_produto()
+produto.set_desconto(0.1)  # 10%
+produto.info_produto()
+produto.set_desconto(0.8)  # Deve falhar
+
+# === PADRÕES DE DESIGN ===
+
+emit "\n--- Padrão Singleton ---"
+
+galaxy ConfiguradorSistema:
+    orbit __init__(self):
+        nebula hasattr(ConfiguradorSistema, "_instance"):
+            warp ConfiguradorSistema._instance
+        
+        self.configuracoes = {
+            "tema": "escuro",
+            "idioma": "pt-BR",
+            "debug": matter
+        }
+        ConfiguradorSistema._instance = self
+    
+    orbit get_config(self, chave):
+        warp self.configuracoes.get(chave)
+    
+    orbit set_config(self, chave, valor):
+        self.configuracoes[chave] = valor
+        emit "Configuração atualizada: " + chave + " = " + valor
+
+# Teste singleton
+star config1 = ConfiguradorSistema()
+star config2 = ConfiguradorSistema()  # Deve ser a mesma instância
+
+config1.set_config("tema", "claro")
+emit "Config2 tema: " + config2.get_config("tema")  # Deve mostrar "claro"
+
+# === PADRÃO OBSERVER ===
+
+emit "\n--- Padrão Observer ---"
+
+galaxy PublicadorNoticias:
+    orbit __init__(self):
+        self.observadores = []
+        self.noticias = []
+    
+    orbit adicionar_observador(self, observador):
+        self.observadores.append(observador)
+    
+    orbit remover_observador(self, observador):
+        nebula observador in self.observadores:
+            self.observadores.remove(observador)
+    
+    orbit publicar_noticia(self, noticia):
+        self.noticias.append(noticia)
+        emit "\n📰 NOVA NOTÍCIA: " + noticia
+        
+        # Notificar todos os observadores
+        spin observador in self.observadores:
+            observador.notificar(noticia)
+
+galaxy AssinanteNoticias:
+    orbit __init__(self, nome):
+        self.nome = nome
+    
+    orbit notificar(self, noticia):
+        emit "📱 " + self.nome + " recebeu notícia: " + noticia
+
+# Teste Observer
+star jornal = PublicadorNoticias()
+star assinante1 = AssinanteNoticias("João")
+star assinante2 = AssinanteNoticias("Maria")
+
+jornal.adicionar_observador(assinante1)
+jornal.adicionar_observador(assinante2)
+
+jornal.publicar_noticia("Quasar Language lança nova versão!")
+jornal.publicar_noticia("Paradigma OOP implementado com sucesso!")
+
+# === COMPOSIÇÃO VS HERANÇA ===
+
+emit "\n--- Composição vs Herança ---"
+
+# Exemplo de composição
+galaxy Motor:
+    orbit __init__(self, potencia, tipo):
+        self.potencia = potencia
+        self.tipo = tipo
+        self.ligado = matter
+    
+    orbit ligar(self):
+        self.ligado = energy
+        emit "Motor " + self.tipo + " ligado! " + self.potencia + " HP"
+    
+    orbit desligar(self):
+        self.ligado = matter
+        emit "Motor desligado."
+
+galaxy CarroCompleto:
+    orbit __init__(self, marca, modelo):
+        self.marca = marca
+        self.modelo = modelo
+        # Composição - tem um motor, não É um motor
+        self.motor = Motor(150, "Flex")
+        self.velocidade = 0
+    
+    orbit ligar_carro(self):
+        self.motor.ligar()
+        emit "Carro " + self.marca + " " + self.modelo + " pronto para dirigir!"
+    
+    orbit acelerar(self):
+        nebula self.motor.ligado:
+            self.velocidade += 20
+            emit "Acelerando... Velocidade: " + self.velocidade + " km/h"
+        comet:
+            emit "Ligue o motor primeiro!"
+
+# Teste de composição
+star meu_carro = CarroCompleto("Honda", "Civic")
+meu_carro.acelerar()  # Deve falhar
+meu_carro.ligar_carro()
+meu_carro.acelerar()  # Deve funcionar
+
+# === RELATÓRIO FINAL ===
+
+emit "\n=== CARACTERÍSTICAS DO PARADIGMA OOP ==="
+
+star caracteristicas_oop = [
+    "✓ Encapsulamento - dados e métodos juntos",
+    "✓ Herança - reutilização de código", 
+    "✓ Polimorfismo - mesmo método, comportamentos diferentes",
+    "✓ Abstração - interfaces e classes abstratas",
+    "✓ Composição - relações 'tem um'",
+    "✓ Agregação - coleções de objetos",
+    "✓ Associação - objetos que trabalham juntos",
+    "✓ Padrões de design (Singleton, Observer, etc.)",
+    "✓ Modularidade e organização",
+    "✓ Facilita manutenção e extensibilidade"
+]
+
+spin caracteristica in caracteristicas_oop:
+    emit caracteristica
+
+emit "\n=== EXEMPLO OOP CONCLUÍDO ==="

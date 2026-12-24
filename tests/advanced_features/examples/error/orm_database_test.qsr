@@ -1,0 +1,473 @@
+# Test - ORM (Mapeamento Objeto-Relacional)
+# Testa mapeamento objeto-relacional, modelos, migrações
+
+echo "🗄️  Testando ORM (Object-Relational Mapping)..."
+
+# Importar módulo de database
+let db = import("../src/database/database.js")
+
+# Teste 1: Definição de Modelo
+echo "📋 Teste 1: Definição de Modelo"
+
+class UserModel {
+    init() {
+        self.tableName = "users"
+        self.schema = {
+            "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "name": "TEXT NOT NULL",
+            "email": "TEXT UNIQUE NOT NULL", 
+            "age": "INTEGER",
+            "created_at": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+        }
+        self.relationships = {}
+    }
+    
+    # Métodos CRUD
+    create(data) {
+        echo "📝 Criando usuário: " + str(data)
+        # Simulação - em implementação real seria SQL
+        data["id"] = int(random() * 10000)
+        data["created_at"] = now()
+        return data
+    }
+    
+    findById(id) {
+        echo "🔍 Buscando usuário por ID: " + str(id)
+        # Simulação
+        return {
+            "id": id,
+            "name": "Usuário " + str(id),
+            "email": "user" + str(id) + "@example.com",
+            "age": 25 + (id % 30)
+        }
+    }
+    
+    findByEmail(email) {
+        echo "📧 Buscando usuário por email: " + email
+        return {
+            "id": 1,
+            "name": "John Doe",
+            "email": email,
+            "age": 30
+        }
+    }
+    
+    update(id, data) {
+        echo "✏️  Atualizando usuário " + str(id) + ": " + str(data)
+        return true
+    }
+    
+    delete(id) {
+        echo "🗑️  Deletando usuário: " + str(id)
+        return true
+    }
+    
+    # Validação
+    validate(data) {
+        let errors = []
+        
+        if not ("name" in data) or length(data["name"]) < 2 {
+            append(errors, "Nome deve ter pelo menos 2 caracteres")
+        }
+        
+        if not ("email" in data) or find(data["email"], "@") == -1 {
+            append(errors, "Email inválido")
+        }
+        
+        if "age" in data and data["age"] < 0 {
+            append(errors, "Idade deve ser positiva")
+        }
+        
+        return errors
+    }
+}
+
+let userModel = UserModel()
+
+# Testar CRUD básico
+let newUser = userModel.create({
+    "name": "João Silva",
+    "email": "joao@example.com",
+    "age": 28
+})
+echo "✅ Usuário criado: " + str(newUser)
+
+let foundUser = userModel.findById(123)
+echo "✅ Usuário encontrado: " + str(foundUser)
+
+# Teste 2: Relacionamentos
+echo "📋 Teste 2: Relacionamentos entre Modelos"
+
+class PostModel {
+    init() {
+        self.tableName = "posts"
+        self.schema = {
+            "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "title": "TEXT NOT NULL",
+            "content": "TEXT",
+            "user_id": "INTEGER",
+            "created_at": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+        }
+    }
+    
+    belongsTo(userModel) {
+        echo "🔗 Relacionamento: Post pertence a User"
+        self.userModel = userModel
+    }
+    
+    getUser(postId) {
+        # Simulação de join
+        echo "👤 Buscando usuário do post " + str(postId)
+        return self.userModel.findById(1)
+    }
+    
+    create(data) {
+        echo "📄 Criando post: " + str(data)
+        data["id"] = int(random() * 10000)
+        data["created_at"] = now()
+        return data
+    }
+}
+
+class CategoryModel {
+    init() {
+        self.tableName = "categories"
+        self.schema = {
+            "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "name": "TEXT NOT NULL",
+            "description": "TEXT"
+        }
+    }
+    
+    hasMany(postModel) {
+        echo "🔗 Relacionamento: Category tem muitos Posts"
+        self.postModel = postModel
+    }
+    
+    getPosts(categoryId) {
+        echo "📄 Buscando posts da categoria " + str(categoryId)
+        return [
+            {"id": 1, "title": "Post 1", "category_id": categoryId},
+            {"id": 2, "title": "Post 2", "category_id": categoryId}
+        ]
+    }
+}
+
+let postModel = PostModel()
+let categoryModel = CategoryModel()
+
+# Estabelecer relacionamentos
+postModel.belongsTo(userModel)
+categoryModel.hasMany(postModel)
+
+# Testar relacionamentos
+let post = postModel.create({
+    "title": "Meu primeiro post",
+    "content": "Conteúdo do post...",
+    "user_id": 1
+})
+let postUser = postModel.getUser(post["id"])
+echo "✅ Usuário do post: " + str(postUser)
+
+let categoryPosts = categoryModel.getPosts(1)
+echo "✅ Posts da categoria: " + str(categoryPosts)
+
+# Teste 3: Query Builder
+echo "📋 Teste 3: Query Builder"
+
+class QueryBuilder {
+    init(tableName) {
+        self.tableName = tableName
+        self.selectFields = ["*"]
+        self.whereConditions = []
+        self.joinClauses = []
+        self.orderByClause = ""
+        self.limitClause = ""
+    }
+    
+    select(fields) {
+        if type(fields) == "list" {
+            self.selectFields = fields
+        } else {
+            self.selectFields = [fields]
+        }
+        return self
+    }
+    
+    where(field, operator, value) {
+        let condition = field + " " + operator + " '" + str(value) + "'"
+        append(self.whereConditions, condition)
+        return self
+    }
+    
+    join(table, condition) {
+        let joinClause = "JOIN " + table + " ON " + condition
+        append(self.joinClauses, joinClause)
+        return self
+    }
+    
+    orderBy(field, direction) {
+        self.orderByClause = "ORDER BY " + field + " " + direction
+        return self
+    }
+    
+    limit(count) {
+        self.limitClause = "LIMIT " + str(count)
+        return self
+    }
+    
+    toSQL() {
+        let sql = "SELECT " + join(self.selectFields, ", ") + " FROM " + self.tableName
+        
+        if length(self.joinClauses) > 0 {
+            sql = sql + " " + join(self.joinClauses, " ")
+        }
+        
+        if length(self.whereConditions) > 0 {
+            sql = sql + " WHERE " + join(self.whereConditions, " AND ")
+        }
+        
+        if length(self.orderByClause) > 0 {
+            sql = sql + " " + self.orderByClause
+        }
+        
+        if length(self.limitClause) > 0 {
+            sql = sql + " " + self.limitClause
+        }
+        
+        return sql
+    }
+    
+    execute() {
+        let sql = self.toSQL()
+        echo "🔍 Executando query: " + sql
+        
+        # Simulação de resultados
+        return [
+            {"id": 1, "name": "Resultado 1"},
+            {"id": 2, "name": "Resultado 2"}
+        ]
+    }
+}
+
+# Testar Query Builder
+let query = QueryBuilder("users")
+    .select(["id", "name", "email"])
+    .where("age", ">", 18)
+    .where("status", "=", "active")
+    .orderBy("name", "ASC")
+    .limit(10)
+
+echo "✅ SQL gerado: " + query.toSQL()
+let results = query.execute()
+echo "✅ Resultados: " + str(results)
+
+# Teste 4: Migrations
+echo "📋 Teste 4: Database Migrations"
+
+class Migration {
+    init(name, version) {
+        self.name = name
+        self.version = version
+        self.upQueries = []
+        self.downQueries = []
+    }
+    
+    addUpQuery(query) {
+        append(self.upQueries, query)
+    }
+    
+    addDownQuery(query) {
+        append(self.downQueries, query)
+    }
+    
+    up() {
+        echo "⬆️  Executando migration '" + self.name + "' (UP)"
+        for query in self.upQueries {
+            echo "  📝 " + query
+        }
+    }
+    
+    down() {
+        echo "⬇️  Revertendo migration '" + self.name + "' (DOWN)"
+        for query in self.downQueries {
+            echo "  📝 " + query
+        }
+    }
+}
+
+class MigrationManager {
+    init() {
+        self.migrations = []
+        self.currentVersion = 0
+    }
+    
+    addMigration(migration) {
+        append(self.migrations, migration)
+        echo "📦 Migration '" + migration.name + "' adicionada"
+    }
+    
+    migrate() {
+        echo "🚀 Executando migrations..."
+        for migration in self.migrations {
+            if migration.version > self.currentVersion {
+                migration.up()
+                self.currentVersion = migration.version
+            }
+        }
+        echo "✅ Migrations concluídas. Versão atual: " + str(self.currentVersion)
+    }
+    
+    rollback(targetVersion) {
+        echo "⏪ Revertendo para versão " + str(targetVersion)
+        let reversedMigrations = reverse(self.migrations)
+        
+        for migration in reversedMigrations {
+            if migration.version > targetVersion {
+                migration.down()
+                self.currentVersion = migration.version - 1
+            }
+        }
+    }
+}
+
+let migrationManager = MigrationManager()
+
+# Criar migrations
+let createUsersTable = Migration("create_users_table", 1)
+createUsersTable.addUpQuery("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT)")
+createUsersTable.addDownQuery("DROP TABLE users")
+
+let addAgeToUsers = Migration("add_age_to_users", 2)
+addAgeToUsers.addUpQuery("ALTER TABLE users ADD COLUMN age INTEGER")
+addAgeToUsers.addDownQuery("ALTER TABLE users DROP COLUMN age")
+
+let createPostsTable = Migration("create_posts_table", 3)
+createPostsTable.addUpQuery("CREATE TABLE posts (id INTEGER PRIMARY KEY, title TEXT, user_id INTEGER)")
+createPostsTable.addDownQuery("DROP TABLE posts")
+
+# Adicionar e executar migrations
+migrationManager.addMigration(createUsersTable)
+migrationManager.addMigration(addAgeToUsers)
+migrationManager.addMigration(createPostsTable)
+
+migrationManager.migrate()
+
+# Teste rollback
+migrationManager.rollback(1)
+
+# Teste 5: Active Record Pattern
+echo "📋 Teste 5: Active Record Pattern"
+
+class ActiveRecord {
+    init() {
+        self.attributes = {}
+        self.persisted = false
+        self.tableName = self.getTableName()
+    }
+    
+    getTableName() {
+        # Em implementação real, seria baseado no nome da classe
+        return "active_records"
+    }
+    
+    set(key, value) {
+        self.attributes[key] = value
+        return self
+    }
+    
+    get(key) {
+        if key in self.attributes {
+            return self.attributes[key]
+        }
+        return null
+    }
+    
+    save() {
+        if self.persisted {
+            echo "✏️  Atualizando registro..."
+            self.update()
+        } else {
+            echo "📝 Criando novo registro..."
+            self.insert()
+            self.persisted = true
+        }
+        return self
+    }
+    
+    insert() {
+        # Simulação
+        self.set("id", int(random() * 10000))
+        self.set("created_at", now())
+        echo "  💾 Inserido com ID: " + str(self.get("id")))
+    }
+    
+    update() {
+        # Simulação
+        self.set("updated_at", now())
+        echo "  ✅ Registro " + str(self.get("id")) + " atualizado"
+    }
+    
+    delete() {
+        if self.persisted {
+            echo "🗑️  Deletando registro " + str(self.get("id"))
+            self.persisted = false
+        }
+        return self
+    }
+    
+    toDict() {
+        return self.attributes
+    }
+}
+
+class User extends ActiveRecord {
+    init(name, email) {
+        super.init()
+        if name {
+            self.set("name", name)
+        }
+        if email {
+            self.set("email", email)
+        }
+    }
+    
+    getTableName() {
+        return "users"
+    }
+    
+    # Métodos específicos do usuário
+    isAdult() {
+        let age = self.get("age")
+        return age and age >= 18
+    }
+    
+    getDisplayName() {
+        return self.get("name") + " (" + self.get("email") + ")"
+    }
+}
+
+# Testar Active Record
+let user = User("Maria Silva", "maria@example.com")
+user.set("age", 25)
+
+echo "👤 Usuário criado: " + user.getDisplayName()
+echo "🔞 É adulto: " + str(user.isAdult()))
+
+user.save()
+
+# Atualizar
+user.set("age", 26)
+user.save()
+
+# Ver dados finais
+echo "📊 Dados finais: " + str(user.toDict())
+
+echo ""
+echo "🏁 Teste de ORM concluído!"
+echo "📊 Recursos testados:"
+echo "  ✓ Definição de modelos"
+echo "  ✓ Relacionamentos (belongsTo, hasMany)"
+echo "  ✓ Query Builder"
+echo "  ✓ Database Migrations"
+echo "  ✓ Active Record Pattern"

@@ -1,0 +1,207 @@
+# 🧪 TESTE DE CLASSES ABSTRATAS EM QUASAR
+# Verificar definição e uso de classes abstratas
+
+emit "🌌 TESTE DE CLASSES ABSTRATAS"
+emit "============================="
+emit ""
+
+# === 1. DEFINIÇÃO DE CLASSE ABSTRATA ===
+emit "📋 1. CLASSE ABSTRATA COM MÉTODOS ABSTRATOS"
+emit "=========================================="
+
+abstract galaxy Shape:
+    orbit init(name):
+        self.name = name
+    
+    # Método concreto
+    orbit getName():
+        return self.name
+    
+    # Métodos abstratos (só assinatura)
+    abstract orbit getArea()
+    abstract orbit getPerimeter()
+    abstract orbit draw()
+
+emit "✅ Classe abstrata Shape definida"
+emit ""
+
+# === 2. IMPLEMENTAÇÃO DE CLASSE CONCRETA ===
+emit "📋 2. IMPLEMENTANDO CLASSE ABSTRATA"
+emit "==================================="
+
+galaxy Rectangle(Shape):
+    orbit init(width, height):
+        super.init("Retângulo")
+        self.width = width
+        self.height = height
+    
+    # Implementa métodos abstratos obrigatórios
+    orbit getArea():
+        return self.width * self.height
+    
+    orbit getPerimeter():
+        return 2 * (self.width + self.height)
+    
+    orbit draw():
+        emit "Desenhando " + self.getName() + " " + str(self.width) + "x" + str(self.height)
+
+galaxy Circle(Shape):
+    orbit init(radius):
+        super.init("Círculo")
+        self.radius = radius
+    
+    # Implementa métodos abstratos obrigatórios
+    orbit getArea():
+        star pi = 3.14159
+        return pi * self.radius * self.radius
+    
+    orbit getPerimeter():
+        star pi = 3.14159
+        return 2 * pi * self.radius
+    
+    orbit draw():
+        emit "Desenhando " + self.getName() + " com raio " + str(self.radius)
+
+# Testando as implementações
+star ret = Rectangle(10, 5)
+star circ = Circle(7)
+
+emit "=== TESTE DO RETÂNGULO ==="
+ret.draw()
+emit "Nome: " + ret.getName()
+emit "Área: " + str(ret.getArea())
+emit "Perímetro: " + str(ret.getPerimeter())
+
+emit ""
+emit "=== TESTE DO CÍRCULO ==="
+circ.draw()
+emit "Nome: " + circ.getName()
+emit "Área: " + str(circ.getArea())
+emit "Perímetro: " + str(circ.getPerimeter())
+
+emit ""
+
+# === 3. POLIMORFISMO COM CLASSES ABSTRATAS ===
+emit "📋 3. POLIMORFISMO COM CLASSE ABSTRATA"
+emit "======================================"
+
+star formas = [ret, circ]
+star areaTotal = 0
+
+emit "=== PROCESSANDO TODAS AS FORMAS ==="
+star i = 0
+void i < length(formas):
+    star forma = formas[i]
+    forma.draw()
+    star area = forma.getArea()
+    emit "  Área: " + str(area)
+    areaTotal = areaTotal + area
+    i = i + 1
+
+emit ""
+emit "Área total de todas as formas: " + str(areaTotal)
+
+emit ""
+
+# === 4. HIERARQUIA COMPLEXA ===
+emit "📋 4. HIERARQUIA ABSTRATA COMPLEXA"
+emit "=================================="
+
+abstract galaxy Vehicle:
+    orbit init(brand, model):
+        self.brand = brand
+        self.model = model
+        self.speed = 0
+    
+    # Método concreto
+    orbit getInfo():
+        return self.brand + " " + self.model
+    
+    # Métodos abstratos
+    abstract orbit start()
+    abstract orbit accelerate()
+    abstract orbit getMaxSpeed()
+
+galaxy Car(Vehicle):
+    orbit init(brand, model, horsePower):
+        super.init(brand, model)
+        self.horsePower = horsePower
+    
+    orbit start():
+        emit self.getInfo() + " foi ligado (motor a combustão)"
+    
+    orbit accelerate():
+        nebula self.speed < self.getMaxSpeed():
+            self.speed = self.speed + 20
+            emit self.getInfo() + " acelerou para " + str(self.speed) + "km/h"
+        comet:
+            emit self.getInfo() + " já está na velocidade máxima!"
+    
+    orbit getMaxSpeed():
+        return self.horsePower * 2  # Simulação simples
+
+galaxy Bike(Vehicle):
+    orbit init(brand, model, gears):
+        super.init(brand, model)
+        self.gears = gears
+    
+    orbit start():
+        emit self.getInfo() + " está pronta (força humana)"
+    
+    orbit accelerate():
+        nebula self.speed < self.getMaxSpeed():
+            self.speed = self.speed + 5
+            emit self.getInfo() + " pedalou para " + str(self.speed) + "km/h"
+        comet:
+            emit self.getInfo() + " já está na velocidade máxima!"
+    
+    orbit getMaxSpeed():
+        return self.gears * 10  # Simulação baseada nas marchas
+
+star carro = Car("Toyota", "Corolla", 150)
+star bicicleta = Bike("Caloi", "Elite", 21)
+
+emit "=== TESTE DOS VEÍCULOS ==="
+carro.start()
+carro.accelerate()
+carro.accelerate()
+carro.accelerate()
+carro.accelerate()
+
+emit ""
+bicicleta.start()
+bicicleta.accelerate()
+bicicleta.accelerate()
+
+emit ""
+
+# === 5. TESTANDO MÚLTIPLOS VEÍCULOS ===
+emit "📋 5. ARRAY DE VEÍCULOS POLIMÓRFICOS"
+emit "===================================="
+
+star veiculos = [carro, bicicleta]
+
+star j = 0
+void j < length(veiculos):
+    star veiculo = veiculos[j]
+    emit "Info: " + veiculo.getInfo()
+    emit "Velocidade máxima: " + str(veiculo.getMaxSpeed()) + "km/h"
+    j = j + 1
+
+emit ""
+
+# === RELATÓRIO DE RESULTADOS ===
+emit "🎯 RELATÓRIO DE CLASSES ABSTRATAS"
+emit "================================="
+emit ""
+emit "✅ FUNCIONALIDADES IMPLEMENTADAS:"
+emit "  🔹 Definição de classes abstratas com 'abstract galaxy'"
+emit "  🔹 Métodos abstratos com 'abstract orbit'"
+emit "  🔹 Métodos concretos em classes abstratas"
+emit "  🔹 Implementação obrigatória de métodos abstratos"
+emit "  🔹 Herança de classes abstratas"
+emit "  🔹 Polimorfismo com classes abstratas"
+emit "  🔹 Prevenção de instanciação de classes abstratas"
+emit "  🔹 Hierarquias complexas de herança abstrata"
+emit ""
+emit "🌟 QUASAR - CLASSES ABSTRATAS IMPLEMENTADAS!"

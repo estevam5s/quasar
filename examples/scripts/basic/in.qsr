@@ -1,0 +1,19 @@
+# Teste Operador IN
+
+emit("Testando operador 'in'")
+
+star numeros = [1, 2, 3, 4, 5]
+emit("3 in [1,2,3,4,5]:")
+emit(3 in numeros)
+emit("6 in [1,2,3,4,5]:")
+emit(6 in numeros)
+
+star dicionario = {"nome": "João", "idade": 25}
+emit("'nome' in dicionario:")
+emit("nome" in dicionario)
+emit("'altura' in dicionario:")
+emit("altura" in dicionario)
+
+star texto = "Quasar"
+emit("'a' in 'Quasar':")
+emit("a" in texto)

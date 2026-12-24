@@ -1,0 +1,101 @@
+# Teste 6: Estruturas de Dados - Linguagem Quasar
+# Testa arrays, listas, dicionários e operações
+
+emit "=== Teste de Estruturas de Dados ==="
+
+# Listas básicas
+star lista_vazia = []
+star numeros = [1, 2, 3, 4, 5]
+star strings = ["apple", "banana", "cherry"]
+star mista = [1, "texto", energy, 3.14]
+
+emit "Lista vazia: " + str(length(lista_vazia)) + " elementos"
+emit "Lista números: " + str(length(numeros)) + " elementos"
+emit "Lista strings: " + str(length(strings)) + " elementos"
+emit "Lista mista: " + str(length(mista)) + " elementos"
+
+# Acesso a elementos
+emit "Primeiro número: " + str(numeros[0])
+emit "Última string: " + strings[2]
+emit "Elemento misto: " + mista[1]
+
+# Modificação de elementos
+numeros[0] = 10
+strings[1] = "blueberry"
+
+emit "Após modificação:"
+emit "Primeiro número: " + str(numeros[0])
+emit "Segunda string: " + strings[1]
+
+# Operações com listas
+star frutas = ["maçã", "banana"]
+emit "Lista inicial: " + str(length(frutas)) + " frutas"
+
+# Adicionar elementos
+push(frutas, "laranja")
+push(frutas, "uva")
+emit "Após push: " + str(length(frutas)) + " frutas"
+
+# Remover último elemento
+star removido = pop(frutas)
+emit "Elemento removido: " + removido
+emit "Após pop: " + str(length(frutas)) + " frutas"
+
+# Listas multidimensionais
+star matriz = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+emit "Matriz 3x3 criada"
+emit "Elemento [1,2]: " + str(matriz[1][2])
+
+# Dicionários básicos
+star pessoa = {"nome": "João", "idade": 30, "ativo": energy}
+star config = {"host": "localhost", "port": 8080, "ssl": energy}
+
+emit "Pessoa: " + pessoa["nome"] + ", " + str(pessoa["idade"]) + " anos"
+emit "Config: " + config["host"] + ":" + str(config["port"])
+
+# Modificação de dicionários
+pessoa["idade"] = 31
+config["debug"] = matter
+
+# Adicionar novas chaves
+pessoa["email"] = "joao@email.com"
+config["timeout"] = 30
+
+emit "Pessoa atualizada: " + pessoa["nome"] + ", " + str(pessoa["idade"]) + " anos"
+emit "Email: " + pessoa["email"]
+
+# Dicionários aninhados
+star empresa = {
+    "nome": "TechCorp",
+    "funcionario": {"nome": "Alice", "cargo": "Dev"},
+    "projetos": [{"nome": "App", "status": "ativo"}]
+}
+
+emit "Empresa: " + empresa["nome"]
+emit "Funcionário: " + empresa["funcionario"]["nome"]
+emit "Cargo: " + empresa["funcionario"]["cargo"]
+emit "Projeto: " + empresa["projetos"][0]["nome"]
+
+# Lista de dicionários
+star estudantes = [
+    {"nome": "Ana", "nota": 85},
+    {"nome": "Carlos", "nota": 92},
+    {"nome": "Diana", "nota": 78}
+]
+
+emit "Estudantes:"
+foreach estudante in estudantes:
+    emit "- " + estudante["nome"] + ": " + str(estudante["nota"])
+
+# Operações de busca
+star lista_busca = [10, 20, 30, 40, 50]
+star elemento_procurado = 30
+star encontrou = matter
+
+foreach elemento in lista_busca:
+    nebula elemento == elemento_procurado:
+        encontrou = energy
+
+emit "Elemento 30 encontrado: " + str(encontrou)
+
+emit "Teste de estruturas de dados concluído"

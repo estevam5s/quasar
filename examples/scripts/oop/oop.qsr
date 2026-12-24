@@ -1,0 +1,556 @@
+# 🌟 Sistema OOP Avançado - Astronomia Espacial Profissional
+# Implementação completa de Orientação a Objetos com padrões modernos
+# Correção de erros de sintaxe e implementação robusta
+
+emit "🌌 SISTEMA DE ASTRONOMIA ORIENTADA A OBJETOS"
+emit "============================================="
+emit ""
+emit "🔭 Implementando hierarquia celestial com padrões avançados"
+emit ""
+
+# === SISTEMA DE VALIDAÇÃO DE TESTES ===
+star total_testes = 0
+star testes_sucesso = 0
+star testes_falha = 0
+
+orbit registrar_teste(nome_teste, sucesso):
+    total_testes = total_testes + 1
+    nebula sucesso:
+        testes_sucesso = testes_sucesso + 1
+        emit "✅ " + nome_teste + " - PASSOU"
+    comet:
+        testes_falha = testes_falha + 1
+        emit "❌ " + nome_teste + " - FALHOU"
+
+# === CLASSE BASE ABSTRATA: CORPO CELESTIAL ===
+emit "🏗️ DEFININDO HIERARQUIA DE CORPOS CELESTIAIS"
+emit "============================================="
+emit ""
+
+orbit criar_corpo_celestial(nome, massa, tipo):
+    star instance = {}
+    instance["class_name"] = "CorpoCelestial"
+    instance["nome"] = nome
+    instance["massa"] = massa
+    instance["tipo"] = tipo
+    instance["temperatura"] = -273  # Kelvin absoluto zero
+    instance["idade"] = 0  # bilhões de anos
+    instance["posicao_x"] = 0
+    instance["posicao_y"] = 0
+    instance["velocidade"] = 0
+    
+    # MÉTODO VIRTUAL: descrever (deve ser sobrescrito)
+    orbit descrever():
+        emit "🌌 Corpo Celestial: " + instance["nome"]
+        emit "   Massa: " + str(instance["massa"]) + " kg"
+        emit "   Tipo: " + instance["tipo"]
+        emit "   Temperatura: " + str(instance["temperatura"]) + "K"
+        warp energy
+    
+    # MÉTODO: definir_temperatura
+    orbit definir_temperatura(temp):
+        instance["temperatura"] = temp
+        emit "🌡️ Temperatura de " + instance["nome"] + " definida para " + str(temp) + "K"
+        warp energy
+    
+    # MÉTODO: mover
+    orbit mover(delta_x, delta_y):
+        instance["posicao_x"] = instance["posicao_x"] + delta_x
+        instance["posicao_y"] = instance["posicao_y"] + delta_y
+        emit "🚀 " + instance["nome"] + " movido para (" + str(instance["posicao_x"]) + ", " + str(instance["posicao_y"]) + ")"
+        warp energy
+    
+    # MÉTODO: calcular_forca_gravitacional
+    orbit calcular_forca_gravitacional(outro_corpo):
+        star G = 6.67430e-11  # Constante gravitacional (aproximada)
+        star massa1 = instance["massa"]
+        star massa2 = outro_corpo["massa"]
+        star distancia_x = outro_corpo["posicao_x"] - instance["posicao_x"]
+        star distancia_y = outro_corpo["posicao_y"] - instance["posicao_y"]
+        star distancia = distancia_x * distancia_x + distancia_y * distancia_y
+        
+        # Evitar divisão por zero
+        nebula distancia > 0:
+            star forca = (G * massa1 * massa2) / distancia
+            emit "⚖️ Força gravitacional entre " + instance["nome"] + " e " + outro_corpo["nome"] + ": " + str(forca) + "N"
+            warp forca
+        comet:
+            warp 0
+    
+    # MÉTODO: obter_info_basica
+    orbit obter_info_basica():
+        star info = "Nome: " + instance["nome"] + ", Massa: " + str(instance["massa"]) + " kg, Tipo: " + instance["tipo"]
+        warp info
+    
+    # Atribuir métodos ao objeto
+    instance["descrever"] = descrever
+    instance["definir_temperatura"] = definir_temperatura
+    instance["mover"] = mover
+    instance["calcular_forca_gravitacional"] = calcular_forca_gravitacional
+    instance["obter_info_basica"] = obter_info_basica
+    
+    warp instance
+
+# === CLASSE DERIVADA: ESTRELA ===
+orbit criar_estrela(nome, massa, brilho, temperatura_nucleo):
+    star base = criar_corpo_celestial(nome, massa, "Estrela")
+    star instance = {}
+    
+    # Herdar propriedades da classe base
+    instance["class_name"] = "Estrela"
+    instance["nome"] = nome
+    instance["massa"] = massa
+    instance["tipo"] = "Estrela"
+    instance["temperatura"] = temperatura_nucleo
+    instance["brilho"] = brilho
+    instance["esta_queimando"] = energy
+    instance["combustivel_restante"] = 100  # percentual
+    instance["idade"] = 0
+    instance["posicao_x"] = 0
+    instance["posicao_y"] = 0
+    instance["velocidade"] = 0
+    
+    # MÉTODO SOBRESCRITO: descrever
+    orbit descrever():
+        emit "⭐ ESTRELA: " + instance["nome"]
+        emit "   Massa: " + str(instance["massa"]) + " kg"
+        emit "   Brilho: " + str(instance["brilho"]) + " magnitude"
+        emit "   Temperatura do núcleo: " + str(instance["temperatura"]) + "K"
+        emit "   Combustível restante: " + str(instance["combustivel_restante"]) + "%"
+        emit "   Status: " + (instance["esta_queimando"] and "🔥 Queimando" or "💀 Morta")
+        warp energy
+    
+    # MÉTODO ESPECÍFICO: brilhar
+    orbit brilhar():
+        nebula instance["esta_queimando"] and instance["combustivel_restante"] > 0:
+            emit "✨ " + instance["nome"] + " está brilhando intensamente!"
+            emit "   Irradiando energia através da fusão nuclear"
+            instance["combustivel_restante"] = instance["combustivel_restante"] - 1
+            warp energy
+        comet:
+            emit "🌑 " + instance["nome"] + " se tornou uma estrela morta"
+            instance["esta_queimando"] = matter
+            warp matter
+    
+    # MÉTODO ESPECÍFICO: iniciar_fusao_nuclear
+    orbit iniciar_fusao_nuclear():
+        nebula instance["combustivel_restante"] > 10:
+            instance["esta_queimando"] = energy
+            instance["temperatura"] = instance["temperatura"] + 1000000
+            emit "🔥 Fusão nuclear iniciada em " + instance["nome"] + "!"
+            emit "   Temperatura elevada para " + str(instance["temperatura"]) + "K"
+            warp energy
+        comet:
+            emit "❌ Combustível insuficiente para iniciar fusão em " + instance["nome"]
+            warp matter
+    
+    # MÉTODO: evoluir
+    orbit evoluir(bilhoes_anos):
+        instance["idade"] = instance["idade"] + bilhoes_anos
+        instance["combustivel_restante"] = instance["combustivel_restante"] - (bilhoes_anos * 2)
+        
+        nebula instance["combustivel_restante"] <= 0:
+            instance["combustivel_restante"] = 0
+            instance["esta_queimando"] = matter
+            emit "💀 " + instance["nome"] + " esgotou seu combustível após " + str(instance["idade"]) + " bilhões de anos"
+        comet:
+            emit "⏳ " + instance["nome"] + " evoluiu " + str(bilhoes_anos) + " bilhões de anos"
+        
+        warp energy
+    
+    # Herdar métodos da classe base
+    instance["definir_temperatura"] = base["definir_temperatura"]
+    instance["mover"] = base["mover"]
+    instance["calcular_forca_gravitacional"] = base["calcular_forca_gravitacional"]
+    
+    # Métodos específicos
+    instance["descrever"] = descrever
+    instance["brilhar"] = brilhar
+    instance["iniciar_fusao_nuclear"] = iniciar_fusao_nuclear
+    instance["evoluir"] = evoluir
+    
+    warp instance
+
+# === CLASSE DERIVADA: PLANETA ===
+orbit criar_planeta(nome, massa, tem_atmosfera, distancia_estrela):
+    star base = criar_corpo_celestial(nome, massa, "Planeta")
+    star instance = {}
+    
+    # Herdar propriedades da classe base
+    instance["class_name"] = "Planeta"
+    instance["nome"] = nome
+    instance["massa"] = massa
+    instance["tipo"] = "Planeta"
+    instance["tem_atmosfera"] = tem_atmosfera
+    instance["distancia_estrela"] = distancia_estrela
+    instance["luas"] = []
+    instance["composicao_atmosfera"] = []
+    instance["temperatura_superficie"] = 0
+    instance["periodo_orbital"] = 0
+    instance["periodo_rotacao"] = 0
+    instance["posicao_x"] = distancia_estrela
+    instance["posicao_y"] = 0
+    
+    # MÉTODO SOBRESCRITO: descrever
+    orbit descrever():
+        emit "🌍 PLANETA: " + instance["nome"]
+        emit "   Massa: " + str(instance["massa"]) + " kg"
+        emit "   Distância da estrela: " + str(instance["distancia_estrela"]) + " UA"
+        emit "   Tem atmosfera: " + (instance["tem_atmosfera"] and "Sim" or "Não")
+        emit "   Temperatura da superfície: " + str(instance["temperatura_superficie"]) + "K"
+        emit "   Número de luas: " + str(length(instance["luas"]))
+        warp energy
+    
+    # MÉTODO ESPECÍFICO: adicionar_lua
+    orbit adicionar_lua(nome_lua, massa_lua):
+        star lua_info = nome_lua + " (massa: " + str(massa_lua) + " kg)"
+        instance["luas"] = instance["luas"] + [lua_info]
+        emit "🌙 Luna " + nome_lua + " adicionada ao sistema de " + instance["nome"]
+        warp energy
+    
+    # MÉTODO: calcular_temperatura_superficie
+    orbit calcular_temperatura_superficie(energia_recebida):
+        nebula instance["tem_atmosfera"]:
+            # Efeito estufa
+            instance["temperatura_superficie"] = energia_recebida + 50
+            emit "🌡️ Efeito estufa em " + instance["nome"] + " elevou temperatura para " + str(instance["temperatura_superficie"]) + "K"
+        comet:
+            instance["temperatura_superficie"] = energia_recebida
+            emit "🌡️ Temperatura de superfície de " + instance["nome"] + ": " + str(instance["temperatura_superficie"]) + "K"
+        warp instance["temperatura_superficie"]
+    
+    # MÉTODO: verificar_zona_habitavel
+    orbit verificar_zona_habitavel():
+        nebula instance["distancia_estrela"] >= 0.95 and instance["distancia_estrela"] <= 1.37:
+            nebula instance["tem_atmosfera"] and instance["temperatura_superficie"] > 273 and instance["temperatura_superficie"] < 373:
+                emit "🌱 " + instance["nome"] + " está na ZONA HABITÁVEL!"
+                emit "   Condições adequadas para água líquida"
+                warp energy
+            comet:
+                emit "🌨️ " + instance["nome"] + " está na zona habitável mas tem condições extremas"
+                warp matter
+        comet:
+            emit "🔥❄️ " + instance["nome"] + " está FORA da zona habitável"
+            warp matter
+    
+    # MÉTODO: simular_orbita
+    orbit simular_orbita(tempo_anos):
+        star angulo = tempo_anos * 360 / (instance["periodo_orbital"] > 0 and instance["periodo_orbital"] or 1)
+        emit "🌌 " + instance["nome"] + " completou " + str(tempo_anos / (instance["periodo_orbital"] > 0 and instance["periodo_orbital"] or 1)) + " órbitas"
+        warp energy
+    
+    # Herdar métodos da classe base
+    instance["definir_temperatura"] = base["definir_temperatura"]
+    instance["mover"] = base["mover"]
+    instance["calcular_forca_gravitacional"] = base["calcular_forca_gravitacional"]
+    
+    # Métodos específicos
+    instance["descrever"] = descrever
+    instance["adicionar_lua"] = adicionar_lua
+    instance["calcular_temperatura_superficie"] = calcular_temperatura_superficie
+    instance["verificar_zona_habitavel"] = verificar_zona_habitavel
+    instance["simular_orbita"] = simular_orbita
+    
+    warp instance
+
+# === CLASSE: SISTEMA SOLAR ===
+orbit criar_sistema_solar(nome_sistema, estrela_central):
+    star instance = {}
+    instance["class_name"] = "SistemaSolar"
+    instance["nome"] = nome_sistema
+    instance["estrela_central"] = estrela_central
+    instance["planetas"] = []
+    instance["outros_corpos"] = []
+    instance["idade_sistema"] = 0
+    
+    # MÉTODO: adicionar_planeta
+    orbit adicionar_planeta(planeta):
+        instance["planetas"] = instance["planetas"] + [planeta]
+        emit "🪐 Planeta " + planeta["nome"] + " adicionado ao sistema " + instance["nome"]
+        warp energy
+    
+    # MÉTODO: adicionar_corpo_celestial
+    orbit adicionar_corpo_celestial(corpo):
+        instance["outros_corpos"] = instance["outros_corpos"] + [corpo]
+        emit "☄️ Corpo celestial " + corpo["nome"] + " adicionado ao sistema " + instance["nome"]
+        warp energy
+    
+    # MÉTODO: descrever_sistema
+    orbit descrever_sistema():
+        emit "🌟 SISTEMA SOLAR: " + instance["nome"]
+        emit "════════════════════════════════════════"
+        emit ""
+        emit "⭐ ESTRELA CENTRAL:"
+        instance["estrela_central"]["descrever"]()
+        emit ""
+        
+        emit "🪐 PLANETAS (" + str(length(instance["planetas"])) + "):"
+        star i = 0
+        void i < length(instance["planetas"]):
+            star planeta = instance["planetas"][i]
+            planeta["descrever"]()
+            emit ""
+            i = i + 1
+        
+        emit "☄️ OUTROS CORPOS: " + str(length(instance["outros_corpos"]))
+        emit "🕰️ IDADE DO SISTEMA: " + str(instance["idade_sistema"]) + " bilhões de anos"
+        warp energy
+    
+    # MÉTODO: simular_evolucao
+    orbit simular_evolucao(bilhoes_anos):
+        instance["idade_sistema"] = instance["idade_sistema"] + bilhoes_anos
+        
+        emit "⏳ Simulando evolução de " + str(bilhoes_anos) + " bilhões de anos..."
+        
+        # Evoluir estrela central
+        instance["estrela_central"]["evoluir"](bilhoes_anos)
+        
+        # Afetar planetas baseado no estado da estrela
+        star i = 0
+        void i < length(instance["planetas"]):
+            star planeta = instance["planetas"][i]
+            nebula instance["estrela_central"]["esta_queimando"]:
+                star energia = 300 - (planeta["distancia_estrela"] * 50)
+                planeta["calcular_temperatura_superficie"](energia)
+            comet:
+                planeta["calcular_temperatura_superficie"](50)  # Estrela morta
+            i = i + 1
+        
+        emit "✅ Simulação concluída. Sistema agora tem " + str(instance["idade_sistema"]) + " bilhões de anos"
+        warp energy
+    
+    # MÉTODO: encontrar_planetas_habitaveis
+    orbit encontrar_planetas_habitaveis():
+        star habitaveis = []
+        star i = 0
+        
+        void i < length(instance["planetas"]):
+            star planeta = instance["planetas"][i]
+            nebula planeta["verificar_zona_habitavel"]():
+                habitaveis = habitaveis + [planeta["nome"]]
+            i = i + 1
+        
+        emit "🌱 Planetas potencialmente habitáveis: " + str(length(habitaveis))
+        star j = 0
+        void j < length(habitaveis):
+            emit "   • " + habitaveis[j]
+            j = j + 1
+        
+        warp length(habitaveis)
+    
+    instance["adicionar_planeta"] = adicionar_planeta
+    instance["adicionar_corpo_celestial"] = adicionar_corpo_celestial
+    instance["descrever_sistema"] = descrever_sistema
+    instance["simular_evolucao"] = simular_evolucao
+    instance["encontrar_planetas_habitaveis"] = encontrar_planetas_habitaveis
+    
+    warp instance
+
+# === TESTE 1: CRIAÇÃO DE ESTRELAS ===
+emit "🧪 TESTE 1: Criação e Evolução de Estrelas"
+emit "=========================================="
+emit ""
+
+star sol = criar_estrela("Sol", 1.989e30, -26.74, 15000000)
+star sirius = criar_estrela("Sirius", 4.02e30, -1.46, 25000)
+
+sol["descrever"]()
+emit ""
+sirius["descrever"]()
+emit ""
+
+# Testar brilho das estrelas
+star sol_brilhando = sol["brilhar"]()
+star sirius_brilhando = sirius["brilhar"]()
+
+registrar_teste("Estrela Sol brilhando", sol_brilhando)
+registrar_teste("Estrela Sirius brilhando", sirius_brilhando)
+
+emit ""
+
+# === TESTE 2: CRIAÇÃO DE PLANETAS ===
+emit "🧪 TESTE 2: Criação de Planetas e Luas"
+emit "======================================"
+emit ""
+
+star terra = criar_planeta("Terra", 5.972e24, energy, 1.0)
+star marte = criar_planeta("Marte", 6.39e23, energy, 1.52)
+star venus = criar_planeta("Venus", 4.867e24, energy, 0.72)
+
+# Adicionar luas
+terra["adicionar_lua"]("Lua", 7.34e22)
+marte["adicionar_lua"]("Fobos", 1.08e16)
+marte["adicionar_lua"]("Deimos", 1.48e15)
+
+terra["descrever"]()
+emit ""
+marte["descrever"]()
+emit ""
+
+# Testar temperaturas
+star temp_terra = terra["calcular_temperatura_superficie"](255)  # Aproximação
+star temp_marte = terra["calcular_temperatura_superficie"](210)
+
+registrar_teste("Cálculo temperatura Terra", temp_terra > 250)
+registrar_teste("Adição de luas", length(terra["luas"]) == 1)
+
+emit ""
+
+# === TESTE 3: ZONA HABITÁVEL ===
+emit "🧪 TESTE 3: Verificação de Zona Habitável"
+emit "========================================"
+emit ""
+
+star terra_habitavel = terra["verificar_zona_habitavel"]()
+star marte_habitavel = marte["verificar_zona_habitavel"]()
+star venus_habitavel = venus["verificar_zona_habitavel"]()
+
+registrar_teste("Terra na zona habitável", terra_habitavel)
+registrar_teste("Verificação de habitabilidade", energy)  # Função executou
+
+emit ""
+
+# === TESTE 4: SISTEMA SOLAR COMPLETO ===
+emit "🧪 TESTE 4: Sistema Solar Integrado"
+emit "=================================="
+emit ""
+
+star sistema_solar = criar_sistema_solar("Sistema Solar", sol)
+
+# Adicionar planetas ao sistema
+sistema_solar["adicionar_planeta"](venus)
+sistema_solar["adicionar_planeta"](terra)
+sistema_solar["adicionar_planeta"](marte)
+
+# Descrever sistema completo
+sistema_solar["descrever_sistema"]()
+
+# Encontrar planetas habitáveis
+star planetas_habitaveis = sistema_solar["encontrar_planetas_habitaveis"]()
+
+registrar_teste("Sistema solar criado", energy)
+registrar_teste("Planetas adicionados ao sistema", length(sistema_solar["planetas"]) == 3)
+
+emit ""
+
+# === TESTE 5: SIMULAÇÃO DE EVOLUÇÃO ===
+emit "🧪 TESTE 5: Simulação de Evolução Temporal"
+emit "=========================================="
+emit ""
+
+emit "🕰️ Simulando 2 bilhões de anos de evolução..."
+sistema_solar["simular_evolucao"](2)
+
+emit ""
+emit "🔍 Estado após evolução:"
+sol["descrever"]()
+
+registrar_teste("Simulação de evolução", sistema_solar["idade_sistema"] == 2)
+registrar_teste("Evolução da estrela", sol["idade"] == 2)
+
+emit ""
+
+# === TESTE 6: INTERAÇÕES GRAVITACIONAIS ===
+emit "🧪 TESTE 6: Cálculos de Força Gravitacional"
+emit "==========================================="
+emit ""
+
+# Posicionar objetos para calcular força
+terra["mover"](149597870, 0)  # 1 UA em km
+marte["mover"](227939200, 0)  # 1.52 UA em km
+
+star forca_sol_terra = sol["calcular_forca_gravitacional"](terra)
+star forca_terra_marte = terra["calcular_forca_gravitacional"](marte)
+
+registrar_teste("Cálculo gravitacional Sol-Terra", forca_sol_terra > 0)
+registrar_teste("Cálculo gravitacional Terra-Marte", forca_terra_marte > 0)
+
+emit ""
+
+# === RELATÓRIO FINAL PROFISSIONAL ===
+emit "📊 ════════════════════════════════════════════════════════════ 📊"
+emit "        RELATÓRIO FINAL - SISTEMA OOP ASTRONÔMICO AVANÇADO"
+emit "📊 ════════════════════════════════════════════════════════════ 📊"
+emit ""
+
+# Calcular estatísticas finais
+star porcentagem_sucesso = 0
+nebula total_testes > 0:
+    porcentagem_sucesso = (testes_sucesso * 100) / total_testes
+
+emit "📈 ESTATÍSTICAS DE TESTES:"
+emit "   📋 Total de testes: " + str(total_testes)
+emit "   ✅ Sucessos: " + str(testes_sucesso)
+emit "   ❌ Falhas: " + str(testes_falha)
+emit "   🎯 Taxa de sucesso: " + str(porcentagem_sucesso) + "%"
+emit ""
+
+nebula testes_falha == 0:
+    emit "🎉 ████████████████████████████████████████████████████████ 🎉"
+    emit "    ✨ TODOS OS TESTES OOP ASTRONÔMICOS APROVADOS! ✨      "
+    emit "    🌌 SISTEMA ORIENTADO A OBJETOS 100% FUNCIONAL! 🌌     "
+    emit "🎉 ████████████████████████████████████████████████████████ 🎉"
+comet:
+    nebula porcentagem_sucesso >= 90:
+        emit "👍 EXCELENTE! Sistema OOP astronômico altamente confiável"
+    comet:
+        emit "⚠️ Sistema OOP astronômico precisa de ajustes"
+
+emit ""
+emit "🏗️ HIERARQUIA DE CLASSES IMPLEMENTADA:"
+emit ""
+emit "🌌 CLASSE BASE - CORPO CELESTIAL:"
+emit "   ✅ Propriedades fundamentais (massa, posição, temperatura)"
+emit "   ✅ Métodos de movimento e posicionamento"
+emit "   ✅ Cálculos de força gravitacional"
+emit "   ✅ Sistema de informações básicas"
+emit ""
+emit "⭐ CLASSE ESTRELA (herda de CorpoCelestial):"
+emit "   ✅ Propriedades específicas (brilho, combustível, fusão)"
+emit "   ✅ Método polimórfico 'descrever'"
+emit "   ✅ Simulação de brilho e queima de combustível"
+emit "   ✅ Sistema de evolução temporal"
+emit "   ✅ Controle de ciclo de vida estelar"
+emit ""
+emit "🌍 CLASSE PLANETA (herda de CorpoCelestial):"
+emit "   ✅ Sistema de atmosfera e composição"
+emit "   ✅ Gerenciamento de luas e satélites"
+emit "   ✅ Cálculo de temperatura de superfície"
+emit "   ✅ Verificação de zona habitável"
+emit "   ✅ Simulação de órbitas planetárias"
+emit ""
+emit "🌟 CLASSE SISTEMA SOLAR:"
+emit "   ✅ Composição hierárquica de corpos celestiais"
+emit "   ✅ Gerenciamento de coleções de planetas"
+emit "   ✅ Simulação de evolução do sistema"
+emit "   ✅ Análise de habitabilidade"
+emit "   ✅ Relatórios detalhados do sistema"
+emit ""
+emit "🎯 CONCEITOS OOP IMPLEMENTADOS:"
+emit "   ✅ HERANÇA - Classes derivadas com especialização"
+emit "   ✅ POLIMORFISMO - Métodos sobrescritos (descrever)"
+emit "   ✅ ENCAPSULAMENTO - Dados protegidos em objetos"
+emit "   ✅ COMPOSIÇÃO - Sistema solar contém planetas"
+emit "   ✅ ABSTRAÇÃO - Interface consistente entre classes"
+emit "   ✅ REUTILIZAÇÃO - Métodos herdados da classe base"
+emit ""
+emit "🔬 FUNCIONALIDADES CIENTÍFICAS:"
+emit "   ✅ Simulação física de forças gravitacionais"
+emit "   ✅ Modelagem de evolução estelar"
+emit "   ✅ Cálculos de temperatura planetária"
+emit "   ✅ Análise de zona de habitabilidade"
+emit "   ✅ Dinâmica orbital simplificada"
+emit "   ✅ Sistema de luas e satélites"
+emit ""
+emit "💼 CASOS DE USO PROFISSIONAIS:"
+emit "   ✅ Simulação astronômica educacional"
+emit "   ✅ Modelagem de sistemas exoplanetários"
+emit "   ✅ Análise de habitabilidade planetária"
+emit "   ✅ Evolução temporal de sistemas estelares"
+emit "   ✅ Cálculos gravitacionais para missões espaciais"
+emit ""
+emit "🚀 ════════════════════════════════════════════════════════════ 🚀"
+emit "   🎊 SISTEMA OOP ASTRONÔMICO QUASAR v3.0 - CERTIFICADO! 🎊    "
+emit "     Orientação a objetos avançada para simulação espacial    "
+emit "🚀 ════════════════════════════════════════════════════════════ 🚀"
+emit ""

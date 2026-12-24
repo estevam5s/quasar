@@ -1,0 +1,14 @@
+# 🧪 Teste Simples de Módulos
+
+emit "🧪 Iniciando teste simples de módulos..."
+
+# Teste 1: Import simples
+import config
+emit "✅ Config importado!"
+
+# Verificar se as variáveis foram importadas
+emit "Sistema: " + config.NOME_SISTEMA
+emit "Versão: " + config.VERSAO
+
+emit ""
+emit "🎉 Teste simples concluído!"

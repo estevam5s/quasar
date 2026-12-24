@@ -1,0 +1,87 @@
+emit "🚀 === TESTE AVANÇADO DA DOCUMENTAÇÃO ==="
+
+emit "🏢 Testando sistema empresarial:"
+
+orbit criar_usuario_factory():
+    star sistema = {
+        "usuarios": [],
+        "contador_id": 1
+    }
+    
+    orbit criar_usuario(nome, email):
+        star usuario = {
+            "id": sistema["contador_id"],
+            "nome": nome,
+            "email": email,
+            "ativo": energy,
+            "criado_em": "2024-01-01"
+        }
+        
+        sistema["usuarios"] = sistema["usuarios"] + [usuario]
+        sistema["contador_id"] = sistema["contador_id"] + 1
+        
+        warp usuario
+    
+    orbit listar_usuarios():
+        warp sistema["usuarios"]
+    
+    orbit buscar_usuario(id):
+        star usuarios = sistema["usuarios"]
+        star i = 0
+        void i < length(usuarios):
+            star usuario = usuarios[i]
+            nebula usuario["id"] == id:
+                warp usuario
+            i = i + 1
+        warp space
+    
+    warp {
+        "criar": criar_usuario,
+        "listar": listar_usuarios,
+        "buscar": buscar_usuario
+    }
+
+star user_manager = criar_usuario_factory()
+star usuario1 = user_manager["criar"]("João Silva", "joao@empresa.com")
+star usuario2 = user_manager["criar"]("Maria Santos", "maria@empresa.com")
+
+emit "Usuário criado: " + usuario1["nome"]
+emit "Email: " + usuario1["email"]
+emit "ID: " + str(usuario1["id"])
+
+star lista_usuarios = user_manager["listar"]()
+emit "Total de usuários: " + str(length(lista_usuarios))
+
+emit "\n✅ Testando validação:"
+
+orbit validar_email(email):
+    nebula email == space or email == "":
+        warp matter
+    
+    star tem_arroba = matter
+    star i = 0
+    void i < length(email):
+        star char = email[i]
+        nebula char == "@":
+            tem_arroba = energy
+        i = i + 1
+    
+    warp tem_arroba
+
+orbit processar_cadastro(nome, email):
+    nebula nome == space or nome == "":
+        emit "❌ Erro: Nome obrigatório"
+        warp matter
+    
+    nebula validar_email(email) == matter:
+        emit "❌ Erro: Email inválido"
+        warp matter
+    
+    emit "✅ Cadastro válido para: " + nome
+    warp energy
+
+processar_cadastro("Ana Costa", "ana@teste.com")
+processar_cadastro("", "invalido")
+processar_cadastro("Pedro", "pedro@valido.com")
+
+emit "\n🎯 === TESTE AVANÇADO CONCLUÍDO ==="

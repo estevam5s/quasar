@@ -1,0 +1,180 @@
+# 🧪 TESTE DE INTERFACES EM QUASAR
+# Verificar definição e implementação de interfaces
+
+
+emit "🌌 TESTE DE INTERFACES"
+emit "===================="
+emit ""
+
+# === 1. DEFINIÇÃO DE INTERFACE ===
+emit "📋 1. DEFINIÇÃO DE INTERFACE"
+emit "============================"
+
+interface Drawable:
+    orbit draw()
+    orbit getArea()
+
+interface Moveable:
+    orbit move(x, y)
+    orbit getPosition()
+
+emit "✅ Interfaces definidas: Drawable, Moveable"
+emit ""
+
+# === 2. IMPLEMENTAÇÃO DE INTERFACES ===
+emit "📋 2. IMPLEMENTAÇÃO DE INTERFACES"
+emit "================================="
+
+galaxy Rectangle:
+    orbit init(width, height):
+        self.width = width
+        self.height = height
+        self.x = 0
+        self.y = 0
+    
+    # Implementa interface Drawable
+    orbit draw():
+        emit "Desenhando retângulo " + str(self.width) + "x" + str(self.height)
+    
+    orbit getArea():
+        return self.width * self.height
+    
+    # Implementa interface Moveable
+    orbit move(x, y):
+        self.x = x
+        self.y = y
+        emit "Movendo retângulo para (" + str(x) + ", " + str(y) + ")"
+    
+    orbit getPosition():
+        return [self.x, self.y]
+
+galaxy Circle:
+    orbit init(radius):
+        self.radius = radius
+        self.x = 0
+        self.y = 0
+    
+    # Implementa interface Drawable
+    orbit draw():
+        emit "Desenhando círculo com raio " + str(self.radius)
+    
+    orbit getArea():
+        star pi = 3.14159
+        return pi * self.radius * self.radius
+    
+    # Implementa interface Moveable
+    orbit move(x, y):
+        self.x = x
+        self.y = y
+        emit "Movendo círculo para (" + str(x) + ", " + str(y) + ")"
+    
+    orbit getPosition():
+        return [self.x, self.y]
+
+# Testando as implementações
+star retangulo = Rectangle(10, 5)
+star circulo = Circle(7)
+
+emit "=== TESTE DO RETÂNGULO ==="
+retangulo.draw()
+emit "Área: " + str(retangulo.getArea())
+retangulo.move(20, 15)
+star posRect = retangulo.getPosition()
+emit "Posição: (" + str(posRect[0]) + ", " + str(posRect[1]) + ")"
+
+emit ""
+emit "=== TESTE DO CÍRCULO ==="
+circulo.draw()
+emit "Área: " + str(circulo.getArea())
+circulo.move(30, 25)
+star posCirc = circulo.getPosition()
+emit "Posição: (" + str(posCirc[0]) + ", " + str(posCirc[1]) + ")"
+
+emit ""
+
+# === 3. POLIMORFISMO COM INTERFACES ===
+emit "📋 3. POLIMORFISMO COM INTERFACES"
+emit "================================="
+
+# Array de objetos que implementam as mesmas interfaces
+star formas = [retangulo, circulo]
+star totalArea = 0
+
+emit "=== DESENHANDO TODAS AS FORMAS ==="
+star i = 0
+void i < length(formas):
+    formas[i].draw()
+    star area = formas[i].getArea()
+    totalArea = totalArea + area
+    emit "  Área: " + str(area)
+    i = i + 1
+
+emit ""
+emit "Área total de todas as formas: " + str(totalArea)
+
+emit ""
+emit "=== MOVENDO TODAS AS FORMAS ==="
+star j = 0
+void j < length(formas):
+    formas[j].move(j * 10, j * 10)
+    j = j + 1
+
+emit ""
+
+# === 4. INTERFACE COM MÚLTIPLOS MÉTODOS ===
+emit "📋 4. INTERFACE COMPLEXA"
+emit "======================="
+
+interface Vehicle:
+    orbit start()
+    orbit stop()
+    orbit accelerate()
+    orbit getSpeed()
+
+galaxy Car:
+    orbit init(brand):
+        self.brand = brand
+        self.speed = 0
+        self.running = matter
+    
+    orbit start():
+        self.running = energy
+        emit self.brand + " foi ligado"
+    
+    orbit stop():
+        self.running = matter
+        self.speed = 0
+        emit self.brand + " foi desligado"
+    
+    orbit accelerate():
+        nebula self.running:
+            self.speed = self.speed + 10
+            emit self.brand + " acelerou para " + str(self.speed) + " km/h"
+        comet:
+            emit self.brand + " precisa ser ligado primeiro"
+    
+    orbit getSpeed():
+        return self.speed
+
+star meuCarro = Car("Toyota Corolla")
+meuCarro.start()
+meuCarro.accelerate()
+meuCarro.accelerate()
+emit "Velocidade atual: " + str(meuCarro.getSpeed()) + " km/h"
+meuCarro.stop()
+
+emit ""
+
+# === RELATÓRIO DE RESULTADOS ===
+emit "🎯 RELATÓRIO DE INTERFACES"
+emit "=========================="
+emit ""
+emit "✅ FUNCIONALIDADES IMPLEMENTADAS:"
+emit "  🔹 Definição de interfaces com 'interface'"
+emit "  🔹 Assinaturas de métodos em interfaces"
+emit "  🔹 Implementação de interfaces em classes"
+emit "  🔹 Polimorfismo baseado em interfaces"
+emit "  🔹 Múltiplas interfaces por classe"
+emit "  🔹 Contratos de interface garantidos"
+emit ""
+emit "🌟 QUASAR - INTERFACES IMPLEMENTADAS!"

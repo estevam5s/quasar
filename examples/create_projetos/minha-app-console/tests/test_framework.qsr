@@ -1,0 +1,19 @@
+# 🧪 Framework de Testes Quasar
+
+galaxy TestFramework:
+    orbit init():
+        self.tests = []
+        self.results = []
+    
+    orbit discover_tests(directory):
+        # Descobrir arquivos de teste
+        emit "🔍 Descobrindo testes em: " + directory
+    
+    orbit run_all():
+        emit "🧪 Executando todos os testes..."
+    
+    orbit show_results():
+        emit "📊 Resultados dos testes..."
+
+orbit create():
+    warp TestFramework()

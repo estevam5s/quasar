@@ -1,0 +1,330 @@
+// ========== TESTE DE PARADIGMAS DE PROGRAMAÇÃO ==========
+// Test: Procedural, Functional, Object-Oriented Programming
+
+emit("🎯 INICIANDO TESTES DE PARADIGMAS DE PROGRAMAÇÃO")
+emit("=" * 50)
+
+// ========== PROGRAMAÇÃO PROCEDURAL ==========
+emit("📋 PROGRAMAÇÃO PROCEDURAL")
+emit("-" * 30)
+
+// Procedimento simples
+orbit procedural_hello(nome):
+    emit("Olá, " + nome + "!")
+
+orbit procedural_calculate(a, b):
+    star soma = a + b
+    star produto = a * b
+    star media = soma / 2
+    return {
+        "soma": soma,
+        "produto": produto,
+        "media": media
+    }
+
+// Teste procedural
+procedural_hello("Mundo")
+star calc_result = procedural_calculate(10, 20)
+emit("Resultado do cálculo: " + str(calc_result))
+
+// Procedimento com loop
+orbit contar_ate(limite):
+    star i = 1
+    void i <= limite:
+        emit("Contador: " + str(i))
+        i = i + 1
+
+contar_ate(5)
+
+// ========== PROGRAMAÇÃO FUNCIONAL ==========
+emit("\n📋 PROGRAMAÇÃO FUNCIONAL")
+emit("-" * 30)
+
+// Funções lambda
+star square = (x) => x * x
+star add = (a, b) => a + b
+star multiply = (a, b) => a * b
+
+// Teste de lambdas
+star num = 5
+star quadrado = square(num)
+star adicao = add(10, 15)
+star multiplicacao = multiply(3, 7)
+
+emit("Quadrado de " + str(num) + ": " + str(quadrado))
+emit("10 + 15 = " + str(adicao))
+emit("3 × 7 = " + str(multiplicacao))
+
+// Higher-order functions
+orbit apply_operation(x, y, operation):
+    return operation(x, y)
+
+star result1 = apply_operation(8, 4, add)
+star result2 = apply_operation(8, 4, multiply)
+star result3 = apply_operation(8, 4, (a, b) => a - b)
+
+emit("Higher-order function results:")
+emit("8 + 4 = " + str(result1))
+emit("8 × 4 = " + str(result2))
+emit("8 - 4 = " + str(result3))
+
+// Map simulation (functional style)
+orbit functional_map(lista, func):
+    star resultado = []
+    star i = 0
+    void i < length(lista):
+        star mapped_value = func(lista[i])
+        append(resultado, mapped_value)
+        i = i + 1
+    return resultado
+
+star numbers = [1, 2, 3, 4, 5]
+star doubled = functional_map(numbers, (x) => x * 2)
+star squared = functional_map(numbers, square)
+
+emit("Números originais: " + str(numbers))
+emit("Dobrados: " + str(doubled))
+emit("Ao quadrado: " + str(squared))
+
+// Filter simulation
+orbit functional_filter(lista, predicate):
+    star resultado = []
+    star i = 0
+    void i < length(lista):
+        nebula predicate(lista[i]):
+            append(resultado, lista[i])
+        i = i + 1
+    return resultado
+
+star even_numbers = functional_filter(numbers, (x) => x % 2 == 0)
+star large_numbers = functional_filter(numbers, (x) => x > 3)
+
+emit("Números pares: " + str(even_numbers))
+emit("Números > 3: " + str(large_numbers))
+
+// Reduce simulation
+orbit functional_reduce(lista, func, initial):
+    star accumulator = initial
+    star i = 0
+    void i < length(lista):
+        accumulator = func(accumulator, lista[i])
+        i = i + 1
+    return accumulator
+
+star sum_all = functional_reduce(numbers, add, 0)
+star product_all = functional_reduce(numbers, multiply, 1)
+
+emit("Soma de todos: " + str(sum_all))
+emit("Produto de todos: " + str(product_all))
+
+// Composição de funções
+orbit compose(f, g):
+    return (x) => f(g(x))
+
+star add_one = (x) => x + 1
+star times_two = (x) => x * 2
+star composed = compose(times_two, add_one)
+
+star composed_result = composed(5) // (5 + 1) * 2 = 12
+emit("Composição f(g(5)): " + str(composed_result))
+
+// ========== PROGRAMAÇÃO ORIENTADA A OBJETOS ==========
+emit("\n📋 PROGRAMAÇÃO ORIENTADA A OBJETOS")
+emit("-" * 30)
+
+// Classe Pessoa
+galaxy Pessoa:
+    orbit init(nome, idade):
+        self.nome = nome
+        self.idade = idade
+        self.energia = 100
+    
+    orbit falar():
+        emit(self.nome + " está falando!")
+        return "Olá!"
+    
+    orbit caminhar():
+        nebula self.energia > 10:
+            self.energia = self.energia - 10
+            emit(self.nome + " está caminhando. Energia: " + str(self.energia))
+            return energy
+        comet:
+            emit(self.nome + " está muito cansado para caminhar.")
+            return matter
+    
+    orbit descansar():
+        self.energia = 100
+        emit(self.nome + " descansou e recuperou energia.")
+    
+    orbit get_info():
+        return {
+            "nome": self.nome,
+            "idade": self.idade,
+            "energia": self.energia
+        }
+
+// Instanciar objetos
+star pessoa1 = Pessoa("Alice", 25)
+star pessoa2 = Pessoa("Bob", 30)
+
+// Testar métodos
+pessoa1.falar()
+pessoa2.falar()
+
+pessoa1.caminhar()
+pessoa1.caminhar()
+pessoa1.caminhar()
+
+star info1 = pessoa1.get_info()
+emit("Info da pessoa1: " + str(info1))
+
+pessoa1.descansar()
+star info1_after = pessoa1.get_info()
+emit("Info após descanso: " + str(info1_after))
+
+// Classe Estudante (herança simulada)
+galaxy Estudante:
+    orbit init(nome, idade, curso):
+        self.nome = nome
+        self.idade = idade
+        self.curso = curso
+        self.notas = []
+        self.energia = 100
+    
+    orbit estudar():
+        nebula self.energia > 20:
+            self.energia = self.energia - 20
+            emit(self.nome + " está estudando " + self.curso + ". Energia: " + str(self.energia))
+            return energy
+        comet:
+            emit(self.nome + " precisa descansar antes de estudar mais.")
+            return matter
+    
+    orbit adicionar_nota(nota):
+        append(self.notas, nota)
+        emit("Nota " + str(nota) + " adicionada para " + self.nome)
+    
+    orbit calcular_media():
+        nebula length(self.notas) == 0:
+            return 0
+        
+        star soma = functional_reduce(self.notas, add, 0)
+        return soma / length(self.notas)
+    
+    orbit get_info():
+        return {
+            "nome": self.nome,
+            "idade": self.idade,
+            "curso": self.curso,
+            "notas": self.notas,
+            "media": self.calcular_media(),
+            "energia": self.energia
+        }
+
+// Testar classe Estudante
+star estudante1 = Estudante("Carol", 20, "Ciência da Computação")
+star estudante2 = Estudante("David", 22, "Engenharia")
+
+estudante1.estudar()
+estudante1.adicionar_nota(8.5)
+estudante1.adicionar_nota(9.0)
+estudante1.adicionar_nota(7.5)
+
+estudante2.adicionar_nota(6.0)
+estudante2.adicionar_nota(8.0)
+estudante2.adicionar_nota(9.5)
+
+star info_estudante1 = estudante1.get_info()
+star info_estudante2 = estudante2.get_info()
+
+emit("Info estudante 1: " + str(info_estudante1))
+emit("Info estudante 2: " + str(info_estudante2))
+
+// ========== PROGRAMAÇÃO COM ESTRUTURAS DE DADOS ==========
+emit("\n📋 ESTRUTURAS DE DADOS")
+emit("-" * 30)
+
+// Stack simulation (LIFO)
+galaxy Stack:
+    orbit init():
+        self.items = []
+    
+    orbit push(item):
+        append(self.items, item)
+        emit("Pushed: " + str(item))
+    
+    orbit pop():
+        nebula length(self.items) > 0:
+            star item = pop(self.items)
+            emit("Popped: " + str(item))
+            return item
+        comet:
+            emit("Stack vazia!")
+            return space
+    
+    orbit peek():
+        nebula length(self.items) > 0:
+            return self.items[length(self.items) - 1]
+        comet:
+            return space
+    
+    orbit size():
+        return length(self.items)
+    
+    orbit is_empty():
+        return length(self.items) == 0
+
+// Testar Stack
+star stack = Stack()
+stack.push(10)
+stack.push(20)
+stack.push(30)
+
+emit("Topo da stack: " + str(stack.peek()))
+emit("Tamanho: " + str(stack.size()))
+
+stack.pop()
+stack.pop()
+
+emit("Stack vazia: " + str(stack.is_empty()))
+
+// Queue simulation (FIFO)
+galaxy Queue:
+    orbit init():
+        self.items = []
+    
+    orbit enqueue(item):
+        append(self.items, item)
+        emit("Enqueued: " + str(item))
+    
+    orbit dequeue():
+        nebula length(self.items) > 0:
+            star item = self.items[0]
+            // Remove primeiro elemento (simulação)
+            star new_items = []
+            star i = 1
+            void i < length(self.items):
+                append(new_items, self.items[i])
+                i = i + 1
+            self.items = new_items
+            emit("Dequeued: " + str(item))
+            return item
+        comet:
+            emit("Queue vazia!")
+            return space
+    
+    orbit size():
+        return length(self.items)
+
+// Testar Queue
+star queue = Queue()
+queue.enqueue("A")
+queue.enqueue("B")
+queue.enqueue("C")
+
+queue.dequeue()
+queue.dequeue()
+
+emit("Tamanho da queue: " + str(queue.size()))
+
+emit("\n✅ TESTES DE PARADIGMAS DE PROGRAMAÇÃO CONCLUÍDOS")

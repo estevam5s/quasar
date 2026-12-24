@@ -1,0 +1,65 @@
+{
+  "name": "quasar-lang",
+  "version": "1.0.0",
+  "description": "Quasar - A modern, expressive programming language with cosmic syntax",
+  "main": "index.js",
+  "bin": {
+    "quasar": "./bin/quasar"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node tests/run-tests.js",
+    "repl": "node index.js",
+    "create-project": "node create-quasar-project.js",
+    "examples": "make examples",
+    "docs": "make docs"
+  },
+  "keywords": [
+    "programming-language",
+    "interpreter",
+    "quasar",
+    "cosmic",
+    "python-like",
+    "indentation-based",
+    "object-oriented",
+    "dynamic-typing",
+    "ast",
+    "compiler"
+  ],
+  "author": {
+    "name": "Quasar Language Creator",
+    "email": "creator@quasar-lang.org"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quasar-lang/quasar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/quasar-lang/quasar/issues"
+  },
+  "homepage": "https://quasar-lang.org",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "examples/",
+    "docs/",
+    "index.js",
+    "Makefile",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "deasync": "^0.1.30",
+    "readline-sync": "^1.4.10",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,461 @@
+# 🧪 PADRÕES DE PROJETO AVANÇADOS EM QUASAR
+# Implementação de padrões arquiteturais e comportamentais avançados
+
+emit "🌌 PADRÕES DE PROJETO AVANÇADOS EM QUASAR"
+emit "=========================================="
+emit ""
+
+# === 1. MEDIATOR PATTERN ===
+emit "📋 1. MEDIATOR PATTERN"
+emit "======================"
+emit "Centraliza comunicação complexa entre objetos."
+emit ""
+
+interface Component:
+    orbit setMediator(mediator)
+    orbit notify(event)
+
+galaxy ChatMediator:
+    orbit init():
+        self.users = []
+    
+    orbit addUser(user):
+        self.users = append(self.users, user)
+        user.setMediator(self)
+        emit "👥 Usuário " + user.getName() + " entrou no chat"
+    
+    orbit notify(sender, event, message):
+        nebula event == "message":
+            star i = 0
+            void i < length(self.users):
+                nebula self.users[i] != sender:
+                    self.users[i].receive(sender.getName(), message)
+                i = i + 1
+
+galaxy ChatUser:
+    orbit init(name):
+        self.name = name
+        self.mediator = space
+    
+    orbit setMediator(mediator):
+        self.mediator = mediator
+    
+    orbit getName():
+        return self.name
+    
+    orbit send(message):
+        emit "📤 " + self.name + " enviou: " + message
+        nebula self.mediator != space:
+            self.mediator.notify(self, "message", message)
+    
+    orbit receive(senderName, message):
+        emit "📥 " + self.name + " recebeu de " + senderName + ": " + message
+
+# Testando Mediator
+star chatRoom = ChatMediator()
+star user1 = ChatUser("Alice")
+star user2 = ChatUser("Bob")
+star user3 = ChatUser("Charlie")
+
+chatRoom.addUser(user1)
+chatRoom.addUser(user2)
+chatRoom.addUser(user3)
+
+user1.send("Olá pessoal!")
+user2.send("Oi Alice!")
+
+emit ""
+
+# === 2. CHAIN OF RESPONSIBILITY PATTERN ===
+emit "📋 2. CHAIN OF RESPONSIBILITY PATTERN"
+emit "====================================="
+emit "Passa requisições através de uma cadeia de handlers."
+emit ""
+
+abstract galaxy AuthHandler:
+    orbit init():
+        self.nextHandler = space
+    
+    orbit setNext(handler):
+        self.nextHandler = handler
+        return handler
+    
+    orbit handle(request):
+        nebula self.canHandle(request):
+            return self.processRequest(request)
+        nebula self.nextHandler != space:
+            return self.nextHandler.handle(request)
+        comet:
+            return matter
+    
+    abstract orbit canHandle(request)
+    abstract orbit processRequest(request)
+
+galaxy UsernameHandler(AuthHandler):
+    orbit canHandle(request):
+        return "username" in request and length(request["username"]) > 3
+    
+    orbit processRequest(request):
+        emit "✅ Username válido: " + request["username"]
+        nebula self.nextHandler != space:
+            return self.nextHandler.handle(request)
+        return energy
+
+galaxy PasswordHandler(AuthHandler):
+    orbit canHandle(request):
+        return "password" in request and length(request["password"]) >= 6
+    
+    orbit processRequest(request):
+        emit "✅ Password válida"
+        nebula self.nextHandler != space:
+            return self.nextHandler.handle(request)
+        return energy
+
+galaxy EmailHandler(AuthHandler):
+    orbit canHandle(request):
+        nebula "email" in request:
+            return indexOf(request["email"], "@") != -1
+        return matter
+    
+    orbit processRequest(request):
+        emit "✅ Email válido: " + request["email"]
+        nebula self.nextHandler != space:
+            return self.nextHandler.handle(request)
+        return energy
+
+# Testando Chain of Responsibility
+star usernameHandler = UsernameHandler()
+star passwordHandler = PasswordHandler()
+star emailHandler = EmailHandler()
+
+usernameHandler.setNext(passwordHandler).setNext(emailHandler)
+
+star validRequest = {
+    "username": "alice123", 
+    "password": "secure123", 
+    "email": "alice@example.com"
+}
+
+star isValid = usernameHandler.handle(validRequest)
+emit "Autenticação válida: " + str(isValid)
+
+emit ""
+
+# === 3. TEMPLATE METHOD PATTERN ===
+emit "📋 3. TEMPLATE METHOD PATTERN"
+emit "============================="
+emit "Define esqueleto de algoritmo, subclasses implementam passos específicos."
+emit ""
+
+abstract galaxy DataProcessor:
+    # Template method - define o algoritmo
+    orbit processData(data):
+        star rawData = self.readData(data)
+        star processedData = self.transform(rawData)
+        star validatedData = self.validate(processedData)
+        self.save(validatedData)
+        return validatedData
+    
+    # Métodos abstratos implementados pelas subclasses
+    abstract orbit readData(source)
+    abstract orbit transform(data)
+    abstract orbit validate(data)
+    abstract orbit save(data)
+
+galaxy CSVProcessor(DataProcessor):
+    orbit readData(source):
+        emit "📄 Lendo dados CSV: " + source
+        return ["line1", "line2", "line3"]
+    
+    orbit transform(data):
+        emit "🔄 Transformando CSV para objeto"
+        return {"csv_data": data}
+    
+    orbit validate(data):
+        emit "✅ Validando estrutura CSV"
+        return data
+    
+    orbit save(data):
+        emit "💾 Salvando dados CSV processados"
+
+galaxy JSONProcessor(DataProcessor):
+    orbit readData(source):
+        emit "📄 Lendo dados JSON: " + source
+        return {"json": "data"}
+    
+    orbit transform(data):
+        emit "🔄 Transformando JSON"
+        return data
+    
+    orbit validate(data):
+        emit "✅ Validando esquema JSON"
+        return data
+    
+    orbit save(data):
+        emit "💾 Salvando dados JSON processados"
+
+# Testando Template Method
+star csvProcessor = CSVProcessor()
+star jsonProcessor = JSONProcessor()
+
+csvProcessor.processData("data.csv")
+emit ""
+jsonProcessor.processData("data.json")
+
+emit ""
+
+# === 4. STATE PATTERN ===
+emit "📋 4. STATE PATTERN"
+emit "=================="
+emit "Permite objeto alterar comportamento quando estado interno muda."
+emit ""
+
+interface VendingMachineState:
+    orbit insertCoin(machine)
+    orbit selectProduct(machine)
+    orbit dispenseProduct(machine)
+
+galaxy IdleState:
+    orbit insertCoin(machine):
+        emit "💰 Moeda inserida"
+        machine.setState(machine.coinInsertedState)
+    
+    orbit selectProduct(machine):
+        emit "❌ Insira uma moeda primeiro"
+    
+    orbit dispenseProduct(machine):
+        emit "❌ Nenhum produto selecionado"
+
+galaxy CoinInsertedState:
+    orbit insertCoin(machine):
+        emit "💰 Mais uma moeda inserida"
+    
+    orbit selectProduct(machine):
+        emit "🎯 Produto selecionado"
+        machine.setState(machine.productSelectedState)
+    
+    orbit dispenseProduct(machine):
+        emit "❌ Selecione um produto primeiro"
+
+galaxy ProductSelectedState:
+    orbit insertCoin(machine):
+        emit "💰 Moeda extra inserida"
+    
+    orbit selectProduct(machine):
+        emit "🎯 Produto já selecionado"
+    
+    orbit dispenseProduct(machine):
+        emit "📦 Dispensando produto"
+        machine.setState(machine.idleState)
+
+galaxy VendingMachine:
+    orbit init():
+        self.idleState = IdleState()
+        self.coinInsertedState = CoinInsertedState()
+        self.productSelectedState = ProductSelectedState()
+        self.currentState = self.idleState
+    
+    orbit setState(state):
+        self.currentState = state
+    
+    orbit insertCoin():
+        self.currentState.insertCoin(self)
+    
+    orbit selectProduct():
+        self.currentState.selectProduct(self)
+    
+    orbit dispenseProduct():
+        self.currentState.dispenseProduct(self)
+
+# Testando State Pattern
+star vendingMachine = VendingMachine()
+
+vendingMachine.selectProduct()      # Deve falhar
+vendingMachine.insertCoin()         # Aceita moeda
+vendingMachine.selectProduct()      # Seleciona produto
+vendingMachine.dispenseProduct()    # Dispensa produto
+
+emit ""
+
+# === 5. VISITOR PATTERN ===
+emit "📋 5. VISITOR PATTERN"
+emit "===================="
+emit "Permite definir novas operações sem alterar classes dos objetos."
+emit ""
+
+interface ShapeVisitor:
+    orbit visitRectangle(rectangle)
+    orbit visitCircle(circle)
+
+interface VisitableShape:
+    orbit accept(visitor)
+
+galaxy VisitableRectangle:
+    orbit init(width, height):
+        self.width = width
+        self.height = height
+    
+    orbit accept(visitor):
+        return visitor.visitRectangle(self)
+
+galaxy VisitableCircle:
+    orbit init(radius):
+        self.radius = radius
+    
+    orbit accept(visitor):
+        return visitor.visitCircle(self)
+
+galaxy AreaVisitor:
+    orbit visitRectangle(rectangle):
+        star area = rectangle.width * rectangle.height
+        emit "📐 Área do retângulo: " + str(area)
+        return area
+    
+    orbit visitCircle(circle):
+        star pi = 3.14159
+        star area = pi * circle.radius * circle.radius
+        emit "📐 Área do círculo: " + str(area)
+        return area
+
+galaxy PerimeterVisitor:
+    orbit visitRectangle(rectangle):
+        star perimeter = 2 * (rectangle.width + rectangle.height)
+        emit "📏 Perímetro do retângulo: " + str(perimeter)
+        return perimeter
+    
+    orbit visitCircle(circle):
+        star pi = 3.14159
+        star perimeter = 2 * pi * circle.radius
+        emit "📏 Perímetro do círculo: " + str(perimeter)
+        return perimeter
+
+# Testando Visitor Pattern
+star shapes = [
+    VisitableRectangle(5, 10),
+    VisitableCircle(7)
+]
+
+star areaVisitor = AreaVisitor()
+star perimeterVisitor = PerimeterVisitor()
+
+emit "Calculando áreas:"
+star i = 0
+void i < length(shapes):
+    shapes[i].accept(areaVisitor)
+    i = i + 1
+
+emit ""
+emit "Calculando perímetros:"
+star j = 0
+void j < length(shapes):
+    shapes[j].accept(perimeterVisitor)
+    j = j + 1
+
+emit ""
+
+# === 6. MEMENTO PATTERN ===
+emit "📋 6. MEMENTO PATTERN"
+emit "===================="
+emit "Captura e restaura estado interno de objetos."
+emit ""
+
+galaxy EditorMemento:
+    orbit init(content, cursorPosition):
+        self.content = content
+        self.cursorPosition = cursorPosition
+    
+    orbit getContent():
+        return self.content
+    
+    orbit getCursorPosition():
+        return self.cursorPosition
+
+galaxy TextEditor:
+    orbit init():
+        self.content = ""
+        self.cursorPosition = 0
+    
+    orbit type(text):
+        self.content = self.content + text
+        self.cursorPosition = self.cursorPosition + length(text)
+        emit "✏️ Digitado: '" + text + "' | Conteúdo: '" + self.content + "'"
+    
+    orbit createMemento():
+        return EditorMemento(self.content, self.cursorPosition)
+    
+    orbit restoreFromMemento(memento):
+        self.content = memento.getContent()
+        self.cursorPosition = memento.getCursorPosition()
+        emit "↩️ Estado restaurado: '" + self.content + "'"
+
+galaxy EditorHistory:
+    orbit init():
+        self.mementos = []
+    
+    orbit save(memento):
+        self.mementos = append(self.mementos, memento)
+        emit "💾 Estado salvo (total: " + str(length(self.mementos)) + ")"
+    
+    orbit undo():
+        nebula length(self.mementos) > 0:
+            star lastMemento = self.mementos[length(self.mementos) - 1]
+            # Remove último memento (simulação)
+            return lastMemento
+        return space
+
+# Testando Memento Pattern
+star editor = TextEditor()
+star history = EditorHistory()
+
+editor.type("Olá ")
+history.save(editor.createMemento())
+
+editor.type("mundo!")
+history.save(editor.createMemento())
+
+editor.type(" Como vai?")
+
+star memento = history.undo()
+nebula memento != space:
+    editor.restoreFromMemento(memento)
+
+emit ""
+
+# === RELATÓRIO DOS PADRÕES AVANÇADOS ===
+emit "🎯 RELATÓRIO DOS PADRÕES AVANÇADOS"
+emit "=================================="
+emit ""
+emit "✅ PADRÕES IMPLEMENTADOS E TESTADOS:"
+emit ""
+emit "🔹 MEDIATOR:"
+emit "    • Centraliza comunicação entre objetos"
+emit "    • Reduz acoplamento direto entre componentes"
+emit ""
+emit "🔹 CHAIN OF RESPONSIBILITY:"
+emit "    • Cadeia de processamento flexível"
+emit "    • Permite adicionar/remover handlers facilmente"
+emit ""
+emit "🔹 TEMPLATE METHOD:"
+emit "    • Define algoritmo base em classe abstrata"
+emit "    • Subclasses implementam passos específicos"
+emit ""
+emit "🔹 STATE:"
+emit "    • Comportamento muda baseado no estado"
+emit "    • Estados encapsulados em classes separadas"
+emit ""
+emit "🔹 VISITOR:"
+emit "    • Novas operações sem modificar classes existentes"
+emit "    • Separação entre estrutura e operações"
+emit ""
+emit "🔹 MEMENTO:"
+emit "    • Captura e restauração de estados"
+emit "    • Implementação de undo/redo"
+emit ""
+emit "💡 BENEFÍCIOS ARQUITETURAIS:"
+emit "  ✅ Melhor separação de responsabilidades"
+emit "  ✅ Maior flexibilidade para mudanças"
+emit "  ✅ Reutilização de código otimizada"
+emit "  ✅ Manutenibilidade aprimorada"
+emit "  ✅ Testabilidade melhorada"
+emit ""
+emit "🌟 QUASAR - PADRÕES AVANÇADOS IMPLEMENTADOS COM SUCESSO!"

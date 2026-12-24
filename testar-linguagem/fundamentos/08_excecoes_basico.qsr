@@ -1,0 +1,98 @@
+# Teste 8: Exceções Básico - Linguagem Quasar
+# Testa tratamento de erros com nova/eclipse
+
+emit "=== Teste de Tratamento de Exceções ==="
+
+# Try/catch básico
+emit "Teste 1: Try/catch básico"
+nova:
+    star resultado = 10 / 2
+    emit "Operação bem-sucedida: " + str(resultado)
+eclipse erro:
+    emit "Erro capturado"
+
+# Divisão por zero
+emit "Teste 2: Divisão por zero"
+nova:
+    star divisor = 0
+    star resultado = 10 / divisor
+    emit "Resultado: " + str(resultado)
+eclipse erro:
+    emit "Erro de divisão por zero capturado"
+
+# Finally - cosmos
+emit "Teste 3: Bloco finally"
+nova:
+    emit "Executando operação..."
+    star valor = 20 / 4
+    emit "Operação concluída: " + str(valor)
+eclipse erro:
+    emit "Erro na operação"
+cosmos:
+    emit "Bloco finally sempre executa"
+
+# Função com tratamento de erro
+orbit dividir_seguro(a, b):
+    nova:
+        nebula b == 0:
+            emit "Erro: divisão por zero"
+            warp space
+        
+        star resultado = a / b
+        emit "Divisão " + str(a) + " / " + str(b) + " = " + str(resultado)
+        warp resultado
+    eclipse erro:
+        emit "Erro na função dividir_seguro"
+        warp space
+
+emit "Teste 4: Função com tratamento"
+star div1 = dividir_seguro(20, 4)
+star div2 = dividir_seguro(10, 0)
+star div3 = dividir_seguro(15, 3)
+
+# Validação com exceções
+orbit validar_idade(idade):
+    nova:
+        nebula idade < 0:
+            emit "Erro: idade não pode ser negativa"
+            warp matter
+        
+        nebula idade > 150:
+            emit "Erro: idade muito alta"
+            warp matter
+        
+        emit "Idade " + str(idade) + " é válida"
+        warp energy
+    eclipse erro:
+        emit "Erro na validação"
+        warp matter
+
+emit "Teste 5: Validação com exceções"
+star v1 = validar_idade(25)
+star v2 = validar_idade(-5)
+star v3 = validar_idade(200)
+
+# Exceções em loops
+orbit processar_numeros(lista):
+    star processados = 0
+    star erros = 0
+    
+    foreach numero in lista:
+        nova:
+            nebula numero < 0:
+                emit "Erro: número negativo " + str(numero)
+                erros = erros + 1
+            comet:
+                emit "Processando: " + str(numero)
+                processados = processados + 1
+        eclipse erro:
+            emit "Erro no processamento"
+            erros = erros + 1
+    
+    emit "Processados: " + str(processados) + ", Erros: " + str(erros)
+
+emit "Teste 6: Exceções em loops"
+star numeros_teste = [5, -2, 10, -7, 15]
+processar_numeros(numeros_teste)
+
+emit "Teste de exceções básico concluído"

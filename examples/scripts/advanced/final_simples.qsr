@@ -1,0 +1,60 @@
+# 🚀 TESTE FINAL SIMPLIFICADO DA LINGUAGEM QUASAR
+
+emit("=== 🌟 TESTE FINAL QUASAR ===")
+
+# 1. Lambdas
+emit("--- Lambdas ---")
+star dobrar = (x) => x * 2
+emit("dobrar(5): " + str(dobrar(5)))
+
+# 2. For-Each
+emit("--- For-Each ---")
+foreach num in [1, 2, 3]:
+    emit("Número: " + str(num))
+
+# 3. Match/Case
+emit("--- Match/Case ---")
+orbit teste_match(x):
+    match x:
+        case 1:
+            warp "Um"
+        case 2:
+            warp "Dois"
+        default:
+            warp "Outro"
+
+emit("Match 1: " + teste_match(1))
+emit("Match 3: " + teste_match(3))
+
+# 4. Concatenação e IN
+emit("--- Concatenação + IN ---")
+star lista = [1, 2] + [3, 4]
+emit("Lista: " + str(lista))
+emit("2 in lista: " + str(2 in lista))
+
+# 5. Try/Catch
+emit("--- Try/Catch ---")
+nova:
+    emit("Try executado")
+eclipse erro:
+    emit("Catch: " + erro)
+
+# 6. Biblioteca Padrão
+emit("--- Biblioteca ---")
+emit("upper('quasar'): " + upper("quasar"))
+emit("sqrt(16): " + str(sqrt(16)))
+emit("sort([3,1,2]): " + str(sort([3, 1, 2])))
+
+# 7. Classes
+emit("--- Classes ---")
+galaxy Teste:
+    orbit init(valor):
+        self.valor = valor
+    
+    orbit obter():
+        warp self.valor
+
+star obj = Teste(42)
+emit("Objeto valor: " + str(obj.obter()))
+
+emit("=== ✅ TODOS OS TESTES OK! ===")

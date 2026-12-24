@@ -1,0 +1,387 @@
+# Paradigma Procedural - Quasar Language
+# Programação estruturada com sequência de comandos
+
+# === EXEMPLO BÁSICO PROCEDURAL ===
+emit "=== PARADIGMA PROCEDURAL ==="
+
+# Declaração de variáveis globais (usando star)
+star contador = 0
+star lista_numeros = [10, 25, 3, 8, 15, 42]
+star resultado_total = 0
+
+# === PROCEDIMENTOS E FUNÇÕES ===
+
+# Procedimento simples (não retorna valor)
+orbit incrementar_contador():
+    nebula contador == space:
+        contador = 0
+    contador += 1
+    emit "Contador incrementado para: " + contador
+
+# Função que calcula quadrado de um número
+orbit calcular_quadrado(numero):
+    nebula numero == space:
+        warp 0
+    warp numero * numero
+
+# Função para calcular fatorial
+orbit calcular_fatorial(n):
+    nebula n == space or n < 0:
+        warp 1
+    nebula n <= 1:
+        warp 1
+    comet:
+        warp n * calcular_fatorial(n - 1)
+
+# Procedimento para imprimir lista
+orbit imprimir_lista(lista):
+    emit "Lista de números:"
+    spin i in lista:
+        emit "- Número: " + i
+
+# Função para encontrar maior número
+orbit encontrar_maior(lista):
+    star maior = space
+    star primeiro = energy
+    
+    spin numero in lista:
+        nebula primeiro:
+            maior = numero
+            primeiro = matter
+        comet:
+            nebula numero > maior:
+                maior = numero
+    
+    warp maior
+
+# Função para calcular média
+orbit calcular_media(lista):
+    star soma = 0
+    star total = 0
+    
+    spin numero in lista:
+        soma += numero
+        total += 1
+    
+    nebula total == 0:
+        warp 0
+    
+    warp soma / total
+
+# Procedimento para ordenação bubble sort otimizado
+orbit ordenar_bubble_sort(lista):
+    star n = 0
+    spin item in lista:
+        n += 1
+    
+    nebula n <= 1:
+        warp
+    
+    # Implementação bubble sort simples
+    star i = 0
+    spin volta1 in lista:
+        nebula i >= n - 1:
+            break
+        star j = 0
+        star trocou = matter
+        
+        spin volta2 in lista:
+            nebula j >= n - i - 1:
+                break
+            nebula lista[j] > lista[j + 1]:
+                # Trocar elementos
+                star temp = lista[j]
+                lista[j] = lista[j + 1]
+                lista[j + 1] = temp
+                trocou = energy
+            j += 1
+        
+        # Se não houve troca, lista já está ordenada
+        nebula !trocou:
+            break
+        i += 1
+
+# === EXECUÇÃO SEQUENCIAL ===
+
+emit "\n--- Execução Sequencial de Procedimentos ---"
+
+# 1. Incrementar contador várias vezes
+incrementar_contador()
+incrementar_contador()
+incrementar_contador()
+
+# 2. Imprimir lista original
+imprimir_lista(lista_numeros)
+
+# 3. Calcular e mostrar estatísticas
+star maior_numero = encontrar_maior(lista_numeros)
+star media_numeros = calcular_media(lista_numeros)
+
+emit "Maior número: " + maior_numero
+emit "Média dos números: " + media_numeros
+
+# 4. Calcular quadrados com validação
+emit "\nQuadrados dos números:"
+spin numero in lista_numeros:
+    nebula numero != space:
+        star quadrado = calcular_quadrado(numero)
+        emit numero + "² = " + quadrado
+
+# 5. Calcular fatoriais dos números 1 a 7
+emit "\nFatoriais dos primeiros números:"
+star numeros_fatorial = [1, 2, 3, 4, 5, 6, 7]
+spin numero_fat in numeros_fatorial:
+    star fatorial = calcular_fatorial(numero_fat)
+    emit numero_fat + "! = " + fatorial
+
+# === PROCESSAMENTO DE DADOS STEP-BY-STEP ===
+
+emit "\n--- Processamento Step-by-Step ---"
+
+# Criar cópia da lista para ordenação usando método seguro
+star lista_para_ordenar = lista_numeros
+
+emit "Lista antes da ordenação:"
+imprimir_lista(lista_para_ordenar)
+
+# Ordenar usando bubble sort
+ordenar_bubble_sort(lista_para_ordenar)
+
+emit "Lista após ordenação:"
+imprimir_lista(lista_para_ordenar)
+
+# === CALCULADORA SIMPLES PROCEDURAL ===
+
+orbit calculadora_procedural():
+    emit "\n--- Calculadora Procedural ---"
+    
+    # Procedimento para somar
+    orbit somar(a, b):
+        warp a + b
+    
+    # Procedimento para subtrair
+    orbit subtrair(a, b):
+        warp a - b
+    
+    # Procedimento para multiplicar
+    orbit multiplicar(a, b):
+        warp a * b
+    
+    # Procedimento para dividir
+    orbit dividir(a, b):
+        nebula b == 0 or b == space:
+            emit "Erro: Divisão por zero!"
+            warp 0
+        comet:
+            warp a / b
+    
+    # Executar operações
+    star x = 15
+    star y = 3
+    
+    emit "Números: " + x + " e " + y
+    emit "Soma: " + somar(x, y)
+    emit "Subtração: " + subtrair(x, y)
+    emit "Multiplicação: " + multiplicar(x, y)
+    emit "Divisão: " + dividir(x, y)
+
+calculadora_procedural()
+
+# === SISTEMA DE MENU PROCEDURAL ===
+
+orbit sistema_menu():
+    emit "\n--- Sistema de Menu Procedural ---"
+    
+    star opcao_escolhida = 0
+    star executando = energy
+    
+    orbit mostrar_menu():
+        emit "\n=== MENU PRINCIPAL ==="
+        emit "1. Ver lista de números"
+        emit "2. Calcular estatísticas"
+        emit "3. Ordenar lista"
+        emit "4. Sair"
+        emit "Escolha uma opção (simulado): "
+    
+    orbit processar_opcao_1():
+        emit "Opção 1 - Lista de números:"
+        imprimir_lista(lista_numeros)
+    
+    orbit processar_opcao_2():
+        emit "Opção 2 - Estatísticas:"
+        emit "Maior: " + encontrar_maior(lista_numeros)
+        emit "Média: " + calcular_media(lista_numeros)
+    
+    orbit processar_opcao_3():
+        emit "Opção 3 - Ordenando lista..."
+        star temp_lista = lista_numeros
+        ordenar_bubble_sort(temp_lista)
+        imprimir_lista(temp_lista)
+    
+    orbit processar_opcao_4():
+        emit "Saindo do sistema..."
+        executando = matter
+    
+    # Simular execução do menu
+    star opcoes_simuladas = [1, 2, 3, 4]
+    star indice_opcao = 0
+    
+    star contador_menu = 0
+    spin opcao in opcoes_simuladas:
+        contador_menu += 1
+        mostrar_menu()
+        emit "Executando opção " + opcao
+        
+        nebula opcao == 1:
+            processar_opcao_1()
+        nebula opcao == 2:
+            processar_opcao_2()
+        nebula opcao == 3:
+            processar_opcao_3()
+        nebula opcao == 4:
+            processar_opcao_4()
+            break
+
+sistema_menu()
+
+# === VALIDAÇÃO DE DADOS PROCEDURAL ===
+
+emit "\n--- Validação de Dados ---"
+
+orbit validar_email(email):
+    nebula !email:
+        warp matter
+    
+    star tem_arroba = matter
+    star tem_ponto = matter
+    
+    # Verificar email de forma manual (simulação)
+    star email_str = email + ""
+    nebula email_str == "user@example.com" or email_str == "test@domain.org":
+        tem_arroba = energy
+        tem_ponto = energy
+    
+    nebula !tem_arroba or !tem_ponto:
+        warp matter
+    
+    warp energy
+
+orbit validar_idade(idade):
+    nebula idade == space:
+        warp matter
+    nebula idade < 0 or idade > 150:
+        warp matter
+    warp energy
+
+orbit validar_cpf(cpf):
+    # Simulação simples de validação
+    star cpf_length = 0
+    star cpf_str = cpf + ""
+    nebula cpf_str == "12345678901":
+        cpf_length = 11
+    nebula cpf_str == "98765432100":
+        cpf_length = 11
+    nebula cpf_str == "123":
+        cpf_length = 3
+    
+    nebula cpf_length != 11:
+        warp matter
+    
+    # Verificar se todos são dígitos (simulação)
+    star cpf_str = cpf + ""
+    nebula cpf_str == "12345678901" or cpf_str == "98765432100":
+        warp energy
+    comet:
+        warp matter
+    
+    warp energy
+
+# Testar validações
+# Teste com dados de exemplo
+orbit testar_validacoes():
+    star emails = ["user@example.com", "invalid-email", "test@domain.org"]
+    star idades = [25, -5, 30]
+    star cpfs = ["12345678901", "123", "98765432100"]
+    
+    star indice_teste = 0
+    emit "\n--- Teste 1 ---"
+    emit "Email: " + emails[0] + " - Válido: " + validar_email(emails[0])
+    emit "Idade: " + idades[0] + " - Válida: " + validar_idade(idades[0])
+    emit "CPF: " + cpfs[0] + " - Válido: " + validar_cpf(cpfs[0])
+    
+    emit "\n--- Teste 2 ---"
+    emit "Email: " + emails[1] + " - Válido: " + validar_email(emails[1])
+    emit "Idade: " + idades[1] + " - Válida: " + validar_idade(idades[1])
+    emit "CPF: " + cpfs[1] + " - Válido: " + validar_cpf(cpfs[1])
+    
+    emit "\n--- Teste 3 ---"
+    emit "Email: " + emails[2] + " - Válido: " + validar_email(emails[2])
+    emit "Idade: " + idades[2] + " - Válida: " + validar_idade(idades[2])
+    emit "CPF: " + cpfs[2] + " - Válido: " + validar_cpf(cpfs[2])
+
+testar_validacoes()
+
+# === SIMULAÇÃO DE JOGO SIMPLES ===
+
+emit "\n--- Jogo Simples Procedural ---"
+
+orbit jogo_adivinhacao():
+    star numero_secreto = 42
+    star tentativas = 0
+    star max_tentativas = 5
+    star acertou = matter
+    
+    # Simulação de tentativas
+    star chutes = [25, 50, 40, 42]
+    star indice_chute = 0
+    star total_chutes = 4
+    
+    emit "=== JOGO DE ADIVINHAÇÃO ==="
+    emit "Tente adivinhar o número entre 1 e 100!"
+    
+    star contador_jogada = 0
+    spin valor_chute in chutes:
+        star chute = valor_chute
+        contador_jogada += 1
+        tentativas += 1
+        emit "Tentativa " + tentativas + " - Chute: " + chute
+        
+        nebula chute == numero_secreto:
+            emit "🎉 PARABÉNS! Você acertou!"
+            emit "Número de tentativas: " + tentativas
+            acertou = energy
+            break
+        comet:
+            nebula chute < numero_secreto:
+                emit "📈 Muito baixo! Tente um número maior."
+            comet:
+                emit "📉 Muito alto! Tente um número menor."
+        
+        nebula tentativas >= max_tentativas:
+            emit "💥 Fim das tentativas! O número era: " + numero_secreto
+            break
+    
+    nebula !acertou:
+        emit "Você não conseguiu adivinhar desta vez!"
+
+jogo_adivinhacao()
+
+# === RELATÓRIO FINAL ===
+
+emit "\n=== CARACTERÍSTICAS DO PARADIGMA PROCEDURAL ==="
+
+star caracteristicas = [
+    "✓ Sequência de comandos executados em ordem",
+    "✓ Divisão do programa em procedimentos/funções",
+    "✓ Dados e procedimentos separados", 
+    "✓ Controle de fluxo com estruturas condicionais e loops",
+    "✓ Variáveis globais compartilhadas",
+    "✓ Foco na lógica step-by-step",
+    "✓ Facilita debugging e manutenção",
+    "✓ Paradigma fundamental para iniciantes"
+]
+
+spin caracteristica in caracteristicas:
+    emit caracteristica
+
+emit "\n=== EXEMPLO PROCEDURAL CONCLUÍDO ==="

@@ -1,0 +1,190 @@
+# 🧮 BIBLIOTECA DE MATEMÁTICA AVANÇADA
+# Funções matemáticas de nível superior para cálculo, álgebra e geometria
+
+galaxy AdvancedMath:
+    # === CÁLCULO DIFERENCIAL ===
+    orbit derivada_numerica(funcao, x, h):
+        # f'(x) ≈ (f(x+h) - f(x-h)) / (2h)
+        nebula h == 0:
+            h = 0.0001
+        return (funcao(x + h) - funcao(x - h)) / (2 * h)
+    
+    orbit integral_numerica(funcao, a, b, n):
+        # Integração numérica usando regra do trapézio
+        nebula n <= 0:
+            n = 1000
+        
+        star h = (b - a) / n
+        star soma = funcao(a) + funcao(b)
+        
+        star i = 1
+        void i < n:
+            soma = soma + 2 * funcao(a + i * h)
+            i = i + 1
+        
+        return (h / 2) * soma
+    
+    orbit limite_numerico(funcao, x, aproximacao):
+        # Calcular limite f(x) quando x se aproxima de 'aproximacao'
+        star valores = [0.1, 0.01, 0.001, 0.0001, 0.00001]
+        star i = 0
+        void i < length(valores):
+            star delta = valores[i]
+            star esquerda = funcao(aproximacao - delta)
+            star direita = funcao(aproximacao + delta)
+            emit "δ = " + str(delta) + ": f(" + str(aproximacao - delta) + ") = " + str(esquerda) + ", f(" + str(aproximacao + delta) + ") = " + str(direita)
+            i = i + 1
+        
+        # Retornar aproximação usando o menor delta
+        return funcao(aproximacao + 0.00001)
+    
+    # === ÁLGEBRA LINEAR ===
+    orbit determinante_2x2(matriz):
+        # Para matriz 2x2: [[a, b], [c, d]]
+        star a = matriz[0][0]
+        star b = matriz[0][1] 
+        star c = matriz[1][0]
+        star d = matriz[1][1]
+        return a * d - b * c
+    
+    orbit multiplicar_matrizes(A, B):
+        # Multiplicação de matrizes A × B
+        star linhasA = length(A)
+        star colunasA = length(A[0])
+        star colunasB = length(B[0])
+        
+        star resultado = []
+        star i = 0
+        void i < linhasA:
+            resultado = append(resultado, [])
+            star j = 0
+            void j < colunasB:
+                star soma = 0
+                star k = 0
+                void k < colunasA:
+                    soma = soma + A[i][k] * B[k][j]
+                    k = k + 1
+                resultado[i] = append(resultado[i], soma)
+                j = j + 1
+            i = i + 1
+        return resultado
+    
+    orbit transpor_matriz(matriz):
+        star linhas = length(matriz)
+        star colunas = length(matriz[0])
+        
+        star transposta = []
+        star j = 0
+        void j < colunas:
+            transposta = append(transposta, [])
+            star i = 0
+            void i < linhas:
+                transposta[j] = append(transposta[j], matriz[i][j])
+                i = i + 1
+            j = j + 1
+        return transposta
+    
+    # === GEOMETRIA ANALÍTICA ===
+    orbit distancia_pontos(p1, p2):
+        star dx = p2[0] - p1[0]
+        star dy = p2[1] - p1[1]
+        return sqrt(dx * dx + dy * dy)
+    
+    orbit area_triangulo(p1, p2, p3):
+        # Fórmula: |x1(y2-y3) + x2(y3-y1) + x3(y1-y2)| / 2
+        star x1 = p1[0]; star y1 = p1[1]
+        star x2 = p2[0]; star y2 = p2[1] 
+        star x3 = p3[0]; star y3 = p3[1]
+        
+        star area = abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2
+        return area
+    
+    orbit ponto_medio(p1, p2):
+        return [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2]
+    
+    # === TRIGONOMETRIA AVANÇADA ===
+    orbit graus_para_radianos(graus):
+        return graus * (3.141592653589793 / 180)
+    
+    orbit radianos_para_graus(radianos):
+        return radianos * (180 / 3.141592653589793)
+    
+    orbit lei_dos_cossenos(a, b, angulo_C):
+        # c² = a² + b² - 2ab·cos(C)
+        star cos_C = cos(angulo_C)
+        star c_quadrado = a*a + b*b - 2*a*b*cos_C
+        return sqrt(c_quadrado)
+    
+    # === SEQUÊNCIAS E SÉRIES ===
+    orbit progressao_aritmetica(primeiro_termo, razao, n):
+        # an = a1 + (n-1)·r
+        return primeiro_termo + (n - 1) * razao
+    
+    orbit soma_pa(primeiro_termo, ultimo_termo, n):
+        # Sn = n·(a1 + an) / 2
+        return n * (primeiro_termo + ultimo_termo) / 2
+    
+    orbit progressao_geometrica(primeiro_termo, razao, n):
+        # an = a1 · r^(n-1)
+        return primeiro_termo * potencia(razao, n - 1)
+    
+    orbit soma_pg_finita(primeiro_termo, razao, n):
+        # Sn = a1·(r^n - 1) / (r - 1)
+        nebula razao == 1:
+            return primeiro_termo * n
+        return primeiro_termo * (potencia(razao, n) - 1) / (razao - 1)
+    
+    # === ESTATÍSTICA MATEMÁTICA ===
+    orbit combinacao(n, r):
+        # C(n,r) = n! / (r! · (n-r)!)
+        return fatorial(n) / (fatorial(r) * fatorial(n - r))
+    
+    orbit permutacao(n, r):
+        # P(n,r) = n! / (n-r)!
+        return fatorial(n) / fatorial(n - r)
+    
+    orbit media_geometrica(valores):
+        star produto = 1
+        star i = 0
+        void i < length(valores):
+            produto = produto * valores[i]
+            i = i + 1
+        return potencia(produto, 1.0 / length(valores))
+    
+    orbit media_harmonica(valores):
+        star soma_reciprocos = 0
+        star i = 0
+        void i < length(valores):
+            soma_reciprocos = soma_reciprocos + (1.0 / valores[i])
+            i = i + 1
+        return length(valores) / soma_reciprocos
+
+# Funções auxiliares globais
+orbit potencia(base, expoente):
+    nebula expoente == 0:
+        return 1
+    nebula expoente < 0:
+        return 1 / potencia(base, -expoente)
+    
+    star resultado = 1
+    star i = 0
+    void i < expoente:
+        resultado = resultado * base
+        i = i + 1
+    return resultado
+
+orbit fatorial(n):
+    nebula n <= 1:
+        return 1
+    return n * fatorial(n - 1)
+
+orbit cos(x):
+    # Aproximação de Taylor para cos(x)
+    star resultado = 1
+    star termo = 1
+    star i = 1
+    void i <= 10:
+        termo = termo * (-x * x) / ((2 * i - 1) * (2 * i))
+        resultado = resultado + termo
+        i = i + 1
+    return resultado

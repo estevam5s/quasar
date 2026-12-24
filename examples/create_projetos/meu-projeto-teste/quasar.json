@@ -1,0 +1,19 @@
+{
+  "name": "meu-projeto-teste",
+  "version": "1.0.0",
+  "description": "Projeto de teste gerado automaticamente",
+  "author": "Desenvolvedor Teste",
+  "main": "main.qsr",
+  "type": "basic",
+  "features": [
+    "testing",
+    "git-hooks"
+  ],
+  "quasar": {
+    "version": "^2.0.0"
+  },
+  "scripts": {
+    "start": "node index.js main.qsr",
+    "test": "node index.js run_tests.qsr"
+  }
+}

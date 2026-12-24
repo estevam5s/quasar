@@ -1,0 +1,244 @@
+# 🧪 Teste de Comparação de Caracteres Individuais
+# Testando funcionalidades de caracteres na linguagem Quasar
+
+emit "🚀 TESTE DE COMPARAÇÃO DE CARACTERES"
+emit "===================================="
+emit ""
+
+# === 1. CÓDIGOS DE CARACTERES ===
+emit "📋 1. CÓDIGOS DE CARACTERES"
+emit "=========================="
+
+# Obter códigos ASCII
+star codigo_a = charCode("a")
+star codigo_A = charCode("A")
+star codigo_0 = charCode("0")
+star codigo_espaco = charCode(" ")
+star codigo_acentuado = charCode("ã")
+
+emit "✓ charCode('a'): " + str(codigo_a)
+emit "✓ charCode('A'): " + str(codigo_A)
+emit "✓ charCode('0'): " + str(codigo_0)
+emit "✓ charCode(' '): " + str(codigo_espaco)
+emit "✓ charCode('ã'): " + str(codigo_acentuado)
+
+# Converter códigos para caracteres
+star char_65 = charFromCode(65)
+star char_97 = charFromCode(97)
+star char_48 = charFromCode(48)
+star char_227 = charFromCode(227)
+
+emit "✓ charFromCode(65): '" + char_65 + "'"
+emit "✓ charFromCode(97): '" + char_97 + "'"
+emit "✓ charFromCode(48): '" + char_48 + "'"
+emit "✓ charFromCode(227): '" + char_227 + "'"
+emit ""
+
+# === 2. CLASSIFICAÇÃO DE CARACTERES ===
+emit "📋 2. CLASSIFICAÇÃO DE CARACTERES"
+emit "================================"
+
+# Teste caracteres alfabéticos
+star eh_alpha_a = isAlpha("a")
+star eh_alpha_Z = isAlpha("Z")
+star eh_alpha_5 = isAlpha("5")
+star eh_alpha_espaco = isAlpha(" ")
+star eh_alpha_acento = isAlpha("ç")
+
+emit "✓ isAlpha('a'): " + str(eh_alpha_a)
+emit "✓ isAlpha('Z'): " + str(eh_alpha_Z)
+emit "✓ isAlpha('5'): " + str(eh_alpha_5)
+emit "✓ isAlpha(' '): " + str(eh_alpha_espaco)
+emit "✓ isAlpha('ç'): " + str(eh_alpha_acento)
+
+# Teste dígitos
+star eh_digit_5 = isDigit("5")
+star eh_digit_0 = isDigit("0")
+star eh_digit_a = isDigit("a")
+star eh_digit_espaco = isDigit(" ")
+
+emit "✓ isDigit('5'): " + str(eh_digit_5)
+emit "✓ isDigit('0'): " + str(eh_digit_0)
+emit "✓ isDigit('a'): " + str(eh_digit_a)
+emit "✓ isDigit(' '): " + str(eh_digit_espaco)
+
+# Teste alfanuméricos
+star eh_alphanum_a = isAlphaNum("a")
+star eh_alphanum_5 = isAlphaNum("5")
+star eh_alphanum_espaco = isAlphaNum(" ")
+star eh_alphanum_underscore = isAlphaNum("_")
+
+emit "✓ isAlphaNum('a'): " + str(eh_alphanum_a)
+emit "✓ isAlphaNum('5'): " + str(eh_alphanum_5)
+emit "✓ isAlphaNum(' '): " + str(eh_alphanum_espaco)
+emit "✓ isAlphaNum('_'): " + str(eh_alphanum_underscore)
+emit ""
+
+# === 3. ESPAÇOS E MAIÚSCULAS/MINÚSCULAS ===
+emit "📋 3. ESPAÇOS E MAIÚSC/MINÚSC"
+emit "============================"
+
+# Teste espaços em branco
+star eh_whitespace_espaco = isWhitespace(" ")
+star eh_whitespace_tab = isWhitespace("\t")
+star eh_whitespace_quebra = isWhitespace("\n")
+star eh_whitespace_a = isWhitespace("a")
+
+emit "✓ isWhitespace(' '): " + str(eh_whitespace_espaco)
+emit "✓ isWhitespace('\\t'): " + str(eh_whitespace_tab)
+emit "✓ isWhitespace('\\n'): " + str(eh_whitespace_quebra)
+emit "✓ isWhitespace('a'): " + str(eh_whitespace_a)
+
+# Teste maiúsculas
+star eh_upper_A = isUpper("A")
+star eh_upper_a = isUpper("a")
+star eh_upper_5 = isUpper("5")
+star eh_upper_espaco = isUpper(" ")
+
+emit "✓ isUpper('A'): " + str(eh_upper_A)
+emit "✓ isUpper('a'): " + str(eh_upper_a)
+emit "✓ isUpper('5'): " + str(eh_upper_5)
+emit "✓ isUpper(' '): " + str(eh_upper_espaco)
+
+# Teste minúsculas
+star eh_lower_a = isLower("a")
+star eh_lower_A = isLower("A")
+star eh_lower_5 = isLower("5")
+star eh_lower_espaco = isLower(" ")
+
+emit "✓ isLower('a'): " + str(eh_lower_a)
+emit "✓ isLower('A'): " + str(eh_lower_A)
+emit "✓ isLower('5'): " + str(eh_lower_5)
+emit "✓ isLower(' '): " + str(eh_lower_espaco)
+emit ""
+
+# === 4. COMPARAÇÃO DE CARACTERES ===
+emit "📋 4. COMPARAÇÃO DE CARACTERES"
+emit "==============================="
+
+# Comparações ASCII
+star comp_a_b = charCompare("a", "b")
+star comp_b_a = charCompare("b", "a")
+star comp_a_a = charCompare("a", "a")
+star comp_A_a = charCompare("A", "a")
+star comp_0_9 = charCompare("0", "9")
+
+emit "✓ charCompare('a', 'b'): " + str(comp_a_b) + " (a < b)"
+emit "✓ charCompare('b', 'a'): " + str(comp_b_a) + " (b > a)"
+emit "✓ charCompare('a', 'a'): " + str(comp_a_a) + " (a == a)"
+emit "✓ charCompare('A', 'a'): " + str(comp_A_a) + " (A < a em ASCII)"
+emit "✓ charCompare('0', '9'): " + str(comp_0_9) + " (0 < 9)"
+emit ""
+
+# === 5. CASOS DE USO PRÁTICOS ===
+emit "📋 5. CASOS DE USO PRÁTICOS"
+emit "==========================="
+
+# Validação de caracteres em senhas
+star senha_char = "A"
+star tem_maiuscula = isUpper(senha_char)
+star tem_minuscula = isLower(senha_char)
+star tem_numero = isDigit(senha_char)
+star eh_alfanumerico = isAlphaNum(senha_char)
+
+emit "Analisando caractere '" + senha_char + "' para senha:"
+emit "✓ Tem maiúscula? " + str(tem_maiuscula)
+emit "✓ Tem minúscula? " + str(tem_minuscula)
+emit "✓ Tem número? " + str(tem_numero)
+emit "✓ É alfanumérico? " + str(eh_alfanumerico)
+
+# Validação de identificador válido
+star primeiro_char = "v"
+star eh_valido_inicio = isAlpha(primeiro_char) or primeiro_char == "_"
+emit "✓ '" + primeiro_char + "' é válido para início de variável? " + str(eh_valido_inicio)
+
+star segundo_char = "1"
+star eh_valido_meio = isAlphaNum(segundo_char) or segundo_char == "_"
+emit "✓ '" + segundo_char + "' é válido no meio de variável? " + str(eh_valido_meio)
+
+# Análise de texto caractere por caractere
+star texto = "Hello123"
+star i = 0
+star letras = 0
+star numeros = 0
+star outros = 0
+
+void i < length(texto):
+    star char = charAt(texto, i)
+    nebula isAlpha(char):
+        letras = letras + 1
+    comet:
+        nebula isDigit(char):
+            numeros = numeros + 1
+        comet:
+            outros = outros + 1
+    i = i + 1
+
+emit "Análise do texto '" + texto + "':"
+emit "✓ Letras: " + str(letras)
+emit "✓ Números: " + str(numeros)
+emit "✓ Outros: " + str(outros)
+
+# Ordenação de caracteres
+star chars = ["c", "a", "b", "A", "1"]
+emit "Caracteres antes da ordenação: " + str(chars)
+
+# Bubble sort simples usando charCompare
+star n = length(chars)
+star i_outer = 0
+void i_outer < n - 1:
+    star j = 0
+    void j < n - i_outer - 1:
+        nebula charCompare(chars[j], chars[j + 1]) > 0:
+            # Trocar elementos
+            star temp = chars[j]
+            chars[j] = chars[j + 1]
+            chars[j + 1] = temp
+        j = j + 1
+    i_outer = i_outer + 1
+
+emit "Caracteres após ordenação: " + str(chars)
+
+# Converter caso
+star frase = "Hello World"
+star frase_processada = ""
+star k = 0
+void k < length(frase):
+    star char_atual = charAt(frase, k)
+    nebula isUpper(char_atual):
+        frase_processada = frase_processada + lower(char_atual)
+    comet:
+        nebula isLower(char_atual):
+            frase_processada = frase_processada + upper(char_atual)
+        comet:
+            frase_processada = frase_processada + char_atual
+    k = k + 1
+
+emit "✓ Inversão de caso: '" + frase + "' -> '" + frase_processada + "'"
+emit ""
+
+# === RELATÓRIO FINAL ===
+emit "📊 RELATÓRIO DE CARACTERES"
+emit "=========================="
+emit ""
+emit "✅ FUNCIONALIDADES TESTADAS:"
+emit "  • charCode() - Código ASCII de caractere"
+emit "  • charFromCode() - Caractere de código ASCII"
+emit "  • isAlpha() - Verifica se é letra"
+emit "  • isDigit() - Verifica se é dígito"
+emit "  • isAlphaNum() - Verifica se é alfanumérico"
+emit "  • isWhitespace() - Verifica se é espaço em branco"
+emit "  • isUpper() - Verifica se é maiúscula"
+emit "  • isLower() - Verifica se é minúscula"
+emit "  • charCompare() - Compara caracteres"
+emit ""
+emit "🎯 CASOS DE USO CONFIRMADOS:"
+emit "  • Validação de senhas"
+emit "  • Validação de identificadores"
+emit "  • Análise de texto caractere por caractere"
+emit "  • Ordenação de caracteres"
+emit "  • Conversão de maiúsc/minúsc"
+emit "  • Suporte a caracteres acentuados"
+emit ""
+emit "🌟 COMPARAÇÃO DE CARACTERES IMPLEMENTADA!"
+emit "🎉 TESTE CONCLUÍDO!"

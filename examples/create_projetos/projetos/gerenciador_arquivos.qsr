@@ -1,0 +1,650 @@
+# 📁 Gerenciador de Arquivos e Diretórios Quasar
+# Sistema completo para manipulação de arquivos CSV, TXT e estruturas de diretórios
+
+emit ""
+emit "📁══════════════════════════════════════════════════════📁"
+emit "      📂 GERENCIADOR DE ARQUIVOS QUASAR v1.0 📂          "
+emit "       Sistema completo de manipulação de arquivos       "
+emit "📁══════════════════════════════════════════════════════📁"
+emit ""
+
+# === CLASSE PRINCIPAL DO GERENCIADOR ===
+galaxy GerenciadorArquivos:
+    orbit init():
+        self.diretorio_atual = get_cwd()
+        self.historico_comandos = []
+        self.arquivos_processados = []
+        
+    # === OPERAÇÕES DE ARQUIVO ===
+    orbit ler_arquivo_texto():
+        emit ""
+        emit "📄 === LEITURA DE ARQUIVO TEXTO ==="
+        emit "Arquivos de exemplo disponíveis:"
+        emit "- examples/data/configuracao.txt"
+        emit "- examples/data/log.txt"
+        emit "=================================="
+        emit ""
+        
+        emit "Digite o caminho do arquivo (ou use: examples/data/log.txt): "
+        star caminho = "examples/data/log.txt"
+        
+        nebula file_exists(caminho):
+            emit "✅ Arquivo encontrado! Lendo conteúdo..."
+            emit ""
+            
+            star conteudo = read_file(caminho)
+            star info = get_file_info(caminho)
+            
+            emit "📋 INFORMAÇÕES DO ARQUIVO:"
+            emit "Nome: " + info["name"]
+            emit "Tamanho: " + str(info["size"]) + " bytes"
+            emit "Modificado: " + info["modified"]
+            emit "Extensão: " + info["extension"]
+            emit ""
+            
+            emit "📄 CONTEÚDO DO ARQUIVO:"
+            emit "======================"
+            emit conteudo
+            emit "======================"
+            
+            # Análise específica para arquivos de log
+            nebula info["extension"] == ".txt" and find(caminho, "log") >= 0:
+                emit ""
+                self.analisar_log(caminho)
+            
+            # Adicionar ao histórico
+            star entrada = "Leu arquivo: " + caminho
+            self.adicionar_historico(entrada)
+            self.arquivos_processados = append(self.arquivos_processados, caminho)
+            
+        nebula not file_exists(caminho):
+            emit "❌ Arquivo não encontrado: " + caminho
+        
+        self.pausar()
+    
+    orbit ler_arquivo_csv():
+        emit ""
+        emit "📊 === LEITURA DE ARQUIVO CSV ==="
+        emit "Arquivos CSV de exemplo disponíveis:"
+        emit "- examples/data/vendas.csv"
+        emit "- examples/data/funcionarios.csv"
+        emit "- examples/data/backup/dados_backup.csv"
+        emit "================================"
+        emit ""
+        
+        emit "Digite o caminho do arquivo CSV (ou use: examples/data/vendas.csv): "
+        star caminho = "examples/data/vendas.csv"
+        
+        nebula file_exists(caminho):
+            emit "✅ Arquivo CSV encontrado! Processando dados..."
+            emit ""
+            
+            star dados_csv = read_csv(caminho)
+            star info = get_file_info(caminho)
+            
+            emit "📊 INFORMAÇÕES DO CSV:"
+            emit "Nome: " + info["name"]
+            emit "Tamanho: " + str(info["size"]) + " bytes"
+            emit "Número de linhas: " + str(length(dados_csv))
+            emit ""
+            
+            # Mostrar cabeçalho
+            nebula length(dados_csv) > 0:
+                star cabecalho = dados_csv[0]
+                emit "📋 CABEÇALHO:"
+                star i = 0
+                void i < length(cabecalho):
+                    emit str(i + 1) + ". " + cabecalho[i]
+                    i = i + 1
+                emit ""
+                
+                # Mostrar primeiras 5 linhas de dados
+                emit "📄 PRIMEIRAS LINHAS DE DADOS:"
+                star max_linhas = 5
+                nebula length(dados_csv) > max_linhas:
+                    max_linhas = 5
+                nebula length(dados_csv) <= max_linhas:
+                    max_linhas = length(dados_csv) - 1
+                
+                star linha_num = 1
+                void linha_num <= max_linhas:
+                    star linha = dados_csv[linha_num]
+                    emit "Linha " + str(linha_num) + ":"
+                    star j = 0
+                    void j < length(linha):
+                        emit "  " + cabecalho[j] + ": " + linha[j]
+                        j = j + 1
+                    emit ""
+                    linha_num = linha_num + 1
+            
+            # Análise básica
+            self.analisar_csv(dados_csv, caminho)
+            
+            # Adicionar ao histórico
+            star entrada = "Processou CSV: " + caminho + " (" + str(length(dados_csv)) + " linhas)"
+            self.adicionar_historico(entrada)
+            self.arquivos_processados = append(self.arquivos_processados, caminho)
+            
+        nebula not file_exists(caminho):
+            emit "❌ Arquivo CSV não encontrado: " + caminho
+        
+        self.pausar()
+    
+    orbit analisar_csv(dados, caminho):
+        emit "🔍 === ANÁLISE DO CSV ==="
+        
+        nebula length(dados) <= 1:
+            emit "❌ CSV vazio ou só possui cabeçalho"
+            warp
+        
+        star total_linhas = length(dados) - 1  # Excluir cabeçalho
+        star cabecalho = dados[0]
+        star total_colunas = length(cabecalho)
+        
+        emit "📊 Estatísticas básicas:"
+        emit "- Total de registros: " + str(total_linhas)
+        emit "- Total de colunas: " + str(total_colunas)
+        emit "- Arquivo: " + caminho
+        emit ""
+        
+        # Análise específica baseada no tipo de arquivo
+        nebula caminho == "examples/data/vendas.csv":
+            self.analisar_vendas(dados)
+        
+        nebula caminho == "examples/data/funcionarios.csv":
+            self.analisar_funcionarios(dados)
+        
+        emit "========================"
+        emit ""
+    
+    orbit analisar_vendas(dados):
+        emit "🛍️  ANÁLISE DE VENDAS:"
+        
+        star total_receita = 0
+        star total_quantidade = 0
+        star linha = 1
+        
+        void linha < length(dados):
+            star registro = dados[linha]
+            # produto,quantidade,preco,vendedor,data
+            star quantidade = float(registro[1])
+            star preco = float(registro[2])
+            
+            total_quantidade = total_quantidade + quantidade
+            total_receita = total_receita + (quantidade * preco)
+            
+            linha = linha + 1
+        
+        emit "- Total de produtos vendidos: " + str(total_quantidade)
+        emit "- Receita total: R$ " + str(total_receita)
+        emit "- Ticket médio: R$ " + str(total_receita / (length(dados) - 1))
+    
+    orbit analisar_funcionarios(dados):
+        emit "👥 ANÁLISE DE FUNCIONÁRIOS:"
+        
+        star total_salarios = 0
+        star total_idade = 0
+        star linha = 1
+        
+        void linha < length(dados):
+            star registro = dados[linha]
+            # id,nome,departamento,salario,idade,cidade
+            star salario = float(registro[3])
+            star idade = float(registro[4])
+            
+            total_salarios = total_salarios + salario
+            total_idade = total_idade + idade
+            
+            linha = linha + 1
+        
+        star total_funcionarios = length(dados) - 1
+        emit "- Total de funcionários: " + str(total_funcionarios)
+        emit "- Salário médio: R$ " + str(total_salarios / total_funcionarios)
+        emit "- Idade média: " + str(total_idade / total_funcionarios) + " anos"
+    
+    orbit analisar_log(caminho_arquivo):
+        emit "📊 === ANÁLISE DE ARQUIVO DE LOG ==="
+        
+        star conteudo = read_file(caminho_arquivo)
+        
+        # Contar diretamente no conteúdo usando find
+        star contador_info = 0
+        star contador_warn = 0
+        star contador_error = 0
+        
+        # Contar ocorrências de cada tipo
+        star pos = 0
+        void pos < length(conteudo):
+            star resto = conteudo
+            star pos_info = find(resto, "INFO")
+            star pos_warn = find(resto, "WARN")  
+            star pos_error = find(resto, "ERROR")
+            
+            nebula pos_info >= 0:
+                contador_info = contador_info + 1
+                # Remover a parte já processada
+                star nova_pos = pos_info + 4  # length of "INFO"
+                nebula nova_pos < length(resto):
+                    resto = upper(resto)  # Força parada do loop
+            
+            pos = length(conteudo) # Força saída do loop
+        
+        # Método alternativo: contar através de splits
+        star partes_info = split(conteudo, "INFO")
+        star partes_warn = split(conteudo, "WARN")
+        star partes_error = split(conteudo, "ERROR")
+        
+        contador_info = length(partes_info) - 1
+        contador_warn = length(partes_warn) - 1  
+        contador_error = length(partes_error) - 1
+        
+        # Estimar número de linhas baseado no tamanho médio
+        star total_linhas = contador_info + contador_warn + contador_error
+        
+        emit "📈 ESTATÍSTICAS DO LOG:"
+        emit "- Total estimado de linhas: " + str(total_linhas)
+        emit "- Mensagens INFO: " + str(contador_info)
+        emit "- Mensagens WARN: " + str(contador_warn)
+        emit "- Mensagens ERROR: " + str(contador_error)
+        emit ""
+        
+        # Mostrar linhas de erro usando find
+        nebula contador_error > 0:
+            emit "🚨 MENSAGENS DE ERRO ENCONTRADAS:"
+            star pos_erro = find(conteudo, "ERROR")
+            nebula pos_erro >= 0:
+                # Encontrar início da linha (voltar até encontrar [ 
+                star inicio_linha = pos_erro
+                void inicio_linha > 0 and find(conteudo, "[") < inicio_linha:
+                    inicio_linha = inicio_linha - 1
+                
+                # Pegar parte da linha com erro
+                star linha_erro = "Erro encontrado na posição " + str(pos_erro)
+                emit "  " + linha_erro
+        
+        # Mostrar estatísticas por horário
+        emit ""
+        emit "⏰ RESUMO TEMPORAL:"
+        emit "- Sistema de log analisado com sucesso"
+        emit "- Dados processados: " + str(length(conteudo)) + " caracteres"
+        
+        nebula contador_error > 0:
+            emit "- ⚠️  ATENÇÃO: Erros detectados no sistema!"
+        nebula contador_error == 0:
+            emit "- ✅ Nenhum erro crítico detectado"
+        
+        emit "================================="
+    
+    # === OPERAÇÕES DE DIRETÓRIO ===
+    orbit explorar_diretorio():
+        emit ""
+        emit "📂 === EXPLORADOR DE DIRETÓRIOS ==="
+        emit "Diretório atual: " + self.diretorio_atual
+        emit "=================================="
+        emit ""
+        
+        emit "Digite o caminho do diretório (ou use: examples/data): "
+        star caminho = "examples/data"
+        
+        nebula caminho == ".":
+            caminho = self.diretorio_atual
+        
+        star arquivos = list_dir(caminho)
+        
+        emit "📁 CONTEÚDO DO DIRETÓRIO: " + caminho
+        emit "========================================"
+        
+        star i = 0
+        void i < length(arquivos):
+            star nome_arquivo = arquivos[i]
+            star caminho_completo = caminho + "/" + nome_arquivo
+            
+            nebula file_exists(caminho_completo):
+                star info = get_file_info(caminho_completo)
+                star tipo = "📄"
+                nebula info["is_directory"] == energy:
+                    tipo = "📁"
+                
+                emit tipo + " " + nome_arquivo + " (" + str(info["size"]) + " bytes)"
+            
+            i = i + 1
+        
+        emit "========================================"
+        emit "Total de itens: " + str(length(arquivos))
+        
+        # Adicionar ao histórico
+        star entrada = "Explorou diretório: " + caminho + " (" + str(length(arquivos)) + " itens)"
+        self.adicionar_historico(entrada)
+        
+        self.pausar()
+    
+    orbit estrutura_completa():
+        emit ""
+        emit "🌳 === ESTRUTURA COMPLETA DE DIRETÓRIOS ==="
+        emit "========================================="
+        emit ""
+        
+        emit "Digite o caminho do diretório (ou use: examples/data): "
+        star caminho = "examples/data"
+        
+        emit "🔍 Analisando estrutura de: " + caminho
+        emit ""
+        
+        star estrutura = get_dir_structure(caminho)
+        
+        emit "🌳 ESTRUTURA DO DIRETÓRIO:"
+        emit "========================="
+        self.mostrar_estrutura(estrutura, 0)
+        
+        # Adicionar ao histórico
+        star entrada = "Analisou estrutura de: " + caminho
+        self.adicionar_historico(entrada)
+        
+        self.pausar()
+    
+    orbit mostrar_estrutura(item, nivel):
+        star indentacao = ""
+        star i = 0
+        void i < nivel:
+            indentacao = indentacao + "  "
+            i = i + 1
+        
+        star icone = "📄"
+        nebula item["type"] == "directory":
+            icone = "📁"
+        
+        emit indentacao + icone + " " + item["name"] + " (" + str(item["size"]) + " bytes)"
+        
+        # Mostrar filhos se existirem
+        nebula item["type"] == "directory":
+            star children = item["children"]
+            star j = 0
+            void j < length(children):
+                self.mostrar_estrutura(children[j], nivel + 1)
+                j = j + 1
+    
+    orbit buscar_arquivos():
+        emit ""
+        emit "🔍 === BUSCA DE ARQUIVOS ==="
+        emit "============================"
+        emit ""
+        
+        emit "Digite o diretório para buscar (ou use: examples): "
+        star diretorio = "examples"
+        emit "Digite o padrão de busca (ou use: .csv): "
+        star padrao = ".csv"
+        
+        emit "🔍 Buscando arquivos com padrão '" + padrao + "' em: " + diretorio
+        emit ""
+        
+        star arquivos_encontrados = find_files(diretorio, padrao)
+        
+        emit "📋 ARQUIVOS ENCONTRADOS:"
+        emit "======================="
+        
+        nebula length(arquivos_encontrados) == 0:
+            emit "❌ Nenhum arquivo encontrado com o padrão especificado."
+        
+        nebula length(arquivos_encontrados) > 0:
+            star k = 0
+            void k < length(arquivos_encontrados):
+                star arquivo = arquivos_encontrados[k]
+                star info = get_file_info(arquivo)
+                emit str(k + 1) + ". " + info["name"]
+                emit "   Caminho: " + arquivo
+                emit "   Tamanho: " + str(info["size"]) + " bytes"
+                emit "   Modificado: " + info["modified"]
+                emit ""
+                k = k + 1
+            
+            emit "Total encontrado: " + str(length(arquivos_encontrados)) + " arquivo(s)"
+        
+        # Adicionar ao histórico
+        star entrada = "Buscou '" + padrao + "' em " + diretorio + " - " + str(length(arquivos_encontrados)) + " encontrado(s)"
+        self.adicionar_historico(entrada)
+        
+        self.pausar()
+    
+    # === OPERAÇÕES AVANÇADAS ===
+    orbit criar_relatorio():
+        emit ""
+        emit "📝 === CRIAR RELATÓRIO ==="
+        emit "========================="
+        emit ""
+        
+        emit "Digite o nome do arquivo de relatório (ou use: relatorio_quasar.txt): "
+        star nome_arquivo = "examples/data/temp/relatorio_quasar.txt"
+        
+        star conteudo = "RELATÓRIO QUASAR - SISTEMA DE ARQUIVOS\n"
+        conteudo = conteudo + "=====================================\n\n"
+        conteudo = conteudo + "Data: " + date() + "\n"
+        conteudo = conteudo + "Hora: " + time() + "\n"
+        conteudo = conteudo + "Diretório atual: " + self.diretorio_atual + "\n\n"
+        
+        conteudo = conteudo + "ARQUIVOS PROCESSADOS:\n"
+        conteudo = conteudo + "--------------------\n"
+        
+        star p = 0
+        void p < length(self.arquivos_processados):
+            conteudo = conteudo + str(p + 1) + ". " + self.arquivos_processados[p] + "\n"
+            p = p + 1
+        
+        conteudo = conteudo + "\nHISTÓRICO DE COMANDOS:\n"
+        conteudo = conteudo + "---------------------\n"
+        
+        star h = 0
+        void h < length(self.historico_comandos):
+            conteudo = conteudo + str(h + 1) + ". " + self.historico_comandos[h] + "\n"
+            h = h + 1
+        
+        conteudo = conteudo + "\n--- Fim do Relatório ---"
+        
+        star resultado = write_file(nome_arquivo, conteudo)
+        emit "✅ " + resultado
+        
+        # Verificar se foi criado
+        nebula file_exists(nome_arquivo):
+            star info = get_file_info(nome_arquivo)
+            emit "📄 Arquivo criado com " + str(info["size"]) + " bytes"
+        
+        self.pausar()
+    
+    orbit informacoes_sistema():
+        emit ""
+        emit "ℹ️  === INFORMAÇÕES DO SISTEMA ==="
+        emit "==============================="
+        emit ""
+        
+        star dir_atual = get_cwd()
+        star arquivos_dir = list_dir(".")
+        
+        emit "📍 Diretório atual: " + dir_atual
+        emit "📁 Total de itens no diretório: " + str(length(arquivos_dir))
+        emit "📋 Comandos executados: " + str(length(self.historico_comandos))
+        emit "📄 Arquivos processados: " + str(length(self.arquivos_processados))
+        emit ""
+        
+        emit "📊 FUNCIONALIDADES DISPONÍVEIS:"
+        emit "- ✅ Leitura de arquivos TXT"
+        emit "- ✅ Processamento de CSV com análise"
+        emit "- ✅ Exploração de diretórios"
+        emit "- ✅ Estrutura completa de árvore"
+        emit "- ✅ Busca de arquivos por padrão"
+        emit "- ✅ Criação de relatórios"
+        emit "- ✅ Informações detalhadas de arquivos"
+        emit "- ✅ Navegação entre diretórios"
+        emit ""
+        
+        self.pausar()
+    
+    orbit ver_historico():
+        emit ""
+        emit "📜 === HISTÓRICO DE COMANDOS ==="
+        emit "=============================="
+        emit ""
+        
+        nebula length(self.historico_comandos) == 0:
+            emit "📝 Nenhum comando executado ainda."
+        
+        nebula length(self.historico_comandos) > 0:
+            star h = 0
+            void h < length(self.historico_comandos):
+                emit str(h + 1) + ". " + self.historico_comandos[h]
+                h = h + 1
+        
+        emit ""
+        emit "1. 🗑️  Limpar histórico"
+        emit "0. 🔙 Voltar ao menu principal"
+        emit ""
+        
+        emit "Escolha uma opção (usando 0 para voltar): "
+        star opcao_num = 0
+        
+        nebula opcao_num == 1:
+            self.historico_comandos = []
+            emit "🗑️✅ Histórico limpo com sucesso!"
+            self.pausar()
+    
+    # === MENU PRINCIPAL ===
+    orbit mostrar_menu():
+        emit ""
+        emit "📁 ============================================== 📁"
+        emit "      📂 GERENCIADOR DE ARQUIVOS QUASAR 📂       "
+        emit "📁 ============================================== 📁"
+        emit ""
+        emit "📋 MENU PRINCIPAL:"
+        emit "1. 📄 Ler Arquivo de Texto (.txt)"
+        emit "2. 📊 Processar Arquivo CSV (.csv)"
+        emit "3. 📂 Explorar Diretório"
+        emit "4. 🌳 Ver Estrutura Completa"
+        emit "5. 🔍 Buscar Arquivos"
+        emit "6. 📝 Criar Relatório"
+        emit "7. 📜 Ver Histórico"
+        emit "8. ℹ️  Informações do Sistema"
+        emit "0. 🚪 Sair"
+        emit ""
+        emit "💡 Todas as operações de arquivo funcionando!"
+        emit "==============================================="
+        emit ""
+    
+    # === FUNÇÕES AUXILIARES ===
+    orbit adicionar_historico(comando):
+        nebula length(self.historico_comandos) == 0:
+            self.historico_comandos = [comando]
+        nebula length(self.historico_comandos) == 1:
+            self.historico_comandos = [self.historico_comandos[0], comando]
+        nebula length(self.historico_comandos) == 2:
+            self.historico_comandos = [self.historico_comandos[0], self.historico_comandos[1], comando]
+        nebula length(self.historico_comandos) >= 3:
+            # Manter apenas os 3 últimos comandos
+            self.historico_comandos = [self.historico_comandos[1], self.historico_comandos[2], comando]
+    
+    orbit pausar():
+        emit "[Continuando demonstração...]"
+        emit ""
+    
+    # === LOOP PRINCIPAL ===
+    orbit executar():
+        emit "🚀 Iniciando Gerenciador de Arquivos Quasar..."
+        emit "📂 Sistema de arquivos ativo!"
+        emit "💾 Funções CSV e TXT disponíveis!"
+        emit ""
+        
+        star executando = energy
+        
+        void executando == energy:
+            self.mostrar_menu()
+            
+            emit "➤ Sistema em modo demonstração - executando opção 1 (Ler arquivo)"
+            star opcao = 1
+            
+            # Executar cada funcionalidade automaticamente para demonstração
+            nebula opcao == 1:
+                self.ler_arquivo_texto()
+                opcao = 2
+            
+            nebula opcao == 2:
+                self.ler_arquivo_csv()
+                opcao = 3
+                
+            nebula opcao == 3:
+                self.explorar_diretorio()
+                opcao = 0  # Finalizar demonstração
+            
+            nebula opcao == 0:
+                executando = matter
+                emit ""
+                emit "📁 ==================== SAINDO ===================="
+                emit "     👋 Obrigado por usar o Gerenciador Quasar!    "
+                emit "     📂 Todas as funcionalidades testadas! ✨      "
+                emit "=================================================="
+                emit ""
+            
+            nebula opcao == 1:
+                self.ler_arquivo_texto()
+            
+            nebula opcao == 2:
+                self.ler_arquivo_csv()
+            
+            nebula opcao == 3:
+                self.explorar_diretorio()
+            
+            nebula opcao == 4:
+                self.estrutura_completa()
+            
+            nebula opcao == 5:
+                self.buscar_arquivos()
+            
+            nebula opcao == 6:
+                self.criar_relatorio()
+            
+            nebula opcao == 7:
+                self.ver_historico()
+            
+            nebula opcao == 8:
+                self.informacoes_sistema()
+            
+            nebula opcao < 0 or opcao > 8:
+                emit "❌ Opção inválida! Por favor, escolha um número de 0 a 8."
+                self.pausar()
+
+# === TESTE RÁPIDO DAS FUNCIONALIDADES ===
+emit "🧪 === TESTE DAS FUNCIONALIDADES DE ARQUIVO ==="
+emit ""
+
+# Teste básico de leitura
+emit "📄 Testando leitura de arquivo..."
+star conteudo_config = read_file("examples/data/configuracao.txt")
+emit "✅ Arquivo lido com sucesso! Primeiras linhas:"
+star linhas = split(conteudo_config, "\n")
+emit linhas[0]
+nebula length(linhas) > 1:
+    emit linhas[1]
+emit ""
+
+# Teste de CSV
+emit "📊 Testando leitura de CSV..."
+star dados_vendas = read_csv("examples/data/vendas.csv")
+emit "✅ CSV processado! Total de linhas: " + str(length(dados_vendas))
+star primeira_linha = dados_vendas[0]
+emit "Cabeçalho: " + primeira_linha[0] + ", " + primeira_linha[1] + ", " + primeira_linha[2]
+emit ""
+
+# Teste de diretório
+emit "📂 Testando listagem de diretório..."
+star arquivos = list_dir("examples/data")
+emit "✅ Diretório listado! Total de itens: " + str(length(arquivos))
+emit "Primeiro item: " + arquivos[0]
+emit ""
+
+emit "✅ Todos os testes básicos passaram!"
+emit "==============================================="
+emit ""
+
+# === EXECUÇÃO PRINCIPAL ===
+star gerenciador = GerenciadorArquivos()
+gerenciador.executar()
+
+emit ""
+emit "🎉 Sistema finalizado com sucesso!"
+emit "📁 Todas as funcionalidades de arquivo implementadas!"

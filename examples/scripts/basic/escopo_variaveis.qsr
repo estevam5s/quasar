@@ -1,0 +1,70 @@
+# 🌌 Teste: Escopo e Variáveis
+# Testando escopo local/global e variáveis
+
+emit "=== ESCOPO E VARIÁVEIS ==="
+
+# Variável global
+star global_var = "Sou global"
+
+orbit testar_escopo():
+    # Variável local
+    star local_var = "Sou local"
+    
+    emit "Dentro da função:"
+    emit "Variável local: " + local_var
+    emit "Variável global: " + global_var
+    
+    # Modificar variável local
+    local_var = "Modificada localmente"
+    emit "Local modificada: " + local_var
+
+orbit testar_parametros(param):
+    emit "Parâmetro recebido: " + param
+    param = "Parâmetro modificado"
+    emit "Parâmetro modificado localmente: " + param
+
+# Testando escopo
+emit "--- Testando Escopo ---"
+emit "Global antes da função: " + global_var
+
+testar_escopo()
+
+emit "Global após função: " + global_var
+
+# Testando passagem por valor
+star minha_string = "Original"
+testar_parametros(minha_string)
+emit "String original após função: " + minha_string
+
+# Testando sombra de variáveis (shadowing)
+star nome = "Global"
+
+orbit sombra():
+    star nome = "Local"  # Sombra da variável global
+    emit "Nome dentro da função: " + nome
+
+emit "Nome global: " + nome
+sombra()
+emit "Nome global após função: " + nome
+
+# Testando variáveis em diferentes blocos
+orbit blocos():
+    star x = 1
+    
+    nebula energy:  # sempre verdadeiro
+        star y = 2
+        emit "X no bloco if: " + str(x)
+        emit "Y no bloco if: " + str(y)
+        
+        nebula energy:  # bloco aninhado
+            star z = 3
+            emit "Z no bloco aninhado: " + str(z)
+            emit "X no bloco aninhado: " + str(x)
+            emit "Y no bloco aninhado: " + str(y)
+    
+    emit "X após blocos: " + str(x)
+    # y e z não estão disponíveis aqui
+
+blocos()
+
+emit "✅ Escopo e variáveis testados!"

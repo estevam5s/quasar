@@ -1,0 +1,21 @@
+# Test simple database functions
+emit "Testing basic database functions..."
+
+# Connect to database
+constellation "test_simple.db"
+
+# Execute simple query
+pulsar "CREATE TABLE IF NOT EXISTS test (id INTEGER PRIMARY KEY, name TEXT)"
+
+# Insert data
+pulsar "INSERT INTO test (name) VALUES ('Alice')"
+pulsar "INSERT INTO test (name) VALUES ('Bob')"
+
+# Query data
+star results = pulsar "SELECT * FROM test"
+emit "Results: " + str(results)
+
+# Close connection
+supernova
+
+emit "Test completed!"

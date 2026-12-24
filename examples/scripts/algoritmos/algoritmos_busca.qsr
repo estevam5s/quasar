@@ -1,0 +1,207 @@
+# 🔍 ALGORITMOS DE BUSCA
+emit("=== 🔍 ALGORITMOS DE BUSCA ===")
+
+# 1. BUSCA LINEAR - O(n)
+emit("\n--- 🔄 BUSCA LINEAR O(n) ---")
+orbit busca_linear(lista, alvo):
+    star i = 0
+    void i < length(lista):
+        nebula lista[i] == alvo:
+            warp i
+        i = i + 1
+    warp -1
+
+# Versão com contador de operações
+orbit busca_linear_detalhada(lista, alvo):
+    star operacoes = 0
+    star comparacoes = 0
+    star i = 0
+    
+    emit("Buscando " + str(alvo) + " na lista: " + str(lista))
+    
+    void i < length(lista):
+        operacoes = operacoes + 1
+        comparacoes = comparacoes + 1
+        
+        nebula lista[i] == alvo:
+            emit("✅ Encontrado na posição " + str(i))
+            emit("📊 Operações: " + str(operacoes))
+            emit("🔍 Comparações: " + str(comparacoes))
+            warp i
+        
+        emit("❌ Posição " + str(i) + ": " + str(lista[i]) + " ≠ " + str(alvo))
+        i = i + 1
+    
+    emit("❌ Elemento não encontrado")
+    emit("📊 Operações totais: " + str(operacoes))
+    emit("🔍 Comparações totais: " + str(comparacoes))
+    warp -1
+
+# 2. BUSCA BINÁRIA - O(log n)
+emit("\n--- ⚡ BUSCA BINÁRIA O(log n) ---")
+orbit busca_binaria(lista, alvo):
+    star esquerda = 0
+    star direita = length(lista) - 1
+    
+    void esquerda <= direita:
+        star meio = (esquerda + direita) / 2
+        star meio_int = int(meio)
+        
+        nebula lista[meio_int] == alvo:
+            warp meio_int
+        nebula lista[meio_int] < alvo:
+            esquerda = meio_int + 1
+        
+        nebula lista[meio_int] > alvo:
+            direita = meio_int - 1
+    
+    warp -1
+
+# Versão detalhada da busca binária
+orbit busca_binaria_detalhada(lista, alvo):
+    star esquerda = 0
+    star direita = length(lista) - 1
+    star operacoes = 0
+    star comparacoes = 0
+    
+    emit("Buscando " + str(alvo) + " na lista ordenada: " + str(lista))
+    emit("Intervalo inicial: [" + str(esquerda) + ", " + str(direita) + "]")
+    
+    void esquerda <= direita:
+        operacoes = operacoes + 1
+        star meio = (esquerda + direita) / 2
+        star meio_int = int(meio)
+        star valor_meio = lista[meio_int]
+        
+        emit("🔍 Iteração " + str(operacoes) + ":")
+        emit("  Intervalo: [" + str(esquerda) + ", " + str(direita) + "]")
+        emit("  Meio: posição " + str(meio_int) + " = " + str(valor_meio))
+        
+        comparacoes = comparacoes + 1
+        nebula valor_meio == alvo:
+            emit("✅ Encontrado na posição " + str(meio_int))
+            emit("📊 Operações: " + str(operacoes))
+            emit("🔍 Comparações: " + str(comparacoes))
+            warp meio_int
+        
+        comparacoes = comparacoes + 1
+        nebula valor_meio < alvo:
+            emit("  " + str(valor_meio) + " < " + str(alvo) + " → buscar à direita")
+            esquerda = meio_int + 1
+        
+        nebula valor_meio > alvo:
+            emit("  " + str(valor_meio) + " > " + str(alvo) + " → buscar à esquerda")
+            direita = meio_int - 1
+    
+    emit("❌ Elemento não encontrado")
+    emit("📊 Operações totais: " + str(operacoes))
+    emit("🔍 Comparações totais: " + str(comparacoes))
+    warp -1
+
+# 3. TESTES COMPARATIVOS
+emit("\n=== 🧪 TESTES COMPARATIVOS ===")
+
+# Dados de teste
+star lista_pequena = [3, 7, 12, 18, 25, 30, 45, 67, 89, 95]
+star lista_grande = [1, 5, 8, 12, 15, 18, 22, 25, 28, 30, 33, 36, 39, 42, 45, 48, 52, 55, 58, 62]
+
+# Teste 1: Lista pequena
+emit("\n--- 📋 TESTE 1: Lista Pequena (10 elementos) ---")
+emit("Buscando elemento 25...")
+
+emit("\n🔄 BUSCA LINEAR:")
+busca_linear_detalhada(lista_pequena, 25)
+
+emit("\n⚡ BUSCA BINÁRIA:")
+busca_binaria_detalhada(lista_pequena, 25)
+
+# Teste 2: Elemento não existente
+emit("\n--- 📋 TESTE 2: Elemento Inexistente ---")
+emit("Buscando elemento 99...")
+
+emit("\n🔄 BUSCA LINEAR:")
+busca_linear_detalhada(lista_pequena, 99)
+
+emit("\n⚡ BUSCA BINÁRIA:")
+busca_binaria_detalhada(lista_pequena, 99)
+
+# Teste 3: Lista maior
+emit("\n--- 📋 TESTE 3: Lista Grande (20 elementos) ---")
+emit("Buscando elemento 42...")
+
+emit("\n🔄 BUSCA LINEAR:")
+busca_linear_detalhada(lista_grande, 42)
+
+emit("\n⚡ BUSCA BINÁRIA:")
+busca_binaria_detalhada(lista_grande, 42)
+
+# 4. ANÁLISE DE PERFORMANCE
+emit("\n=== 📈 ANÁLISE DE PERFORMANCE ===")
+
+orbit simular_performance(tamanho_lista):
+    emit("\n--- Lista com " + str(tamanho_lista) + " elementos ---")
+    
+    # Pior caso para busca linear (último elemento)
+    star operacoes_linear_pior = tamanho_lista
+    
+    # Caso médio para busca linear
+    star operacoes_linear_medio = tamanho_lista / 2
+    
+    # Busca binária (log₂ n)
+    star operacoes_binaria = int(3.32 * log(tamanho_lista))  # log₂(n) ≈ 3.32 * ln(n)
+    
+    emit("🔄 Busca Linear:")
+    emit("  Melhor caso: 1 operação")
+    emit("  Caso médio: ~" + str(int(operacoes_linear_medio)) + " operações")
+    emit("  Pior caso: " + str(operacoes_linear_pior) + " operações")
+    
+    emit("⚡ Busca Binária:")
+    emit("  Todas as situações: ~" + str(operacoes_binaria) + " operações")
+    
+    star vantagem = operacoes_linear_pior / operacoes_binaria
+    emit("🚀 Vantagem da busca binária: ~" + str(int(vantagem)) + "x mais rápida (pior caso)")
+
+# Simular diferentes tamanhos
+simular_performance(100)
+simular_performance(1000)
+simular_performance(10000)
+
+# 5. IMPLEMENTAÇÃO DE BUSCA COM INTERPOLAÇÃO (Bônus)
+emit("\n=== 🎯 BUSCA POR INTERPOLAÇÃO (Bônus) ===")
+orbit busca_interpolacao(lista, alvo):
+    star baixo = 0
+    star alto = length(lista) - 1
+    star operacoes = 0
+    
+    void baixo <= alto and alvo >= lista[baixo] and alvo <= lista[alto]:
+        operacoes = operacoes + 1
+        
+        # Estimar posição baseada na distribuição linear
+        star pos_estimada = baixo + ((alvo - lista[baixo]) / (lista[alto] - lista[baixo])) * (alto - baixo)
+        star pos = int(pos_estimada)
+        
+        # Garantir que pos esteja no intervalo válido
+        nebula pos < baixo:
+            pos = baixo
+        nebula pos > alto:
+            pos = alto
+        
+        emit("🎯 Estimando posição " + str(pos) + " para valor " + str(alvo))
+        
+        nebula lista[pos] == alvo:
+            emit("✅ Encontrado em " + str(operacoes) + " operações")
+            warp pos
+        nebula lista[pos] < alvo:
+            baixo = pos + 1
+        
+        nebula lista[pos] > alvo:
+            alto = pos - 1
+    
+    emit("❌ Não encontrado após " + str(operacoes) + " operações")
+    warp -1
+
+star lista_uniforme = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+emit("Testando busca por interpolação na lista: " + str(lista_uniforme))
+busca_interpolacao(lista_uniforme, 70)
+
+emit("\n=== ✅ ALGORITMOS DE BUSCA CONCLUÍDOS ===")

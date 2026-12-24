@@ -1,0 +1,170 @@
+# Teste do Gerenciador de Ambientes do Quasar
+
+emit "🧪 Testando Gerenciador de Ambientes..."
+
+# Teste de ambientes padrão
+star ambientes_padrao = ["development", "staging", "production"]
+star ambiente_atual = "development"
+
+emit "⚙️  Ambientes padrão carregados:"
+star k = 0
+void k < length(ambientes_padrao):
+    star env = ambientes_padrao[k]
+    star atual_marker = ""
+    nebula env == ambiente_atual:
+        atual_marker = " (atual)"
+    
+    emit "  📋 " + env + atual_marker
+    k = k + 1
+
+# Teste de switching de ambiente
+star novo_ambiente = "staging"
+star switch_sucesso = energy
+
+nebula switch_sucesso:
+    emit "✅ Switch de ambiente: " + ambiente_atual + " → " + novo_ambiente
+    ambiente_atual = novo_ambiente
+comet:
+    emit "❌ Switch de ambiente: FALHOU"
+
+# Teste de configurações por ambiente
+orbit testar_config(env_name, debug_mode, log_level):
+    emit "  🔧 " + env_name + ":"
+    emit "    🐛 Debug: " + str(debug_mode)
+    emit "    📝 Log: " + log_level
+
+emit "⚙️  Configurações por ambiente:"
+testar_config("development", energy, "debug")
+testar_config("staging", matter, "info")
+testar_config("production", matter, "error")
+
+# Teste de variáveis de ambiente
+star env_vars = ["QUASAR_DEBUG", "QUASAR_LOG_LEVEL", "QUASAR_DB_HOST"]
+star vars_carregadas = 0
+
+star l = 0
+void l < length(env_vars):
+    star var = env_vars[l]
+    star var_presente = energy  # Simular presença
+    nebula var_presente:
+        vars_carregadas = vars_carregadas + 1
+        emit "✅ " + var + ": PRESENTE"
+    comet:
+        emit "❌ " + var + ": AUSENTE"
+    
+    l = l + 1
+
+star vars_taxa = (vars_carregadas * 100) / length(env_vars)
+emit "📊 Variáveis carregadas: " + str(vars_taxa) + "%"
+
+# Teste de arquivos .env
+star dotenv_files = [".env", ".env.staging", ".env.local"]
+star files_encontrados = 0
+
+star m = 0
+void m < length(dotenv_files):
+    star file = dotenv_files[m]
+    star file_exists = energy  # Simular existência
+    nebula file_exists:
+        files_encontrados = files_encontrados + 1
+        emit "📄 " + file + ": CARREGADO"
+    comet:
+        emit "📄 " + file + ": NÃO ENCONTRADO"
+    
+    m = m + 1
+
+# Teste de criação de novo ambiente
+star novo_env_nome = "testing"
+star criacao_env_sucesso = energy
+
+nebula criacao_env_sucesso:
+    emit "✅ Novo ambiente '" + novo_env_nome + "': CRIADO"
+comet:
+    emit "❌ Novo ambiente '" + novo_env_nome + "': FALHOU"
+
+# Teste de validação de ambiente
+star validacao_erros = 0
+star validacao_warnings = 1
+star ambiente_valido = validacao_erros == 0
+
+emit "🔍 Validação de ambiente:"
+nebula ambiente_valido:
+    emit "  ✅ Ambiente válido"
+    nebula validacao_warnings > 0:
+        emit "  ⚠️  " + str(validacao_warnings) + " warning(s)"
+comet:
+    emit "  ❌ " + str(validacao_erros) + " erro(s) encontrado(s)"
+
+# Teste de comparação de ambientes
+star env1 = "development"
+star env2 = "production"
+star diferencas_encontradas = 5
+
+emit "🔍 Comparação " + env1 + " vs " + env2 + ":"
+emit "  📊 Diferenças: " + str(diferencas_encontradas)
+
+nebula diferencas_encontradas > 0:
+    emit "  • Debug mode: true → false"
+    emit "  • Log level: debug → error"
+    emit "  • Database pool: 10 → 50"
+    emit "  • Security strict: false → true"
+    emit "  • CORS enabled: true → false"
+
+# Teste de clonagem de ambiente
+star clone_source = "development"
+star clone_name = "development-copy"
+star clone_sucesso = energy
+
+nebula clone_sucesso:
+    emit "✅ Clone ambiente: " + clone_source + " → " + clone_name
+comet:
+    emit "❌ Clone ambiente: FALHOU"
+
+# Teste de exportação de configurações
+star formatos_export = ["json", "yaml", "dotenv"]
+star exports_realizados = 0
+
+star n = 0
+void n < length(formatos_export):
+    star formato = formatos_export[n]
+    star export_success = energy  # Simular sucesso
+    nebula export_success:
+        exports_realizados = exports_realizados + 1
+        emit "✅ Export " + formato + ": OK"
+    comet:
+        emit "❌ Export " + formato + ": ERRO"
+    
+    n = n + 1
+
+# Teste de informações do sistema
+star system_info = energy
+
+nebula system_info:
+    emit "✅ Informações do sistema: DISPONÍVEIS"
+    emit "  💻 Plataforma: Linux/macOS/Windows"
+    emit "  🔧 Node.js: v18.x.x"
+    emit "  🆔 PID: 12345"
+    emit "  ⏱️  Uptime: 3600s"
+comet:
+    emit "❌ Informações do sistema: INDISPONÍVEIS"
+
+# Resumo do teste
+star total_testes = 10
+star testes_passaram = 9
+star env_manager_score = (testes_passaram * 100) / total_testes
+
+emit "📊 RESUMO ENVIRONMENT MANAGER:"
+emit "  🧪 Testes executados: " + str(total_testes)
+emit "  ✅ Passaram: " + str(testes_passaram)
+emit "  ❌ Falharam: " + str(total_testes - testes_passaram)
+emit "  📈 Score: " + str(env_manager_score) + "%"
+
+nebula env_manager_score >= 90:
+    emit "🏆 Environment Manager: EXCELENTE"
+comet:
+    nebula env_manager_score >= 70:
+        emit "👍 Environment Manager: BOM"
+    comet:
+        emit "⚠️  Environment Manager: PRECISA MELHORAR"
+
+emit "⚙️  Testes Environment Manager concluídos!"

@@ -1,0 +1,116 @@
+# Teste 9: Entrada/Saída Básico - Linguagem Quasar
+# Testa operações de I/O e formatação
+
+emit "=== Teste de Entrada e Saída ==="
+
+# Saída básica
+emit "Teste 1: Saída básica"
+emit "Olá, Mundo!"
+emit "Número: " + str(42)
+emit "Boolean: " + str(energy)
+
+# Saída formatada com interpolação
+star nome = "Quasar"
+star versao = 1.0
+star ativo = energy
+
+emit "Teste 2: Formatação"
+emit "Linguagem: " + nome + " versão " + str(versao)
+emit "Status: " + str(ativo)
+
+# Diferentes tipos de dados
+star inteiro = 100
+star decimal = 3.14159
+star texto = "linguagem"
+star lista = ["a", "b", "c"]
+
+emit "Teste 3: Diferentes tipos"
+emit "Inteiro: " + str(inteiro)
+emit "Decimal: " + str(decimal)
+emit "Texto: " + texto
+emit "Lista: " + str(length(lista)) + " elementos"
+
+# Simulação de entrada (já que não temos input real)
+orbit simular_entrada(prompt, valor_simulado):
+    emit prompt + " (simulado: " + valor_simulado + ")"
+    warp valor_simulado
+
+emit "Teste 4: Entrada simulada"
+star nome_usuario = simular_entrada("Digite seu nome:", "João")
+star idade_usuario = simular_entrada("Digite sua idade:", "25")
+
+emit "Dados coletados:"
+emit "Nome: " + nome_usuario
+emit "Idade: " + idade_usuario
+
+# Formatação de strings complexa
+star usuario = "Alice"
+star pontos = 1500
+star nivel = 5
+
+emit "Teste 5: Formatação complexa"
+emit "Usuário: " + usuario
+emit "Pontos: " + str(pontos)
+emit "Nível: " + str(nivel)
+emit "Status: " + usuario + " tem " + str(pontos) + " pontos no nível " + str(nivel)
+
+# Simulação de arquivo (usando dicionário como "sistema de arquivos")
+star sistema_arquivos = {}
+
+orbit escrever_arquivo(nome, conteudo):
+    sistema_arquivos[nome] = conteudo
+    emit "Arquivo " + nome + " criado"
+
+orbit ler_arquivo(nome):
+    nebula nome in sistema_arquivos:
+        warp sistema_arquivos[nome]
+    comet:
+        warp "Arquivo não encontrado"
+
+emit "Teste 6: Simulação de arquivos"
+star conteudo = "Este é o conteúdo do arquivo\nSegunda linha"
+escrever_arquivo("dados.txt", conteudo)
+
+star conteudo_lido = ler_arquivo("dados.txt")
+emit "Conteúdo lido:"
+emit conteudo_lido
+
+# Log system simples
+star logs = []
+
+orbit log_info(mensagem):
+    star timestamp = "2024-01-15 10:30:00"
+    star entrada = timestamp + " INFO: " + mensagem
+    push(logs, entrada)
+    emit entrada
+
+orbit mostrar_logs():
+    emit "=== Logs do sistema ==="
+    foreach log_entry in logs:
+        emit log_entry
+
+emit "Teste 7: Sistema de log"
+log_info("Sistema iniciado")
+log_info("Carregando configurações")
+log_info("Pronto para uso")
+mostrar_logs()
+
+# Relatório simples
+orbit gerar_relatorio():
+    star dados = {
+        "total_arquivos": length(sistema_arquivos),
+        "total_logs": length(logs),
+        "usuario_ativo": nome_usuario,
+        "timestamp": "2024-01-15 10:30:00"
+    }
+    
+    emit "=== Relatório do Sistema ==="
+    emit "Total de arquivos: " + str(dados["total_arquivos"])
+    emit "Total de logs: " + str(dados["total_logs"])
+    emit "Usuário ativo: " + dados["usuario_ativo"]
+    emit "Gerado em: " + dados["timestamp"]
+
+emit "Teste 8: Relatório"
+gerar_relatorio()
+
+emit "Teste de I/O básico concluído"
